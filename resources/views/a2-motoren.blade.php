@@ -120,6 +120,8 @@
         </div>
     </section>
 
+    @include('partials.rijschool-lead', ['source' => 'a2-motoren'])
+
     @include('partials.faq', ['faq' => $a2Faq, 'heading' => 'Over A2 motoren'])
 
     <section class="chapter chapter--dark chapter--tight">

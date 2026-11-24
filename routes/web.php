@@ -38,6 +38,10 @@ Route::get('/partner-worden', [PageController::class, 'partnerApply'])->name('pa
 Route::post('/partner-worden', [PartnerApplicationController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('partners.apply.store');
+Route::post('/rijschool-aanvraag', [\App\Http\Controllers\DrivingSchoolLeadController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('leads.store');
+Route::get('/rijschool-aanvraag/bedankt', [\App\Http\Controllers\DrivingSchoolLeadController::class, 'thanks'])->name('leads.thanks');
 Route::get('/kennis', [PageController::class, 'kennis'])->middleware('cache.public:1800,3600,86400')->name('kennis.index');
 Route::get('/kennis/{article}', [PageController::class, 'kennisShow'])->middleware('cache.public:1800,3600,86400')->name('kennis.show');
 Route::get('/over-ons', [PageController::class, 'about'])->middleware('cache.public:3600,86400,604800')->name('about');

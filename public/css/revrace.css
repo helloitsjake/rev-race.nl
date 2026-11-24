@@ -1937,3 +1937,19 @@ footer.site-footer { background: var(--asphalt); color: var(--paper-60); }
 .offtrack img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
 .offtrack figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-60); }
 @media (max-width: 760px) { .offtrack { grid-template-columns: 1fr 1fr; } .offtrack figure:last-child { grid-column: 1 / -1; } }
+
+/* Rijschoolaanvraag (24-11-2026): uitleg links, formulier rechts; onder elkaar op mobiel. */
+.lead-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+@media (max-width: 900px) { .lead-card { grid-template-columns: 1fr; } }
+.lead-card__intro h2 { margin-bottom: .5em; font-size: clamp(28px, 3.2vw, 42px); }
+.lead-card__points { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; font-size: 15px; color: var(--ink-60); }
+.lead-card__points li { padding-left: 26px; position: relative; }
+.lead-card__points li::before { content: ""; position: absolute; left: 0; top: .35em; width: 14px; height: 8px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg); }
+.form-optional { font-weight: 400; color: var(--ink-60); }
+.form-consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; margin: 4px 0 20px; cursor: pointer; }
+.form-consent input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--redline); }
+.form-consent input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Affiliateblok (24-11-2026): de partnerplek zonder beeld, op lichte pagina's. */
+.pspot--plain { grid-template-columns: 1fr; background: var(--stone-dim); box-shadow: none; margin-bottom: 0; }
+.pspot--plain .pspot__body { max-width: 68ch; }

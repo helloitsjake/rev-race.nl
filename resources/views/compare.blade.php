@@ -345,6 +345,8 @@
         </div>
     </section>
 
+    @include('partials.affiliate-slot', ['place' => 'compare', 'motor' => $motorA ?? null])
+
     @include('partials.faq', [
         'faq' => $faq,
         'eyebrow' => null,

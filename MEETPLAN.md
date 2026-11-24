@@ -31,7 +31,8 @@ en de layout pusht dat event één keer.
 |---|---|---|---|
 | `offer_click` | klik naar Marktplaats, Motoroccasion of Google via `/naar/` | motor, destination, source | ja |
 | `partner_click` | klik naar een partnersite (link met `utm_source=rev-race.nl`) | partner, link_url | ja |
-| `generate_lead` | contact- of partnerformulier verzonden (bevestigd door de server) | lead_type | ja |
+| `generate_lead` | contact-, partner- of rijschoolformulier verzonden (bevestigd door de server) | lead_type, licence | ja |
+| `affiliate_click` | klik op een affiliateblok (config/affiliates.php) | offer, partner | ja |
 | `sign_up` | account aangemaakt | method, via | ja |
 | `race_complete` | simulatie-uitslag getoond | mode, motor_a, motor_b, road_type, road_condition, source | nee |
 | `wizard_complete` | wizard toont advies | ervaring, voorkeur, terrein, merk, matches | nee |

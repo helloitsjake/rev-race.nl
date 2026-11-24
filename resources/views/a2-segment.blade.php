@@ -160,6 +160,8 @@
         </section>
     @endif
 
+    @include('partials.rijschool-lead', ['source' => 'a2-motoren/' . $categorie, 'title' => 'Nog geen A2-rijbewijs? Wij zoeken een rijschool bij jou in de buurt.'])
+
     @include('partials.faq', ['faq' => $faq, 'heading' => 'Over de ' . $a2Label])
 
     @if($otherSegments->isNotEmpty())

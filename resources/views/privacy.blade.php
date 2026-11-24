@@ -17,6 +17,12 @@
             <h2>Welke gegevens gebruikt RevRace?</h2>
             <p>Voor accounts slaan we naam, e-mailadres, gehasht wachtwoord en optionele profielwaarden op. Voor rate limiting loggen we simulaties per account of IP-adres gedurende de rolling 24-uursperiode.</p>
 
+            <h2 id="rijschool">Rijschoolaanvragen</h2>
+            <p>Vraag je via RevRace een motorrijschool aan, dan bewaren we je naam, e-mailadres, postcode, eventueel je telefoonnummer, het rijbewijs dat je wilt halen en wanneer je wilt beginnen. Met jouw toestemming geven we die gegevens door aan maximaal drie motorrijscholen in jouw regio, zodat zij contact met je kunnen opnemen. We gebruiken ze niet voor iets anders en verkopen ze niet aan andere partijen. We bewaren je aanvraag maximaal twaalf maanden. Intrekken of laten verwijderen kan altijd: mail naar <a class="accent" href="{{ route('contact') }}">ons via het contactformulier</a> of antwoord op de bevestigingsmail.</p>
+
+            <h2>Partnerlinks</h2>
+            <p>Op sommige pagina's staan links naar partners, zoals een verzekeraar. Die zijn gemarkeerd als partner. Sluit je via zo'n link iets af, dan kan RevRace daar een vergoeding voor krijgen. Voor jou verandert de prijs niet, en we geven geen persoonsgegevens door: de partner ziet alleen dat je via RevRace kwam.</p>
+
             <h2>Cookies</h2>
             <p>RevRace gebruikt twee soorten cookies, plus een cookieloze bezoekteller:</p>
             <ul style="margin:0.6em 0 0.6em 1.2em; color:var(--ink-60)">

@@ -69,6 +69,27 @@
         </div>
     </div>
 
+    <h2>Rijschoolaanvragen ({{ $leadCount }} totaal)</h2>
+    <div class="scroll">
+        <table>
+            <tr><th>Datum</th><th>Naam</th><th>E-mail</th><th>Telefoon</th><th>Postcode</th><th>Rijbewijs</th><th>Start</th><th>Vanaf</th></tr>
+            @forelse ($leads as $lead)
+                <tr>
+                    <td>{{ \Illuminate\Support\Carbon::parse($lead['created_at'])->timezone('Europe/Amsterdam')->format('d-m-Y H:i') }}</td>
+                    <td>{{ $lead['name'] }}</td>
+                    <td><a href="mailto:{{ $lead['email'] }}">{{ $lead['email'] }}</a></td>
+                    <td>{{ $lead['phone'] ?: '—' }}</td>
+                    <td>{{ $lead['postcode'] }}</td>
+                    <td>{{ $lead['licence'] }}</td>
+                    <td>{{ config('leads.start')[$lead['start']] ?? $lead['start'] }}</td>
+                    <td>{{ $lead['source'] ?: '—' }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="8" class="empty">Nog geen aanvragen.</td></tr>
+            @endforelse
+        </table>
+    </div>
+
     <h2>Uitgaande kliks naar aanbod, laatste 30 dagen</h2>
     <div class="scroll">
         <table>

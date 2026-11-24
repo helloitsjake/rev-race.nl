@@ -73,6 +73,8 @@ window.rrTrack = (event, params = {}) => {
         }
       }
     }
+    const aff = ev.target.closest('[data-affiliate]');
+    if (aff) window.rrTrack('affiliate_click', { offer: aff.dataset.affiliate, partner: aff.dataset.affiliatePartner || 'onbekend' });
     const share = ev.target.closest('[data-share-social], [data-share-copy]');
     if (share) window.rrTrack('share', { method: share.dataset.shareSocial || 'kopieer' });
   });
