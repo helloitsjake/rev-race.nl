@@ -1,0 +1,9 @@
+{"generated":"2026-12-04","brands":{
+ "Honda":{"source":"https://honda.example/dealers","dealers":[
+  {"name":"Moto Utrecht","street":"Straat 1","postcode":"3511 AA","city":"Utrecht","province":"Utrecht","website":"motoutrecht.example","phone":"030-1234567","type":"dealer"},
+  {"name":"Honda Amersfoort","street":"Weg 2","postcode":"3811 AA","city":"Amersfoort","province":"Utrecht","website":null,"phone":null,"type":"dealer"},
+  {"name":"Honda Zeist","street":"Laan 3","postcode":"3701 AA","city":"Zeist","province":"Utrecht","website":null,"phone":null,"type":"dealer"}]},
+ "Yamaha":{"source":"https://yamaha.example","dealers":[
+  {"name":"Moto Utrecht","street":"Straat 1","postcode":"3511 AA","city":"Utrecht","province":"Utrecht","website":"motoutrecht.example","phone":null,"type":"dealer"},
+  {"name":"Yamaha Leiden","street":"Pad 4","postcode":"2311 AA","city":"Leiden","province":"Zuid-Holland","website":null,"phone":null,"type":"dealer"}]}
+}}

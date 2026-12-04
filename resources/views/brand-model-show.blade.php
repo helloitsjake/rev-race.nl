@@ -202,6 +202,8 @@
         </div>
     </section>
 
+    @include('platform._own', ['motor' => $motor])
+
     @include('partials.affiliate-slot', ['place' => 'model', 'motor' => $motor])
 
     @if($comparisons->isNotEmpty())

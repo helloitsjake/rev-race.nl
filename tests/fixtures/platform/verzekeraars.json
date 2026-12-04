@@ -1,0 +1,4 @@
+{"checked":"2026-12-04","insurers":[
+ {"slug":"alpha","name":"Alpha Verzekeringen","url":"https://alpha.example/motor","coverage":{"wa":true,"beperkt":true,"allrisk":true},"pechhulp":"Optioneel","pechhulp_status":"optioneel","eigen_risico":"€ 150","circuit":{"status":"uitgesloten","quote":"Geen dekking tijdens snelheidsritten of op een circuit.","source":"https://alpha.example/voorwaarden.pdf"},"notes":["Nieuwwaarde 3 jaar"],"sources":[]},
+ {"slug":"beta","name":"Beta Direct","url":"https://beta.example/motor?x=1","coverage":{"wa":true,"beperkt":true,"allrisk":null},"pechhulp":null,"eigen_risico":null,"circuit":{"status":null},"notes":[],"sources":[]}
+],"circuit_insurers":[{"name":"Circuitpolis","url":"https://circuit.example","text":"Dekt je motor voor één circuitdag.","price":"Vanaf € 50 per dag"}]}

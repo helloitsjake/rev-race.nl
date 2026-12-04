@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\Motor;
 use App\Models\Partner;
 use App\Support\Alternatives;
+use App\Support\PlatformData;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -84,6 +85,26 @@ class SitemapController extends Controller
         }
         foreach (array_keys(ToplijstController::lists()) as $slug) {
             $urls->push([route('toplijst.show', $slug), $motorsLastmod]);
+        }
+
+        // Platformpagina's (4-12-2026): alleen wat ook echt een pagina heeft, zie PlatformController.
+        $platform = [
+            'platform.insurance' => ! empty(PlatformData::insurance()['insurers']),
+            'platform.costs' => PlatformData::mrbByProvince()->isNotEmpty(),
+            'platform.dealers' => PlatformData::dealers()->isNotEmpty(),
+            'platform.trackdays' => PlatformData::organizers()->isNotEmpty(),
+        ];
+        foreach (array_keys(array_filter($platform)) as $name) {
+            $urls->push([route($name), null]);
+        }
+        foreach (PlatformData::dealerProvinces()->keys() as $slug) {
+            $urls->push([route('platform.dealers.province', $slug), null]);
+        }
+        foreach (PlatformData::dealerBrands()->keys() as $brand) {
+            $urls->push([route('platform.dealers.brand', Str::slug($brand)), null]);
+        }
+        foreach (PlatformData::listedCircuits()->keys() as $slug) {
+            $urls->push([route('platform.trackdays.circuit', $slug), null]);
         }
 
         return $this->urlset($urls->all());

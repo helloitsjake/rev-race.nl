@@ -61,6 +61,7 @@ Route::get('/vergelijk/{slug}', [ComparisonController::class, 'show'])->middlewa
 Route::get('/toplijst/{slug}', [ToplijstController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('toplijst.show');
 Route::get('/merken', [BrandController::class, 'index'])->middleware('cache.public:3600,86400,604800')->name('brands.index');
 Route::get('/merken/{merk}', [BrandController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('brands.show');
+Route::get('/merken/{merk}/dealers', [\App\Http\Controllers\PlatformController::class, 'dealersBrand'])->middleware('cache.public:3600,86400,604800')->name('platform.dealers.brand');
 Route::get('/merken/{merk}/{model}/alternatieven', [BrandController::class, 'alternatives'])->middleware('cache.public:3600,86400,604800')->name('brands.alternatives');
 Route::get('/merken/{merk}/{model}', [BrandController::class, 'showModel'])->middleware('cache.public:3600,86400,604800')->name('brands.model');
 Route::post('/motoren/{motor}/melding', [MotorReportController::class, 'store'])
@@ -70,6 +71,14 @@ Route::get('/segmenten', [SegmentController::class, 'index'])->middleware('cache
 Route::get('/segment/{categorie}', [SegmentController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('segments.show');
 Route::get('/a2-motoren', [PageController::class, 'a2Motoren'])->middleware('cache.public:3600,86400,604800')->name('a2-motoren');
 Route::get('/a2-motoren/{categorie}', [SegmentController::class, 'a2'])->middleware('cache.public:3600,86400,604800')->name('a2-motoren.segment');
+Route::controller(\App\Http\Controllers\PlatformController::class)->middleware('cache.public:3600,86400,604800')->group(function (): void {
+    Route::get('/motorverzekering', 'insurance')->name('platform.insurance');
+    Route::get('/kosten-motor-per-maand', 'costs')->name('platform.costs');
+    Route::get('/motorzaken', 'dealers')->name('platform.dealers');
+    Route::get('/motorzaken/{provincie}', 'dealersProvince')->name('platform.dealers.province');
+    Route::get('/trackdays', 'trackdays')->name('platform.trackdays');
+    Route::get('/trackdays/{circuit}', 'trackdaysCircuit')->name('platform.trackdays.circuit');
+});
 Route::get('/staat-van-de-nederlandse-motorrijder', [YearlyReportController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('yearly-report.show');
 
 Route::middleware('guest')->group(function (): void {

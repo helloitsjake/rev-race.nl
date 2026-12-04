@@ -1,0 +1,184 @@
+{
+ "checked": "2026-12-04",
+ "insurers": [
+  {
+   "slug": "anwb",
+   "name": "ANWB",
+   "url": "https://www.anwb.nl/verzekeringen/motorverzekering",
+   "coverage": {
+    "wa": true,
+    "beperkt": true,
+    "allrisk": true
+   },
+   "pechhulp": "Buitenland, bij volledig casco",
+   "pechhulp_status": "optioneel",
+   "eigen_risico": "€ 150",
+   "circuit": {
+    "status": "uitgesloten",
+    "label": "Uitgesloten",
+    "quote": "tijdens wedstrijden, snelheidsritten of verblijf op circuits waaronder de Nürburgring",
+    "source": "https://merk.anwb.nl/m/2f2355aada44395f/original/polisvoorwaarden-anwb-motorverzekering.pdf"
+   },
+   "no_claim": "Hoe meer schadevrije jaren, hoe hoger de korting, tot 80% no-claimkorting.",
+   "accessoires": "Accessoires standaard tot € 500 (Beperkt en Volledig Casco), uit te breiden tot € 2.500. Helm, kleding en bagage verzekerd (reparatiekosten of dagwaarde); geen apart maximum op de productpagina.",
+   "notes": [
+    "10% winterkorting",
+    "5% korting voor ANWB-leden"
+   ],
+   "sources": [
+    "https://www.anwb.nl/verzekeringen/motorverzekering",
+    "https://merk.anwb.nl/m/2f2355aada44395f/original/polisvoorwaarden-anwb-motorverzekering.pdf"
+   ]
+  },
+  {
+   "slug": "centraal-beheer",
+   "name": "Centraal Beheer",
+   "url": "https://www.centraalbeheer.nl/verzekeringen/motorverzekering",
+   "coverage": {
+    "wa": true,
+    "beperkt": true,
+    "allrisk": true
+   },
+   "pechhulp": "Optioneel, NL en buitenland",
+   "pechhulp_status": "optioneel",
+   "eigen_risico": "€ 0, € 150 of € 300 (casco)",
+   "circuit": {
+    "status": "uitgesloten",
+    "label": "Uitgesloten",
+    "quote": "De motor rijdt op een circuit. Bijvoorbeeld op de Nürburgring.",
+    "source": "https://www.centraalbeheer.nl/-/media/files/prive/verzekeringen/motorverzekering/polisvoorwaarden-motorverzekering.pdf"
+   },
+   "no_claim": "Bonus-malusladder: elk schadejaar zonder geclaimde schade stijg je een trede (meer korting); na een betaalde schade daal je. Met 0 schadevrije jaren start je op trede 6.",
+   "accessoires": "Accessoires onbeperkt meeverzekerd (casco). Helm en motorkleding: maximaal € 1.000 per persoon, per gebeurtenis.",
+   "notes": [
+    "Aanschafwaarde tot 3 jaar na aankoop"
+   ],
+   "sources": [
+    "https://www.centraalbeheer.nl/verzekeringen/motorverzekering",
+    "https://www.centraalbeheer.nl/-/media/files/prive/verzekeringen/motorverzekering/polisvoorwaarden-motorverzekering.pdf"
+   ]
+  },
+  {
+   "slug": "fbto",
+   "name": "FBTO",
+   "url": "https://www.fbto.nl/motorverzekering",
+   "coverage": {
+    "wa": true,
+    "beperkt": true,
+    "allrisk": true
+   },
+   "pechhulp": "Optioneel, NL en buitenland",
+   "pechhulp_status": "optioneel",
+   "eigen_risico": "Optioneel, staat op de polis",
+   "circuit": {
+    "status": "uitgesloten",
+    "label": "Uitgesloten",
+    "quote": "De motor rijdt op een circuit. Bijvoorbeeld op de Nürburgring.",
+    "source": "https://www.fbto.nl/-/media/documenten/motor/motorverzekering-voorwaarden.pdf"
+   },
+   "no_claim": "Geen betaalde schade: 1 schadevrij jaar erbij; bij een betaalde schade gaan er schadevrije jaren af volgens de tabel in de voorwaarden.",
+   "accessoires": "Accessoires onbeperkt meeverzekerd (casco). Helm en motorpak tot € 1.000 (per persoon, per gebeurtenis).",
+   "notes": [
+    "Aanschafwaarde tot 3 jaar",
+    "Optionele winterstopkorting"
+   ],
+   "sources": [
+    "https://www.fbto.nl/motorverzekering",
+    "https://www.fbto.nl/-/media/documenten/motor/motorverzekering-voorwaarden.pdf"
+   ]
+  },
+  {
+   "slug": "interpolis",
+   "name": "Interpolis",
+   "url": "https://www.interpolis.nl/verzekeren/motorverzekering",
+   "coverage": {
+    "wa": true,
+    "beperkt": true,
+    "allrisk": true
+   },
+   "pechhulp": "Optioneel",
+   "pechhulp_status": "optioneel",
+   "eigen_risico": "Geen eigen risico",
+   "circuit": {
+    "status": "uitgesloten",
+    "label": "Uitgesloten",
+    "quote": "De motor rijdt op een circuit. Bijvoorbeeld op de Nürburgring.",
+    "source": "https://www.interpolis.nl/-/media/files/mtr-rv-58-261.pdf"
+   },
+   "no_claim": "1 schadevrij jaar per jaar zonder gemelde schade; dezelfde bonus-maluskorting als op je auto, tot maximaal 65%. Optioneel No-Claim Garantie.",
+   "accessoires": "Accessoires onbeperkt meeverzekerd (Volledig Casco). Helm en motorkleding tot € 1.000 per persoon, per gebeurtenis.",
+   "notes": [
+    "Aanschafwaarde tot 3 jaar",
+    "Afsluiten via Rabobank"
+   ],
+   "sources": [
+    "https://www.interpolis.nl/verzekeren/motorverzekering",
+    "https://www.interpolis.nl/-/media/files/mtr-rv-58-261.pdf"
+   ]
+  },
+  {
+   "slug": "ohra",
+   "name": "OHRA",
+   "url": "https://www.ohra.nl/motorverzekering",
+   "coverage": {
+    "wa": true,
+    "beperkt": true,
+    "allrisk": true
+   },
+   "pechhulp": "Buitenland, bij all-risk",
+   "pechhulp_status": "optioneel",
+   "eigen_risico": "WA geen, casco op de polis",
+   "circuit": {
+    "status": "onduidelijk",
+    "label": "Niet genoemd, snelheidsritten uitgesloten",
+    "quote": "U nam deel aan ritten of wedstrijden met uw motor waarbij het om snelheid, regelmatigheid of behendigheid gaat.",
+    "source": "https://www.ohra.nl/binaries/content/assets/polisvoorwaarden/mot2411.pdf"
+   },
+   "no_claim": "Korting oplopend per schadevrij jaar, tot maximaal 82%.",
+   "accessoires": "Module Accessoires: pakket 1 tot € 1.250, pakket 2 tot € 3.500 per gebeurtenis. Helm en motorkleding tot € 1.000; slot en alarm tot € 750 (WA Plus en All-Risk).",
+   "notes": [
+    "Nieuw- of aanschafwaarde tot 3 jaar"
+   ],
+   "sources": [
+    "https://www.ohra.nl/motorverzekering",
+    "https://www.ohra.nl/binaries/content/assets/polisvoorwaarden/mot2411.pdf"
+   ]
+  },
+  {
+   "slug": "unive",
+   "name": "Univé",
+   "url": "https://www.unive.nl/motorverzekering",
+   "coverage": {
+    "wa": true,
+    "beperkt": true,
+    "allrisk": true
+   },
+   "pechhulp": "Optioneel, Nederland",
+   "pechhulp_status": "optioneel",
+   "eigen_risico": "Staat op de polis",
+   "circuit": {
+    "status": "deels",
+    "label": "Buitenland uitgesloten, snelheid ook",
+    "quote": "u buiten Nederland met uw motor op een circuit rijdt [...] u met uw motor aan activiteiten meedoet op een circuit of op de openbare weg, waarbij snelheid belangrijk is",
+    "source": "https://www.unive.nl/binaries/br/content/assets/particulier-sales/motorverzekering/voorwaarden-unive-motorverzekering.pdf"
+   },
+   "no_claim": "Tot 80% no-claimkorting.",
+   "accessoires": "Accessoires standaard € 500 meeverzekerd; helm en motorkleding standaard € 1.000 per polis (WA Plus en All Risk).",
+   "notes": [
+    "Dagelijks opzegbaar"
+   ],
+   "sources": [
+    "https://www.unive.nl/motorverzekering",
+    "https://www.unive.nl/binaries/br/content/assets/particulier-sales/motorverzekering/voorwaarden-unive-motorverzekering.pdf"
+   ]
+  }
+ ],
+ "circuit_insurers": [
+  {
+   "name": "Speed Secure",
+   "url": "https://speedsecure.nl/ongevallenverzekering/",
+   "text": "Ongevallenverzekering voor de rijder bij trainingen en vrije trainingen op officiële circuits. Dekt blijvende invaliditeit en overlijden, geen schade aan de motor.",
+   "price": "Jaarpremie voor motoren vanaf € 189,40"
+  }
+ ]
+}

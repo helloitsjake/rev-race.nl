@@ -1,0 +1,2026 @@
+{
+ "generated": "2026-12-04",
+ "brands": {
+  "Honda": {
+   "source": "https://www.honda.nl/motorcycles/dealer-search.html",
+   "dealers": [
+    {
+     "name": "Selling Motorbikes",
+     "street": "Spaklerweg 91",
+     "postcode": "1114 AE",
+     "city": "Amsterdam",
+     "province": "Noord-Holland",
+     "website": "http://www.motoportamsterdam.nl",
+     "phone": "020-4656667",
+     "type": null
+    },
+    {
+     "name": "Motoport Wormerveer",
+     "street": "Industrieweg 18",
+     "postcode": "1521 ND",
+     "city": "Wormerveer",
+     "province": "Noord-Holland",
+     "website": "http://www.motoportwormerveer.nl",
+     "phone": "075-6421392",
+     "type": null
+    },
+    {
+     "name": "Motoport Hillegom",
+     "street": "Arnoudstraat 2",
+     "postcode": "2182 DZ",
+     "city": "Hillegom",
+     "province": "Zuid-Holland",
+     "website": "http://www.motoporthillegom.nl",
+     "phone": "0252-515229",
+     "type": null
+    },
+    {
+     "name": "Arie Molenaar Motors BV",
+     "street": "Einsteinweg 4",
+     "postcode": "3404 LK",
+     "city": "IJsselstein",
+     "province": "Utrecht",
+     "website": "https://www.ariemolenaar-motors.nl",
+     "phone": "030-6881228",
+     "type": null
+    },
+    {
+     "name": "Moto Rotterdam B.v.",
+     "street": "Strickledeweg 110",
+     "postcode": "3044 EL",
+     "city": "Rotterdam",
+     "province": "Zuid-Holland",
+     "website": "https://motorotterdam.nl/",
+     "phone": "010-4625556",
+     "type": null
+    },
+    {
+     "name": "Benjan Motoren",
+     "street": "Kaartenmakerstraat 1",
+     "postcode": "2984 CB",
+     "city": "Ridderkerk",
+     "province": "Zuid-Holland",
+     "website": "http://www.benjanmotoren.com",
+     "phone": "0180-418952",
+     "type": null
+    },
+    {
+     "name": "Pols Motoren",
+     "street": "Tuinstraat 9",
+     "postcode": "5144 NE",
+     "city": "Waalwijk",
+     "province": "Noord-Brabant",
+     "website": "http://www.polsmotoren.nl",
+     "phone": "0416-332749",
+     "type": null
+    },
+    {
+     "name": "Motoport Goes",
+     "street": "Nobelweg 4",
+     "postcode": "4462 GK",
+     "city": "Goes",
+     "province": "Zeeland",
+     "website": "http://www.motoportgoes.nl",
+     "phone": "0113-231640",
+     "type": null
+    },
+    {
+     "name": "Motoport Echt",
+     "street": "Edisonweg 33",
+     "postcode": "6101 XJ",
+     "city": "Echt",
+     "province": "Limburg",
+     "website": "https://www.motoport.nl/echt",
+     "phone": "0475-485300",
+     "type": null
+    },
+    {
+     "name": "Motoport Zelhem",
+     "street": "Brinkweg 15 a",
+     "postcode": "7021 BV",
+     "city": "Zelhem",
+     "province": "Gelderland",
+     "website": "http://www.motoportzelhem.nl",
+     "phone": "0314-621849",
+     "type": null
+    },
+    {
+     "name": "Arn Motors BV",
+     "street": "Steenbokstraat 27",
+     "postcode": "7324 AZ",
+     "city": "Apeldoorn",
+     "province": "Gelderland",
+     "website": "http://www.premiummotors.nl",
+     "phone": "055-3602034",
+     "type": null
+    },
+    {
+     "name": "Ten Kate Motoren B.v.",
+     "street": "Rollecate 55",
+     "postcode": "7711 GG",
+     "city": "Nieuwleusen",
+     "province": "Overijssel",
+     "website": "http://www.tenkatemotoren.nl",
+     "phone": "0529-488810",
+     "type": null
+    },
+    {
+     "name": "Motoport Assen",
+     "street": "Industrieweg 11",
+     "postcode": "9402 NP",
+     "city": "Assen",
+     "province": "Drenthe",
+     "website": "http://www.motoportassen.nl",
+     "phone": "0592-406061",
+     "type": null
+    },
+    {
+     "name": "Mulders Motorcycles B.V.",
+     "street": "Vrijheidsweg 19",
+     "postcode": "9641 KP",
+     "city": "Veendam",
+     "province": "Groningen",
+     "website": "http://www.muldersmotorcycles.nl/",
+     "phone": "0598-614506",
+     "type": null
+    },
+    {
+     "name": "Heli-Motors",
+     "street": "Poppenbouwing 11",
+     "postcode": "4191 NZ",
+     "city": "Geldermalsen",
+     "province": "Gelderland",
+     "website": "http://www.helimotors.nl",
+     "phone": "0345-573984",
+     "type": null
+    },
+    {
+     "name": "Overkamp Motors",
+     "street": "Buitenwatersloot 149",
+     "postcode": "2613 TD",
+     "city": "Delft",
+     "province": "Zuid-Holland",
+     "website": "http://www.overkampmotors.nl",
+     "phone": "015-2121231",
+     "type": null
+    }
+   ]
+  },
+  "Kawasaki": {
+   "source": "https://www.kawasaki.nl/nl_nl/tools/find_a_dealer.html",
+   "dealers": [
+    {
+     "name": "Motorplanet Almere",
+     "street": "Markerkant 15-18",
+     "postcode": "1314 AX",
+     "city": "Almere",
+     "province": "Flevoland",
+     "website": "https://www.motorplanetalmere.nl",
+     "phone": "036 534 68 86",
+     "type": null
+    },
+    {
+     "name": "Arie Molenaar Motors",
+     "street": "Einsteinweg 4",
+     "postcode": "3404 LK",
+     "city": "IJsselstein",
+     "province": "Utrecht",
+     "website": "https://www.ariemolenaarmotors.nl",
+     "phone": "030 688 12 28",
+     "type": null
+    },
+    {
+     "name": "MotoVeda",
+     "street": "Galvanistraat 55",
+     "postcode": "6716 AE",
+     "city": "Ede",
+     "province": "Gelderland",
+     "website": "https://www.motoveda.nl",
+     "phone": "0318 62 56 25",
+     "type": null
+    },
+    {
+     "name": "Motorstore Uithoorn",
+     "street": "Anton Philipsweg 5-7",
+     "postcode": "1422 AL",
+     "city": "Uithoorn",
+     "province": "Noord-Holland",
+     "website": "https://motorstoreuithoorn.nl/",
+     "phone": "0297 54 01 63",
+     "type": null
+    },
+    {
+     "name": "Verhoeven Motoren",
+     "street": "Nijverheidsweg 1 D",
+     "postcode": "6651 KS",
+     "city": "Druten",
+     "province": "Gelderland",
+     "website": "https://www.verhoevenmotoren.nl/",
+     "phone": "0487 59 66 26",
+     "type": null
+    },
+    {
+     "name": "Motorcity Amsterdam",
+     "street": "Jarmuiden 31",
+     "postcode": "1046 AC",
+     "city": "Amsterdam",
+     "province": "Noord-Holland",
+     "website": "https://www.motorcityamsterdam.nl",
+     "phone": "020 480 80 10",
+     "type": null
+    },
+    {
+     "name": "Goedhart Motoren",
+     "street": "Europaweg 1D",
+     "postcode": "2411 NE",
+     "city": "Bodegraven",
+     "province": "Zuid-Holland",
+     "website": "https://www.goedhartmotoren.nl",
+     "phone": "0172 65 00 05",
+     "type": null
+    },
+    {
+     "name": "ARN Motors",
+     "street": "Steenbokstraat 27",
+     "postcode": "7324 AZ",
+     "city": "Apeldoorn",
+     "province": "Gelderland",
+     "website": "https://arnmotors.nl/",
+     "phone": "055 360 20 34",
+     "type": null
+    },
+    {
+     "name": "Vos Oss Motoren",
+     "street": "Singel 1940-1945 320",
+     "postcode": "5348 PV",
+     "city": "Oss",
+     "province": "Noord-Brabant",
+     "website": "https://www.vos-oss.nl/",
+     "phone": "0412 66 77 22",
+     "type": null
+    },
+    {
+     "name": "MotoPort Den Bosch",
+     "street": "Reitscheweg 33",
+     "postcode": "5232 BX",
+     "city": "'s-Hertogenbosch",
+     "province": "Noord-Brabant",
+     "website": "https://www.motoportdenbosch.nl",
+     "phone": "073 64 805 90",
+     "type": null
+    },
+    {
+     "name": "NIWA",
+     "street": "Tulpenmarkt 1",
+     "postcode": "1681 PK",
+     "city": "Zwaagdijk",
+     "province": "Noord-Holland",
+     "website": "https://www.niwa.nl",
+     "phone": "0228 56 40 00",
+     "type": null
+    },
+    {
+     "name": "Lemstra Motoren",
+     "street": "Madame Curiestraat 12",
+     "postcode": "1821 BM",
+     "city": "Alkmaar",
+     "province": "Noord-Holland",
+     "website": "https://www.lemstramotoren.nl",
+     "phone": "072 511 97 04",
+     "type": null
+    },
+    {
+     "name": "TT Motoren",
+     "street": "Marsweg 1",
+     "postcode": "8013 PD",
+     "city": "Zwolle",
+     "province": "Overijssel",
+     "website": "https://www.ttmotoren.nl/",
+     "phone": "038 465 80 58",
+     "type": null
+    },
+    {
+     "name": "Moto Rotterdam",
+     "street": "Strickledeweg 112",
+     "postcode": "3044 EL",
+     "city": "Rotterdam",
+     "province": "Zuid-Holland",
+     "website": "https://motorotterdam.nl/",
+     "phone": "010 462 55 56",
+     "type": null
+    },
+    {
+     "name": "Motor Centrum Rijen",
+     "street": "Rijksweg 96",
+     "postcode": "5121 RC",
+     "city": "Rijen",
+     "province": "Noord-Brabant",
+     "website": "https://www.mcrijen.nl",
+     "phone": "0161 24 00 66",
+     "type": null
+    },
+    {
+     "name": "MotoPort Zelhem",
+     "street": "Brinkweg 15-a",
+     "postcode": "7021 BV",
+     "city": "Zelhem",
+     "province": "Gelderland",
+     "website": "https://www.motoportzelhem.nl",
+     "phone": "0314 62 18 49",
+     "type": null
+    },
+    {
+     "name": "Wim ter Braake Motoren",
+     "street": "Nijverheidsweg 8",
+     "postcode": "7948 NE",
+     "city": "Nijeveen",
+     "province": "Drenthe",
+     "website": "https://www.terbraake.nl",
+     "phone": "0522 49 22 55",
+     "type": null
+    },
+    {
+     "name": "Van de Pol Motoren",
+     "street": "Wolfstraat 74",
+     "postcode": "5701 JG",
+     "city": "Helmond",
+     "province": "Noord-Brabant",
+     "website": "https://www.vandepolmotoren.nl",
+     "phone": "0492 53 41 29",
+     "type": null
+    },
+    {
+     "name": "MotoPort Rockanje",
+     "street": "Moolhoek 6",
+     "postcode": "3235 XK",
+     "city": "Rockanje",
+     "province": "Zuid-Holland",
+     "website": "https://www.motoportrockanje.nl",
+     "phone": "0181 40 24 55",
+     "type": null
+    },
+    {
+     "name": "Motor Venray",
+     "street": "De Hulst 1",
+     "postcode": "5807 EW",
+     "city": "Oostrum",
+     "province": "Limburg",
+     "website": "https://www.motorvenray.nl",
+     "phone": "0478 58 85 88",
+     "type": null
+    },
+    {
+     "name": "Moto Hengelo",
+     "street": "Enschedesestraat 210",
+     "postcode": "7552 CL",
+     "city": "Hengelo",
+     "province": "Overijssel",
+     "website": "https://www.motohengelo.nl",
+     "phone": "074 243 83 76",
+     "type": null
+    },
+    {
+     "name": "Friese Motorexperts",
+     "street": "Jan Flamelingstrjitte 1",
+     "postcode": "9036 VM",
+     "city": "Menaldum",
+     "province": "Friesland",
+     "website": "https://www.friesemotorexperts.nl/",
+     "phone": "0518 41 96 50",
+     "type": null
+    },
+    {
+     "name": "MotoPort Goes",
+     "street": "Nobelweg 4",
+     "postcode": "4462 GK",
+     "city": "Goes",
+     "province": "Zeeland",
+     "website": "https://www.motoportgoes.nl",
+     "phone": "0113 23 16 40",
+     "type": null
+    },
+    {
+     "name": "MotoPort Echt",
+     "street": "Edisonweg 33",
+     "postcode": "6101 XJ",
+     "city": "Echt",
+     "province": "Limburg",
+     "website": "https://www.motoport.nl/echt",
+     "phone": "0475 48 53 00",
+     "type": null
+    },
+    {
+     "name": "MotoPort Leek",
+     "street": "Zernikelaan 6-a",
+     "postcode": "9351 VA",
+     "city": "Leek",
+     "province": "Groningen",
+     "website": "https://www.motoportleek.nl",
+     "phone": "0594 51 13 49",
+     "type": null
+    },
+    {
+     "name": "Motorhuis Bakker",
+     "street": "Noordveenkanaal Zuidzijde 12",
+     "postcode": "7831 AS",
+     "city": "Nieuw-Weerdinge",
+     "province": "Drenthe",
+     "website": "https://www.motorhuisbakker.nl",
+     "phone": "0591 52 12 79",
+     "type": null
+    }
+   ]
+  },
+  "Yamaha": {
+   "source": "https://www.yamaha-motor.eu/nl/nl/dealer-locator/",
+   "dealers": [
+    {
+     "name": "Motoport Zelhem",
+     "street": "Brinkweg 15a",
+     "postcode": "7021 BV",
+     "city": "Zelhem",
+     "province": "Gelderland",
+     "website": "http://www.motoportzelhem.nl",
+     "phone": "0314621849",
+     "type": "dealer"
+    },
+    {
+     "name": "Moto Hippo",
+     "street": "Molenveld 7",
+     "postcode": "1777 HN",
+     "city": "Hippolytushoef",
+     "province": "Noord-Holland",
+     "website": "http://www.motohippo.nl",
+     "phone": "0227591639",
+     "type": "dealer"
+    },
+    {
+     "name": "Termaat Motoren B.v.",
+     "street": "Hertogstraat 74",
+     "postcode": "6511 SE",
+     "city": "Nijmegen",
+     "province": "Gelderland",
+     "website": "http://www.termaatmotoren.nl",
+     "phone": "0243229575",
+     "type": "dealer"
+    },
+    {
+     "name": "Motor City Amsterdam B.v.",
+     "street": "Jarmuiden 31",
+     "postcode": "1046 AC",
+     "city": "Amsterdam",
+     "province": "Noord-Holland",
+     "website": "http://www.motorcity-amsterdam.nl",
+     "phone": "0204808010",
+     "type": "dealer"
+    },
+    {
+     "name": "Van De Kuinder Motorfietsen",
+     "street": "Verlengde Zuiderloswal 27",
+     "postcode": "1216 BW",
+     "city": "Hilversum",
+     "province": "Noord-Holland",
+     "website": "http://www.vandekuinder.nl",
+     "phone": "0356214727",
+     "type": "dealer"
+    },
+    {
+     "name": "Buitenhuis Racing",
+     "street": "Nijverheidsweg-Noord 53",
+     "postcode": "3812 PK",
+     "city": "Amersfoort",
+     "province": "Utrecht",
+     "website": "http://www.buitenhuisracing.com",
+     "phone": "06 5285 4833",
+     "type": "dealer"
+    },
+    {
+     "name": "Motorcross Aad",
+     "street": "Zernikestraat 8",
+     "postcode": "2665 JJ",
+     "city": "Bleiswijk",
+     "province": "Zuid-Holland",
+     "website": "http://www.motorcrossaad.nl",
+     "phone": "0105216470",
+     "type": "dealer"
+    },
+    {
+     "name": "Motoport Veldhoven",
+     "street": "De Run 5202",
+     "postcode": "5504 DC",
+     "city": "Veldhoven",
+     "province": "Noord-Brabant",
+     "website": "https://www.motoport.nl/veldhoven",
+     "phone": "0402012542",
+     "type": "dealer"
+    },
+    {
+     "name": "Motor Centrum West",
+     "street": "Smederijstraat 2",
+     "postcode": "2671 BV",
+     "city": "Naaldwijk",
+     "province": "Zuid-Holland",
+     "website": "http://www.motorcentrumwest.nl",
+     "phone": "0174440771",
+     "type": "dealer"
+    },
+    {
+     "name": "Frans Sigmans B.v.",
+     "street": "Dorpsstraat 78",
+     "postcode": "5761 BP",
+     "city": "Bakel",
+     "province": "Noord-Brabant",
+     "website": "http://www.sigmans.nl",
+     "phone": "0492341276",
+     "type": "dealer"
+    },
+    {
+     "name": "Resa Racing",
+     "street": "Rondeelweg 8",
+     "postcode": "7482 RC",
+     "city": "Haaksbergen",
+     "province": "Overijssel",
+     "website": "http://www.resa-racing.nl",
+     "phone": "0742567258",
+     "type": "dealer"
+    },
+    {
+     "name": "Motoport Echt",
+     "street": "Edisonweg 33",
+     "postcode": "6101 XJ",
+     "city": "Echt",
+     "province": "Limburg",
+     "website": "http://www.motoportecht.nl",
+     "phone": "0475485300",
+     "type": "dealer"
+    },
+    {
+     "name": "Gebben Motoren B.v.",
+     "street": "Industrieweg 25",
+     "postcode": "7949 AJ",
+     "city": "Rogat",
+     "province": "Drenthe",
+     "website": "http://www.gebbenmotoren.nl",
+     "phone": "0522443820",
+     "type": "dealer"
+    },
+    {
+     "name": "Motoport Rockanje",
+     "street": "Moolhoek 6",
+     "postcode": "3235 XK",
+     "city": "Rockanje",
+     "province": "Zuid-Holland",
+     "website": "http://www.motoportrockanje.nl",
+     "phone": "0181402455",
+     "type": "dealer"
+    },
+    {
+     "name": "Van Sleeuwen Motoren",
+     "street": "Antoniusstraat 60",
+     "postcode": "5408 RD",
+     "city": "Volkel",
+     "province": "Noord-Brabant",
+     "website": "http://www.vansleeuwenmotoren.nl",
+     "phone": "0413274174",
+     "type": "dealer"
+    },
+    {
+     "name": "Ovaa Motors",
+     "street": "Mercuriusweg 1",
+     "postcode": "4382 NC",
+     "city": "Vlissingen",
+     "province": "Zeeland",
+     "website": "http://www.ovaamotors.nl",
+     "phone": "0118461485",
+     "type": "dealer"
+    },
+    {
+     "name": "Motorstore Uithoorn B.v.",
+     "street": "Anton Philipsweg 5-7",
+     "postcode": "1422 AL",
+     "city": "Uithoorn",
+     "province": "Noord-Holland",
+     "website": "http://www.motorstoreuithoorn.nl",
+     "phone": "0297540163",
+     "type": "dealer"
+    },
+    {
+     "name": "Topmoto B.v.",
+     "street": "Molenstraat 153",
+     "postcode": "7321 BD",
+     "city": "Apeldoorn",
+     "province": "Gelderland",
+     "website": "http://www.topmotoapeldoorn.nl",
+     "phone": "0553574488",
+     "type": "dealer"
+    },
+    {
+     "name": "Goedhart Motoren B.v.",
+     "street": "Europaweg 1d",
+     "postcode": "2411 NE",
+     "city": "Bodegraven",
+     "province": "Zuid-Holland",
+     "website": "http://www.goedhartmotoren.nl",
+     "phone": "0172650005",
+     "type": "dealer"
+    },
+    {
+     "name": "Rb Motoren",
+     "street": "Weltevreden 24a",
+     "postcode": "3731 AL",
+     "city": "De Bilt",
+     "province": "Utrecht",
+     "website": "http://www.rbmotoren.nl",
+     "phone": "0302211524",
+     "type": "dealer"
+    },
+    {
+     "name": "Moto Hengelo",
+     "street": "Enschedesestraat 210",
+     "postcode": "7552 CL",
+     "city": "Hengelo",
+     "province": "Overijssel",
+     "website": "http://www.motohengelo.nl",
+     "phone": "0742438376",
+     "type": "service"
+    },
+    {
+     "name": "Motoveda",
+     "street": "Galvanistraat 55",
+     "postcode": "6716 AE",
+     "city": "Ede",
+     "province": "Gelderland",
+     "website": "http://www.motoveda.nl",
+     "phone": "0318625625",
+     "type": "service"
+    },
+    {
+     "name": "Van Meel Motoren",
+     "street": "Brieltjenspolder 26",
+     "postcode": "4921 PJ",
+     "city": "Made",
+     "province": "Noord-Brabant",
+     "website": "http://www.vanmeelmotoren.nl",
+     "phone": "0162427617",
+     "type": "dealer"
+    },
+    {
+     "name": "Motostore Barendrecht",
+     "street": "Aalborg 9",
+     "postcode": "2993 LP",
+     "city": "Barendrecht",
+     "province": "Zuid-Holland",
+     "website": "http://www.motostorebarendrecht.nl",
+     "phone": "0180750734",
+     "type": "dealer"
+    },
+    {
+     "name": "Motoport Goes",
+     "street": "Nobelweg 4",
+     "postcode": "4462 GK",
+     "city": "Goes",
+     "province": "Zeeland",
+     "website": "http://www.motoportgoes.nl",
+     "phone": "0113231640",
+     "type": "dealer"
+    },
+    {
+     "name": "Mulders Motoren",
+     "street": "Vrijheidsweg 19",
+     "postcode": "9641 KP",
+     "city": "Veendam",
+     "province": "Groningen",
+     "website": "http://www.muldersmotoren.nl",
+     "phone": "0598614506",
+     "type": "dealer"
+    }
+   ]
+  },
+  "BMW": {
+   "source": "https://www.bmw-motorrad.nl/nl/public-pool/content-pool/dealerlocator.html",
+   "dealers": [
+    {
+     "name": "Van Harten Amersfoort",
+     "street": "Hanzeboulevard 24",
+     "postcode": "3825 PH",
+     "city": "Amersfoort",
+     "province": "Utrecht",
+     "website": "http://www.vanharten.nl",
+     "phone": "+31-33-4615077",
+     "type": "dealer"
+    },
+    {
+     "name": "Harry Meijer B.V.",
+     "street": "Sydneystraat 1",
+     "postcode": "1175 RN",
+     "city": "Lijnden",
+     "province": "Noord-Holland",
+     "website": "http://www.harry-meijer.nl",
+     "phone": "+31-20-6592580",
+     "type": "dealer"
+    },
+    {
+     "name": "Mofra B.V.",
+     "street": "Dorpenbaan 2",
+     "postcode": "5121 DG",
+     "city": "Rijen",
+     "province": "Noord-Brabant",
+     "website": "http://www.mofra.nl",
+     "phone": "+31-161-227922",
+     "type": "dealer"
+    },
+    {
+     "name": "Motor Venray",
+     "street": "De Hulst 1",
+     "postcode": "5807 EW",
+     "city": "Venray-Oostrum",
+     "province": "Limburg",
+     "website": "https://www.motorvenray.nl",
+     "phone": "+31-478-588588",
+     "type": "dealer"
+    },
+    {
+     "name": "FME Moto",
+     "street": "Jan Flamelingstrjitte 1",
+     "postcode": "9036 VM",
+     "city": "Menaam",
+     "province": "Friesland",
+     "website": "http://www.fmemoto.com",
+     "phone": "+31-50-5470100",
+     "type": "dealer"
+    },
+    {
+     "name": "Dusseldorp Motorrad Alkmaar B.V.",
+     "street": "Koraalstraat 3A",
+     "postcode": "1812 RK",
+     "city": "Alkmaar",
+     "province": "Noord-Holland",
+     "website": "https://dusseldorpmotorrad.nl/",
+     "phone": "+31-72-5400042",
+     "type": "dealer"
+    },
+    {
+     "name": "Dusseldorp Motorrad Den Haag B.V.",
+     "street": "Prinses Arianelaan 10",
+     "postcode": "2496 XB",
+     "city": "'s-Gravenhage",
+     "province": "Zuid-Holland",
+     "website": "http://www.dusseldorpmotorrad.nl",
+     "phone": "+31-70-3177177",
+     "type": "dealer"
+    },
+    {
+     "name": "Simako-BDM Elst B.V.",
+     "street": "Industrieweg 28",
+     "postcode": "6662 PA",
+     "city": "Elst",
+     "province": "Gelderland",
+     "website": "http://www.simako-bdm.nl",
+     "phone": "+31-481-373400",
+     "type": "dealer"
+    },
+    {
+     "name": "Simako-BDM Apeldoorn B.V.",
+     "street": "Stadhoudersmolenweg 99",
+     "postcode": "7317 BP",
+     "city": "Apeldoorn",
+     "province": "Gelderland",
+     "website": "http://www.simako-bdm.nl",
+     "phone": "+31-55-3668591",
+     "type": "dealer"
+    },
+    {
+     "name": "Ekris Maastricht",
+     "street": "Australiëlaan 30",
+     "postcode": "6199 AA",
+     "city": "Maastricht-Airport",
+     "province": "Limburg",
+     "website": "https://www.ekris.nl/bmw-motorrad",
+     "phone": "+31-43-3588080",
+     "type": "dealer"
+    },
+    {
+     "name": "Oostland Enschede B.V.",
+     "street": "Spaansland 10",
+     "postcode": "7543 BG",
+     "city": "Enschede",
+     "province": "Overijssel",
+     "website": "https://www.oostlandmotorrad.nl/",
+     "phone": "+31-53-4326116",
+     "type": "dealer"
+    },
+    {
+     "name": "Dusseldorp Motorrad Barendrecht B.V",
+     "street": "Van 't Hoffstraat 21",
+     "postcode": "2991 XP",
+     "city": "Barendrecht",
+     "province": "Zuid-Holland",
+     "website": "http://www.dusseldorpmotorrad.nl",
+     "phone": "+31-10-2237860",
+     "type": "dealer"
+    },
+    {
+     "name": "Molenaar Motors",
+     "street": "Einsteinweg 5-7",
+     "postcode": "3404 LE",
+     "city": "IJsselstein",
+     "province": "Utrecht",
+     "website": "http://www.molenaarmotors.nl",
+     "phone": "+31-30-6008790",
+     "type": "dealer"
+    },
+    {
+     "name": "MotoPort Goes",
+     "street": "Nobelweg 4",
+     "postcode": "4462 GK",
+     "city": "Goes",
+     "province": "Zeeland",
+     "website": "http://www.motoportgoes.nl",
+     "phone": "+31-113-231640",
+     "type": "dealer"
+    },
+    {
+     "name": "Biqer B.v.",
+     "street": "Vaalserbergweg 297",
+     "postcode": "5628 CG",
+     "city": "Eindhoven",
+     "province": "Noord-Brabant",
+     "website": "https://www.biqer.nl",
+     "phone": "+31-40-3033766",
+     "type": "dealer"
+    }
+   ]
+  },
+  "Suzuki": {
+   "source": "https://www.suzuki.nl/motoren/dealers/",
+   "dealers": [
+    {
+     "name": "Motorstore Uithoorn B.V.",
+     "street": "Anton Philipsweg 5-7",
+     "postcode": "1422 AL",
+     "city": "Uithoorn",
+     "province": "Noord-Holland",
+     "website": null,
+     "phone": "0297 540 163",
+     "type": "dealer"
+    },
+    {
+     "name": "Van Gerven Motoren",
+     "street": "Stokskesweg 21",
+     "postcode": "5571 TJ",
+     "city": "Bergeijk",
+     "province": "Noord-Brabant",
+     "website": null,
+     "phone": "0497 555 404",
+     "type": "dealer"
+    },
+    {
+     "name": "Motoport Echt B.V.",
+     "street": "Edisonweg 33",
+     "postcode": "6101 XJ",
+     "city": "Echt",
+     "province": "Limburg",
+     "website": null,
+     "phone": "0475 485 300",
+     "type": "dealer"
+    },
+    {
+     "name": "MotoPort Leeuwarden B.V.",
+     "street": "Jupiterweg 19",
+     "postcode": "8938 AD",
+     "city": "Leeuwarden",
+     "province": "Friesland",
+     "website": null,
+     "phone": "058 280 0100",
+     "type": "dealer"
+    },
+    {
+     "name": "Motoport Goes",
+     "street": "Nobelweg 4",
+     "postcode": "4462 GK",
+     "city": "Goes",
+     "province": "Zeeland",
+     "website": null,
+     "phone": "0113 231 640",
+     "type": "dealer"
+    },
+    {
+     "name": "Ovaa Motors",
+     "street": "Mercuriusweg 1",
+     "postcode": "4382 NC",
+     "city": "Vlissingen",
+     "province": "Zeeland",
+     "website": null,
+     "phone": "0118 461 485",
+     "type": "dealer"
+    },
+    {
+     "name": "Groenewold Motoren",
+     "street": "Buitenwatersloot 343",
+     "postcode": "2614 GS",
+     "city": "Delft",
+     "province": "Zuid-Holland",
+     "website": null,
+     "phone": "015 212 3886",
+     "type": "dealer"
+    },
+    {
+     "name": "Hoegee Suzuki Center",
+     "street": "Koningstraat 88",
+     "postcode": "6654 AH",
+     "city": "Afferden",
+     "province": "Gelderland",
+     "website": null,
+     "phone": "0487 514 552",
+     "type": "dealer"
+    },
+    {
+     "name": "Gebben Racing B.V.",
+     "street": "Industrieweg 25A",
+     "postcode": "7949 AJ",
+     "city": "Rogat",
+     "province": "Drenthe",
+     "website": null,
+     "phone": "0522 443 820",
+     "type": "dealer"
+    },
+    {
+     "name": "Motorhuis De Valkenier",
+     "street": "Dr. Willem Dreeslaan 10",
+     "postcode": "3771 RW",
+     "city": "Barneveld",
+     "province": "Gelderland",
+     "website": null,
+     "phone": "0342 416 566",
+     "type": "dealer"
+    },
+    {
+     "name": "Motor Oost B.V.",
+     "street": "De Bleek 20",
+     "postcode": "7468 DL",
+     "city": "Enter",
+     "province": "Overijssel",
+     "website": null,
+     "phone": "0548 512 655",
+     "type": "dealer"
+    },
+    {
+     "name": "Outlaw Racing",
+     "street": "Apolloweg 10",
+     "postcode": "8938 AT",
+     "city": "Leeuwarden",
+     "province": "Friesland",
+     "website": null,
+     "phone": "058 288 7787",
+     "type": "dealer"
+    },
+    {
+     "name": "Motostore Barendrecht",
+     "street": "Aalborg 9",
+     "postcode": "2993 LP",
+     "city": "Barendrecht",
+     "province": "Zuid-Holland",
+     "website": null,
+     "phone": "0180 750 734",
+     "type": "dealer"
+    },
+    {
+     "name": "Goedhart Motoren B.V.",
+     "street": "Europaweg 1-D",
+     "postcode": "2411 NE",
+     "city": "Bodegraven",
+     "province": "Zuid-Holland",
+     "website": null,
+     "phone": "0172 650 005",
+     "type": "dealer"
+    },
+    {
+     "name": "Motoport Rockanje",
+     "street": "Moolhoek 6",
+     "postcode": "3235 XK",
+     "city": "Rockanje",
+     "province": "Zuid-Holland",
+     "website": null,
+     "phone": "0181 402 455",
+     "type": "dealer"
+    },
+    {
+     "name": "Motor City Amsterdam BV",
+     "street": "Jarmuiden 31",
+     "postcode": "1046 AC",
+     "city": "Amsterdam",
+     "province": "Noord-Holland",
+     "website": null,
+     "phone": "020 480 8010",
+     "type": "dealer"
+    },
+    {
+     "name": "Motoshop Margraten",
+     "street": "Aan de Fremme 62",
+     "postcode": "6269 BE",
+     "city": "Margraten",
+     "province": "Limburg",
+     "website": null,
+     "phone": "043 450 2451",
+     "type": "dealer"
+    },
+    {
+     "name": "Motor Centrum Rijen",
+     "street": "Rijksweg 96",
+     "postcode": "5121 RC",
+     "city": "Rijen",
+     "province": "Noord-Brabant",
+     "website": null,
+     "phone": "0161 240 066",
+     "type": "dealer"
+    },
+    {
+     "name": "Alfred Gerrits Motorsport",
+     "street": "Amerikalaan 12 -14",
+     "postcode": "7681 NB",
+     "city": "Vroomshoop",
+     "province": "Overijssel",
+     "website": null,
+     "phone": "0546 672 946",
+     "type": "dealer"
+    },
+    {
+     "name": "T.T. Motoren Zwolle",
+     "street": "Marsweg 1",
+     "postcode": "8013 PD",
+     "city": "Zwolle",
+     "province": "Overijssel",
+     "website": null,
+     "phone": "038 465 8058",
+     "type": "dealer"
+    },
+    {
+     "name": "MotoPort Leek",
+     "street": "Zernikelaan 6A",
+     "postcode": "9351 VA",
+     "city": "Leek",
+     "province": "Groningen",
+     "website": null,
+     "phone": "0594 511 349",
+     "type": "dealer"
+    },
+    {
+     "name": "M.V.M. Motoren",
+     "street": "Boteyken 301",
+     "postcode": "3454 PD",
+     "city": "De Meern",
+     "province": "Utrecht",
+     "website": null,
+     "phone": "0346 286 148",
+     "type": "dealer"
+    },
+    {
+     "name": "Motorhuis Bakker",
+     "street": "Noordveenkanaal ZZ 12",
+     "postcode": "7831 AS",
+     "city": "Nieuw-Weerdinge",
+     "province": "Drenthe",
+     "website": null,
+     "phone": "0591 521 279",
+     "type": "dealer"
+    },
+    {
+     "name": "Laurense Motors",
+     "street": "Gewandhuis 15",
+     "postcode": "5427 PW",
+     "city": "Boekel",
+     "province": "Noord-Brabant",
+     "website": null,
+     "phone": "0492 322 004",
+     "type": "dealer"
+    },
+    {
+     "name": "MotoPort Zelhem",
+     "street": "Brinkweg 15A",
+     "postcode": "7021 BV",
+     "city": "Zelhem",
+     "province": "Gelderland",
+     "website": null,
+     "phone": "0314 621 849",
+     "type": "dealer"
+    },
+    {
+     "name": "Motoport Almere",
+     "street": "Randstad 22-41",
+     "postcode": "1316 BR",
+     "city": "Almere",
+     "province": "Flevoland",
+     "website": null,
+     "phone": "036 534 6466",
+     "type": "dealer"
+    },
+    {
+     "name": "NIWA Motoren B.V.",
+     "street": "Tulpenmarkt 1",
+     "postcode": "1681 PK",
+     "city": "Zwaagdijk",
+     "province": "Noord-Holland",
+     "website": null,
+     "phone": "0228 564 000",
+     "type": "dealer"
+    }
+   ]
+  },
+  "KTM": {
+   "source": "https://www.ktm.com/en-nl/find-a-dealer.html",
+   "dealers": [
+    {
+     "name": "Mulders Motorcycles BV",
+     "street": "Vrijheidsweg 19",
+     "postcode": "9641 KP",
+     "city": "Veendam",
+     "province": "Groningen",
+     "website": "https://www.muldersmotorcycles.nl",
+     "phone": "+31598 614506",
+     "type": null
+    },
+    {
+     "name": "Kobo Motoren",
+     "street": "Jade 10",
+     "postcode": "9207 GL",
+     "city": "Drachten",
+     "province": "Friesland",
+     "website": "https://www.kobomotoren.nl",
+     "phone": "0512 542 142",
+     "type": null
+    },
+    {
+     "name": "NIWA Motorservice",
+     "street": "Tulpenmarkt 1",
+     "postcode": "1681 PK",
+     "city": "Zwaagdijk",
+     "province": "Noord-Holland",
+     "website": "http://www.niwa.nl/",
+     "phone": "0228564000",
+     "type": null
+    },
+    {
+     "name": "WPM Motors",
+     "street": "Kwinkweerd 6B",
+     "postcode": "7241 CW",
+     "city": "Lochem",
+     "province": "Gelderland",
+     "website": "https://www.wpmmotors.nl",
+     "phone": "0573250621",
+     "type": null
+    },
+    {
+     "name": "Andre Motors",
+     "street": "Marienhoef 12",
+     "postcode": "3851 ST",
+     "city": "Ermelo",
+     "province": "Gelderland",
+     "website": "https://www.andremotors.nl",
+     "phone": "0341428484",
+     "type": null
+    },
+    {
+     "name": "Motor Centrum Eibergen",
+     "street": "Nijverheidsstraat 12",
+     "postcode": "7151 HN",
+     "city": "Eibergen",
+     "province": "Gelderland",
+     "website": "https://www.motorcentrumeibergen.nl",
+     "phone": "0545477404",
+     "type": null
+    },
+    {
+     "name": "Brouwer Motors",
+     "street": "Wielweg 14",
+     "postcode": "3785 KR",
+     "city": "Zwartebroek",
+     "province": "Gelderland",
+     "website": "https://www.brouwermotors.nl",
+     "phone": "0342461338",
+     "type": null
+    },
+    {
+     "name": "Paashuis Motoren",
+     "street": "Lievelderweg 28A",
+     "postcode": "7131 MC",
+     "city": "Lichtenvoorde",
+     "province": "Gelderland",
+     "website": "https://www.paashuis.nl",
+     "phone": "0544379181",
+     "type": null
+    },
+    {
+     "name": "Arie Molenaar Motors",
+     "street": "Einsteinweg 4",
+     "postcode": "3404 LK",
+     "city": "IJsselstein",
+     "province": "Utrecht",
+     "website": "https://www.ariemolenaarmotors.nl/",
+     "phone": "0306881228",
+     "type": null
+    },
+    {
+     "name": "JTX Motoren",
+     "street": "Heiligenberg 4",
+     "postcode": "5431 SC",
+     "city": "Cuijk",
+     "province": "Noord-Brabant",
+     "website": "http://www.jtxracing.nl",
+     "phone": "485311750",
+     "type": null
+    },
+    {
+     "name": "Vos Oss Motoren B.V.",
+     "street": "Singel 1940/1945 320",
+     "postcode": "5348 PV",
+     "city": "Oss",
+     "province": "Noord-Brabant",
+     "website": "https://www.vos-oss.nl",
+     "phone": "0412667722",
+     "type": null
+    },
+    {
+     "name": "Goedhart Motoren",
+     "street": "Europaweg 1D",
+     "postcode": "2411 NE",
+     "city": "Bodegraven",
+     "province": "Zuid-Holland",
+     "website": "https://www.goedhartmotoren.nl",
+     "phone": "0172650005",
+     "type": null
+    },
+    {
+     "name": "Hannamax Motorsport",
+     "street": "Kronenburgpark 5",
+     "postcode": "5321 JM",
+     "city": "Hedel",
+     "province": "Gelderland",
+     "website": "https://www.hannamax.nl",
+     "phone": "0735995536",
+     "type": null
+    },
+    {
+     "name": "JH MX Service",
+     "street": "Burg. Rietmanstraat 12",
+     "postcode": "5421 JX",
+     "city": "Gemert",
+     "province": "Noord-Brabant",
+     "website": "https://www.jhmxservice.nl",
+     "phone": "0492366553",
+     "type": null
+    },
+    {
+     "name": "Motor Centrum Rijen B.V.",
+     "street": "Rijksweg 96",
+     "postcode": "5121 RC",
+     "city": "Rijen",
+     "province": "Noord-Brabant",
+     "website": "https://www.mcrijen.nl",
+     "phone": "0161240066",
+     "type": null
+    },
+    {
+     "name": "Motoport Rockanje",
+     "street": "Moolhoek 6",
+     "postcode": "3235 XK",
+     "city": "Rockanje",
+     "province": "Zuid-Holland",
+     "website": "https://www.motoportrockanje.nl/",
+     "phone": "0181402455",
+     "type": null
+    },
+    {
+     "name": "Van Gerven Motoren",
+     "street": "Stökskesweg 21",
+     "postcode": "5571 TJ",
+     "city": "Bergeijk",
+     "province": "Noord-Brabant",
+     "website": "http://www.vangervenmotoren.nl",
+     "phone": "0497 - 555 404",
+     "type": null
+    },
+    {
+     "name": "BCS Racing",
+     "street": "Heerdstraat 38",
+     "postcode": "6111 AE",
+     "city": "Sint Joost",
+     "province": "Limburg",
+     "website": "https://www.bcsracing.nl",
+     "phone": "0475483114",
+     "type": null
+    },
+    {
+     "name": "Motor 2000",
+     "street": "Schouwersweg 28",
+     "postcode": "4451 HT",
+     "city": "Heinkenszand",
+     "province": "Zeeland",
+     "website": "https://www.motor2000.nl",
+     "phone": "0113567200",
+     "type": null
+    },
+    {
+     "name": "Ovaa Motors",
+     "street": "Mercuriusweg 1",
+     "postcode": "4382 NC",
+     "city": "Vlissingen",
+     "province": "Zeeland",
+     "website": "http://www.ovaamotors.nl",
+     "phone": "0118461485",
+     "type": null
+    }
+   ]
+  },
+  "Harley-Davidson": {
+   "source": "https://www.harley-davidson.com/nl/nl/tools/find-a-dealer.html",
+   "dealers": [
+    {
+     "name": "Motor Saloon",
+     "street": "Siliciumweg 2",
+     "postcode": "3812 SX",
+     "city": "Amersfoort",
+     "province": "Utrecht",
+     "website": "http://www.motorsaloon.nl",
+     "phone": "+31-33-461-7398",
+     "type": "dealer"
+    },
+    {
+     "name": "Big-Rivers Harley-Davidson",
+     "street": "Muskushouwsestraat 32",
+     "postcode": "6666 MC",
+     "city": "Heteren",
+     "province": "Gelderland",
+     "website": "http://www.big-riversharley-davidson.nl",
+     "phone": "+31-026-4742657",
+     "type": "dealer"
+    },
+    {
+     "name": "Harley-Davidson Rotterdam",
+     "street": "Eerste Tochtweg 2A",
+     "postcode": "2913 LP",
+     "city": "Nieuwerkerk a/d IJssel",
+     "province": "Zuid-Holland",
+     "website": "http://www.harleydavidsonrotterdam.nl",
+     "phone": "31107900130",
+     "type": "dealer"
+    },
+    {
+     "name": "Central Harley-Davidson",
+     "street": "Hervensebaan 13",
+     "postcode": "5232 JL",
+     "city": "'s-Hertogenbosch",
+     "province": "Noord-Brabant",
+     "website": "http://www.centralharley-davidson.nl/",
+     "phone": "+31-73-6466700",
+     "type": "dealer"
+    },
+    {
+     "name": "West Coast Motors",
+     "street": "Madame Curiestraat 6",
+     "postcode": "1821 BM",
+     "city": "Alkmaar",
+     "province": "Noord-Holland",
+     "website": "http://www.westcoastmotors.nl",
+     "phone": "+31-72-511-0629",
+     "type": "dealer"
+    },
+    {
+     "name": "Motoport Goes",
+     "street": "Nobelweg 4",
+     "postcode": "4462 GK",
+     "city": "Goes",
+     "province": "Zeeland",
+     "website": "http://www.motoportgoes.nl",
+     "phone": "31113231640",
+     "type": "dealer"
+    },
+    {
+     "name": "Dutch Hills Harley-Davidson",
+     "street": "Langheckweg 2",
+     "postcode": "6468 EL",
+     "city": "Kerkrade",
+     "province": "Limburg",
+     "website": "http://www.dutchhills.nl",
+     "phone": "31464422111",
+     "type": "dealer"
+    }
+   ]
+  },
+  "CFMoto": {
+   "source": "https://cfmotobenelux.com/dealers/",
+   "dealers": [
+    {
+     "name": "Falcon Motostore",
+     "street": "Pieter Calandweg 54",
+     "postcode": "6827 BK",
+     "city": "Arnhem",
+     "province": "Gelderland",
+     "website": "https://falconmotorkleding.nl/",
+     "phone": "+31 (0) 85 800 3001",
+     "type": null
+    },
+    {
+     "name": "Motoport Goes",
+     "street": "Nobelweg 4",
+     "postcode": "4462 GK",
+     "city": "Goes",
+     "province": "Zeeland",
+     "website": "https://www.motoport.nl/goes",
+     "phone": "+31 (0) 113 231 640",
+     "type": null
+    },
+    {
+     "name": "RB Motoren",
+     "street": "Weltevreden 24A",
+     "postcode": "3731 AL",
+     "city": "De Bilt",
+     "province": "Utrecht",
+     "website": "https://rbmotoren.nl/",
+     "phone": "+31 (0)30 2211 524",
+     "type": null
+    },
+    {
+     "name": "MotoPort den Bosch",
+     "street": "Reitscheweg 33",
+     "postcode": "5232 BX",
+     "city": "'s-Hertogenbosch",
+     "province": "Noord-Brabant",
+     "website": "https://www.motoport.nl/denbosch",
+     "phone": "+31 (0) 736 48 05 90",
+     "type": null
+    },
+    {
+     "name": "Arnold's Motorshop",
+     "street": "A. Plesmanlaan 11",
+     "postcode": "9615 TJ",
+     "city": "Kolham",
+     "province": "Groningen",
+     "website": "https://arnolds-motorshop.nl/",
+     "phone": "+31 (0) 598 371 043",
+     "type": null
+    },
+    {
+     "name": "Motorstore Uithoorn",
+     "street": "Anton Philipsweg 5/7",
+     "postcode": "1422 AL",
+     "city": "Uithoorn",
+     "province": "Noord-Holland",
+     "website": "https://motorstoreuithoorn.nl/",
+     "phone": "+31 (0) 297 540 163",
+     "type": null
+    },
+    {
+     "name": "Lowlands Biker Store",
+     "street": "Katwolderweg 3",
+     "postcode": "8041 AC",
+     "city": "Zwolle",
+     "province": "Overijssel",
+     "website": "https://www.lowlandsbikerstore.nl/",
+     "phone": "+31 (0)384 211 701",
+     "type": null
+    },
+    {
+     "name": "Barbier Motosport",
+     "street": "Oeveraseweg 6",
+     "postcode": "7971 PA",
+     "city": "Havelte",
+     "province": "Drenthe",
+     "website": "https://barbiermotorsport.nl/",
+     "phone": "+31 (0)521 34 29 60",
+     "type": null
+    },
+    {
+     "name": "Motorcentrum Urk",
+     "street": "Het Scheer 11",
+     "postcode": "8321 MS",
+     "city": "Urk",
+     "province": "Flevoland",
+     "website": "https://motorcentrumurk.nl/",
+     "phone": "+31 527 305 075",
+     "type": null
+    },
+    {
+     "name": "NIWA Motoren",
+     "street": "Tulpenmarkt 1",
+     "postcode": "1681 PK",
+     "city": "Zwaagdijk",
+     "province": "Noord-Holland",
+     "website": "https://www.niwa.nl",
+     "phone": "+31 228 564 000",
+     "type": null
+    },
+    {
+     "name": "Motorcentrum Deventer",
+     "street": "Smeenkhof 13",
+     "postcode": "7429 AX",
+     "city": "Colmschate",
+     "province": "Overijssel",
+     "website": "https://motorcentrumdeventer.nl/",
+     "phone": "+31 (0) 570 656 006",
+     "type": null
+    },
+    {
+     "name": "Langenberg Motors",
+     "street": "Printer 11",
+     "postcode": "7741 ME",
+     "city": "Coevorden",
+     "province": "Drenthe",
+     "website": "https://www.langenbergmotors.nl/",
+     "phone": "+31 (0) 524 524 977",
+     "type": null
+    },
+    {
+     "name": "MotoPort Rockanje",
+     "street": "Moolhoek 6",
+     "postcode": "3235 XK",
+     "city": "Rockanje",
+     "province": "Zuid-Holland",
+     "website": "https://www.motoport.nl/rockanje",
+     "phone": "+31 (0) 181 402 455",
+     "type": null
+    },
+    {
+     "name": "Motor Centrum Eibergen",
+     "street": "Nijverheidsstraat 12",
+     "postcode": "7151 HN",
+     "city": "Eibergen",
+     "province": "Gelderland",
+     "website": "https://www.motorcentrumeibergen.nl/",
+     "phone": "+31 (0) 545 477 404",
+     "type": null
+    },
+    {
+     "name": "MotoPort Leeuwarden",
+     "street": "Jupiterweg 19",
+     "postcode": "8938 AD",
+     "city": "Leeuwarden",
+     "province": "Friesland",
+     "website": "https://www.motoport.nl/leeuwarden",
+     "phone": "+31 (0) 582 800 100",
+     "type": null
+    },
+    {
+     "name": "Zuurbier Motoren",
+     "street": "Dorpsstraat 20",
+     "postcode": "5314 AE",
+     "city": "Bruchem",
+     "province": "Gelderland",
+     "website": "https://www.zuurbiermotoren.nl/",
+     "phone": "+31 (0) 418 561 791",
+     "type": null
+    },
+    {
+     "name": "MotoLeo",
+     "street": "Industriestraat 9",
+     "postcode": "6433 JW",
+     "city": "Hoensbroek",
+     "province": "Limburg",
+     "website": "https://www.motoleo.nl/",
+     "phone": "+31 (0)452 03 10 39",
+     "type": null
+    },
+    {
+     "name": "Premium Mobility",
+     "street": "Provincialeweg 19a",
+     "postcode": "3645 CN",
+     "city": "Vinkeveen",
+     "province": "Utrecht",
+     "website": "https://premiummobility.nl/",
+     "phone": "+31 (0)627 401 144",
+     "type": null
+    },
+    {
+     "name": "BNM Motoren",
+     "street": "Weeskinderendijk 5",
+     "postcode": "3314 CM",
+     "city": "Dordrecht",
+     "province": "Zuid-Holland",
+     "website": "https://bnm-motoren.nl/",
+     "phone": "+31 (0) 78 630 91 11",
+     "type": null
+    },
+    {
+     "name": "Adventure Shield",
+     "street": "Kanaalstraat 3",
+     "postcode": "7858 TE",
+     "city": "Eeserveen",
+     "province": "Drenthe",
+     "website": "https://adventureshieldmotoren.nl/",
+     "phone": "+31 (0) 6 570 999 96",
+     "type": null
+    },
+    {
+     "name": "De Motorzaak",
+     "street": "Veemarkt 165",
+     "postcode": "1019 CG",
+     "city": "Amsterdam",
+     "province": "Noord-Holland",
+     "website": "https://www.demotorzaak.nl/",
+     "phone": "+31 (0) 20 694 50 87",
+     "type": null
+    },
+    {
+     "name": "Lemar Motoren",
+     "street": "Stationsweg 120J",
+     "postcode": "5807 AD",
+     "city": "Oostrum",
+     "province": "Limburg",
+     "website": "https://www.lemarmotoren.nl/",
+     "phone": "+31 (0) 478 501 669",
+     "type": null
+    },
+    {
+     "name": "Motor Centrum Almere",
+     "street": "Zeno van Citiumstraat 2",
+     "postcode": null,
+     "city": "Almere",
+     "province": "Flevoland",
+     "website": "https://motorcentrumalmere.nl/",
+     "phone": "+31 (0) 365 498 036",
+     "type": null
+    },
+    {
+     "name": "De Zwart Motoren",
+     "street": "Moesdijk 15A",
+     "postcode": "6004 AX",
+     "city": "Weert",
+     "province": "Limburg",
+     "website": "https://dezwartmotoren.nl/",
+     "phone": "+31 (0) 6 14 10 15 67",
+     "type": null
+    },
+    {
+     "name": "Van den Burg Motoren en Scooters",
+     "street": "Bisschop Bekkerslaan 8",
+     "postcode": "5628 RA",
+     "city": "Eindhoven",
+     "province": "Noord-Brabant",
+     "website": "https://www.vandenburgeindhoven.nl/",
+     "phone": "+31 (0) 40 241 8627",
+     "type": null
+    },
+    {
+     "name": "Goedhart Motoren",
+     "street": "Europaweg 1D",
+     "postcode": "2411 NE",
+     "city": "Bodegraven",
+     "province": "Zuid-Holland",
+     "website": "https://www.goedhartmotoren.nl/",
+     "phone": "+31 (0) 172 650 005",
+     "type": null
+    },
+    {
+     "name": "Motorini",
+     "street": "Stationsweg 28",
+     "postcode": "4416 PJ",
+     "city": "Kruiningen",
+     "province": "Zeeland",
+     "website": "https://www.motorini.nl/nl/",
+     "phone": "+31 (0)113 320014",
+     "type": null
+    },
+    {
+     "name": "Motorcentrum Lunteren",
+     "street": "Hullerpad 13",
+     "postcode": "6741 PA",
+     "city": "Lunteren",
+     "province": "Gelderland",
+     "website": "https://motorcentrumlunteren.nl/",
+     "phone": "+31 (0) 318 255 835",
+     "type": null
+    }
+   ]
+  },
+  "Royal Enfield": {
+   "source": "https://www.royalenfield.com/nl/nl/locate-us/dealers/",
+   "dealers": [
+    {
+     "name": "Star Twin Motors BV",
+     "street": "Kanaal Zuid 484",
+     "postcode": "7371 GL",
+     "city": "Loenen",
+     "province": "Gelderland",
+     "website": "https://www.startwin.com/",
+     "phone": "+31555051329",
+     "type": null
+    },
+    {
+     "name": "Hoegee Suzuki Center",
+     "street": "Koningstraat 88",
+     "postcode": "6654 AH",
+     "city": "Afferden",
+     "province": "Gelderland",
+     "website": "http://www.hoegeesuzukicenter.nl/",
+     "phone": "+31487514552",
+     "type": null
+    },
+    {
+     "name": "Rikkers Scooters & Motoren",
+     "street": "Molenweg 27",
+     "postcode": "7055 AV",
+     "city": "Heelweg",
+     "province": "Gelderland",
+     "website": "https://www.rikkersscootersenmotoren.nl/",
+     "phone": "+31 (0)315 242200",
+     "type": null
+    },
+    {
+     "name": "MotoPort Leek",
+     "street": "Zernikelaan 6a",
+     "postcode": "9351 VA",
+     "city": "Leek",
+     "province": "Groningen",
+     "website": "https://www.motoport.nl/leek",
+     "phone": "0594511349",
+     "type": null
+    },
+    {
+     "name": "Joppen motoren",
+     "street": "Strijperdijk 3D",
+     "postcode": "5595 XM",
+     "city": "Leende",
+     "province": "Noord-Brabant",
+     "website": "https://www.joppen.nl/",
+     "phone": "+31384680225",
+     "type": null
+    },
+    {
+     "name": "Jonkers Motoren",
+     "street": "Wolput 90",
+     "postcode": "5251 CH",
+     "city": "Vlijmen",
+     "province": "Noord-Brabant",
+     "website": "https://www.jonkersmotoren.nl/",
+     "phone": "+31 73 511 4938",
+     "type": null
+    },
+    {
+     "name": "MotorCity Amsterdam",
+     "street": "Jarmuiden 31",
+     "postcode": "1046 AC",
+     "city": "Amsterdam",
+     "province": "Noord-Holland",
+     "website": "https://motorcityamsterdam.nl/",
+     "phone": "+31204808010",
+     "type": null
+    },
+    {
+     "name": "Lowlands Biker Store",
+     "street": "Katwolderweg 3",
+     "postcode": "8041 AC",
+     "city": "Zwolle",
+     "province": "Overijssel",
+     "website": "https://www.lowlandsbikerstore.nl/",
+     "phone": "+31384680225",
+     "type": null
+    },
+    {
+     "name": "MVM Motoren",
+     "street": "Boteyken 301",
+     "postcode": "3454 PD",
+     "city": "De Meern",
+     "province": "Utrecht",
+     "website": "https://www.mvm.nl/",
+     "phone": "+31346286148",
+     "type": null
+    },
+    {
+     "name": "Jan Poppe Motoparts",
+     "street": "De Zompe 16C",
+     "postcode": "4353 RT",
+     "city": "Serooskerke",
+     "province": "Zeeland",
+     "website": "https://poppemotoparts.nl",
+     "phone": "+31118596311",
+     "type": null
+    },
+    {
+     "name": "Moto Rotterdam BV",
+     "street": "Strickledeweg, 112",
+     "postcode": "3044 EL",
+     "city": "Rotterdam",
+     "province": "Zuid-Holland",
+     "website": "https://motorotterdam.nl/",
+     "phone": "+31204808010",
+     "type": null
+    }
+   ]
+  },
+  "Benelli": {
+   "source": "https://www.benelli.com/int-en/stores",
+   "dealers": [
+    {
+     "name": "MVM Motoren",
+     "street": "Boteyken 301",
+     "postcode": null,
+     "city": "Utrecht",
+     "province": "Utrecht",
+     "website": null,
+     "phone": "0303079043",
+     "type": null
+    },
+    {
+     "name": "Brabant Motors Grave",
+     "street": "Bosschebaan 9",
+     "postcode": null,
+     "city": "Grave",
+     "province": "Noord-Brabant",
+     "website": null,
+     "phone": "0486-473650",
+     "type": null
+    },
+    {
+     "name": "MotoPort Hippolytushoef",
+     "street": "Molenveld 7",
+     "postcode": "1777 HN",
+     "city": "Hippolytushoef",
+     "province": "Noord-Holland",
+     "website": null,
+     "phone": "0227-591639",
+     "type": null
+    },
+    {
+     "name": "Langenberg Motors",
+     "street": "Printer 11",
+     "postcode": null,
+     "city": "Coevorden",
+     "province": "Drenthe",
+     "website": null,
+     "phone": "0524-524977",
+     "type": null
+    },
+    {
+     "name": "Hmi",
+     "street": "Dorpsstraat 280",
+     "postcode": null,
+     "city": "Kiel-Windeweer",
+     "province": "Groningen",
+     "website": null,
+     "phone": "0598-623316",
+     "type": null
+    }
+   ]
+  },
+  "Husqvarna": {
+   "source": "https://www.husqvarna-motorcycles.com/en-nl/dealer-search.html",
+   "dealers": [
+    {
+     "name": "NIWA Motorservice",
+     "street": "Tulpenmarkt 1",
+     "postcode": "1681 PK",
+     "city": "Zwaagdijk",
+     "province": "Noord-Holland",
+     "website": "http://www.niwa.nl/",
+     "phone": "0228564000",
+     "type": null
+    },
+    {
+     "name": "Andre Motors",
+     "street": "Marienhoef 12",
+     "postcode": "3851 ST",
+     "city": "Ermelo",
+     "province": "Gelderland",
+     "website": "https://www.andremotors.nl",
+     "phone": "0341428484",
+     "type": null
+    },
+    {
+     "name": "Motor Centrum Eibergen",
+     "street": "Nijverheidsstraat 12",
+     "postcode": "7151 HN",
+     "city": "Eibergen",
+     "province": "Gelderland",
+     "website": "https://www.motorcentrumeibergen.nl",
+     "phone": "0545477404",
+     "type": null
+    },
+    {
+     "name": "Brouwer Motorsport bv",
+     "street": "Wielweg 14",
+     "postcode": "3785 KR",
+     "city": "Zwartebroek",
+     "province": "Gelderland",
+     "website": "http://www.brouwermotors.nl",
+     "phone": "342461338",
+     "type": null
+    },
+    {
+     "name": "Arie Molenaar Motors",
+     "street": "Einsteinweg 4",
+     "postcode": "3404 LK",
+     "city": "IJsselstein",
+     "province": "Utrecht",
+     "website": "https://www.ariemolenaarmotors.nl/",
+     "phone": "0306881228",
+     "type": null
+    },
+    {
+     "name": "JTX Motoren",
+     "street": "Heiligenberg 4",
+     "postcode": "5431 SC",
+     "city": "Cuijk",
+     "province": "Noord-Brabant",
+     "website": "http://www.jtxracing.nl",
+     "phone": "485311750",
+     "type": null
+    },
+    {
+     "name": "Goedhart Motoren",
+     "street": "Europaweg 1D",
+     "postcode": "2411 NE",
+     "city": "Bodegraven",
+     "province": "Zuid-Holland",
+     "website": "https://www.goedhartmotoren.nl",
+     "phone": "0172650005",
+     "type": null
+    },
+    {
+     "name": "Hannamax Motorsport",
+     "street": "Kronenburgpark 5",
+     "postcode": "5321 JM",
+     "city": "Hedel",
+     "province": "Gelderland",
+     "website": "https://www.hannamax.nl",
+     "phone": "0735995536",
+     "type": null
+    },
+    {
+     "name": "Van Gerven Motoren",
+     "street": "Stökskesweg 21",
+     "postcode": "5571 TJ",
+     "city": "Bergeijk",
+     "province": "Noord-Brabant",
+     "website": "http://www.vangervenmotoren.nl",
+     "phone": "0497 - 555 404",
+     "type": null
+    },
+    {
+     "name": "Ovaa Motors",
+     "street": "Mercuriusweg 1",
+     "postcode": "4382 NC",
+     "city": "Vlissingen",
+     "province": "Zeeland",
+     "website": "http://www.ovaamotors.nl",
+     "phone": "0118461485",
+     "type": null
+    }
+   ]
+  },
+  "MV Agusta": {
+   "source": "https://www.mvagusta.com/nl/en/dealers",
+   "dealers": [
+    {
+     "name": "Motoxpert Exclusive",
+     "street": "Het Spaarne 18",
+     "postcode": "8253 PE",
+     "city": "Dronten",
+     "province": "Flevoland",
+     "website": null,
+     "phone": "0031 6-53638673",
+     "type": "dealer"
+    },
+    {
+     "name": "Barbier Motorsport",
+     "street": "Oeveraseweg 6",
+     "postcode": "7971",
+     "city": "Havelte",
+     "province": "Drenthe",
+     "website": null,
+     "phone": "0031521342960",
+     "type": "dealer"
+    },
+    {
+     "name": "Arie Molenaar Motors",
+     "street": "Einsteinweg 4",
+     "postcode": "3404 LK",
+     "city": "IJsselstein",
+     "province": "Utrecht",
+     "website": "https://www.ariemolenaarmotors.nl/",
+     "phone": "0031306881228",
+     "type": "dealer"
+    },
+    {
+     "name": "Beugol Motoren",
+     "street": "Garderbroekerweg 59",
+     "postcode": "3774 JC",
+     "city": "Kootwijkerbroek",
+     "province": "Gelderland",
+     "website": null,
+     "phone": "+31 342-484550",
+     "type": "dealer"
+    },
+    {
+     "name": "Vbm Motoren",
+     "street": "Industrieweg 46",
+     "postcode": "5688 DP",
+     "city": "Oirschot",
+     "province": "Noord-Brabant",
+     "website": null,
+     "phone": "+31 6 22 04 24 82",
+     "type": "dealer"
+    }
+   ]
+  }
+ },
+ "notes": "Uit de officiële dealerlocators van de merken, 4-12-2026. Ducati, Aprilia, Moto Guzzi, Indian en Triumph ontbreken (locator niet uitleesbaar)."
+}

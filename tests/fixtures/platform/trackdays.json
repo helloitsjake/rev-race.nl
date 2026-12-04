@@ -1,0 +1,8 @@
+{"checked":"2026-12-04","organizers":[
+ {"slug":"trackdays4all","name":"Trackdays4all","url":"https://trackdays4all.example","circuits":["assen","zolder"],"price_from":199,"price_note":"incl. lunch","beginners":true,"instruction":true,"rental":false,"abroad":false,"one_liner":"Groepen op niveau."},
+ {"slug":"zuid","name":"Zuid Racing","url":"https://zuid.example","circuits":["assen","almeria"]},{"slug":"derde","name":"Derde Team","url":"https://derde.example","circuits":["assen"],"beginners":true,"price_from":null,"beginners":null,"instruction":false,"rental":true,"abroad":true,"one_liner":null}
+],"circuits":[
+ {"slug":"assen","name":"TT Circuit Assen","country":"Nederland","city":"Assen","length_km":4.542,"drive_hours":2},
+ {"slug":"zolder","name":"Circuit Zolder","country":"België","city":"Heusden-Zolder","length_km":4.011},
+ {"slug":"almeria","name":"Circuito de Almería","country":"Spanje","city":"Tabernas"}
+]}

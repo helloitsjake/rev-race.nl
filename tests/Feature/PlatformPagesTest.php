@@ -1,0 +1,108 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Motor;
+use App\Support\PlatformData;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
+use Tests\TestCase;
+
+/** Verzekering, kosten, motorzaken en trackdays (4-12-2026), op vaste testdata. */
+class PlatformPagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        PlatformData::$dir = base_path('tests/fixtures/platform');
+        PlatformData::flush();
+    }
+
+    protected function tearDown(): void
+    {
+        PlatformData::$dir = null;
+        PlatformData::flush();
+        parent::tearDown();
+    }
+
+    public function test_verzekeringspagina_toont_aanbieders_circuitdekking_en_utm(): void
+    {
+        $this->get('/motorverzekering')->assertOk()
+            ->assertSee('Alpha Verzekeringen')
+            ->assertSee('Geen dekking tijdens snelheidsritten', false)
+            ->assertSee('https://beta.example/motor?x=1&amp;utm_source=rev-race.nl', false)
+            ->assertSee('"@type":"FAQPage"', false)
+            ->assertDontSee('passende verzekering');
+    }
+
+    public function test_kostenpagina_rekent_met_mrb_en_vuistregel(): void
+    {
+        $motor = Motor::query()->where('displacement_cc', '>=', 700)->where('displacement_cc', '<', 1000)->first();
+
+        // Utrecht 45/3 = 15, brandstof 500 km x 5,5 l x € 2 = 55, samen € 70.
+        $this->get('/kosten-motor-per-maand?motor=' . $motor->id)->assertOk()
+            ->assertSee('€ 70<small>per maand</small>', false)
+            ->assertSee('Wat kost de ' . $motor->brand . ' ' . $motor->model, false)
+            ->assertSee('<link rel="canonical" href="' . route('platform.costs') . '">', false);
+    }
+
+    public function test_dealers_per_merk_en_provincie(): void
+    {
+        $this->get('/merken/honda/dealers')->assertOk()
+            ->assertSee('Honda-dealers in Nederland')
+            ->assertSee('Honda Amersfoort');
+
+        // Zelfde zaak voor twee merken wordt op de provinciepagina één kaart met beide merken.
+        $html = $this->get('/motorzaken/utrecht')->assertOk()->getContent();
+        $this->assertSame(1, substr_count($html, '<h3>Moto Utrecht</h3>'));
+        $this->assertStringContainsString('<span>Honda</span><span>Yamaha</span>', $html);
+
+        // Te weinig dealers: geen dunne pagina.
+        $this->get('/merken/yamaha/dealers')->assertNotFound();
+        $this->get('/motorzaken/zuid-holland')->assertNotFound();
+        $this->get('/motorzaken')->assertOk()->assertSee(route('platform.dealers.province', 'utrecht'), false);
+    }
+
+    public function test_trackdays_overzicht_en_circuitpagina(): void
+    {
+        $this->get('/trackdays')->assertOk()
+            ->assertSee('Trackdays4all')
+            ->assertSee('Zuid Racing')
+            ->assertSee(route('platform.trackdays.circuit', 'assen'), false);
+
+        $this->get('/trackdays/assen')->assertOk()->assertSee('Trackday op TT Circuit Assen');
+        $this->get('/trackdays/zolder')->assertNotFound();
+    }
+
+    public function test_modelpagina_heeft_het_blok_rijden_met(): void
+    {
+        $motor = Motor::query()->where('brand', 'Honda')->first();
+
+        $this->get('/merken/honda/' . $motor->slug())->assertOk()
+            ->assertSee('Rijden met de ' . $motor->shortLabel(), false)
+            ->assertSee(route('platform.dealers.brand', 'honda'), false)
+            ->assertSee(route('platform.costs', ['motor' => $motor->id]), false);
+    }
+
+    public function test_sitemap_bevat_platformpaginas(): void
+    {
+        $this->get('/sitemaps/paginas.xml')->assertOk()
+            ->assertSee(route('platform.insurance'), false)
+            ->assertSee(route('platform.dealers.brand', 'honda'), false)
+            ->assertSee(route('platform.trackdays.circuit', 'assen'), false)
+            ->assertDontSee(route('platform.dealers.brand', 'yamaha'), false);
+    }
+
+    public function test_zonder_data_geen_paginas(): void
+    {
+        PlatformData::$dir = sys_get_temp_dir() . '/bestaat-niet-' . uniqid();
+        PlatformData::flush();
+
+        $this->get('/motorverzekering')->assertNotFound();
+        $this->get('/trackdays')->assertNotFound();
+        $motor = Motor::query()->first();
+        $this->get('/merken/' . Str::slug($motor->brand) . '/' . $motor->slug())->assertOk()->assertDontSee('id="rijden"', false);
+    }
+}

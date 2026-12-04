@@ -1953,3 +1953,94 @@ footer.site-footer { background: var(--asphalt); color: var(--paper-60); }
 /* Affiliateblok (24-11-2026): de partnerplek zonder beeld, op lichte pagina's. */
 .pspot--plain { grid-template-columns: 1fr; background: var(--stone-dim); box-shadow: none; margin-bottom: 0; }
 .pspot--plain .pspot__body { max-width: 68ch; }
+
+/* ---------- Platformpagina's (4-12-2026): verzekering, kosten, motorzaken, trackdays ---------- */
+
+/* Vergelijkingstabel. Eerste kolom blijft staan bij horizontaal scrollen op mobiel. */
+.cmp-scroll { overflow-x: auto; margin: 0 calc(var(--edge) * -1); padding: 0 var(--edge); -webkit-overflow-scrolling: touch; }
+.cmp { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--stone-line); }
+.cmp thead th { font: 400 12px var(--font-mono); color: var(--ink-60); border-bottom: 1px solid var(--ink); white-space: nowrap; }
+.cmp tbody th { position: sticky; left: 0; z-index: 1; background: var(--stone); font-weight: 600; min-width: 170px; }
+.cmp tbody tr { transition: background-color var(--dur-fast); }
+.cmp tbody tr:hover, .cmp tbody tr:hover th { background: var(--stone-dim); }
+.cmp td small, .cmp th small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-60); margin-top: 3px; }
+.cmp a.cmp__go { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--redline); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: text-decoration-color var(--dur-fast); }
+.cmp a.cmp__go:hover { text-decoration-color: var(--ink); }
+.cmp a.cmp__go svg { width: 14px; height: 14px; }
+.yes, .no, .maybe { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.yes::before, .no::before, .maybe::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.yes::before { background: #2A9D61; }
+.no::before { background: var(--redline); }
+.maybe::before { background: var(--midrange); }
+.cmp-note { font-size: 14px; color: var(--ink-60); margin-top: 14px; max-width: 72ch; }
+
+/* Uitgelichte feitenbalk (circuitdekking): één opvallend blok per pagina. */
+.callout { display: grid; grid-template-columns: auto 1fr; gap: 18px 24px; align-items: start; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius-lg); background: var(--asphalt); color: var(--paper); }
+.callout__flag { width: 44px; height: 44px; border-radius: var(--radius-sm); background: repeating-conic-gradient(var(--paper) 0 25%, var(--asphalt) 0 50%) 0 0 / 22px 22px; }
+.callout h2, .callout h3 { color: var(--paper); font-size: clamp(22px, 2.4vw, 30px); margin-bottom: .35em; }
+.callout p { color: var(--paper-60); max-width: 62ch; }
+.callout blockquote { margin-top: 14px; padding-left: 14px; border-left: 2px solid var(--redline); font-size: 15px; color: var(--paper); }
+.callout cite { display: block; margin-top: 6px; font: 400 12px var(--font-mono); font-style: normal; color: var(--paper-60); }
+@media (max-width: 600px) { .callout { grid-template-columns: 1fr; } }
+
+/* Kostencalculator: invoer links, uitkomst rechts als timingbord. */
+.calc { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(20px, 3vw, 40px); align-items: stretch; }
+@media (max-width: 900px) { .calc { grid-template-columns: 1fr; } }
+.calc__out { background: var(--asphalt); color: var(--paper); border-radius: var(--radius-lg); padding: clamp(24px, 3vw, 38px); display: flex; flex-direction: column; gap: 18px; }
+.calc__total { font: 800 clamp(48px, 7vw, 84px)/1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.calc__total small { font: 400 15px var(--font-body); letter-spacing: 0; color: var(--paper-60); margin-left: 6px; }
+.calc__label { font: 400 12px var(--font-mono); color: var(--paper-60); }
+.calc__rows { display: grid; gap: 0; border-top: 1px solid var(--asphalt-line); }
+.calc__rows div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--asphalt-line); font-variant-numeric: tabular-nums; }
+.calc__rows dt { color: var(--paper-60); }
+.calc__rows dd { font-weight: 600; }
+.calc__rows dd a { text-decoration: underline; text-decoration-color: var(--redline); text-underline-offset: 3px; }
+.calc__foot { font-size: 13px; color: var(--paper-60); margin-top: auto; }
+.calc .form-row input[type="range"] { padding: 0; height: auto; border: 0; background: none; box-shadow: none; accent-color: var(--redline); }
+.calc__range { display: flex; justify-content: space-between; font: 400 12px var(--font-mono); color: var(--ink-60); }
+.calc__val { font-variant-numeric: tabular-nums; font-weight: 600; }
+.calc__total.is-tick { animation: calc-tick 360ms var(--ease-out); }
+@keyframes calc-tick { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .calc__total.is-tick { animation: none; } }
+
+/* Mapgids: provincie- en merkkeuze als chips, vestigingen als kaarten. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips a, .chips button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--stone-line); background: transparent; font-size: 15px; font-weight: 500; transition: border-color var(--dur-fast), background-color var(--dur-fast), transform var(--dur-fast); }
+.chips a:hover, .chips button:hover { border-color: var(--ink); transform: translateY(-1px); }
+.chips [aria-pressed="true"], .chips a.is-active { background: var(--ink); border-color: var(--ink); color: var(--stone); }
+.chips span { font: 400 12px var(--font-mono); color: var(--ink-60); }
+.chips [aria-pressed="true"] span, .chips a.is-active span { color: var(--paper-60); }
+.dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 24px; }
+.dir-card { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: var(--radius); background: var(--stone-dim); border: 1px solid transparent; transition: border-color var(--dur), transform var(--dur) var(--ease-out), box-shadow var(--dur); }
+.dir-card:hover { border-color: var(--stone-line); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.dir-card[hidden] { display: none; }
+.dir-card h3 { font-size: 18px; line-height: 1.3; }
+.dir-card__place { font: 400 12px var(--font-mono); color: var(--redline-deep); }
+.dir-card address { font-style: normal; font-size: 15px; color: var(--ink-60); }
+.dir-card__brands { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.dir-card__brands span { font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 4px; background: var(--stone); }
+.dir-card__links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 600; }
+.dir-card__links a { text-decoration: underline; text-decoration-color: var(--stone-line); text-underline-offset: 3px; transition: text-decoration-color var(--dur-fast); }
+.dir-card__links a:hover { text-decoration-color: var(--redline); }
+.dir-group { margin-top: clamp(28px, 4vw, 44px); }
+.dir-group > h3 { font: 400 13px var(--font-mono); color: var(--ink-60); padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+.dir-empty { margin-top: 18px; color: var(--ink-60); }
+
+/* Rijden met dit model: kosten, dealers, verzekering en circuit op de modelpagina. */
+.own { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.own-card { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 24px; border-radius: var(--radius); background: var(--stone-dim); border: 1px solid transparent; transition: border-color var(--dur), transform var(--dur) var(--ease-out), box-shadow var(--dur); }
+.own-card:hover { border-color: var(--stone-line); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.own-card__label { font: 400 12px var(--font-mono); color: var(--ink-60); }
+.own-card__value { font: 800 30px/1.1 var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.own-card__value small { font: 400 14px var(--font-body); color: var(--ink-60); letter-spacing: 0; }
+.own-card p { font-size: 15px; color: var(--ink-60); }
+.own-card__go { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+.own-card__go::after { content: "\2192"; transition: transform var(--dur) var(--ease-out); }
+.own-card:hover .own-card__go::after { transform: translateX(4px); }
+.bars { display: grid; gap: 12px; max-width: 760px; }
+.bars .bar-row { grid-template-columns: 140px 1fr 84px; }
+.bars .bar { height: 8px; background: var(--stone-dim); }
+@media (max-width: 520px) { .bars .bar-row { grid-template-columns: 110px 1fr 72px; gap: .6rem; font-size: 14px; } }
+.own-card__go svg { display: none; }
+.cmp th small { max-width: 26ch; }
