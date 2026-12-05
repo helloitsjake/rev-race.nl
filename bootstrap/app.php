@@ -26,7 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // sessie-CSRF-token kan daar dus nooit kloppen. De melding is zelf niet aan een sessie of
         // identiteit gebonden (iedereen mag melden, geen bevoegde actie), dus CSRF beschermt hier
         // niets; honeypot + rate limit (zie routes/web.php) blijven wel gewoon van kracht.
-        $middleware->validateCsrfTokens(except: ['motoren/*/melding']);
+        $middleware->validateCsrfTokens(except: ['motoren/*/melding', 'rijschool-aanvraag']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -1,0 +1,32 @@
+{
+ "year": 2026,
+ "provinces": {
+  "groningen": 38.0,
+  "friesland": 38.0,
+  "drenthe": 38.0,
+  "overijssel": 37.0,
+  "flevoland": 37.0,
+  "gelderland": 38.0,
+  "utrecht": 37.0,
+  "noord-holland": 37.0,
+  "zuid-holland": 39.0,
+  "zeeland": 37.0,
+  "noord-brabant": 37.0,
+  "limburg": 38.0
+ },
+ "rules": [
+  "Motoren van 40 jaar en ouder zijn vrijgesteld.",
+  "Een elektrische motor betaalt hetzelfde tarief."
+ ],
+ "method": "Rijkstarief € 31,20 per kwartaal (Wet MRB art. 25) plus provinciale opcenten 2026 over € 7,80 (CBS), naar beneden afgerond op hele euro's.",
+ "sources": [
+  "https://wetten.overheid.nl/BWBR0006324/2026-01-01",
+  "https://www.cbs.nl/nl-nl/cijfers/detail/80889ned"
+ ],
+ "fuel": {
+  "price": 2.104,
+  "date": "2026-11-30",
+  "date_label": "gemiddelde pompprijs CBS, 30 november 2026",
+  "source": "https://www.cbs.nl/nl-nl/cijfers/detail/80416ned"
+ }
+}

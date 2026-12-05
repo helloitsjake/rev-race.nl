@@ -92,7 +92,7 @@
                     <a href="{{ route('wizard.index') }}" class="@if(request()->routeIs('wizard.*')) is-active @endif">Motor kiezen</a>
                     <a href="{{ route('simulation.index') }}" class="@if(request()->routeIs('simulation.*', 'compare.*')) is-active @endif">Vergelijken</a>
                     <a href="{{ route('kennis.index') }}" class="@if(request()->routeIs('kennis.*')) is-active @endif">Kennisbank</a>
-                    <details class="nav__dropdown @if(request()->routeIs('most-searched.*', 'brands.*', 'segments.*', 'a2-motoren', 'toplijst.*', 'partners.*')) is-active @endif">
+                    <details class="nav__dropdown @if(request()->routeIs('most-searched.*', 'brands.*', 'segments.*', 'a2-motoren', 'toplijst.*', 'partners.*', 'platform.*')) is-active @endif">
                         <summary>Ontdekken</summary>
                         <div class="nav__dropdown-menu">
                             <a href="{{ route('most-searched.index') }}">Meest gezocht</a>
@@ -100,6 +100,10 @@
                             <a href="{{ route('segments.index') }}">Segmenten</a>
                             <a href="{{ route('a2-motoren') }}">A2-motoren</a>
                             <a href="{{ route('partners.index') }}">Partners</a>
+                            <a href="{{ route('platform.costs') }}">Kosten per maand</a>
+                            <a href="{{ route('platform.insurance') }}">Motorverzekering</a>
+                            <a href="{{ route('platform.dealers') }}">Motorzaken</a>
+                            <a href="{{ route('platform.trackdays') }}">Trackdays</a>
                         </div>
                     </details>
                     <a href="{{ route('about') }}" class="@if(request()->routeIs('about')) is-active @endif">Over RevRace</a>

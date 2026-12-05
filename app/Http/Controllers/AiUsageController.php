@@ -38,6 +38,9 @@ class AiUsageController extends Controller
             'topUsers' => $this->topUsers(),
             'topRejections' => AiRejectedQuery::query()->orderByDesc('hits')->limit(15)->get(),
             'recent' => AiUsageLog::query()->with('user')->latest('created_at')->limit(50)->get(),
+            // Rijschoolaanvragen (config/leads.php): de eerste leads die RevRace zelf verzamelt.
+            'leads' => \App\Support\LeadStore::recent(50),
+            'leadCount' => \App\Support\LeadStore::count(),
             // Uitgaande kliks naar aanbodsites: het conversiesignaal van de site.
             'outboundBySource' => \App\Models\OutboundClick::query()
                 ->where('created_at', '>=', now()->subDays(30))

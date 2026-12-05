@@ -1,0 +1,43 @@
+<?php
+
+/*
+ * Rijschoolaanvragen (24-11-2026). Een bezoeker laat zijn gegevens achter, RevRace zoekt een
+ * motorrijschool in de regio en geeft de aanvraag door (met toestemming, maximaal 3 rijscholen).
+ *
+ * Opslag in storage/app/leads/rijschool.jsonl in plaats van een databasetabel: productie heeft
+ * geen php-cli, een migratie vraagt een .env-vlag (zie /ai-migratie). Een regel per aanvraag,
+ * met bestandsvergrendeling. Bewaartermijn: 12 maanden (zie privacypagina).
+ */
+
+return [
+    // Formulier aan of uit (5-12-2026). Uit tot er afspraken met rijscholen zijn en de mailboxen
+    // van rev-race.nl werken: anders beloven we bezoekers iets wat niemand opvolgt.
+    // Aanzetten: LEADS_FORM_ENABLED=true in de .env op de server.
+    'enabled' => (bool) env('LEADS_FORM_ENABLED', false),
+
+    // Waar een melding van een nieuwe aanvraag heen gaat. Leeg = alleen opslaan (dashboard).
+    // Let op: Hostnet weigerde in okt 2026 mail naar jake@helloitsme.online (550).
+    'notify_email' => env('LEADS_NOTIFY_EMAIL'),
+
+    // Kennisartikelen (slug) waaronder het rijschoolformulier staat.
+    'articles' => [
+        'motorrijbewijs-halen-kosten-leeftijd',
+        'eerste-motor-kiezen-waar-op-letten',
+        'beste-a2-motoren-per-categorie',
+        'a2-naar-onbeperkt-rijbewijs-doorstromen',
+        'welke-motor-past-bij-mijn-lengte',
+    ],
+
+    'licence' => [
+        'A1' => 'A1 (tot 125 cc)',
+        'A2' => 'A2 (tot 35 kW)',
+        'A' => 'A (onbeperkt)',
+        'weet-niet' => 'Weet ik nog niet',
+    ],
+
+    'start' => [
+        'zsm' => 'Zo snel mogelijk',
+        '3-maanden' => 'Binnen 3 maanden',
+        'later' => 'Later dit jaar of volgend jaar',
+    ],
+];

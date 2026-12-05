@@ -126,6 +126,10 @@
         </div>
     </div>
 
+    @if(in_array($article->slug, config('leads.articles', []), true))
+        @include('partials.rijschool-lead', ['source' => 'kennis/' . $article->slug])
+    @endif
+
     @if($related->isNotEmpty())
         <section class="chapter" style="border-top:1px solid var(--stone-line)">
             <div class="wrap">

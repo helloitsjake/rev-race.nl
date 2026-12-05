@@ -148,6 +148,8 @@
         </div>
     </section>
 
+    @include('partials.affiliate-slot', ['place' => 'alternatives', 'motor' => $motor])
+
     @include('partials.faq', ['faq' => $faq, 'heading' => 'Alternatieven voor de ' . $name])
 
     <section class="chapter chapter--dark chapter--tight">

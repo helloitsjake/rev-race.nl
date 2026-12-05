@@ -1,0 +1,1 @@
+{"year":2026,"provinces":{"utrecht":45.00,"zuid-holland":51.00,"noord-holland":40.00,"drenthe":48.00},"rules":["Motoren van 40 jaar en ouder zijn vrijgesteld."],"method":"Testmethode.","sources":["https://wetten.example","https://cbs.example"],"fuel":{"price":2.000,"date":"2026-12-01","date_label":"1 december 2026","source":"https://example.com"}}

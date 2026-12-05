@@ -1,0 +1,709 @@
+{
+ "checked": "2026-12-04",
+ "organizers": [
+  {
+   "slug": "trackdays4all",
+   "name": "Trackdays4all",
+   "url": "https://trackdays4all.nl/",
+   "country": "Nederland",
+   "circuits": [
+    "assen",
+    "circuit-des-ecuyers",
+    "circuit-du-val-de-vienne"
+   ],
+   "price_from": 265,
+   "price_note": "Starterdag Assen; gewone dag € 309",
+   "groups": true,
+   "beginners": true,
+   "instruction": true,
+   "rental": true,
+   "abroad": true,
+   "one_liner": "Vrij rijden op TT Circuit Assen met indeling op rondetijd, plus een aparte starterdag voor straatmotoren en meerdaagse trips naar Franse circuits.",
+   "sources": [
+    "https://trackdays4all.nl/",
+    "https://trackdays4all.nl/circuittrainingen/",
+    "https://trackdays4all.nl/trackday4starters/",
+    "https://trackdays4all.nl/verhuur/"
+   ]
+  },
+  {
+   "slug": "crt-holland",
+   "name": "CRT Holland",
+   "url": "https://crtholland.nl/",
+   "country": "Nederland",
+   "circuits": [
+    "assen"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": true,
+   "beginners": true,
+   "instruction": true,
+   "rental": true,
+   "abroad": false,
+   "one_liner": "Circuit-rijvaardigheidstrainingen op TT Circuit Assen sinds 1992, met vier groepen waarvan twee standaard begeleid door CRT-instructeurs.",
+   "sources": [
+    "https://crtholland.nl/",
+    "https://crtholland.nl/events/",
+    "https://crtholland.nl/informatie/circuit-rijvaardigheids-trainingen/",
+    "https://crtholland.nl/informatie/motorverhuur/"
+   ]
+  },
+  {
+   "slug": "2-the-experience",
+   "name": "2 The Experience",
+   "url": "https://www.2theexperience.nl/",
+   "country": "Nederland",
+   "circuits": [
+    "lelystad",
+    "assen",
+    "circuit-des-ecuyers",
+    "portimao",
+    "circuito-de-jerez"
+   ],
+   "price_from": 110,
+   "price_note": "Training op Midland met instructie; Assen € 320",
+   "groups": true,
+   "beginners": true,
+   "instruction": true,
+   "rental": true,
+   "abroad": true,
+   "one_liner": "Instructie-gerichte motortrainingen in kleine groepen per instructeur op Midland en Assen, aangevuld met trackdays in Frankrijk, Portugal en Spanje.",
+   "sources": [
+    "https://www.2theexperience.nl/",
+    "https://www.2theexperience.nl/agenda/",
+    "https://www.2theexperience.nl/circuitmotor-huren-of-kopen/"
+   ]
+  },
+  {
+   "slug": "racecracks",
+   "name": "RaceCracks",
+   "url": "https://www.racecracks.nl/",
+   "country": "Nederland",
+   "circuits": [
+    "assen",
+    "assen-junior-track",
+    "zandvoort",
+    "meppen",
+    "circuit-des-ecuyers",
+    "circuit-alcarras",
+    "motorland-aragon"
+   ],
+   "price_from": 89,
+   "price_note": "Halve dag Junior Track; hele dag Assen of Zandvoort € 299",
+   "groups": true,
+   "beginners": true,
+   "instruction": true,
+   "rental": true,
+   "abroad": true,
+   "one_liner": "Keuze per dag tussen vrij rijden en circuittraining met instructeur, van een halve middag op de Junior Track tot meerdaagse trips naar Spanje.",
+   "sources": [
+    "https://www.racecracks.nl/evenementen",
+    "https://www.racecracks.nl/circuitdag-assen",
+    "https://www.racecracks.nl/informatie-racecracks-circuitdagen/motor-huren"
+   ]
+  },
+  {
+   "slug": "circuitschool",
+   "name": "Circuitschool",
+   "url": "https://www.circuitschool.nl/",
+   "country": "Nederland",
+   "circuits": [
+    "assen"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": null,
+   "beginners": null,
+   "instruction": true,
+   "rental": false,
+   "abroad": null,
+   "one_liner": "Vrij-rijden-dagen en coaching (rijderstraining, privé- en gevorderde coaching) op TT Circuit Assen, eigen motor verplicht.",
+   "sources": [
+    "https://www.circuitschool.nl/",
+    "https://www.circuitschool.nl/nl/events"
+   ]
+  },
+  {
+   "slug": "motorsport-lifestyle",
+   "name": "Motorsport Lifestyle",
+   "url": "https://circuit.motorsportlifestyle.nl/nl/",
+   "country": "Nederland",
+   "circuits": [
+    "lelystad",
+    "assen",
+    "zandvoort"
+   ],
+   "price_from": 169,
+   "price_note": "Hele dag Midland, vroegboek; Assen of Zandvoort € 279",
+   "groups": true,
+   "beginners": true,
+   "instruction": null,
+   "rental": null,
+   "abroad": false,
+   "one_liner": "Bochten- en beginnerscursussen op Midland Lelystad en Circuit Experience-dagen op Assen en Zandvoort met tot vijf niveaugroepen.",
+   "sources": [
+    "https://circuit.motorsportlifestyle.nl/nl/"
+   ]
+  },
+  {
+   "slug": "rsz-motorsport",
+   "name": "RSZ Motorsport",
+   "url": "https://www.rszmotorsport.nl/",
+   "country": "Nederland",
+   "circuits": [
+    "assen",
+    "zandvoort",
+    "croix-en-ternois"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": null,
+   "beginners": true,
+   "instruction": true,
+   "rental": false,
+   "abroad": true,
+   "one_liner": "Combineert trackdays met circuittrainingen, een racecursus richting MON-licentie en eigen raceklassen (SRS, Ladies Cup).",
+   "sources": [
+    "https://www.rszmotorsport.nl/"
+   ]
+  },
+  {
+   "slug": "trackzone",
+   "name": "Trackzone",
+   "url": "https://trackzone.nl/nl",
+   "country": "Nederland",
+   "circuits": [
+    "meppen",
+    "mettet",
+    "bilster-berg"
+   ],
+   "price_from": 160,
+   "price_note": "Meppen, vroegboekprijs",
+   "groups": true,
+   "beginners": true,
+   "instruction": true,
+   "rental": null,
+   "abroad": true,
+   "one_liner": "Nederlandse organisator die vooral op Circuit Meppen rijdt, net over de grens, met vrij rijden en per dag bij te boeken instructie.",
+   "sources": [
+    "https://trackzone.nl/nl",
+    "https://trackzone.nl/nl/trackdays/meppen-16-17-april"
+   ]
+  },
+  {
+   "slug": "zeelenberg-racing-meet-the-speed",
+   "name": "Zeelenberg Racing (Meet The Speed)",
+   "url": "https://www.zeelenbergracing.nl/",
+   "country": "Nederland",
+   "circuits": [
+    "almeria"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": null,
+   "beginners": true,
+   "instruction": true,
+   "rental": null,
+   "abroad": true,
+   "one_liner": "Eén meerdaags all-in event per jaar in Almería met transport, hotel en begeleiding, van basis tot rondetijden verbeteren.",
+   "sources": [
+    "https://www.zeelenbergracing.nl/"
+   ]
+  },
+  {
+   "slug": "trackdays-be",
+   "name": "Trackdays.be",
+   "url": "https://www.trackdays.be/nl/",
+   "country": "België",
+   "circuits": [
+    "circuit-des-ecuyers",
+    "croix-en-ternois",
+    "mettet",
+    "mirecourt",
+    "mas-du-clos",
+    "circuit-carole"
+   ],
+   "price_from": 100,
+   "price_note": "Croix-en-Ternois, vroegboekprijs",
+   "groups": null,
+   "beginners": null,
+   "instruction": null,
+   "rental": null,
+   "abroad": true,
+   "one_liner": "Belgische organisator (sinds 2004) van vrij-rijden-dagen tegen lage dagprijzen, vooral op kleinere Franse circuits en Mettet.",
+   "sources": [
+    "https://www.trackdays.be/nl/",
+    "https://www.trackdays.be/nl/about-us/"
+   ]
+  },
+  {
+   "slug": "circuitdagen-be",
+   "name": "Circuitdagen.be",
+   "url": "https://circuitdagen.be/",
+   "country": "België",
+   "circuits": [
+    "croix-en-ternois",
+    "mettet",
+    "circuit-des-ecuyers",
+    "folembray"
+   ],
+   "price_from": 99,
+   "price_note": "Folembray, vroegboekprijs",
+   "groups": true,
+   "beginners": true,
+   "instruction": true,
+   "rental": true,
+   "abroad": true,
+   "one_liner": "Vier groepen (Rookies tot Fast) waarbij Rookies 's ochtends in subgroepen met een instructeur rijden, op Mettet en Noord-Franse circuits.",
+   "sources": [
+    "https://circuitdagen.be/",
+    "https://circuitdagen.be/pages/niveaus-groepsverdeling",
+    "https://circuitdagen.be/pages/moto-huren"
+   ]
+  },
+  {
+   "slug": "circuitfun",
+   "name": "Circuitfun",
+   "url": "https://www.circuitfun.be/",
+   "country": "België",
+   "circuits": [
+    "circuito-de-cartagena",
+    "circuito-de-andalucia",
+    "folembray",
+    "clastres",
+    "croix-en-ternois",
+    "circuit-des-ecuyers",
+    "magny-cours"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": true,
+   "beginners": true,
+   "instruction": true,
+   "rental": null,
+   "abroad": true,
+   "one_liner": "Belgische vzw met circuitdagen voor motoren én auto's op Franse en Spaanse circuits, inclusief een Rookies Day.",
+   "sources": [
+    "https://www.circuitfun.be/",
+    "https://www.circuitfun.be/events"
+   ]
+  },
+  {
+   "slug": "motorsportschool-zolder",
+   "name": "Motorsportschool (Zolder)",
+   "url": "https://www.motorsportschool.be/",
+   "country": "België",
+   "circuits": [
+    "zolder"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": true,
+   "beginners": null,
+   "instruction": true,
+   "rental": null,
+   "abroad": null,
+   "one_liner": "Vrij rijden, Basic en Advanced Circuit Training en eigen sprint- en endurance-races op Circuit Zolder.",
+   "sources": [
+    "https://www.motorsportschool.be/kalender/"
+   ]
+  },
+  {
+   "slug": "bikers-days-dg-sport",
+   "name": "Bikers' Days (DG Sport)",
+   "url": "https://bikersdays.com/",
+   "country": "België",
+   "circuits": [
+    "circuito-de-jerez",
+    "spa-francorchamps",
+    "mettet",
+    "assen",
+    "motorland-aragon",
+    "portimao",
+    "mugello",
+    "le-mans",
+    "barcelona-catalunya",
+    "valencia"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": true,
+   "beginners": null,
+   "instruction": true,
+   "rental": true,
+   "abroad": true,
+   "one_liner": "Belgische organisator met circa 40 trackdays over 22 events, waaronder Spa en Assen, met Yamaha-verhuur en -testritten.",
+   "sources": [
+    "https://bikersdays.com/",
+    "https://bikersdays.com/yamaha-location-et-essais/"
+   ]
+  },
+  {
+   "slug": "motorbike-events",
+   "name": "Motorbike Events",
+   "url": "https://www.motorbike-events.be/",
+   "country": "België",
+   "circuits": [
+    "clastres",
+    "magny-cours",
+    "mettet",
+    "motorland-aragon"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": null,
+   "beginners": true,
+   "instruction": true,
+   "rental": false,
+   "abroad": true,
+   "one_liner": "Waalse organisator van roulages op Mettet en Franse circuits, met begeleiding van beginners in de ochtendsessies.",
+   "sources": [
+    "https://www.motorbike-events.be/"
+   ]
+  },
+  {
+   "slug": "eybis",
+   "name": "EYBIS",
+   "url": "https://www.eybis.com/",
+   "country": null,
+   "circuits": [
+    "le-mans",
+    "mettet",
+    "assen",
+    "misano",
+    "hockenheimring",
+    "brno",
+    "slovakiaring",
+    "magny-cours",
+    "dijon-prenois",
+    "grobnik",
+    "motorland-aragon",
+    "alcarras",
+    "portimao",
+    "circuito-de-jerez"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": true,
+   "beginners": null,
+   "instruction": null,
+   "rental": null,
+   "abroad": true,
+   "one_liner": "Trackday-reizen naar circuits in heel Europa met doorgaans vier niveaugroepen, met een Nederlandstalige site-versie.",
+   "sources": [
+    "https://www.eybis.com/"
+   ]
+  },
+  {
+   "slug": "speer-racing",
+   "name": "Speer Racing",
+   "url": "https://www.speer-racing.de/",
+   "country": "Duitsland",
+   "circuits": [
+    "valencia",
+    "calafat",
+    "barcelona-catalunya",
+    "anneau-du-rhin",
+    "hockenheimring",
+    "motorland-aragon",
+    "most",
+    "grobnik"
+   ],
+   "price_from": 150,
+   "price_note": "Instructiemiddag Anneau du Rhin",
+   "groups": true,
+   "beginners": true,
+   "instruction": true,
+   "rental": false,
+   "abroad": true,
+   "one_liner": "Grote Duitse organisator (sinds 1985) met kleurgroepen, Rookie Camps en veel winterdata in Spanje; Assen staat voor 2027 aangekondigd.",
+   "sources": [
+    "https://www.speer-racing.de/"
+   ]
+  },
+  {
+   "slug": "art-motor",
+   "name": "Art Motor",
+   "url": "https://artmotor.de/nl",
+   "country": "Duitsland",
+   "circuits": [
+    "almeria",
+    "circuito-de-cartagena",
+    "oschersleben"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": true,
+   "beginners": true,
+   "instruction": true,
+   "rental": null,
+   "abroad": true,
+   "one_liner": "Duitse organisator met Nederlandstalige site, vier groepen op rondetijd en basisinstructie in groep D, met winterdata in Almería.",
+   "sources": [
+    "https://artmotor.de/nl"
+   ]
+  },
+  {
+   "slug": "bike-promotion",
+   "name": "Bike Promotion",
+   "url": "https://www.bike-promotion.com/",
+   "country": "Duitsland",
+   "circuits": [
+    "almeria",
+    "circuito-de-andalucia",
+    "portimao",
+    "circuito-de-jerez",
+    "circuito-de-cartagena",
+    "valencia"
+   ],
+   "price_from": null,
+   "price_note": null,
+   "groups": true,
+   "beginners": true,
+   "instruction": true,
+   "rental": true,
+   "abroad": true,
+   "one_liner": "Duitse organisator van meerdaagse wintertrainingen op Spaanse en Portugese circuits, met BMW Motorrad-pakketten en motorverhuur.",
+   "sources": [
+    "https://www.bike-promotion.com/",
+    "https://www.bike-promotion.com/de/motorradvermietung.html"
+   ]
+  }
+ ],
+ "circuits": [
+  {
+   "slug": "assen",
+   "name": "TT Circuit Assen",
+   "country": "Nederland",
+   "city": "Assen",
+   "length_km": 4.555,
+   "url": "https://www.tt-assen.com/",
+   "drive_hours": 2.0
+  },
+  {
+   "slug": "zandvoort",
+   "name": "Circuit Zandvoort",
+   "country": "Nederland",
+   "city": "Zandvoort",
+   "length_km": 4.259,
+   "url": "https://www.circuitzandvoort.nl/",
+   "drive_hours": 1.0
+  },
+  {
+   "slug": "lelystad",
+   "name": "Midland Circuit Lelystad",
+   "country": "Nederland",
+   "city": "Lelystad",
+   "length_km": null,
+   "url": null,
+   "drive_hours": 0.75
+  },
+  {
+   "slug": "zolder",
+   "name": "Circuit Zolder",
+   "country": "België",
+   "city": "Heusden-Zolder",
+   "length_km": 4.01,
+   "url": "https://www.circuit-zolder.be/",
+   "drive_hours": 1.75
+  },
+  {
+   "slug": "spa-francorchamps",
+   "name": "Circuit de Spa-Francorchamps",
+   "country": "België",
+   "city": "Stavelot (Francorchamps)",
+   "length_km": 7.004,
+   "url": "https://www.spa-francorchamps.be/",
+   "drive_hours": 2.75
+  },
+  {
+   "slug": "mettet",
+   "name": "Circuit Jules Tacheny Mettet",
+   "country": "België",
+   "city": "Mettet",
+   "length_km": 2.31,
+   "url": "https://en.wikipedia.org/wiki/Circuit_Jules_Tacheny_Mettet",
+   "drive_hours": 2.75
+  },
+  {
+   "slug": "meppen",
+   "name": "Circuit Meppen",
+   "country": "Duitsland",
+   "city": "Meppen",
+   "length_km": null,
+   "url": null,
+   "drive_hours": 2.5
+  },
+  {
+   "slug": "bilster-berg",
+   "name": "Bilster Berg",
+   "country": "Duitsland",
+   "city": "Bad Driburg (Pömbsen)",
+   "length_km": 4.274,
+   "url": "https://www.bilster-berg.de/",
+   "drive_hours": 3.0
+  },
+  {
+   "slug": "oschersleben",
+   "name": "Motorsport Arena Oschersleben",
+   "country": "Duitsland",
+   "city": "Oschersleben",
+   "length_km": 3.696,
+   "url": "https://en.wikipedia.org/wiki/Motorsport_Arena_Oschersleben",
+   "drive_hours": 4.5
+  },
+  {
+   "slug": "croix-en-ternois",
+   "name": "Croix-en-Ternois",
+   "country": "Frankrijk",
+   "city": "Croix-en-Ternois",
+   "length_km": 1.9,
+   "url": "https://en.wikipedia.org/wiki/Circuit_de_Croix-en-Ternois",
+   "drive_hours": 3.75
+  },
+  {
+   "slug": "circuit-des-ecuyers",
+   "name": "Circuit des Ecuyers",
+   "country": "Frankrijk",
+   "city": "Beuvardes",
+   "length_km": null,
+   "url": null,
+   "drive_hours": 4.5
+  },
+  {
+   "slug": "almeria",
+   "name": "Circuito de Almería",
+   "country": "Spanje",
+   "city": "Tabernas",
+   "length_km": null,
+   "url": null,
+   "drive_hours": null
+  },
+  {
+   "slug": "circuit-du-val-de-vienne",
+   "name": "Circuit du Val de Vienne"
+  },
+  {
+   "slug": "portimao",
+   "name": "Portimão",
+   "country": "Portugal",
+   "city": "Portimão"
+  },
+  {
+   "slug": "circuito-de-jerez",
+   "name": "Circuito de Jerez",
+   "country": "Spanje",
+   "city": "Jerez de la Frontera"
+  },
+  {
+   "slug": "assen-junior-track",
+   "name": "Assen Junior Track"
+  },
+  {
+   "slug": "circuit-alcarras",
+   "name": "Circuit Alcarràs"
+  },
+  {
+   "slug": "motorland-aragon",
+   "name": "MotorLand Aragón",
+   "country": "Spanje",
+   "city": "Alcañiz"
+  },
+  {
+   "slug": "mirecourt",
+   "name": "Mirecourt"
+  },
+  {
+   "slug": "mas-du-clos",
+   "name": "Mas du Clos"
+  },
+  {
+   "slug": "circuit-carole",
+   "name": "Circuit Carole"
+  },
+  {
+   "slug": "folembray",
+   "name": "Folembray"
+  },
+  {
+   "slug": "circuito-de-cartagena",
+   "name": "Circuito de Cartagena",
+   "country": "Spanje",
+   "city": "Cartagena"
+  },
+  {
+   "slug": "circuito-de-andalucia",
+   "name": "Circuito de Andalucía"
+  },
+  {
+   "slug": "clastres",
+   "name": "Clastres"
+  },
+  {
+   "slug": "magny-cours",
+   "name": "Magny-Cours",
+   "country": "Frankrijk",
+   "city": "Magny-Cours"
+  },
+  {
+   "slug": "mugello",
+   "name": "Mugello"
+  },
+  {
+   "slug": "le-mans",
+   "name": "Le Mans"
+  },
+  {
+   "slug": "barcelona-catalunya",
+   "name": "Barcelona-Catalunya"
+  },
+  {
+   "slug": "valencia",
+   "name": "Valencia",
+   "country": "Spanje",
+   "city": "Cheste"
+  },
+  {
+   "slug": "misano",
+   "name": "Misano"
+  },
+  {
+   "slug": "hockenheimring",
+   "name": "Hockenheimring"
+  },
+  {
+   "slug": "brno",
+   "name": "Brno"
+  },
+  {
+   "slug": "slovakiaring",
+   "name": "Slovakiaring"
+  },
+  {
+   "slug": "dijon-prenois",
+   "name": "Dijon-Prenois"
+  },
+  {
+   "slug": "grobnik",
+   "name": "Grobnik"
+  },
+  {
+   "slug": "alcarras",
+   "name": "Alcarràs"
+  },
+  {
+   "slug": "calafat",
+   "name": "Calafat"
+  },
+  {
+   "slug": "anneau-du-rhin",
+   "name": "Anneau du Rhin"
+  },
+  {
+   "slug": "most",
+   "name": "Most"
+  }
+ ],
+ "notes": "Verzameld uit de sites van de organisatoren, peildatum 4-12-2026. Vooral 2027-agenda."
+}
