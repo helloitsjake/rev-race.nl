@@ -10,6 +10,11 @@
  */
 
 return [
+    // Formulier aan of uit (5-12-2026). Uit tot er afspraken met rijscholen zijn en de mailboxen
+    // van rev-race.nl werken: anders beloven we bezoekers iets wat niemand opvolgt.
+    // Aanzetten: LEADS_FORM_ENABLED=true in de .env op de server.
+    'enabled' => (bool) env('LEADS_FORM_ENABLED', false),
+
     // Waar een melding van een nieuwe aanvraag heen gaat. Leeg = alleen opslaan (dashboard).
     // Let op: Hostnet weigerde in okt 2026 mail naar jake@helloitsme.online (550).
     'notify_email' => env('LEADS_NOTIFY_EMAIL'),

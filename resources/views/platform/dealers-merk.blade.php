@@ -1,85 +1,84 @@
 @extends('layouts.app')
 
 @php
+    /*
+     * Dealers van één merk (4-12-2026, nieuwe opzet 5-12-2026). De tegelkaart filtert de lijst op
+     * provincie; zonder JS staan alle provincies onder elkaar.
+     */
     $P = \App\Support\PlatformData::PROVINCES;
     $byProvince = $dealers->groupBy('province_slug')->sortKeys();
-    $topModels = $motors->sortByDesc('year')->unique('model')->take(8);
-    $faq = collect([
-        [
-            'q' => 'Hoeveel ' . $brand . '-dealers zijn er in Nederland?',
-            'a' => 'In de dealerzoeker van ' . $brand . ' staan ' . $dealers->count() . ' vestigingen in Nederland, verdeeld over ' . $byProvince->count() . ' provincies.',
-        ],
-        [
-            'q' => 'Waar vind ik een ' . $brand . '-dealer bij mij in de buurt?',
-            'a' => 'Kies hierboven je provincie. De meeste ' . $brand . '-dealers zitten in ' . $byProvince->map->count()->sortDesc()->keys()->take(3)->map(fn ($s) => $P[$s])->implode(', ') . '.',
-        ],
-    ]);
+    $topModels = $motors->sortByDesc('year')->unique('model')->take(10);
+    $faqGroups = \App\Support\DealerFaq::brand($brand, $dealers, $motors);
 @endphp
 
 @section('title', $brand . ' dealer in de buurt: alle ' . $dealers->count() . ' ' . $brand . '-dealers in Nederland - RevRace')
-@section('description', 'Alle ' . $dealers->count() . ' officiële ' . $brand . '-motordealers in Nederland per provincie, met adres, website en telefoon. Vergelijk ook alle ' . $motors->count() . ' ' . $brand . '-modellen.')
-
-@include('platform._faq-schema', ['faq' => $faq])
+@section('description', 'Vind een ' . $brand . '-dealer bij jou in de buurt: alle ' . $dealers->count() . ' officiële ' . $brand . '-motordealers in Nederland per provincie, met adres, website, telefoon en route. Plus alle ' . $motors->count() . ' ' . $brand . '-modellen vergeleken.')
+@section('bodyClass', 'home-photo')
 
 @push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  var chips = document.querySelectorAll('[data-dir-filter] button');
-  chips.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var v = btn.dataset.value;
-      chips.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      document.querySelectorAll('[data-dir-group]').forEach(function (g) { g.hidden = v !== 'all' && g.dataset.dirGroup !== v; });
-    });
-  });
-});
-</script>
+<script src="{{ asset('js/platform.js') }}?v={{ filemtime(public_path('js/platform.js')) }}" defer></script>
 @endpush
 
 @section('content')
-    <header class="chapter chapter--tight seg-hero">
-        <div class="wrap">
-            @include('platform._breadcrumb', ['crumbs' => [['Merken', route('brands.index')], [$brand, route('brands.show', $slug)], ['Dealers', null]]])
-            <h1>{{ $brand }}-dealers in Nederland</h1>
-            <p class="lede">Alle {{ $dealers->count() }} officiële {{ $brand }}-dealers per provincie. Voor een proefrit, een nieuwe motor of onderhoud volgens de fabrieksvoorschriften.</p>
-            <div class="chips" role="group" aria-label="Provincie" data-dir-filter style="margin-top:22px">
-                <button type="button" data-value="all" aria-pressed="true">Heel Nederland <span>{{ $dealers->count() }}</span></button>
+    @include('platform._hero', [
+        'crumbs' => [['Merken', route('brands.index')], [$brand, route('brands.show', $slug)], ['Dealers', null]],
+        'title' => $brand . '-dealer in de buurt',
+        'lead' => 'Alle ' . $dealers->count() . ' officiële ' . $brand . '-dealers in Nederland, per provincie. Voor een proefrit, een nieuwe motor of onderhoud volgens de fabrieksvoorschriften.',
+        'photo' => ['base' => 'images/pagina/motorzaken', 'widths' => [800, 1400, 2000], 'pos' => '40% 40%', 'ratio' => .893],
+        'stats' => array_values(array_filter([
+            ['label' => 'Dealers', 'value' => $dealers->count()],
+            ['label' => 'Provincies', 'value' => $byProvince->count()],
+            $motors->isNotEmpty() ? ['label' => 'Modellen', 'value' => $motors->count()] : null,
+        ])),
+        'pull' => true,
+    ])
+
+    <section class="chapter chapter--tight pull-section">
+        <div class="wrap" data-dirlist data-key="province">
+            @include('platform._finder', [
+                'title' => 'Kies je provincie',
+                'text' => 'Tik op je provincie voor de ' . $brand . '-dealers daar, of zoek op plaats.',
+                'search' => true,
+                'counts' => $byProvince->map->count()->all(),
+                'mode' => 'filter',
+                'unit' => $brand . '-dealers',
+                'total' => $dealers->count(),
+                'noun' => 'dealers',
+                'where' => 'in heel Nederland',
+            ])
+            <div class="dir-groups dir-groups--wide">
                 @foreach($byProvince as $s => $group)
-                    <button type="button" data-value="{{ $s }}" aria-pressed="false">{{ $P[$s] }} <span>{{ $group->count() }}</span></button>
+                    <div class="dir-group" data-dir-group>
+                        <h3>{{ $brand }}-dealer {{ $P[$s] }} <span>{{ $group->count() }}</span></h3>
+                        <div class="dir">
+                            @foreach($group as $d)
+                                @include('platform._dealer-card', ['d' => $d])
+                            @endforeach
+                        </div>
+                    </div>
                 @endforeach
             </div>
-        </div>
-    </header>
-
-    <section class="chapter chapter--tight" style="padding-top:0">
-        <div class="wrap">
-            @foreach($byProvince as $s => $group)
-                <div class="dir-group" data-dir-group="{{ $s }}">
-                    <h3>{{ $P[$s] }}</h3>
-                    <div class="dir">
-                        @foreach($group as $d)
-                            @include('platform._dealer-card', ['d' => $d])
-                        @endforeach
-                    </div>
-                </div>
-            @endforeach
+            <p class="tdl__empty" hidden data-dir-empty>Geen {{ $brand }}-dealer gevonden. Probeer een plaats in de buurt.</p>
             <p class="cmp-note" style="margin-top:28px">Bron: @if($source)<a class="accent" href="{{ $source }}" target="_blank" rel="noopener">dealerzoeker van {{ $brand }}</a>@else de dealerzoeker van {{ $brand }}@endif. Bel vooraf voor een proefrit: niet elke vestiging heeft elk model staan.</p>
         </div>
     </section>
 
     @if($topModels->isNotEmpty())
-        <section class="chapter chapter--tight">
+        <section class="chapter chapter--dark chapter--tight">
             <div class="wrap">
-                <h2>Eerst vergelijken? {{ $brand }}-modellen</h2>
-                <div class="chips" style="margin-top:18px">
+                <div class="pf-head pf-head--dark">
+                    <h2>Eerst vergelijken? {{ $brand }}-modellen</h2>
+                    <p>Vermogen, gewicht en pk per kg, en race ze tegen elkaar.</p>
+                </div>
+                <div class="modelchips">
                     @foreach($topModels as $m)
-                        <a href="{{ route('brands.model', [$slug, $m->slug()]) }}">{{ $m->model }} <span>{{ $m->year }}</span></a>
+                        <a href="{{ route('brands.model', [$slug, $m->slug()]) }}"><b>{{ $m->model }}</b><small>{{ $m->year }} · {{ $m->power_hp }} pk · {{ $m->weight_kg }} kg</small></a>
                     @endforeach
-                    <a href="{{ route('brands.show', $slug) }}">Alle {{ $motors->count() }} modellen</a>
+                    <a class="is-all" href="{{ route('brands.show', $slug) }}"><b>Alle {{ $motors->count() }} modellen</b><small>{{ $brand }} vergelijken</small></a>
                 </div>
             </div>
         </section>
     @endif
 
-    @include('partials.faq', ['faq' => $faq, 'heading' => $brand . '-dealers'])
+    @include('platform._faq-groups', ['groups' => $faqGroups, 'heading' => $brand . '-dealers'])
 @endsection

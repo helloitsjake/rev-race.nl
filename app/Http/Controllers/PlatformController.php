@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Motor;
+use App\Models\Partner;
 use App\Support\PlatformData;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -48,6 +49,10 @@ class PlatformController extends Controller
             'provinces' => PlatformData::dealerProvinces(),
             'total' => PlatformData::dealers()->count(),
             'shops' => PlatformData::dealers()->groupBy(fn ($d) => PlatformData::shopKey($d))->count(),
+            // Alle vestigingen (samengevoegd per adres) voor de zoeklijst op het overzicht.
+            'allShops' => collect(array_keys(PlatformData::PROVINCES))
+                ->flatMap(fn ($p) => PlatformData::shopsInProvince($p))
+                ->sortBy(fn ($d) => preg_replace("/^'s-/i", '', $d['city']) . ' ' . $d['name'], SORT_NATURAL | SORT_FLAG_CASE)->values(),
         ]);
     }
 
@@ -89,6 +94,8 @@ class PlatformController extends Controller
             'circuits' => PlatformData::circuits(),
             'listed' => PlatformData::listedCircuits(),
             'data' => PlatformData::trackdays(),
+            'partner' => $this->trackdayPartner(),
+            'insurance' => PlatformData::insurance()['circuit_insurers'] ?? [],
         ]);
     }
 
@@ -103,6 +110,23 @@ class PlatformController extends Controller
             'listed' => $listed,
             'allCircuits' => PlatformData::circuits(),
             'data' => PlatformData::trackdays(),
+            // Alleen uitlichten op een circuit waar de partner zelf rijdt.
+            'partner' => in_array($circuit, PlatformData::organizers()->firstWhere('slug', self::TRACKDAY_PARTNER)['circuits'] ?? [], true)
+                ? $this->trackdayPartner() : null,
         ]);
+    }
+
+    /**
+     * Uitgelichte trackdaypartner (5-12-2026). Staat als aparte, duidelijk gemarkeerde plek boven
+     * de lijst; de lijst zelf blijft alfabetisch en onbetaald. Zonder geverifieerde partner geen plek.
+     */
+    public const TRACKDAY_PARTNER = 'trackdays4all';
+
+    private function trackdayPartner(): ?array
+    {
+        $partner = Partner::query()->verified()->where('slug', self::TRACKDAY_PARTNER)->first();
+        $organizer = PlatformData::organizers()->firstWhere('slug', self::TRACKDAY_PARTNER);
+
+        return $partner && $organizer ? ['model' => $partner, 'data' => $organizer] : null;
     }
 }

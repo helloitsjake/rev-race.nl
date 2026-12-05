@@ -1,0 +1,173 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\Motor;
+use Illuminate\Support\Collection;
+
+/**
+ * Vragen en antwoorden voor /motorzaken, de provinciepagina's en de dealerpagina's per merk (5-12-2026).
+ *
+ * Gekozen op zoekvolume (Ahrefs NL, december 2026): "motorzaak" 1.700, "motorwinkel" 900, "yamaha
+ * dealer" 800, "honda motor dealer" 500, "kawasaki dealer" 350, "ktm dealer" 300, "motorzaak in de
+ * buurt" 300, plaatsnamen ("motorzaak zwolle" 300, "motorzaak assen" 250, ...), "motor verkopen aan
+ * dealer" 100. Antwoorden rekenen met dealers.json; algemene uitleg staat er voorzichtig in.
+ */
+class DealerFaq
+{
+    public static function overview(Collection $brands, Collection $provinces, int $shops): Collection
+    {
+        $P = PlatformData::PROVINCES;
+        $topProv = $provinces->sortDesc()->take(3)->map(fn ($n, $s) => $P[$s] . ' (' . $n . ')')->values()->all();
+        $topBrands = $brands->sortDesc()->take(4)->map(fn ($n, $b) => $b . ' (' . $n . ')')->values()->all();
+
+        return collect([
+            [
+                'title' => 'Een motorzaak vinden',
+                'items' => [
+                    [
+                        'q' => 'Waar vind ik een motorzaak bij mij in de buurt?',
+                        'a' => 'Kies je provincie op de kaart voor alle officiële motordealers bij jou in de buurt, of kies je merk voor alle dealers van dat merk in Nederland. In totaal staan er ' . $shops . ' vestigingen van ' . $brands->count() . ' merken in ons overzicht. De meeste zitten in ' . self::list($topProv) . '.',
+                    ],
+                    [
+                        'q' => 'Van welke merken staan de dealers erin?',
+                        'a' => 'Van ' . self::list($brands->keys()->all()) . '. De meeste dealers hebben ' . self::list($topBrands) . '. Ducati, Triumph, Aprilia, Moto Guzzi en Indian volgen zodra we hun dealerlijst kunnen controleren.',
+                    ],
+                    [
+                        'q' => 'Is een motorzaak vandaag open?',
+                        'a' => 'Openingstijden verschillen per zaak en per seizoen: in de winter zijn veel motorzaken korter of op minder dagen open. Kijk op de website van de zaak of bel even; bij elke vestiging staan de website, het telefoonnummer en een routelink.',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Dealer of motorzaak',
+                'items' => [
+                    [
+                        'q' => 'Wat is het verschil tussen een officiële dealer en een andere motorzaak?',
+                        'a' => 'Een officiële dealer heeft een contract met het merk of de importeur: nieuwe motoren, proefritten op de nieuwste modellen, fabrieksgarantie en onderhoud volgens de voorschriften van het merk. Een vrije motorzaak verkoopt vaak occasions van meerdere merken en doet onderhoud aan alles. Voor een gebruikte motor of een beurt kan die net zo goed zijn.',
+                    ],
+                    [
+                        'q' => 'Moet ik mijn motor bij de dealer laten onderhouden voor de garantie?',
+                        'a' => 'Niet per se. Binnen de EU mag je je motor ook bij een andere werkplaats laten onderhouden, zolang die de onderhoudsvoorschriften van de fabrikant volgt en originele of gelijkwaardige onderdelen gebruikt. Laat elke beurt wel in het onderhoudsboekje of het digitale onderhoudsoverzicht zetten.',
+                    ],
+                    [
+                        'q' => 'Kan ik mijn motor verkopen of inruilen bij een dealer?',
+                        'a' => 'Ja, de meeste dealers nemen motoren in, vaak bij aankoop van een andere motor. Een dealer biedt meestal minder dan je bij particuliere verkoop krijgt, omdat hij de motor moet nakijken en garantie geeft. Daar staat tegenover dat het snel en zonder gedoe gaat.',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Proefrit',
+                'items' => self::testRideItems(),
+            ],
+        ]);
+    }
+
+    public static function province(string $province, Collection $shops): Collection
+    {
+        $brandCounts = $shops->flatMap(fn ($s) => $s['brands'])->countBy()->sortDesc();
+        $cities = $shops->pluck('city')->countBy()->sortDesc();
+        $multi = $shops->filter(fn ($s) => count($s['brands']) > 1);
+
+        $items = [
+            [
+                'q' => 'Hoeveel motorzaken zijn er in ' . $province . '?',
+                'a' => 'In ons overzicht staan ' . $shops->count() . ' vestigingen van officiële motordealers in ' . $province . ', verspreid over ' . $cities->count() . ' plaatsen. Samen verkopen ze ' . $brandCounts->count() . ' merken.',
+            ],
+            [
+                'q' => 'In welke plaatsen in ' . $province . ' zit een motordealer?',
+                'a' => 'In ' . self::list($cities->keys()->sort()->values()->all()) . '.',
+            ],
+            [
+                'q' => 'Welke motormerken zijn er te koop in ' . $province . '?',
+                'a' => self::list($brandCounts->map(fn ($n, $b) => $b . ' (' . $n . ($n === 1 ? ' vestiging' : ' vestigingen') . ')')->values()->all()) . '.',
+            ],
+        ];
+        if ($multi->isNotEmpty()) {
+            $items[] = [
+                'q' => 'Welke motorzaken in ' . $province . ' verkopen meerdere merken?',
+                'a' => self::list($multi->take(6)->map(fn ($s) => $s['name'] . ' in ' . $s['city'] . ' (' . implode(', ', $s['brands']) . ')')->values()->all()) . '.',
+            ];
+        }
+        foreach ($brandCounts->take(3) as $brand => $n) {
+            $where = $shops->filter(fn ($s) => in_array($brand, $s['brands'], true))->pluck('city')->unique()->sort()->values()->all();
+            $items[] = [
+                'q' => 'Waar zit een ' . $brand . '-dealer in ' . $province . '?',
+                'a' => 'In ' . $province . ' zit' . ($n === 1 ? ' één ' . $brand . '-dealer, in ' : 'ten ' . $n . ' ' . $brand . '-dealers, in ') . self::list($where) . '.',
+            ];
+        }
+        $items[] = [
+            'q' => 'Kan ik bij een motorzaak in ' . $province . ' een proefrit maken?',
+            'a' => 'Bij de meeste officiële dealers wel, op afspraak en met een geldig motorrijbewijs. Bel of mail vooraf: niet elke vestiging heeft elk model als demomotor staan, zeker niet buiten het seizoen.',
+        ];
+
+        return collect([['title' => 'Motorzaken in ' . $province, 'items' => $items]]);
+    }
+
+    public static function brand(string $brand, Collection $dealers, Collection $motors): Collection
+    {
+        $P = PlatformData::PROVINCES;
+        $byProv = $dealers->groupBy('province_slug')->map->count()->sortDesc();
+        $missing = collect($P)->keys()->diff($byProv->keys())->map(fn ($s) => $P[$s])->values();
+        $a2 = $motors->filter(fn (Motor $m) => $m->isA2Eligible())->unique('model');
+        $service = $dealers->where('type', 'service')->count();
+
+        $items = [
+            [
+                'q' => 'Hoeveel ' . $brand . '-dealers zijn er in Nederland?',
+                'a' => 'In de dealerzoeker van ' . $brand . ' staan ' . $dealers->count() . ' vestigingen in Nederland' . ($service ? ', waarvan ' . $service . ' servicepunt' . ($service === 1 ? '' : 'en') : '') . ', verdeeld over ' . $byProv->count() . ' provincies.',
+            ],
+            [
+                'q' => 'Waar vind ik een ' . $brand . '-dealer bij mij in de buurt?',
+                'a' => 'Kies je provincie op de kaart. De meeste ' . $brand . '-dealers zitten in ' . self::list($byProv->take(3)->map(fn ($n, $s) => $P[$s] . ' (' . $n . ')')->values()->all()) . '.' . ($missing->isNotEmpty() ? ' In ' . self::list($missing->all()) . ' staat geen ' . $brand . '-dealer in de lijst; kijk dan in een buurprovincie.' : ''),
+            ],
+            [
+                'q' => 'Kan ik bij een ' . $brand . '-dealer een proefrit maken?',
+                'a' => 'Bij de meeste ' . $brand . '-dealers wel, op afspraak en met een geldig motorrijbewijs. Niet elke vestiging heeft elk model als demomotor: bel vooraf welk model er staat. Vergelijk de modellen eerst op RevRace, dan weet je welke je wilt proberen.',
+            ],
+        ];
+        if ($motors->isNotEmpty()) {
+            $items[] = [
+                'q' => 'Hoeveel ' . $brand . '-modellen staan er op RevRace?',
+                'a' => 'We hebben ' . $motors->count() . ' ' . $brand . '-modellen en bouwjaren in de database, met vermogen, gewicht en pk per kg. Op de merkpagina van ' . $brand . ' vergelijk je ze en race je ze tegen elkaar.',
+            ];
+            $items[] = [
+                'q' => 'Welke ' . $brand . '-motoren zijn A2-geschikt?',
+                'a' => $a2->isNotEmpty()
+                    ? 'In onze database ' . ($a2->count() === 1 ? 'is dat de ' : 'zijn dat onder meer de ') . self::list($a2->take(6)->map(fn (Motor $m) => $brand . ' ' . $m->model)->values()->all()) . '. Die vallen zonder drosselkit binnen de A2-grens van 35 kW.'
+                    : 'In onze database staat geen ' . $brand . '-model dat zonder drosselkit binnen de A2-grens van 35 kW valt. Vraag de dealer naar een gedrosselde versie.',
+            ];
+        }
+        $items[] = [
+            'q' => 'Mag ik mijn ' . $brand . ' ook bij een andere garage laten onderhouden?',
+            'a' => 'Ja. Binnen de EU blijft je garantie gelden als een andere werkplaats het onderhoud volgens de voorschriften van ' . $brand . ' doet, met originele of gelijkwaardige onderdelen. Bij terugroepacties en garantiereparaties ga je wel naar een officiële dealer.',
+        ];
+
+        return collect([['title' => $brand . '-dealers', 'items' => $items]]);
+    }
+
+    private static function testRideItems(): array
+    {
+        return [
+            [
+                'q' => 'Kan ik bij een dealer een proefrit maken?',
+                'a' => 'Bij de meeste officiële dealers wel, meestal op afspraak. Bel of mail vooraf: niet elke vestiging heeft elk model als demomotor staan, zeker niet buiten het seizoen. Veel merken organiseren in het voorjaar ook demodagen.',
+            ],
+            [
+                'q' => 'Wat neem je mee naar een proefrit?',
+                'a' => 'Je motorrijbewijs en een identiteitsbewijs, en meestal je eigen helm, motorjas, handschoenen en laarzen. Vraag ook naar het eigen risico als je tijdens de proefrit schade maakt: dat verschilt per dealer.',
+            ],
+            [
+                'q' => 'Kan ik een proefrit maken met een A2-rijbewijs?',
+                'a' => 'Ja, op een motor die binnen je rijbewijs valt: maximaal 35 kW, of een gedrosselde versie van een zwaardere motor. Zeg bij het afspreken dat je een A2-rijbewijs hebt, dan zet de dealer de juiste motor klaar.',
+            ],
+        ];
+    }
+
+    private static function list(array $items): string
+    {
+        $items = array_values($items);
+
+        return count($items) > 1 ? implode(', ', array_slice($items, 0, -1)) . ' en ' . end($items) : ($items[0] ?? '');
+    }
+}

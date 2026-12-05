@@ -23,6 +23,7 @@ class LeadsAndAffiliateTest extends TestCase
         $this->storage = sys_get_temp_dir() . '/rr-leads-' . uniqid();
         mkdir($this->storage . '/app', 0777, true);
         $this->app->useStoragePath($this->storage);
+        config(['leads.enabled' => true]);
     }
 
     protected function tearDown(): void
@@ -87,6 +88,15 @@ class LeadsAndAffiliateTest extends TestCase
         $this->post('/rijschool-aanvraag', $this->lead())->assertRedirect(route('leads.thanks'));
 
         $this->assertSame(1, LeadStore::count());
+    }
+
+    public function test_formulier_staat_uit_zonder_vlag(): void
+    {
+        config(['leads.enabled' => false]);
+
+        $this->get('/a2-motoren')->assertOk()->assertDontSee(route('leads.store'), false);
+        $this->post('/rijschool-aanvraag', $this->lead())->assertNotFound();
+        $this->assertSame(0, LeadStore::count());
     }
 
     public function test_affiliateblok_is_onzichtbaar_zonder_link_en_zichtbaar_met_link(): void

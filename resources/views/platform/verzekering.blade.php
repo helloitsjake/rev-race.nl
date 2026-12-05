@@ -16,57 +16,111 @@
     $quote = $insurers->firstWhere('slug', 'centraal-beheer') ?? $insurers->first(fn ($i) => ($i['circuit']['status'] ?? null) === 'uitgesloten' && ! empty($i['circuit']['quote']));
     $circuitInsurers = collect($data['circuit_insurers'] ?? []);
 
-    $faq = collect([
-        [
-            'q' => 'Ben ik met mijn motorverzekering verzekerd op het circuit?',
-            'a' => $circuitKnown
-                ? 'Meestal niet. Van de ' . $insurers->count() . ' aanbieders die we nalazen, sluiten er ' . $circuitExcluded . ' het circuit letterlijk uit; de andere sluiten schade bij activiteiten waarbij snelheid belangrijk is uit. Rijd je een trackday, dan heb je een aparte circuitverzekering nodig of rijd je op eigen risico. Lees altijd je eigen polisvoorwaarden.'
-                : 'Meestal niet: de meeste polissen sluiten circuitgebruik en snelheidsritten uit. Lees je eigen polisvoorwaarden.',
-        ],
-        [
-            'q' => 'Wat is het verschil tussen WA, beperkt casco en all-risk?',
-            'a' => 'WA dekt alleen schade die jij een ander toebrengt. Beperkt casco (ook WA+) dekt daarnaast schade aan je eigen motor door bijvoorbeeld diefstal, brand, storm en ruitschade. All-risk (volledig casco) dekt ook schade aan je eigen motor als je zelf valt of een aanrijding veroorzaakt.',
-        ],
-        [
-            'q' => 'Welke motorverzekering heb ik nodig?',
-            'a' => 'Dat hangt af van de waarde van je motor en hoeveel risico je zelf wilt dragen. Een vuistregel die veel verzekeraars noemen: all-risk voor nieuwe en jonge motoren, beperkt casco voor motoren van een paar jaar oud, WA voor oudere motoren met een lage dagwaarde. Wij geven geen persoonlijk advies; vergelijk de voorwaarden bij de aanbieder zelf.',
-        ],
-        [
-            'q' => 'Hoe weet RevRace dit?',
-            'a' => 'We hebben de productpagina\'s en polisvoorwaarden van elke aanbieder zelf nagelezen, peildatum ' . $checked . '. Voorwaarden veranderen: wat bij de aanbieder staat, is leidend. RevRace krijgt geen vergoeding voor deze links.',
-        ],
-    ]);
+    $faqGroups = \App\Support\InsuranceFaq::groups($data);
+    $has = fn ($i, $re, $field) => (bool) preg_match($re, is_array($i[$field] ?? null) ? implode(' ', $i[$field]) : ($i[$field] ?? ''));
+    $filters = [
+        'abroad' => ['Pechhulp buitenland', fn ($i) => $has($i, '/buitenland/i', 'pechhulp')],
+        'norisk' => ['Zonder eigen risico', fn ($i) => $has($i, '/geen eigen risico|€ 0/i', 'eigen_risico')],
+        'winter' => ['Winterkorting of opzegbaar', fn ($i) => $has($i, '/winter|opzegbaar/i', 'notes')],
+        'newvalue' => ['Aanschafwaarde', fn ($i) => $has($i, '/waarde/i', 'notes')],
+    ];
 @endphp
 
-@section('title', 'Motorverzekering afsluiten: ' . $insurers->count() . ' aanbieders op een rij - RevRace')
-@section('description', 'De ' . $insurers->count() . ' bekendste motorverzekeraars naast elkaar: WA, beperkt casco, all-risk, pechhulp, eigen risico en of je op het circuit verzekerd bent. Peildatum ' . $checked . '.')
+@section('title', 'Motorverzekering vergelijken: ' . $insurers->count() . ' aanbieders op een rij - RevRace')
+@section('description', 'Motorverzekering vergelijken: ' . $insurers->count() . ' aanbieders naast elkaar op WA, WA+ en all-risk, pechhulp, eigen risico, helm en kleding, winterstop en circuitdekking. Plus wat je premie bepaalt en welk slot je nodig hebt.')
 
-@include('platform._faq-schema', ['faq' => $faq])
+@section('bodyClass', 'home-photo')
+
+@push('scripts')
+<script src="{{ asset('js/platform.js') }}?v={{ filemtime(public_path('js/platform.js')) }}" defer></script>
+@endpush
 
 @section('content')
-    <header class="chapter chapter--tight seg-hero">
-        <div class="wrap">
-            @include('platform._breadcrumb', ['crumbs' => [['Motorverzekering', null]]])
-            <h1>Motorverzekering afsluiten: de aanbieders op een rij</h1>
-            <div class="seg-hero__body">
-                <div>
-                    <p class="lede">De {{ $insurers->count() }} bekendste aanbieders van een motorverzekering naast elkaar, op de punten die voor motorrijders verschil maken. Inclusief de vraag die bijna niemand stelt: ben je verzekerd op het circuit?</p>
-                    <p class="seg-hero__intro">Geen persoonlijk advies en geen premie: die hangt af van je leeftijd, postcode en schadevrije jaren, en bereken je bij de aanbieder zelf. Wij krijgen geen vergoeding voor deze links.</p>
-                </div>
-                <dl class="seg-facts">
-                    <div><dt>Aanbieders</dt><dd>{{ $insurers->count() }}</dd></div>
-                    @if($circuitKnown)
-                        <div><dt>Circuit uitgesloten</dt><dd>{{ $circuitExcluded }} <small>van {{ $insurers->count() }}</small></dd></div>
-                    @endif
-                    <div><dt>Peildatum</dt><dd style="font-size:20px">{{ $checked }}</dd></div>
-                </dl>
-            </div>
-        </div>
-    </header>
+    @include('platform._hero', [
+        'crumbs' => [['Motorverzekering', null]],
+        'title' => 'Motorverzekering vergelijken',
+        'lead' => 'De ' . $insurers->count() . ' bekendste aanbieders naast elkaar, op de punten die voor motorrijders verschil maken. Inclusief de vraag die bijna niemand stelt: ben je verzekerd op het circuit?',
+        'intro' => 'Geen persoonlijk advies en geen premie: die bereken je bij de aanbieder zelf. Wij krijgen geen vergoeding voor deze links.',
+        'photo' => ['base' => 'images/pagina/verzekering', 'widths' => [800, 1430], 'pos' => '30% 60%', 'ratio' => 1.083],
+        'stats' => array_values(array_filter([
+            ['label' => 'Aanbieders', 'value' => $insurers->count()],
+            $circuitKnown ? ['label' => 'Circuit uitgesloten', 'value' => $circuitExcluded, 'post' => ' van ' . $insurers->count()] : null,
+            ['label' => 'Met all-risk', 'value' => $insurers->where('coverage.allrisk', true)->count()],
+        ])),
+        'note' => 'Peildatum ' . $checked,
+        'pull' => true,
+    ])
 
-    <section class="chapter chapter--tight" style="padding-top:0">
+    <section class="chapter chapter--tight pull-section" id="vergelijk" data-views>
         <div class="wrap">
-            <div class="cmp-scroll">
+            <div class="tdl" data-tdl data-list="verzekering" data-one="aanbieder" data-many="aanbieders">
+                <div class="finder">
+                    <div class="finder__main">
+                        <h2>Vergelijk op wat jij belangrijk vindt</h2>
+                        <p>Filter de {{ $insurers->count() }} aanbieders op pechhulp, eigen risico, winterkorting of aanschafwaarde. Of zet ze in een tabel naast elkaar.</p>
+                        <div class="filter-scroll">
+                            <div class="filter filter--small" role="group" aria-label="Filter aanbieders" data-tdl-filter>
+                                <div class="filter__base">
+                                    <button type="button" data-value="all" aria-pressed="true">Alle</button>
+                                    @foreach($filters as $k => [$label, $test])
+                                        @if($insurers->filter($test)->isNotEmpty())<button type="button" data-value="{{ $k }}" aria-pressed="false">{{ $label }}</button>@endif
+                                    @endforeach
+                                </div>
+                                <div class="filter__pill" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                        <div class="finder__row">
+                            <p class="finder__count" aria-live="polite"><b data-tdl-count>{{ $insurers->count() }}</b> <span data-tdl-noun>aanbieders</span></p>
+                            <div class="filter-scroll" hidden data-view-toggle>
+                                <div class="filter filter--small" role="group" aria-label="Weergave">
+                                    <div class="filter__base">
+                                        <button type="button" data-value="cards" aria-pressed="true">Kaarten</button>
+                                        <button type="button" data-value="table" aria-pressed="false">Tabel</button>
+                                    </div>
+                                    <div class="filter__pill" aria-hidden="true"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="finder__alert" href="#circuit">
+                        <span class="finder__alert-k">Op het circuit</span>
+                        <b>{{ $circuitExcluded }} <small>van {{ $insurers->count() }}</small></b>
+                        <span>aanbieders sluiten het circuit letterlijk uit. De rest sluit snelheidsritten uit.</span>
+                        <span class="finder__alert-go">Wat betekent dat voor een trackday</span>
+                    </a>
+                </div>
+                <div data-view="cards">
+                <ol class="tdl__grid">
+                    @foreach($insurers as $ins)
+                        @php $cs = $ins['circuit']['status'] ?? null; @endphp
+                        <li class="tdl-card ins-card" data-tdl-item data-name="{{ $ins['name'] }}" @foreach($filters as $k => [$label, $test]) data-{{ $k }}="{{ $test($ins) ? '1' : '0' }}" @endforeach data-reveal style="--d: {{ $loop->index * 60 }}ms">
+                            <div class="tdl-card__head">
+                                <h3>{{ $ins['name'] }}</h3>
+                            </div>
+                            @if(! empty($ins['notes']))<ul class="tdl-card__tracks">@foreach(array_slice($ins['notes'], 0, 3) as $n)<li>{{ $n }}</li>@endforeach</ul>@endif
+                            <ul class="ins-card__cov" aria-label="Dekkingen">
+                                @foreach(['wa' => 'WA', 'beperkt' => 'WA+', 'allrisk' => 'All-risk'] as $c => $label)
+                                    @php $v = $ins['coverage'][$c] ?? null; @endphp
+                                    <li class="{{ $v ? 'is-yes' : 'is-no' }}">{{ $label }}<span class="sr-only">: {{ $v ? 'ja' : 'nee' }}</span></li>
+                                @endforeach
+                            </ul>
+                            <dl class="ins-card__rows">
+                                <div><dt>Pechhulp</dt><dd>{{ $ins['pechhulp'] ?: 'Niet vermeld' }}</dd></div>
+                                <div><dt>Eigen risico</dt><dd>{{ $ins['eigen_risico'] ?: 'Niet vermeld' }}</dd></div>
+                                @if(! empty($ins['accessoires']))<div><dt>Accessoires, helm en kleding</dt><dd class="is-long">{{ $ins['accessoires'] }}</dd></div>@endif
+                                <div><dt>Circuit</dt><dd><span class="ins-badge ins-badge--{{ $dot($cs) ?? 'maybe' }}">{{ $ins['circuit']['label'] ?? 'Niet gevonden' }}</span></dd></div>
+                            </dl>
+                            <div class="tdl-card__foot">
+                                <span class="ins-card__src">Voorwaarden nagelezen</span>
+                                @include('platform._out', ['url' => $ins['url'], 'label' => 'Naar ' . $ins['name'], 'campaign' => 'motorverzekering', 'class' => 'btn btn--primary tdl-card__go'])
+                            </div>
+                        </li>
+                    @endforeach
+                </ol>
+                <p class="tdl__empty" hidden data-tdl-empty>Geen aanbieders met deze combinatie.</p>
+                </div>
+
+            <div class="cmp-scroll" data-view="table">
                 <table class="cmp">
                     <thead>
                         <tr>
@@ -99,12 +153,15 @@
                     </tbody>
                 </table>
             </div>
+            </div>
             <p class="cmp-note">Volgorde op alfabet, geen ranglijst. "Niet vermeld" betekent dat we het op de site of in de voorwaarden niet konden vinden, niet dat het ontbreekt. Peildatum {{ $checked }}; de voorwaarden bij de aanbieder zijn leidend.</p>
         </div>
     </section>
 
-    <section class="chapter chapter--tight">
-        <div class="wrap">
+    @include('platform._insurance-guide', ['insurers' => $insurers])
+
+    <section class="chapter chapter--tight" id="circuit">
+        <div class="wrap circuit-split">
             <div class="callout">
                 <span class="callout__flag" aria-hidden="true"></span>
                 <div>
@@ -115,35 +172,25 @@
                     @endif
                 </div>
             </div>
+            @if($circuitInsurers->isNotEmpty())
+                <div class="circuit-split__side">
+                    <h3>Verzekeren voor een trackday</h3>
+                    <p>Een losse dagverzekering voor schade aan je motor op het circuit hebben we bij geen enkele Nederlandse aanbieder gevonden. Wat wel bestaat: een ongevallenverzekering voor jezelf als rijder.</p>
+                    @foreach($circuitInsurers as $ci)
+                        <div class="circuit-split__card">
+                            <b>{{ $ci['name'] }}</b>
+                            <p>{{ $ci['text'] }}</p>
+                            @if(! empty($ci['price']))<p class="circuit-split__price">{{ $ci['price'] }}</p>@endif
+                            @include('platform._out', ['url' => $ci['url'], 'label' => 'Bekijk ' . $ci['name'], 'class' => 'pole__more', 'campaign' => 'circuitverzekering'])
+                        </div>
+                    @endforeach
+                    <a class="btn btn--ghost" href="{{ route('platform.trackdays') }}">Alle trackday-organisatoren</a>
+                </div>
+            @endif
         </div>
     </section>
 
-    @if($circuitInsurers->isNotEmpty())
-        <section class="chapter chapter--tight">
-            <div class="wrap">
-                <div class="kb-head">
-                    <div>
-                        <h2>Verzekeren voor een trackday</h2>
-                        <p class="lede">Een losse dagverzekering voor schade aan je motor op het circuit hebben we bij geen enkele Nederlandse aanbieder gevonden. Wat wel bestaat: een ongevallenverzekering voor jezelf als rijder.</p>
-                    </div>
-                </div>
-                <div class="own">
-                    @foreach($circuitInsurers as $ci)
-                        <div class="own-card">
-                            <span class="own-card__label">Ongevallen, rijder</span>
-                            <h3>{{ $ci['name'] }}</h3>
-                            <p>{{ $ci['text'] }}</p>
-                            @if(! empty($ci['price']))<p><b>{{ $ci['price'] }}</b></p>@endif
-                            @include('platform._out', ['url' => $ci['url'], 'label' => 'Bekijk ' . $ci['name'], 'class' => 'own-card__go', 'campaign' => 'circuitverzekering'])
-                        </div>
-                    @endforeach
-                </div>
-                <p class="cmp-note">Zelf een circuitdag zoeken? Bekijk alle <a class="accent" href="{{ route('platform.trackdays') }}">trackday-organisatoren</a>.</p>
-            </div>
-        </section>
-    @endif
-
-    @include('partials.faq', ['faq' => $faq, 'heading' => 'Over motorverzekeringen'])
+    @include('platform._faq-groups', ['groups' => $faqGroups, 'heading' => 'Vragen over motorverzekeringen', 'lead' => 'Over dekking, premie, winterstop, sloten en het circuit.'])
 
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">

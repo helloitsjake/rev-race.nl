@@ -22,6 +22,8 @@ class DrivingSchoolLeadController extends Controller
 {
     public function store(Request $request): RedirectResponse
     {
+        abort_unless(config('leads.enabled'), 404);
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:191'],

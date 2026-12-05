@@ -76,6 +76,18 @@ class PlatformPagesTest extends TestCase
         $this->get('/trackdays/zolder')->assertNotFound();
     }
 
+    public function test_faq_schema_gelijk_aan_zichtbare_vragen(): void
+    {
+        foreach (['/trackdays', '/trackdays/assen', '/motorverzekering', '/kosten-motor-per-maand', '/motorzaken', '/motorzaken/utrecht', '/merken/honda/dealers'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+            $faq = collect($m[1])->map(fn ($j) => json_decode($j, true))->firstWhere('@type', 'FAQPage');
+            $this->assertNotNull($faq, $url);
+            $this->assertGreaterThanOrEqual(4, count($faq['mainEntity']), $url);
+            $this->assertSame(count($faq['mainEntity']), substr_count($html, '<details class="faq-item"'), $url);
+        }
+    }
+
     public function test_modelpagina_heeft_het_blok_rijden_met(): void
     {
         $motor = Motor::query()->where('brand', 'Honda')->first();

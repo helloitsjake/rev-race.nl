@@ -6,6 +6,7 @@
     - $source: waar het formulier staat, voor het dashboard
     - $title, $text: optioneel, eigen kop en tekst
 --}}
+@if(config('leads.enabled'))
 @php $id = 'rl-' . substr(md5($source ?? 'x'), 0, 6); @endphp
 <section class="chapter chapter--tight" id="rijschool">
     <div class="wrap">
@@ -71,3 +72,4 @@
         </div>
     </div>
 </section>
+@endif

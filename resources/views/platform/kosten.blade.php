@@ -20,45 +20,37 @@
     $defKm = 500;
     $defTotal = $provinces[$defProvince] / 3 + $defKm / 100 * $defLitres * $fuel['price'];
 
-    $faq = collect([
-        [
-            'q' => 'Hoeveel wegenbelasting betaal je voor een motor?',
-            'a' => 'Voor een motor betaal je in ' . $mrb['year'] . ' tussen € ' . $fmt($min, 0) . ' (' . $P[$cheap] . ') en € ' . $fmt($max, 0) . ' (' . $P[$dear] . ') per kwartaal. Het bedrag hangt alleen af van je provincie, niet van het gewicht of vermogen van de motor.',
-        ],
-        [
-            'q' => 'Betaal je wegenbelasting voor een oude motor?',
-            'a' => collect($mrb['rules'] ?? [])->first(fn ($r) => str_contains(Str::lower($r), '40')) ?? 'Motoren van 40 jaar en ouder zijn vrijgesteld van motorrijtuigenbelasting.',
-        ],
-        [
-            'q' => 'Hoeveel verbruikt een motor?',
-            'a' => 'Als vuistregel: een lichte motor tot 400 cc rijdt rond 3,5 liter per 100 km, een middenklasser tot 1.000 cc 4,5 tot 5,5 liter en een zware motor 6 tot 6,5 liter. Je rijstijl maakt meer verschil dan het model. Vul in de calculator je eigen verbruik in als je dat weet.',
-        ],
-        [
-            'q' => 'Waarom staat de verzekering niet in de som?',
-            'a' => 'Omdat de premie per persoon te veel verschilt: leeftijd, postcode, schadevrije jaren en de dekking die je kiest. Een gemiddelde zou je op het verkeerde been zetten. Op de pagina motorverzekering staan de aanbieders naast elkaar.',
-        ],
-    ]);
+    $faqGroups = \App\Support\CostsFaq::groups($mrb, $provinces);
 @endphp
 
-@section('title', 'Wat kost een motor per maand? Wegenbelasting en brandstof berekenen - RevRace')
-@section('description', 'Bereken wat een motor per maand kost: wegenbelasting per provincie (€ ' . $fmt($min) . ' tot € ' . $fmt($max) . ' per kwartaal in ' . $mrb['year'] . ') en brandstof voor elk model. Kies je motor en je provincie.')
-
-@include('platform._faq-schema', ['faq' => $faq])
+@section('title', 'Wat kost een motor per maand? Wegenbelasting motor ' . $mrb['year'] . ' en brandstof berekenen - RevRace')
+@section('description', 'Bereken wat een motor per maand kost. Wegenbelasting motor ' . $mrb['year'] . ': € ' . $fmt($min) . ' tot € ' . $fmt($max) . ' per kwartaal per provincie. Plus brandstof per model, schorsen in de winter, onderhoud en wat een motorrijbewijs kost.')
 
 @push('scripts')
 <script src="{{ asset('js/kosten.js') }}?v={{ filemtime(public_path('js/kosten.js')) }}" defer></script>
 @endpush
 
-@section('content')
-    <header class="chapter chapter--tight seg-hero">
-        <div class="wrap">
-            @include('platform._breadcrumb', ['crumbs' => [['Kosten per maand', null]]])
-            <h1>Wat kost {{ $default ? 'de ' . $default->brand . ' ' . $default->model : 'een motor' }} per maand?</h1>
-            <p class="lede">Kies je motor, je provincie en hoeveel je rijdt. De wegenbelasting rekenen we uit met de tarieven van {{ $mrb['year'] }}, de brandstof rekenen we uit op basis van de cilinderinhoud.</p>
-        </div>
-    </header>
+@section('bodyClass', 'home-photo')
 
-    <section class="chapter chapter--tight" style="padding-top:0">
+@push('scripts')
+<script src="{{ asset('js/platform.js') }}?v={{ filemtime(public_path('js/platform.js')) }}" defer></script>
+@endpush
+
+@section('content')
+    @include('platform._hero', [
+        'crumbs' => [['Kosten per maand', null]],
+        'title' => $default ? 'Wat kost de ' . $default->brand . ' ' . $default->model . ' per maand?' : 'Wat kost een motor per maand?',
+        'lead' => 'Kies je motor, je provincie en hoeveel je rijdt. We rekenen de wegenbelasting uit met de tarieven van ' . $mrb['year'] . ' en de brandstof op basis van de cilinderinhoud.',
+        'photo' => ['base' => 'images/hero/recht', 'widths' => [600, 1000, 1400], 'pos' => '50% 60%', 'ratio' => 1.334],
+        'stats' => [
+            ['label' => 'Wegenbelasting per kwartaal', 'value' => (int) $min === (int) $max ? (int) $min : (int) $min . '–' . (int) $max, 'pre' => '€ '],
+            ['label' => 'Euro 95', 'value' => $fmt($fuel['price'], 2), 'pre' => '€ ', 'post' => ' /l'],
+            ['label' => 'Motoren', 'value' => $motors->count()],
+        ],
+        'pull' => true,
+    ])
+
+    <section class="calc-wrap">
         <div class="wrap">
             <div class="calc" data-calc
                  data-mrb='@json($provinces)'
@@ -114,29 +106,11 @@
         </div>
     </section>
 
-    <section class="chapter chapter--tight">
-        <div class="wrap">
-            <div class="kb-head">
-                <div>
-                    <h2>Wegenbelasting voor een motor per provincie ({{ $mrb['year'] }})</h2>
-                    <p class="lede">Bij een motor hangt de wegenbelasting alleen af van je provincie, en het verschil is klein: € {{ $fmt($min) }} tot € {{ $fmt($max) }} per kwartaal. {{ $P[$dear] }} is het duurst.</p>
-                </div>
-            </div>
-            @php $maxAmt = $max; @endphp
-            <div class="bars">
-                @foreach($provinces->sortDesc() as $slug => $amount)
-                    <div class="bar-row">
-                        <span class="bar-row__label">{{ $P[$slug] }}</span>
-                        <div class="bar"><span style="width: {{ round($amount / $maxAmt * 100, 1) }}%"></span></div>
-                        <span class="bar-row__value">€ {{ $fmt($amount, 2) }}</span>
-                    </div>
-                @endforeach
-            </div>
-            <p class="cmp-note">Bedragen per kwartaal. {{ $mrb['method'] ?? '' }} Bronnen: <a class="accent" href="{{ $mrb['sources'][0] }}" rel="noopener" target="_blank">Wet motorrijtuigenbelasting</a>@isset($mrb['sources'][1]) en <a class="accent" href="{{ $mrb['sources'][1] }}" rel="noopener" target="_blank">CBS</a>@endisset. Je exacte bedrag zie je op belastingdienst.nl.@if(! empty($mrb['rules'])) {{ implode(' ', $mrb['rules']) }}@endif</p>
-        </div>
-    </section>
+    @include('platform._costs-guide', ['mrb' => $mrb, 'provinces' => $provinces])
 
-    @include('partials.faq', ['faq' => $faq, 'heading' => 'Over de kosten van een motor'])
+    @include('partials.rijschool-lead', ['source' => 'kosten-motor-per-maand', 'title' => 'Nog geen motorrijbewijs? Wij zoeken een rijschool bij jou in de buurt.'])
+
+    @include('platform._faq-groups', ['groups' => $faqGroups, 'heading' => 'Vragen over de kosten van een motor', 'lead' => 'Wegenbelasting, verbruik, schorsen, onderhoud en je rijbewijs.'])
 
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">

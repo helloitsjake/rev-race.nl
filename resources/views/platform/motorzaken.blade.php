@@ -8,73 +8,88 @@
      */
     $P = \App\Support\PlatformData::PROVINCES;
     $checked = \Illuminate\Support\Carbon::parse(\App\Support\PlatformData::load('dealers')['generated'] ?? now())->locale('nl')->translatedFormat('j F Y');
-    $faq = collect([
-        [
-            'q' => 'Waar vind ik een officiële motordealer bij mij in de buurt?',
-            'a' => 'Kies hierboven je provincie voor alle motorzaken bij jou in de buurt, of je merk voor alle officiële dealers van dat merk in Nederland. We halen de lijsten uit de dealerzoekers van de merken zelf.',
-        ],
-        [
-            'q' => 'Wat is het verschil tussen een officiële dealer en een andere motorzaak?',
-            'a' => 'Een officiële dealer heeft een contract met het merk of de importeur: nieuwe motoren, proefritten op de nieuwste modellen, fabrieksgarantie en onderhoud volgens de voorschriften van het merk. Andere motorzaken kunnen voor occasions en onderhoud net zo goed zijn, maar staan niet in deze lijsten.',
-        ],
-        [
-            'q' => 'Kan ik bij een dealer een proefrit maken?',
-            'a' => 'Bij de meeste officiële dealers wel, vaak op afspraak en met een geldig motorrijbewijs. Bel of mail de dealer vooraf: niet elke vestiging heeft elk model als demomotor staan.',
-        ],
-    ]);
+    $faqGroups = \App\Support\DealerFaq::overview($brands, $provinces, $shops);
+    $maxBrand = $brands->max();
 @endphp
 
-@section('title', 'Motorzaken en motordealers in Nederland: ' . $shops . ' vestigingen per provincie en merk - RevRace')
-@section('description', 'Alle officiële motordealers in Nederland op een rij: ' . $brands->count() . ' merken, per provincie. Vind een Honda-, Yamaha-, BMW- of Ducati-dealer bij jou in de buurt.')
+@section('title', 'Motorzaak in de buurt: ' . $shops . ' motordealers per provincie en merk - RevRace')
+@section('description', 'Vind een motorzaak bij jou in de buurt: ' . $shops . ' officiële motordealers van ' . $brands->count() . ' merken per provincie. Yamaha-, Honda-, Kawasaki-, KTM-, Suzuki- en BMW-dealers met adres, website en route.')
 
-@include('platform._faq-schema', ['faq' => $faq])
+@section('bodyClass', 'home-photo')
+
+@push('scripts')
+<script src="{{ asset('js/platform.js') }}?v={{ filemtime(public_path('js/platform.js')) }}" defer></script>
+@endpush
 
 @section('content')
-    <header class="chapter chapter--tight seg-hero">
+    @include('platform._hero', [
+        'crumbs' => [['Motorzaken', null]],
+        'title' => 'Motorzaak bij jou in de buurt',
+        'lead' => 'Alle officiële motordealers van ' . $brands->count() . ' merken, per provincie en per merk. Rechtstreeks uit de dealerzoekers van de merken zelf.',
+        'photo' => ['base' => 'images/pagina/motorzaken', 'widths' => [800, 1400, 2000], 'pos' => '40% 40%', 'ratio' => .893],
+        'stats' => [
+            ['label' => 'Vestigingen', 'value' => $shops],
+            ['label' => 'Merken', 'value' => $brands->count()],
+            ['label' => 'Provincies', 'value' => $provinces->count()],
+        ],
+        'note' => 'Peildatum ' . $checked,
+        'pull' => true,
+    ])
+
+    <section class="chapter chapter--tight pull-section" id="provincie">
+        <div class="wrap" data-dirlist data-key="brands" data-limit="12">
+            @include('platform._finder', [
+                'title' => 'Zoek een motorzaak',
+                'text' => 'Typ je plaats of postcode, kies je merk, of tik op je provincie.',
+                'search' => true,
+                'brands' => $allShops->flatMap(fn ($s) => $s['brands'])->countBy()->sortDesc(),
+                'counts' => $provinces->all(),
+                'total' => $allShops->count(),
+                'where' => 'in Nederland',
+            ])
+            <div class="dir dir--all">
+                @foreach($allShops as $d)
+                    @include('platform._dealer-card', ['d' => $d, 'showBrands' => true])
+                @endforeach
+            </div>
+            <p class="tdl__empty" hidden data-dir-empty>Geen motorzaak gevonden. Probeer een plaats in de buurt, of kies je provincie op de kaart.</p>
+            <div class="dir-more" hidden data-dir-more><button type="button" class="btn btn--ghost"><span>Toon alle <span data-dir-more-n></span> motorzaken</span></button></div>
+            <nav class="dir-provs" aria-label="Motorzaken per provincie">
+                @foreach($provinces->sortDesc() as $slug => $n)
+                    <a href="{{ route('platform.dealers.province', $slug) }}">Motorzaak {{ $P[$slug] }} <span>{{ $n }}</span></a>
+                @endforeach
+            </nav>
+        </div>
+    </section>
+
+    <section class="chapter chapter--dark chapter--tight" id="merk">
         <div class="wrap">
-            @include('platform._breadcrumb', ['crumbs' => [['Motorzaken', null]]])
-            <h1>Motorzaken en dealers in Nederland</h1>
-            <div class="seg-hero__body">
-                <div>
-                    <p class="lede">Alle officiële motordealers van {{ $brands->count() }} merken, per provincie en per merk. Rechtstreeks uit de dealerzoekers van de merken zelf.</p>
-                    <p class="seg-hero__intro">Weet je al welke motor je wilt? Op elke <a class="accent" href="{{ route('brands.index') }}">modelpagina</a> staan de dealers van dat merk.</p>
+            <div class="tracklist">
+                <div class="tracklist__head">
+                    <h2>Dealer per merk</h2>
+                    <p class="mrb-sub">Officiële dealers volgens de dealerzoeker van elk merk.</p>
                 </div>
-                <dl class="seg-facts">
-                    <div><dt>Vestigingen</dt><dd>{{ $shops }}</dd></div>
-                    <div><dt>Merken</dt><dd>{{ $brands->count() }}</dd></div>
-                    <div><dt>Peildatum</dt><dd style="font-size:20px">{{ $checked }}</dd></div>
-                </dl>
-            </div>
-        </div>
-    </header>
-
-    <section class="chapter chapter--tight">
-        <div class="wrap">
-            <h2>Motorzaak per provincie</h2>
-            <div class="chips" style="margin-top:18px">
-                @foreach($provinces as $slug => $n)
-                    <a href="{{ route('platform.dealers.province', $slug) }}">{{ $P[$slug] }} <span>{{ $n }}</span></a>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <section class="chapter chapter--tight">
-        <div class="wrap">
-            <h2>Dealers per merk</h2>
-            <div class="seg-cards" style="margin-top:18px">
-                @foreach($brands as $brand => $n)
-                    <a class="seg-card" href="{{ route('platform.dealers.brand', Str::slug($brand)) }}" data-reveal style="--d: {{ min($loop->index, 8) * 40 }}ms">
-                        <span class="seg-card__count">{{ $n }}</span>
-                        <h3>{{ $brand }}-dealers</h3>
-                        <span class="seg-card__go">Bekijk alle {{ $n }}</span>
-                    </a>
-                @endforeach
+                <ol class="tracklist__rows" data-inview>
+                    @foreach($brands->sortDesc() as $brand => $n)
+                        @php $prov = \App\Support\PlatformData::dealersForBrand($brand)->pluck('province_slug')->unique()->count(); @endphp
+                        <li style="--i: {{ min($loop->index, 11) }}">
+                            <a href="{{ route('platform.dealers.brand', Str::slug($brand)) }}">
+                                <span class="tracklist__name"><b>{{ $brand }}-dealer</b><small>in {{ $prov }} van de 12 provincies</small></span>
+                                <span class="tracklist__drive"><span class="tracklist__bar" aria-hidden="true"><i style="--w: {{ round($n / $maxBrand, 3) }}"></i></span></span>
+                                <span class="tracklist__count"><b>{{ $n }}</b> <small>vestigingen</small></span>
+                                <svg class="tracklist__go" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"/></svg>
+                            </a>
+                        </li>
+                    @endforeach
+                </ol>
+                <p class="tracklist__note">Ducati, Triumph, Aprilia, Moto Guzzi en Indian volgen zodra we hun dealerlijst kunnen controleren.</p>
             </div>
         </div>
     </section>
 
-    @include('partials.faq', ['faq' => $faq, 'heading' => 'Over motorzaken'])
+    @include('platform._dealer-guide')
+
+    @include('platform._faq-groups', ['groups' => $faqGroups, 'heading' => 'Vragen over motorzaken', 'lead' => 'Over dealers, proefritten, onderhoud en inruilen.'])
 
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
