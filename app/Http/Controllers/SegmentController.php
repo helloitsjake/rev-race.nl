@@ -40,12 +40,12 @@ class SegmentController extends Controller
      * wizard, die budget bewust buiten de match houdt).
      */
     public const BUYING_INTRO = [
-        'naked' => 'Twijfel je tussen meerdere naked bikes? Vergelijk vermogen, gewicht en de pk/kg-verhouding van elk model hieronder, of doe de :wizard voor een advies op basis van je rijstijl.',
-        'sport' => 'Een sportmotor kopen begint met de vraag hoeveel vermogen je écht gebruikt. Vergelijk de modellen hieronder op vermogen, gewicht en pk/kg, of doe de :wizard voor advies op maat.',
+        'naked' => 'Twijfel je tussen meerdere naked bikes? Vergelijk vermogen, gewicht en de pk/kg-verhouding van elk model hieronder, of gebruik de :wizard voor een advies op basis van je rijstijl.',
+        'sport' => 'Een sportmotor kopen begint met de vraag hoeveel vermogen je écht gebruikt. Vergelijk de modellen hieronder op vermogen, gewicht en pk/kg, of gebruik de :wizard voor advies op maat.',
         'tourer' => 'Bij een toermotor kopen telt comfort over lange afstanden net zo zwaar als vermogen. Vergelijk de modellen hieronder, of laat de :wizard meewegen wat voor jou telt.',
-        'adventure' => 'Een adventure motor kopen betekent kiezen tussen puur asfaltcomfort en echte offroad-capaciteit. Vergelijk de modellen hieronder op vermogen en gewicht, of doe de :wizard voor een gericht advies.',
-        'cruiser' => 'Cruisers worden in Nederland ook vaak choppers genoemd: lage zit, relaxte houding, veel karakter. Vergelijk de modellen hieronder, of doe de :wizard voor advies op basis van je rijstijl.',
-        'retro' => 'Een retro motor kopen is vaak een keuze voor uitstraling, niet alleen voor specificaties. Vergelijk de modellen hieronder, of doe de :wizard als de techniek net zo zwaar moet wegen als het uiterlijk.',
+        'adventure' => 'Een adventure motor kopen betekent kiezen tussen puur asfaltcomfort en echte offroad-capaciteit. Vergelijk de modellen hieronder op vermogen en gewicht, of gebruik de :wizard voor een gericht advies.',
+        'cruiser' => 'Cruisers worden in Nederland ook vaak choppers genoemd: lage zit, relaxte houding, veel karakter. Vergelijk de modellen hieronder, of gebruik de :wizard voor advies op basis van je rijstijl.',
+        'retro' => 'Een retro motor kopen is vaak een keuze voor uitstraling, niet alleen voor specificaties. Vergelijk de modellen hieronder, of gebruik de :wizard als de techniek net zo zwaar moet wegen als het uiterlijk.',
     ];
 
     /**

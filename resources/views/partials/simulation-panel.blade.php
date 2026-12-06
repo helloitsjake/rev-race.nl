@@ -98,7 +98,7 @@
 
     @guest
         @if($preselectKg ?? null)
-            <p class="note-inline">Rijdersgewicht van {{ $preselectKg }} kg (uit de wizard) wordt meegenomen voor Motor A.</p>
+            <p class="note-inline">Rijdersgewicht van {{ $preselectKg }} kg (uit je motorsimulatie) wordt meegenomen voor Motor A.</p>
         @endif
     @endguest
 

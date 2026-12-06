@@ -90,7 +90,7 @@
             <div class="nav__panel">
                 <div class="nav__links">
                     {{-- Menu naar de fase van de koper (6-12-2026): kiezen, vergelijken, racen (het circuit),
-                         rijden en kosten (na de aankoop), kennis. Over RevRace en Partners staan in de footer. --}}
+                         rijden en kosten (na de aankoop), kennis. Over RevRace (over ons, partners, contact) is het zesde kopje. --}}
                     <details class="nav__dropdown nav__dropdown--mega @if(request()->routeIs('wizard.*', 'brands.index', 'brands.show', 'brands.model', 'brands.alternatives', 'segments.*', 'a2-motoren', 'a2-motoren.*', 'most-searched.*', 'toplijst.*')) is-active @endif">
                         <summary>Motor kiezen</summary>
                         <div class="nav__mega">
@@ -98,7 +98,7 @@
                                 <span class="nav__feature-k">In 2 minuten</span>
                                 <b>Welke motor past bij mij?</b>
                                 <span>Vertel hoe je rijdt, wij zetten de drie beste motoren op de grid.</span>
-                                <span class="nav__feature-go">Start de wizard</span>
+                                <span class="nav__feature-go">Simuleer jouw nieuwe motor</span>
                             </a>
                             <div class="nav__cols">
                                 <div class="nav__col">
@@ -151,6 +151,17 @@
                         </div>
                     </details>
                     <a href="{{ route('kennis.index') }}" class="@if(request()->routeIs('kennis.*')) is-active @endif">Kennisbank</a>
+                    <details class="nav__dropdown nav__dropdown--end @if(request()->routeIs('about', 'partners.*', 'how-it-works', 'yearly-report.*', 'contact')) is-active @endif">
+                        <summary>Over RevRace</summary>
+                        <div class="nav__dropdown-menu nav__list">
+                            <a href="{{ route('about') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14c1.6.6 2.6 2.4 3 5"/></svg><span><b>Over ons</b><small>Jake en Rory, en waarom we RevRace bouwen</small></span></a>
+                            <a href="{{ route('how-it-works') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></svg><span><b>Hoe het werkt</b><small>Zo berekenen we een motorvergelijking</small></span></a>
+                            <a href="{{ route('yearly-report.show') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>Staat van de motorrijder</b><small>Ons jaaroverzicht in cijfers</small></span></a>
+                            <a href="{{ route('partners.index') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span><b>Partners</b><small>Met wie we samenwerken</small></span></a>
+                            <a href="{{ route('partners.apply') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span><b>Partner worden</b><small>Voor trackdays, rijscholen en dealers</small></span></a>
+                            <a href="{{ route('contact') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg><span><b>Contact</b><small>Vraag, tip of fout gezien?</small></span></a>
+                        </div>
+                    </details>
                     @auth
                         <a href="{{ route('garage.index') }}" class="@if(request()->routeIs('garage.*')) is-active @endif">Garage</a>
                         <a href="{{ route('profile.edit') }}" class="@if(request()->routeIs('profile.*')) is-active @endif">Mijn account</a>

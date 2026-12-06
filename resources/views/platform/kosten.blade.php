@@ -115,8 +115,8 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Nog geen motor gekozen?</h2>
-            <p class="lede">De wizard zet de motoren neer die passen bij hoe jij rijdt.</p>
-            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Doe de wizard</a>
+            <p class="lede">Simuleer jouw nieuwe motor: we zetten de motoren neer die passen bij hoe jij rijdt.</p>
+            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Simuleer jouw nieuwe motor</a>
         </div>
     </section>
 @endsection

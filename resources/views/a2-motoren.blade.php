@@ -71,7 +71,7 @@
                 <p class="lede">
                     {{ $motors->count() }} motoren in de database voldoen aan de Europese A2-eisen: maximaal 35 kW
                     (circa 47 pk) en niet meer dan 0,20 kW per kilo. Twijfel je welke bij jouw rijstijl past? De
-                    <a class="accent" href="{{ route('wizard.index') }}">wizard</a> filtert hier automatisch op.
+                    <a class="accent" href="{{ route('wizard.index') }}">simulator</a> filtert hier automatisch op.
                 </p>
                 <dl class="seg-facts">
                     <div><dt>Max. vermogen</dt><dd>35 <small>kW</small></dd></div>
@@ -127,8 +127,8 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Welke van deze motoren past bij jouw rijstijl?</h2>
-            <p class="lede">De wizard zet de drie A2-motoren neer die het beste passen bij hoe jij rijdt.</p>
-            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Doe de wizard</a>
+            <p class="lede">Simuleer jouw nieuwe motor: we zetten de drie A2-motoren neer die het beste passen bij hoe jij rijdt.</p>
+            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Simuleer jouw nieuwe motor</a>
         </div>
     </section>
 @endsection
