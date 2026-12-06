@@ -12,7 +12,10 @@
      "province": "Noord-Holland",
      "website": "http://www.motoportamsterdam.nl",
      "phone": "020-4656667",
-     "type": null
+     "type": null,
+     "lat": 52.325564,
+     "lon": 4.930595,
+     "opening_hours": "Mo,Su off; Tu-Fr 09:00-18:00; Sa 09:30-17:00; PH off"
     },
     {
      "name": "Motoport Wormerveer",
@@ -22,7 +25,10 @@
      "province": "Noord-Holland",
      "website": "https://www.motoportwormerveer.nl",
      "phone": "075-6421392",
-     "type": null
+     "type": null,
+     "lat": 52.504293,
+     "lon": 4.777272,
+     "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-17:00; PH,Su,Mo off; Apr-Sep Th 09:00-18:00,19:00-21:00"
     },
     {
      "name": "Motoport Hillegom",
@@ -32,7 +38,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.motoporthillegom.nl",
      "phone": "0252-515229",
-     "type": null
+     "type": null,
+     "lat": 52.275155,
+     "lon": 4.573465
     },
     {
      "name": "Arie Molenaar Motors BV",
@@ -42,7 +50,9 @@
      "province": "Utrecht",
      "website": "https://www.ariemolenaar-motors.nl",
      "phone": "030-6881228",
-     "type": null
+     "type": null,
+     "lat": 52.006376,
+     "lon": 5.042937
     },
     {
      "name": "Moto Rotterdam B.v.",
@@ -52,7 +62,9 @@
      "province": "Zuid-Holland",
      "website": "https://motorotterdam.nl/",
      "phone": "010-4625556",
-     "type": null
+     "type": null,
+     "lat": 51.924005,
+     "lon": 4.41465
     },
     {
      "name": "Benjan Motoren",
@@ -62,7 +74,10 @@
      "province": "Zuid-Holland",
      "website": "https://www.benjanmotoren.com",
      "phone": "0180-418952",
-     "type": null
+     "type": null,
+     "lat": 51.875691,
+     "lon": 4.605154,
+     "opening_hours": "09:00-16:30"
     },
     {
      "name": "Pols Motoren",
@@ -72,7 +87,10 @@
      "province": "Noord-Brabant",
      "website": "https://www.polsmotoren.nl",
      "phone": "0416-332749",
-     "type": null
+     "type": null,
+     "lat": 51.678091,
+     "lon": 5.051682,
+     "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-17:00"
     },
     {
      "name": "Motoport Goes",
@@ -82,7 +100,9 @@
      "province": "Zeeland",
      "website": "https://www.motoportgoes.nl",
      "phone": "0113-231640",
-     "type": null
+     "type": null,
+     "lat": 51.491756,
+     "lon": 3.876374
     },
     {
      "name": "Motoport Echt",
@@ -92,7 +112,9 @@
      "province": "Limburg",
      "website": "https://www.motoport.nl/echt",
      "phone": "0475-485300",
-     "type": null
+     "type": null,
+     "lat": 51.11687,
+     "lon": 5.879957
     },
     {
      "name": "Motoport Zelhem",
@@ -102,7 +124,10 @@
      "province": "Gelderland",
      "website": "https://www.motoportzelhem.nl",
      "phone": "0314-621849",
-     "type": null
+     "type": null,
+     "lat": 52.001977,
+     "lon": 6.352244,
+     "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-16:00; Su,Mo,PH off"
     },
     {
      "name": "Arn Motors BV",
@@ -112,7 +137,10 @@
      "province": "Gelderland",
      "website": "https://www.premiummotors.nl",
      "phone": "055-3602034",
-     "type": null
+     "type": null,
+     "lat": 52.23755,
+     "lon": 5.978803,
+     "opening_hours": "Tu-Fr 10:00-17:00; Sa 10:00-16:00; Su,Mo off"
     },
     {
      "name": "Ten Kate Motoren B.v.",
@@ -122,7 +150,9 @@
      "province": "Overijssel",
      "website": "https://www.tenkatemotoren.nl",
      "phone": "0529-488810",
-     "type": null
+     "type": null,
+     "lat": 52.589858,
+     "lon": 6.248573
     },
     {
      "name": "Motoport Assen",
@@ -132,7 +162,9 @@
      "province": "Drenthe",
      "website": "https://www.motoportassen.nl",
      "phone": "0592-406061",
-     "type": null
+     "type": null,
+     "lat": 53.006051,
+     "lon": 6.569063
     },
     {
      "name": "Mulders Motorcycles B.V.",
@@ -142,7 +174,10 @@
      "province": "Groningen",
      "website": "https://www.muldersmotorcycles.nl/",
      "phone": "0598-614506",
-     "type": null
+     "type": null,
+     "lat": 53.099565,
+     "lon": 6.888591,
+     "opening_hours": "Mar-Oct Mo 13:00-17:00; Tu-Fr 09:00-18:00; Th 09:00-21:00; Sa 09:00-16:00; Su,PH off"
     },
     {
      "name": "Heli-Motors",
@@ -152,7 +187,9 @@
      "province": "Gelderland",
      "website": "https://www.helimotors.nl",
      "phone": "0345-573984",
-     "type": null
+     "type": null,
+     "lat": 51.875535,
+     "lon": 5.313577
     },
     {
      "name": "Overkamp Motors",
@@ -162,7 +199,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.overkampmotors.nl",
      "phone": "015-2121231",
-     "type": null
+     "type": null,
+     "lat": 52.007405,
+     "lon": 4.351694
     }
    ]
   },
@@ -177,7 +216,9 @@
      "province": "Flevoland",
      "website": "https://www.motorplanetalmere.nl",
      "phone": "036 534 68 86",
-     "type": null
+     "type": null,
+     "lat": 52.380729,
+     "lon": 5.213579
     },
     {
      "name": "Arie Molenaar Motors",
@@ -187,7 +228,9 @@
      "province": "Utrecht",
      "website": "https://www.ariemolenaarmotors.nl",
      "phone": "030 688 12 28",
-     "type": null
+     "type": null,
+     "lat": 52.006376,
+     "lon": 5.042937
     },
     {
      "name": "MotoVeda",
@@ -197,7 +240,9 @@
      "province": "Gelderland",
      "website": "https://www.motoveda.nl",
      "phone": "0318 62 56 25",
-     "type": null
+     "type": null,
+     "lat": 52.029252,
+     "lon": 5.622145
     },
     {
      "name": "Motorstore Uithoorn",
@@ -207,7 +252,9 @@
      "province": "Noord-Holland",
      "website": "https://motorstoreuithoorn.nl/",
      "phone": "0297 54 01 63",
-     "type": null
+     "type": null,
+     "lat": 52.241261,
+     "lon": 4.836661
     },
     {
      "name": "Verhoeven Motoren",
@@ -217,7 +264,10 @@
      "province": "Gelderland",
      "website": "https://www.verhoevenmotoren.nl/",
      "phone": "0487 59 66 26",
-     "type": null
+     "type": null,
+     "lat": 51.884774,
+     "lon": 5.576622,
+     "opening_hours": "Tu-Th 10:00-18:00; Fr 10:00-20:00; Sa 10:00-16:00"
     },
     {
      "name": "Motorcity Amsterdam",
@@ -227,7 +277,10 @@
      "province": "Noord-Holland",
      "website": "https://www.motorcityamsterdam.nl",
      "phone": "020 480 80 10",
-     "type": null
+     "type": null,
+     "lat": 52.391403,
+     "lon": 4.793766,
+     "opening_hours": "Tu-Fr 09:00-18:00; We 09:00-20:00; Sa 09:00-17:00; Su,Mo,PH off"
     },
     {
      "name": "Goedhart Motoren",
@@ -237,7 +290,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.goedhartmotoren.nl",
      "phone": "0172 65 00 05",
-     "type": null
+     "type": null,
+     "lat": 52.070945,
+     "lon": 4.747526
     },
     {
      "name": "ARN Motors",
@@ -247,7 +302,9 @@
      "province": "Gelderland",
      "website": "https://arnmotors.nl/",
      "phone": "055 360 20 34",
-     "type": null
+     "type": null,
+     "lat": 52.23755,
+     "lon": 5.978803
     },
     {
      "name": "Vos Oss Motoren",
@@ -257,7 +314,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.vos-oss.nl/",
      "phone": "0412 66 77 22",
-     "type": null
+     "type": null,
+     "lat": 51.77417,
+     "lon": 5.551786
     },
     {
      "name": "MotoPort Den Bosch",
@@ -267,7 +326,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.motoportdenbosch.nl",
      "phone": "073 64 805 90",
-     "type": null
+     "type": null,
+     "lat": 51.710021,
+     "lon": 5.339907
     },
     {
      "name": "NIWA",
@@ -277,7 +338,10 @@
      "province": "Noord-Holland",
      "website": "https://www.niwa.nl",
      "phone": "0228 56 40 00",
-     "type": null
+     "type": null,
+     "lat": 52.699073,
+     "lon": 5.146022,
+     "opening_hours": "Tu-Fr 08:30-17:30; Sa 08:30-16:30; Mo,Su off"
     },
     {
      "name": "Lemstra Motoren",
@@ -287,7 +351,9 @@
      "province": "Noord-Holland",
      "website": "https://www.lemstramotoren.nl",
      "phone": "072 511 97 04",
-     "type": null
+     "type": null,
+     "lat": 52.628904,
+     "lon": 4.765334
     },
     {
      "name": "TT Motoren",
@@ -297,7 +363,10 @@
      "province": "Overijssel",
      "website": "https://www.ttmotoren.nl/",
      "phone": "038 465 80 58",
-     "type": null
+     "type": null,
+     "lat": 52.503413,
+     "lon": 6.120298,
+     "opening_hours": "Mo-Fr 09:00-18:00; Th 09:00-21:00; Sa 09:00-17:00"
     },
     {
      "name": "Moto Rotterdam",
@@ -307,7 +376,9 @@
      "province": "Zuid-Holland",
      "website": "https://motorotterdam.nl/",
      "phone": "010 462 55 56",
-     "type": null
+     "type": null,
+     "lat": 51.923733,
+     "lon": 4.414861
     },
     {
      "name": "Motor Centrum Rijen",
@@ -317,7 +388,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.mcrijen.nl",
      "phone": "0161 24 00 66",
-     "type": null
+     "type": null,
+     "lat": 51.576125,
+     "lon": 4.932421
     },
     {
      "name": "MotoPort Zelhem",
@@ -327,7 +400,9 @@
      "province": "Gelderland",
      "website": "https://www.motoportzelhem.nl",
      "phone": "0314 62 18 49",
-     "type": null
+     "type": null,
+     "lat": 52.001977,
+     "lon": 6.352244
     },
     {
      "name": "Wim ter Braake Motoren",
@@ -337,7 +412,9 @@
      "province": "Drenthe",
      "website": "https://www.terbraake.nl",
      "phone": "0522 49 22 55",
-     "type": null
+     "type": null,
+     "lat": 52.734107,
+     "lon": 6.160647
     },
     {
      "name": "Van de Pol Motoren",
@@ -347,7 +424,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.vandepolmotoren.nl",
      "phone": "0492 53 41 29",
-     "type": null
+     "type": null,
+     "lat": 51.481024,
+     "lon": 5.665397
     },
     {
      "name": "MotoPort Rockanje",
@@ -357,7 +436,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.motoportrockanje.nl",
      "phone": "0181 40 24 55",
-     "type": null
+     "type": null,
+     "lat": 51.874357,
+     "lon": 4.075783
     },
     {
      "name": "Motor Venray",
@@ -367,7 +448,10 @@
      "province": "Limburg",
      "website": "https://www.motorvenray.nl",
      "phone": "0478 58 85 88",
-     "type": null
+     "type": null,
+     "lat": 51.525574,
+     "lon": 6.010833,
+     "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-16:00"
     },
     {
      "name": "Moto Hengelo",
@@ -377,7 +461,9 @@
      "province": "Overijssel",
      "website": "https://www.motohengelo.nl",
      "phone": "074 243 83 76",
-     "type": null
+     "type": null,
+     "lat": 52.25863,
+     "lon": 6.807572
     },
     {
      "name": "Friese Motorexperts",
@@ -387,7 +473,9 @@
      "province": "Friesland",
      "website": "https://www.friesemotorexperts.nl/",
      "phone": "0518 41 96 50",
-     "type": null
+     "type": null,
+     "lat": 53.220415,
+     "lon": 5.664037
     },
     {
      "name": "MotoPort Goes",
@@ -397,7 +485,9 @@
      "province": "Zeeland",
      "website": "https://www.motoportgoes.nl",
      "phone": "0113 23 16 40",
-     "type": null
+     "type": null,
+     "lat": 51.491756,
+     "lon": 3.876374
     },
     {
      "name": "MotoPort Echt",
@@ -407,7 +497,9 @@
      "province": "Limburg",
      "website": "https://www.motoport.nl/echt",
      "phone": "0475 48 53 00",
-     "type": null
+     "type": null,
+     "lat": 51.11687,
+     "lon": 5.879957
     },
     {
      "name": "MotoPort Leek",
@@ -417,7 +509,9 @@
      "province": "Groningen",
      "website": "https://www.motoportleek.nl",
      "phone": "0594 51 13 49",
-     "type": null
+     "type": null,
+     "lat": 53.181045,
+     "lon": 6.372715
     },
     {
      "name": "Motorhuis Bakker",
@@ -427,7 +521,9 @@
      "province": "Drenthe",
      "website": "https://www.motorhuisbakker.nl",
      "phone": "0591 52 12 79",
-     "type": null
+     "type": null,
+     "lat": 52.844535,
+     "lon": 6.949559
     }
    ]
   },
@@ -442,7 +538,9 @@
      "province": "Gelderland",
      "website": "https://www.motoportzelhem.nl",
      "phone": "0314621849",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.001977,
+     "lon": 6.352244
     },
     {
      "name": "Moto Hippo",
@@ -452,7 +550,10 @@
      "province": "Noord-Holland",
      "website": "https://www.motohippo.nl",
      "phone": "0227591639",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.901658,
+     "lon": 4.951225,
+     "opening_hours": "Tu-Sa 09:00-18:00"
     },
     {
      "name": "Termaat Motoren B.v.",
@@ -462,7 +563,10 @@
      "province": "Gelderland",
      "website": "https://www.termaatmotoren.nl",
      "phone": "0243229575",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.845066,
+     "lon": 5.868322,
+     "opening_hours": "Mo,Su off; Tu-We,Fr 09:30-18:00; Th 09:30-21:00; Sa 09:00-17:00"
     },
     {
      "name": "Motor City Amsterdam B.v.",
@@ -472,7 +576,9 @@
      "province": "Noord-Holland",
      "website": "https://www.motorcity-amsterdam.nl",
      "phone": "0204808010",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.391403,
+     "lon": 4.793766
     },
     {
      "name": "Van De Kuinder Motorfietsen",
@@ -482,7 +588,9 @@
      "province": "Noord-Holland",
      "website": "https://www.vandekuinder.nl",
      "phone": "0356214727",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.223044,
+     "lon": 5.149785
     },
     {
      "name": "Buitenhuis Racing",
@@ -492,7 +600,10 @@
      "province": "Utrecht",
      "website": "https://www.buitenhuisracing.com",
      "phone": "06 5285 4833",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.165553,
+     "lon": 5.371221,
+     "opening_hours": "Mo,Fr 10:00-18:00,19:00-20:00; Tu,Th 10:00-18:00,19:00-21:00"
     },
     {
      "name": "Motorcross Aad",
@@ -502,7 +613,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.motorcrossaad.nl",
      "phone": "0105216470",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.016111,
+     "lon": 4.538485
     },
     {
      "name": "Motoport Veldhoven",
@@ -512,7 +625,10 @@
      "province": "Noord-Brabant",
      "website": "https://www.motoport.nl/veldhoven",
      "phone": "0402012542",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.409179,
+     "lon": 5.414825,
+     "opening_hours": "Oct 01-Feb 29 Tu-Fr 10:00-17:30; Oct 01-Feb 29 Sa 10:00-17:00; Mar 01-Sep 30 Tu-Th 09:00-18:00; Mar 01-Sep 30 Fr 09:00-20:00; Mar 01-Sep 30 Sa 09:00-17:00"
     },
     {
      "name": "Motor Centrum West",
@@ -522,7 +638,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.motorcentrumwest.nl",
      "phone": "0174440771",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.002557,
+     "lon": 4.210862
     },
     {
      "name": "Frans Sigmans B.v.",
@@ -532,7 +650,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.sigmans.nl",
      "phone": "0492341276",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.503451,
+     "lon": 5.745714
     },
     {
      "name": "Resa Racing",
@@ -542,7 +662,9 @@
      "province": "Overijssel",
      "website": "https://www.resa-racing.nl",
      "phone": "0742567258",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.183595,
+     "lon": 6.735119
     },
     {
      "name": "Motoport Echt",
@@ -552,7 +674,9 @@
      "province": "Limburg",
      "website": "https://www.motoportecht.nl",
      "phone": "0475485300",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.11687,
+     "lon": 5.879957
     },
     {
      "name": "Gebben Motoren B.v.",
@@ -562,7 +686,9 @@
      "province": "Drenthe",
      "website": "https://www.gebbenmotoren.nl",
      "phone": "0522443820",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.685603,
+     "lon": 6.274584
     },
     {
      "name": "Motoport Rockanje",
@@ -572,7 +698,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.motoportrockanje.nl",
      "phone": "0181402455",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.874357,
+     "lon": 4.075783
     },
     {
      "name": "Van Sleeuwen Motoren",
@@ -582,7 +710,10 @@
      "province": "Noord-Brabant",
      "website": "https://www.vansleeuwenmotoren.nl",
      "phone": "0413274174",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.644614,
+     "lon": 5.665368,
+     "opening_hours": "Mo-Fr 09:00-12:30, 13:30-18:00; Sa 09:00-16:00"
     },
     {
      "name": "Ovaa Motors",
@@ -592,7 +723,10 @@
      "province": "Zeeland",
      "website": "https://www.ovaamotors.nl",
      "phone": "0118461485",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.450991,
+     "lon": 3.583221,
+     "opening_hours": "Mo \"na afspraak\", Tu-Fr 08:45-17:30, Sa 09:00-15:00; PH,Su off"
     },
     {
      "name": "Motorstore Uithoorn B.v.",
@@ -602,7 +736,9 @@
      "province": "Noord-Holland",
      "website": "https://www.motorstoreuithoorn.nl",
      "phone": "0297540163",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.241261,
+     "lon": 4.836661
     },
     {
      "name": "Topmoto B.v.",
@@ -612,7 +748,10 @@
      "province": "Gelderland",
      "website": "https://www.topmotoapeldoorn.nl",
      "phone": "0553574488",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.213097,
+     "lon": 5.981712,
+     "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-17:00"
     },
     {
      "name": "Goedhart Motoren B.v.",
@@ -622,7 +761,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.goedhartmotoren.nl",
      "phone": "0172650005",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.070945,
+     "lon": 4.747526
     },
     {
      "name": "Rb Motoren",
@@ -632,7 +773,9 @@
      "province": "Utrecht",
      "website": "https://www.rbmotoren.nl",
      "phone": "0302211524",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.114545,
+     "lon": 5.173838
     },
     {
      "name": "Moto Hengelo",
@@ -642,7 +785,9 @@
      "province": "Overijssel",
      "website": "https://www.motohengelo.nl",
      "phone": "0742438376",
-     "type": "service"
+     "type": "service",
+     "lat": 52.25863,
+     "lon": 6.807572
     },
     {
      "name": "Motoveda",
@@ -652,7 +797,9 @@
      "province": "Gelderland",
      "website": "https://www.motoveda.nl",
      "phone": "0318625625",
-     "type": "service"
+     "type": "service",
+     "lat": 52.029252,
+     "lon": 5.622145
     },
     {
      "name": "Van Meel Motoren",
@@ -662,7 +809,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.vanmeelmotoren.nl",
      "phone": "0162427617",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.673744,
+     "lon": 4.815862
     },
     {
      "name": "Motostore Barendrecht",
@@ -672,7 +821,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.motostorebarendrecht.nl",
      "phone": "0180750734",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.850624,
+     "lon": 4.513466
     },
     {
      "name": "Motoport Goes",
@@ -682,7 +833,9 @@
      "province": "Zeeland",
      "website": "https://www.motoportgoes.nl",
      "phone": "0113231640",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.491756,
+     "lon": 3.876374
     },
     {
      "name": "Mulders Motoren",
@@ -692,7 +845,9 @@
      "province": "Groningen",
      "website": "https://www.muldersmotoren.nl",
      "phone": "0598614506",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 53.099565,
+     "lon": 6.888591
     }
    ]
   },
@@ -707,7 +862,10 @@
      "province": "Utrecht",
      "website": "https://www.vanharten.nl",
      "phone": "+31-33-4615077",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.181594,
+     "lon": 5.427282,
+     "opening_hours": "Tu-Fr 08:30-17:30, Sa 08:30-17:00"
     },
     {
      "name": "Harry Meijer B.V.",
@@ -717,7 +875,9 @@
      "province": "Noord-Holland",
      "website": "https://www.harry-meijer.nl",
      "phone": "+31-20-6592580",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.347804,
+     "lon": 4.766737
     },
     {
      "name": "Mofra B.V.",
@@ -727,7 +887,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.mofra.nl",
      "phone": "+31-161-227922",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.578449,
+     "lon": 4.937504
     },
     {
      "name": "Motor Venray",
@@ -737,7 +899,9 @@
      "province": "Limburg",
      "website": "https://www.motorvenray.nl",
      "phone": "+31-478-588588",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.525574,
+     "lon": 6.010833
     },
     {
      "name": "FME Moto",
@@ -747,7 +911,9 @@
      "province": "Friesland",
      "website": "https://www.fmemoto.com",
      "phone": "+31-50-5470100",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 53.220415,
+     "lon": 5.664037
     },
     {
      "name": "Dusseldorp Motorrad Alkmaar B.V.",
@@ -757,7 +923,9 @@
      "province": "Noord-Holland",
      "website": "https://dusseldorpmotorrad.nl/",
      "phone": "+31-72-5400042",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.612182,
+     "lon": 4.750123
     },
     {
      "name": "Dusseldorp Motorrad Den Haag B.V.",
@@ -767,7 +935,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.dusseldorpmotorrad.nl",
      "phone": "+31-70-3177177",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.053211,
+     "lon": 4.397132
     },
     {
      "name": "Simako-BDM Elst B.V.",
@@ -777,7 +947,9 @@
      "province": "Gelderland",
      "website": "https://www.simako-bdm.nl",
      "phone": "+31-481-373400",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.914322,
+     "lon": 5.856382
     },
     {
      "name": "Simako-BDM Apeldoorn B.V.",
@@ -787,7 +959,9 @@
      "province": "Gelderland",
      "website": "https://www.simako-bdm.nl",
      "phone": "+31-55-3668591",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.246823,
+     "lon": 5.970611
     },
     {
      "name": "Ekris Maastricht",
@@ -797,7 +971,9 @@
      "province": "Limburg",
      "website": "https://www.ekris.nl/bmw-motorrad",
      "phone": "+31-43-3588080",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 50.923648,
+     "lon": 5.776393
     },
     {
      "name": "Oostland Enschede B.V.",
@@ -807,7 +983,9 @@
      "province": "Overijssel",
      "website": "https://www.oostlandmotorrad.nl/",
      "phone": "+31-53-4326116",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.204297,
+     "lon": 6.890799
     },
     {
      "name": "Dusseldorp Motorrad Barendrecht B.V",
@@ -817,7 +995,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.dusseldorpmotorrad.nl",
      "phone": "+31-10-2237860",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.869448,
+     "lon": 4.544404
     },
     {
      "name": "Molenaar Motors",
@@ -827,7 +1007,9 @@
      "province": "Utrecht",
      "website": "https://www.molenaarmotors.nl",
      "phone": "+31-30-6008790",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.006806,
+     "lon": 5.042598
     },
     {
      "name": "MotoPort Goes",
@@ -837,7 +1019,9 @@
      "province": "Zeeland",
      "website": "https://www.motoportgoes.nl",
      "phone": "+31-113-231640",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.491756,
+     "lon": 3.876374
     },
     {
      "name": "Biqer B.v.",
@@ -847,7 +1031,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.biqer.nl",
      "phone": "+31-40-3033766",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.482094,
+     "lon": 5.45639
     }
    ]
   },
@@ -862,7 +1048,9 @@
      "province": "Noord-Holland",
      "website": null,
      "phone": "0297 540 163",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.241261,
+     "lon": 4.836661
     },
     {
      "name": "Van Gerven Motoren",
@@ -870,9 +1058,12 @@
      "postcode": "5571 TJ",
      "city": "Bergeijk",
      "province": "Noord-Brabant",
-     "website": null,
+     "website": "https://www.vangervenmotoren.nl",
      "phone": "0497 555 404",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.317034,
+     "lon": 5.34137,
+     "opening_hours": "Mo,Tu,Th,Fr 09:00-18:00; We 09:00-12:00; Sa 09:00-16:00; Su off"
     },
     {
      "name": "Motoport Echt B.V.",
@@ -882,7 +1073,9 @@
      "province": "Limburg",
      "website": null,
      "phone": "0475 485 300",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.11687,
+     "lon": 5.879957
     },
     {
      "name": "MotoPort Leeuwarden B.V.",
@@ -890,9 +1083,11 @@
      "postcode": "8938 AD",
      "city": "Leeuwarden",
      "province": "Friesland",
-     "website": null,
+     "website": "https://www.motoport.nl/leeuwarden",
      "phone": "058 280 0100",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 53.196913,
+     "lon": 5.841779
     },
     {
      "name": "Motoport Goes",
@@ -902,7 +1097,9 @@
      "province": "Zeeland",
      "website": null,
      "phone": "0113 231 640",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.491756,
+     "lon": 3.876374
     },
     {
      "name": "Ovaa Motors",
@@ -912,7 +1109,9 @@
      "province": "Zeeland",
      "website": null,
      "phone": "0118 461 485",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.450991,
+     "lon": 3.583221
     },
     {
      "name": "Groenewold Motoren",
@@ -920,9 +1119,11 @@
      "postcode": "2614 GS",
      "city": "Delft",
      "province": "Zuid-Holland",
-     "website": null,
+     "website": "https://www.groenewold.nl",
      "phone": "015 212 3886",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.003107,
+     "lon": 4.34247
     },
     {
      "name": "Hoegee Suzuki Center",
@@ -930,9 +1131,12 @@
      "postcode": "6654 AH",
      "city": "Afferden",
      "province": "Gelderland",
-     "website": null,
+     "website": "https://www.hoegeesuzukicenter.nl",
      "phone": "0487 514 552",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.881445,
+     "lon": 5.630863,
+     "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-16:00"
     },
     {
      "name": "Gebben Racing B.V.",
@@ -942,7 +1146,9 @@
      "province": "Drenthe",
      "website": null,
      "phone": "0522 443 820",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.685603,
+     "lon": 6.274584
     },
     {
      "name": "Motorhuis De Valkenier",
@@ -950,9 +1156,11 @@
      "postcode": "3771 RW",
      "city": "Barneveld",
      "province": "Gelderland",
-     "website": null,
+     "website": "https://www.de-valkenier.nl",
      "phone": "0342 416 566",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.138858,
+     "lon": 5.598497
     },
     {
      "name": "Motor Oost B.V.",
@@ -962,7 +1170,9 @@
      "province": "Overijssel",
      "website": null,
      "phone": "0548 512 655",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.291183,
+     "lon": 6.560179
     },
     {
      "name": "Outlaw Racing",
@@ -972,7 +1182,9 @@
      "province": "Friesland",
      "website": null,
      "phone": "058 288 7787",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 53.199199,
+     "lon": 5.851171
     },
     {
      "name": "Motostore Barendrecht",
@@ -982,7 +1194,9 @@
      "province": "Zuid-Holland",
      "website": null,
      "phone": "0180 750 734",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.850624,
+     "lon": 4.513466
     },
     {
      "name": "Goedhart Motoren B.V.",
@@ -992,7 +1206,10 @@
      "province": "Zuid-Holland",
      "website": null,
      "phone": "0172 650 005",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.070945,
+     "lon": 4.747526,
+     "opening_hours": "Tu-We 09:00-18:00; Th 09:00-20:00; Fr 09:00-18:00; Sa 09:00-17:00"
     },
     {
      "name": "Motoport Rockanje",
@@ -1002,7 +1219,9 @@
      "province": "Zuid-Holland",
      "website": null,
      "phone": "0181 402 455",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.874357,
+     "lon": 4.075783
     },
     {
      "name": "Motor City Amsterdam BV",
@@ -1012,7 +1231,9 @@
      "province": "Noord-Holland",
      "website": null,
      "phone": "020 480 8010",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.391403,
+     "lon": 4.793766
     },
     {
      "name": "Motoshop Margraten",
@@ -1022,7 +1243,9 @@
      "province": "Limburg",
      "website": null,
      "phone": "043 450 2451",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 50.819685,
+     "lon": 5.831673
     },
     {
      "name": "Motor Centrum Rijen",
@@ -1032,7 +1255,9 @@
      "province": "Noord-Brabant",
      "website": null,
      "phone": "0161 240 066",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.576125,
+     "lon": 4.932421
     },
     {
      "name": "Alfred Gerrits Motorsport",
@@ -1042,7 +1267,9 @@
      "province": "Overijssel",
      "website": null,
      "phone": "0546 672 946",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.452872,
+     "lon": 6.577171
     },
     {
      "name": "T.T. Motoren Zwolle",
@@ -1052,7 +1279,9 @@
      "province": "Overijssel",
      "website": null,
      "phone": "038 465 8058",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.503413,
+     "lon": 6.120298
     },
     {
      "name": "MotoPort Leek",
@@ -1062,7 +1291,9 @@
      "province": "Groningen",
      "website": null,
      "phone": "0594 511 349",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 53.181045,
+     "lon": 6.372715
     },
     {
      "name": "M.V.M. Motoren",
@@ -1072,7 +1303,9 @@
      "province": "Utrecht",
      "website": null,
      "phone": "0346 286 148",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.074653,
+     "lon": 5.044209
     },
     {
      "name": "Motorhuis Bakker",
@@ -1082,7 +1315,9 @@
      "province": "Drenthe",
      "website": null,
      "phone": "0591 521 279",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.844535,
+     "lon": 6.949559
     },
     {
      "name": "Laurense Motors",
@@ -1092,7 +1327,9 @@
      "province": "Noord-Brabant",
      "website": null,
      "phone": "0492 322 004",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.616698,
+     "lon": 5.677705
     },
     {
      "name": "MotoPort Zelhem",
@@ -1102,7 +1339,9 @@
      "province": "Gelderland",
      "website": null,
      "phone": "0314 621 849",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.001977,
+     "lon": 6.352244
     },
     {
      "name": "Motoport Almere",
@@ -1110,9 +1349,11 @@
      "postcode": "1316 BR",
      "city": "Almere",
      "province": "Flevoland",
-     "website": null,
+     "website": "https://www.motoport.nl/almere",
      "phone": "036 534 6466",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.379369,
+     "lon": 5.224554
     },
     {
      "name": "NIWA Motoren B.V.",
@@ -1122,7 +1363,9 @@
      "province": "Noord-Holland",
      "website": null,
      "phone": "0228 564 000",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.699073,
+     "lon": 5.146022
     }
    ]
   },
@@ -1137,7 +1380,9 @@
      "province": "Groningen",
      "website": "https://www.muldersmotorcycles.nl",
      "phone": "+31598 614506",
-     "type": null
+     "type": null,
+     "lat": 53.099565,
+     "lon": 6.888591
     },
     {
      "name": "Kobo Motoren",
@@ -1147,7 +1392,10 @@
      "province": "Friesland",
      "website": "https://www.kobomotoren.nl",
      "phone": "0512 542 142",
-     "type": null
+     "type": null,
+     "lat": 53.126806,
+     "lon": 6.078579,
+     "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-17:00; Mar-Oct Th 09:00-21:00; Su,Mo,PH off"
     },
     {
      "name": "NIWA Motorservice",
@@ -1157,7 +1405,9 @@
      "province": "Noord-Holland",
      "website": "https://www.niwa.nl/",
      "phone": "0228564000",
-     "type": null
+     "type": null,
+     "lat": 52.699073,
+     "lon": 5.146022
     },
     {
      "name": "WPM Motors",
@@ -1167,7 +1417,9 @@
      "province": "Gelderland",
      "website": "https://www.wpmmotors.nl",
      "phone": "0573250621",
-     "type": null
+     "type": null,
+     "lat": 52.167811,
+     "lon": 6.412213
     },
     {
      "name": "Andre Motors",
@@ -1177,7 +1429,10 @@
      "province": "Gelderland",
      "website": "https://www.andremotors.nl",
      "phone": "0341428484",
-     "type": null
+     "type": null,
+     "lat": 52.321242,
+     "lon": 5.621219,
+     "opening_hours": "Mo,Tu,Fr 09:00-18:00; Th 09:00-21:00; We,Sa 09:00-12:00; Su off"
     },
     {
      "name": "Motor Centrum Eibergen",
@@ -1187,7 +1442,9 @@
      "province": "Gelderland",
      "website": "https://www.motorcentrumeibergen.nl",
      "phone": "0545477404",
-     "type": null
+     "type": null,
+     "lat": 52.092552,
+     "lon": 6.648414
     },
     {
      "name": "Brouwer Motors",
@@ -1197,7 +1454,10 @@
      "province": "Gelderland",
      "website": "https://www.brouwermotors.nl",
      "phone": "0342461338",
-     "type": null
+     "type": null,
+     "lat": 52.179045,
+     "lon": 5.508538,
+     "opening_hours": "Mo,Tu,Fr 09:00-12:30,13:00-18:00; We 09:00-13:00; Sa 08:30-13:00; Th 09:00-12:30,13:00-18:00,19:00-21:00; Su off"
     },
     {
      "name": "Paashuis Motoren",
@@ -1207,7 +1467,9 @@
      "province": "Gelderland",
      "website": "https://www.paashuis.nl",
      "phone": "0544379181",
-     "type": null
+     "type": null,
+     "lat": 51.989213,
+     "lon": 6.576814
     },
     {
      "name": "Arie Molenaar Motors",
@@ -1217,7 +1479,9 @@
      "province": "Utrecht",
      "website": "https://www.ariemolenaarmotors.nl/",
      "phone": "0306881228",
-     "type": null
+     "type": null,
+     "lat": 52.006376,
+     "lon": 5.042937
     },
     {
      "name": "JTX Motoren",
@@ -1227,7 +1491,10 @@
      "province": "Noord-Brabant",
      "website": "https://www.jtxracing.nl",
      "phone": "485311750",
-     "type": null
+     "type": null,
+     "lat": 51.729857,
+     "lon": 5.869609,
+     "opening_hours": "Mo,Tu,Th 09:00-18:00; Fr 09:00-20:00; Sa 10:00-16:00; We,Su off"
     },
     {
      "name": "Vos Oss Motoren B.V.",
@@ -1237,7 +1504,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.vos-oss.nl",
      "phone": "0412667722",
-     "type": null
+     "type": null,
+     "lat": 51.77417,
+     "lon": 5.551786
     },
     {
      "name": "Goedhart Motoren",
@@ -1247,7 +1516,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.goedhartmotoren.nl",
      "phone": "0172650005",
-     "type": null
+     "type": null,
+     "lat": 52.070945,
+     "lon": 4.747526
     },
     {
      "name": "Hannamax Motorsport",
@@ -1257,7 +1528,9 @@
      "province": "Gelderland",
      "website": "https://www.hannamax.nl",
      "phone": "0735995536",
-     "type": null
+     "type": null,
+     "lat": 51.751789,
+     "lon": 5.26574
     },
     {
      "name": "JH MX Service",
@@ -1267,7 +1540,10 @@
      "province": "Noord-Brabant",
      "website": "https://www.jhmxservice.nl",
      "phone": "0492366553",
-     "type": null
+     "type": null,
+     "lat": 51.554907,
+     "lon": 5.692766,
+     "opening_hours": "Mo-Sa 09:30-20:30"
     },
     {
      "name": "Motor Centrum Rijen B.V.",
@@ -1277,7 +1553,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.mcrijen.nl",
      "phone": "0161240066",
-     "type": null
+     "type": null,
+     "lat": 51.576125,
+     "lon": 4.932421
     },
     {
      "name": "Motoport Rockanje",
@@ -1287,7 +1565,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.motoportrockanje.nl/",
      "phone": "0181402455",
-     "type": null
+     "type": null,
+     "lat": 51.874357,
+     "lon": 4.075783
     },
     {
      "name": "Van Gerven Motoren",
@@ -1297,7 +1577,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.vangervenmotoren.nl",
      "phone": "0497 - 555 404",
-     "type": null
+     "type": null,
+     "lat": 51.317034,
+     "lon": 5.34137
     },
     {
      "name": "BCS Racing",
@@ -1307,7 +1589,9 @@
      "province": "Limburg",
      "website": "https://www.bcsracing.nl",
      "phone": "0475483114",
-     "type": null
+     "type": null,
+     "lat": 51.115408,
+     "lon": 5.898877
     },
     {
      "name": "Motor 2000",
@@ -1317,7 +1601,9 @@
      "province": "Zeeland",
      "website": "https://www.motor2000.nl",
      "phone": "0113567200",
-     "type": null
+     "type": null,
+     "lat": 51.481858,
+     "lon": 3.817818
     },
     {
      "name": "Ovaa Motors",
@@ -1327,7 +1613,9 @@
      "province": "Zeeland",
      "website": "https://www.ovaamotors.nl",
      "phone": "0118461485",
-     "type": null
+     "type": null,
+     "lat": 51.450991,
+     "lon": 3.583221
     }
    ]
   },
@@ -1342,7 +1630,10 @@
      "province": "Utrecht",
      "website": "https://www.motorsaloon.nl",
      "phone": "+31-33-461-7398",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.163784,
+     "lon": 5.348986,
+     "opening_hours": "Tu-Fr 09:00-18:00; Sa 10:00-17:00"
     },
     {
      "name": "Big-Rivers Harley-Davidson",
@@ -1352,7 +1643,9 @@
      "province": "Gelderland",
      "website": "https://www.big-riversharley-davidson.nl",
      "phone": "+31-026-4742657",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.941902,
+     "lon": 5.761833
     },
     {
      "name": "Harley-Davidson Rotterdam",
@@ -1362,7 +1655,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.harleydavidsonrotterdam.nl",
      "phone": "31107900130",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.979793,
+     "lon": 4.614664
     },
     {
      "name": "Central Harley-Davidson",
@@ -1372,7 +1667,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.centralharley-davidson.nl/",
      "phone": "+31-73-6466700",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.703811,
+     "lon": 5.326762
     },
     {
      "name": "West Coast Motors",
@@ -1382,7 +1679,9 @@
      "province": "Noord-Holland",
      "website": "https://www.westcoastmotors.nl",
      "phone": "+31-72-511-0629",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.628583,
+     "lon": 4.766133
     },
     {
      "name": "Motoport Goes",
@@ -1392,7 +1691,9 @@
      "province": "Zeeland",
      "website": "https://www.motoportgoes.nl",
      "phone": "31113231640",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.491756,
+     "lon": 3.876374
     },
     {
      "name": "Dutch Hills Harley-Davidson",
@@ -1402,7 +1703,10 @@
      "province": "Limburg",
      "website": "https://www.dutchhills.nl",
      "phone": "31464422111",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 50.871803,
+     "lon": 6.041598,
+     "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-17:00"
     }
    ]
   },
@@ -1417,7 +1721,9 @@
      "province": "Gelderland",
      "website": "https://falconmotorkleding.nl/",
      "phone": "+31 (0) 85 800 3001",
-     "type": null
+     "type": null,
+     "lat": 51.973506,
+     "lon": 5.948276
     },
     {
      "name": "Motoport Goes",
@@ -1427,7 +1733,9 @@
      "province": "Zeeland",
      "website": "https://www.motoport.nl/goes",
      "phone": "+31 (0) 113 231 640",
-     "type": null
+     "type": null,
+     "lat": 51.491756,
+     "lon": 3.876374
     },
     {
      "name": "RB Motoren",
@@ -1437,7 +1745,9 @@
      "province": "Utrecht",
      "website": "https://rbmotoren.nl/",
      "phone": "+31 (0)30 2211 524",
-     "type": null
+     "type": null,
+     "lat": 52.114545,
+     "lon": 5.173838
     },
     {
      "name": "MotoPort den Bosch",
@@ -1447,7 +1757,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.motoport.nl/denbosch",
      "phone": "+31 (0) 736 48 05 90",
-     "type": null
+     "type": null,
+     "lat": 51.710021,
+     "lon": 5.339907
     },
     {
      "name": "Arnold's Motorshop",
@@ -1457,7 +1769,9 @@
      "province": "Groningen",
      "website": "https://arnolds-motorshop.nl/",
      "phone": "+31 (0) 598 371 043",
-     "type": null
+     "type": null,
+     "lat": 53.173678,
+     "lon": 6.732213
     },
     {
      "name": "Motorstore Uithoorn",
@@ -1467,7 +1781,9 @@
      "province": "Noord-Holland",
      "website": "https://motorstoreuithoorn.nl/",
      "phone": "+31 (0) 297 540 163",
-     "type": null
+     "type": null,
+     "lat": 52.241261,
+     "lon": 4.836661
     },
     {
      "name": "Lowlands Biker Store",
@@ -1477,7 +1793,9 @@
      "province": "Overijssel",
      "website": "https://www.lowlandsbikerstore.nl/",
      "phone": "+31 (0)384 211 701",
-     "type": null
+     "type": null,
+     "lat": 52.518452,
+     "lon": 6.075272
     },
     {
      "name": "Barbier Motosport",
@@ -1487,7 +1805,9 @@
      "province": "Drenthe",
      "website": "https://barbiermotorsport.nl/",
      "phone": "+31 (0)521 34 29 60",
-     "type": null
+     "type": null,
+     "lat": 52.758873,
+     "lon": 6.236368
     },
     {
      "name": "Motorcentrum Urk",
@@ -1497,7 +1817,9 @@
      "province": "Flevoland",
      "website": "https://motorcentrumurk.nl/",
      "phone": "+31 527 305 075",
-     "type": null
+     "type": null,
+     "lat": 52.655695,
+     "lon": 5.633614
     },
     {
      "name": "NIWA Motoren",
@@ -1507,7 +1829,9 @@
      "province": "Noord-Holland",
      "website": "https://www.niwa.nl",
      "phone": "+31 228 564 000",
-     "type": null
+     "type": null,
+     "lat": 52.699073,
+     "lon": 5.146022
     },
     {
      "name": "Motorcentrum Deventer",
@@ -1517,7 +1841,10 @@
      "province": "Overijssel",
      "website": "https://motorcentrumdeventer.nl/",
      "phone": "+31 (0) 570 656 006",
-     "type": null
+     "type": null,
+     "lat": 52.250411,
+     "lon": 6.229044,
+     "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:30-17:00"
     },
     {
      "name": "Langenberg Motors",
@@ -1527,7 +1854,9 @@
      "province": "Drenthe",
      "website": "https://www.langenbergmotors.nl/",
      "phone": "+31 (0) 524 524 977",
-     "type": null
+     "type": null,
+     "lat": 52.661704,
+     "lon": 6.724392
     },
     {
      "name": "MotoPort Rockanje",
@@ -1537,7 +1866,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.motoport.nl/rockanje",
      "phone": "+31 (0) 181 402 455",
-     "type": null
+     "type": null,
+     "lat": 51.874357,
+     "lon": 4.075783
     },
     {
      "name": "Motor Centrum Eibergen",
@@ -1547,7 +1878,9 @@
      "province": "Gelderland",
      "website": "https://www.motorcentrumeibergen.nl/",
      "phone": "+31 (0) 545 477 404",
-     "type": null
+     "type": null,
+     "lat": 52.092552,
+     "lon": 6.648414
     },
     {
      "name": "MotoPort Leeuwarden",
@@ -1557,7 +1890,9 @@
      "province": "Friesland",
      "website": "https://www.motoport.nl/leeuwarden",
      "phone": "+31 (0) 582 800 100",
-     "type": null
+     "type": null,
+     "lat": 53.196913,
+     "lon": 5.841779
     },
     {
      "name": "Zuurbier Motoren",
@@ -1567,7 +1902,10 @@
      "province": "Gelderland",
      "website": "https://www.zuurbiermotoren.nl/",
      "phone": "+31 (0) 418 561 791",
-     "type": null
+     "type": null,
+     "lat": 51.78922,
+     "lon": 5.235799,
+     "opening_hours": "Tu-Th 09:00-18:00; Fr 09:00-20:00; Sa 09:00-16:00"
     },
     {
      "name": "MotoLeo",
@@ -1577,7 +1915,9 @@
      "province": "Limburg",
      "website": "https://www.motoleo.nl/",
      "phone": "+31 (0)452 03 10 39",
-     "type": null
+     "type": null,
+     "lat": 50.906444,
+     "lon": 5.935761
     },
     {
      "name": "Premium Mobility",
@@ -1587,7 +1927,9 @@
      "province": "Utrecht",
      "website": "https://premiummobility.nl/",
      "phone": "+31 (0)627 401 144",
-     "type": null
+     "type": null,
+     "lat": 52.215547,
+     "lon": 4.89126
     },
     {
      "name": "BNM Motoren",
@@ -1597,7 +1939,9 @@
      "province": "Zuid-Holland",
      "website": "https://bnm-motoren.nl/",
      "phone": "+31 (0) 78 630 91 11",
-     "type": null
+     "type": null,
+     "lat": 51.808769,
+     "lon": 4.651875
     },
     {
      "name": "Adventure Shield",
@@ -1607,7 +1951,9 @@
      "province": "Drenthe",
      "website": "https://adventureshieldmotoren.nl/",
      "phone": "+31 (0) 6 570 999 96",
-     "type": null
+     "type": null,
+     "lat": 52.86789,
+     "lon": 6.763028
     },
     {
      "name": "De Motorzaak",
@@ -1617,7 +1963,9 @@
      "province": "Noord-Holland",
      "website": "https://www.demotorzaak.nl/",
      "phone": "+31 (0) 20 694 50 87",
-     "type": null
+     "type": null,
+     "lat": 52.367793,
+     "lon": 4.939031
     },
     {
      "name": "Lemar Motoren",
@@ -1627,7 +1975,9 @@
      "province": "Limburg",
      "website": "https://www.lemarmotoren.nl/",
      "phone": "+31 (0) 478 501 669",
-     "type": null
+     "type": null,
+     "lat": 51.527602,
+     "lon": 6.009792
     },
     {
      "name": "Motor Centrum Almere",
@@ -1637,7 +1987,9 @@
      "province": "Flevoland",
      "website": "https://motorcentrumalmere.nl/",
      "phone": "+31 (0) 365 498 036",
-     "type": null
+     "type": null,
+     "lat": 52.372936,
+     "lon": 5.309088
     },
     {
      "name": "De Zwart Motoren",
@@ -1647,7 +1999,9 @@
      "province": "Limburg",
      "website": "https://dezwartmotoren.nl/",
      "phone": "+31 (0) 6 14 10 15 67",
-     "type": null
+     "type": null,
+     "lat": 51.247505,
+     "lon": 5.736094
     },
     {
      "name": "Van den Burg Motoren en Scooters",
@@ -1657,7 +2011,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.vandenburgeindhoven.nl/",
      "phone": "+31 (0) 40 241 8627",
-     "type": null
+     "type": null,
+     "lat": 51.476363,
+     "lon": 5.48208
     },
     {
      "name": "Goedhart Motoren",
@@ -1667,7 +2023,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.goedhartmotoren.nl/",
      "phone": "+31 (0) 172 650 005",
-     "type": null
+     "type": null,
+     "lat": 52.070945,
+     "lon": 4.747526
     },
     {
      "name": "Motorini",
@@ -1677,7 +2035,9 @@
      "province": "Zeeland",
      "website": "https://www.motorini.nl/nl/",
      "phone": "+31 (0)113 320014",
-     "type": null
+     "type": null,
+     "lat": 51.466163,
+     "lon": 4.032256
     },
     {
      "name": "Motorcentrum Lunteren",
@@ -1687,7 +2047,9 @@
      "province": "Gelderland",
      "website": "https://motorcentrumlunteren.nl/",
      "phone": "+31 (0) 318 255 835",
-     "type": null
+     "type": null,
+     "lat": 52.082967,
+     "lon": 5.600391
     }
    ]
   },
@@ -1702,7 +2064,10 @@
      "province": "Gelderland",
      "website": "https://www.startwin.com/",
      "phone": "+31555051329",
-     "type": null
+     "type": null,
+     "lat": 52.133045,
+     "lon": 6.042441,
+     "opening_hours": "Tu-Fr 08:30-17:30; Sa 09:00-17:00"
     },
     {
      "name": "Hoegee Suzuki Center",
@@ -1712,7 +2077,9 @@
      "province": "Gelderland",
      "website": "https://www.hoegeesuzukicenter.nl/",
      "phone": "+31487514552",
-     "type": null
+     "type": null,
+     "lat": 51.881445,
+     "lon": 5.630863
     },
     {
      "name": "Rikkers Scooters & Motoren",
@@ -1722,7 +2089,9 @@
      "province": "Gelderland",
      "website": "https://www.rikkersscootersenmotoren.nl/",
      "phone": "+31 (0)315 242200",
-     "type": null
+     "type": null,
+     "lat": 51.972995,
+     "lon": 6.474464
     },
     {
      "name": "MotoPort Leek",
@@ -1732,7 +2101,9 @@
      "province": "Groningen",
      "website": "https://www.motoport.nl/leek",
      "phone": "0594511349",
-     "type": null
+     "type": null,
+     "lat": 53.181045,
+     "lon": 6.372715
     },
     {
      "name": "Joppen motoren",
@@ -1742,7 +2113,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.joppen.nl/",
      "phone": "+31384680225",
-     "type": null
+     "type": null,
+     "lat": 51.33181,
+     "lon": 5.5434
     },
     {
      "name": "Jonkers Motoren",
@@ -1752,7 +2125,10 @@
      "province": "Noord-Brabant",
      "website": "https://www.jonkersmotoren.nl/",
      "phone": "+31 73 511 4938",
-     "type": null
+     "type": null,
+     "lat": 51.695557,
+     "lon": 5.19648,
+     "opening_hours": "Tu-Fr 09:00-17:30; Sa 09:00-17:00"
     },
     {
      "name": "MotorCity Amsterdam",
@@ -1762,7 +2138,9 @@
      "province": "Noord-Holland",
      "website": "https://motorcityamsterdam.nl/",
      "phone": "+31204808010",
-     "type": null
+     "type": null,
+     "lat": 52.391403,
+     "lon": 4.793766
     },
     {
      "name": "Lowlands Biker Store",
@@ -1772,7 +2150,9 @@
      "province": "Overijssel",
      "website": "https://www.lowlandsbikerstore.nl/",
      "phone": "+31384680225",
-     "type": null
+     "type": null,
+     "lat": 52.518452,
+     "lon": 6.075272
     },
     {
      "name": "MVM Motoren",
@@ -1782,7 +2162,9 @@
      "province": "Utrecht",
      "website": "https://www.mvm.nl/",
      "phone": "+31346286148",
-     "type": null
+     "type": null,
+     "lat": 52.074653,
+     "lon": 5.044209
     },
     {
      "name": "Jan Poppe Motoparts",
@@ -1792,7 +2174,9 @@
      "province": "Zeeland",
      "website": "https://poppemotoparts.nl",
      "phone": "+31118596311",
-     "type": null
+     "type": null,
+     "lat": 51.542603,
+     "lon": 3.593421
     },
     {
      "name": "Moto Rotterdam BV",
@@ -1802,7 +2186,9 @@
      "province": "Zuid-Holland",
      "website": "https://motorotterdam.nl/",
      "phone": "+31204808010",
-     "type": null
+     "type": null,
+     "lat": 51.923733,
+     "lon": 4.414861
     }
    ]
   },
@@ -1817,7 +2203,9 @@
      "province": "Utrecht",
      "website": null,
      "phone": "0303079043",
-     "type": null
+     "type": null,
+     "lat": 52.074653,
+     "lon": 5.044209
     },
     {
      "name": "Brabant Motors Grave",
@@ -1825,9 +2213,11 @@
      "postcode": null,
      "city": "Grave",
      "province": "Noord-Brabant",
-     "website": null,
+     "website": "https://www.brabantmotors.nl",
      "phone": "0486-473650",
-     "type": null
+     "type": null,
+     "lat": 51.746908,
+     "lon": 5.720995
     },
     {
      "name": "MotoPort Hippolytushoef",
@@ -1837,7 +2227,9 @@
      "province": "Noord-Holland",
      "website": null,
      "phone": "0227-591639",
-     "type": null
+     "type": null,
+     "lat": 52.901658,
+     "lon": 4.951225
     },
     {
      "name": "Langenberg Motors",
@@ -1847,7 +2239,9 @@
      "province": "Drenthe",
      "website": null,
      "phone": "0524-524977",
-     "type": null
+     "type": null,
+     "lat": 52.661704,
+     "lon": 6.724392
     },
     {
      "name": "Hmi",
@@ -1857,7 +2251,9 @@
      "province": "Groningen",
      "website": null,
      "phone": "0598-623316",
-     "type": null
+     "type": null,
+     "lat": 53.09787,
+     "lon": 6.789857
     }
    ]
   },
@@ -1872,7 +2268,9 @@
      "province": "Noord-Holland",
      "website": "https://www.niwa.nl/",
      "phone": "0228564000",
-     "type": null
+     "type": null,
+     "lat": 52.699073,
+     "lon": 5.146022
     },
     {
      "name": "Andre Motors",
@@ -1882,7 +2280,9 @@
      "province": "Gelderland",
      "website": "https://www.andremotors.nl",
      "phone": "0341428484",
-     "type": null
+     "type": null,
+     "lat": 52.321242,
+     "lon": 5.621219
     },
     {
      "name": "Motor Centrum Eibergen",
@@ -1892,7 +2292,9 @@
      "province": "Gelderland",
      "website": "https://www.motorcentrumeibergen.nl",
      "phone": "0545477404",
-     "type": null
+     "type": null,
+     "lat": 52.092552,
+     "lon": 6.648414
     },
     {
      "name": "Brouwer Motorsport bv",
@@ -1902,7 +2304,9 @@
      "province": "Gelderland",
      "website": "https://www.brouwermotors.nl",
      "phone": "342461338",
-     "type": null
+     "type": null,
+     "lat": 52.179045,
+     "lon": 5.508538
     },
     {
      "name": "Arie Molenaar Motors",
@@ -1912,7 +2316,9 @@
      "province": "Utrecht",
      "website": "https://www.ariemolenaarmotors.nl/",
      "phone": "0306881228",
-     "type": null
+     "type": null,
+     "lat": 52.006376,
+     "lon": 5.042937
     },
     {
      "name": "JTX Motoren",
@@ -1922,7 +2328,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.jtxracing.nl",
      "phone": "485311750",
-     "type": null
+     "type": null,
+     "lat": 51.729857,
+     "lon": 5.869609
     },
     {
      "name": "Goedhart Motoren",
@@ -1932,7 +2340,9 @@
      "province": "Zuid-Holland",
      "website": "https://www.goedhartmotoren.nl",
      "phone": "0172650005",
-     "type": null
+     "type": null,
+     "lat": 52.070945,
+     "lon": 4.747526
     },
     {
      "name": "Hannamax Motorsport",
@@ -1942,7 +2352,9 @@
      "province": "Gelderland",
      "website": "https://www.hannamax.nl",
      "phone": "0735995536",
-     "type": null
+     "type": null,
+     "lat": 51.751789,
+     "lon": 5.26574
     },
     {
      "name": "Van Gerven Motoren",
@@ -1952,7 +2364,9 @@
      "province": "Noord-Brabant",
      "website": "https://www.vangervenmotoren.nl",
      "phone": "0497 - 555 404",
-     "type": null
+     "type": null,
+     "lat": 51.317034,
+     "lon": 5.34137
     },
     {
      "name": "Ovaa Motors",
@@ -1962,7 +2376,9 @@
      "province": "Zeeland",
      "website": "https://www.ovaamotors.nl",
      "phone": "0118461485",
-     "type": null
+     "type": null,
+     "lat": 51.450991,
+     "lon": 3.583221
     }
    ]
   },
@@ -1977,7 +2393,9 @@
      "province": "Flevoland",
      "website": null,
      "phone": "0031 6-53638673",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.539237,
+     "lon": 5.70449
     },
     {
      "name": "Barbier Motorsport",
@@ -1987,7 +2405,9 @@
      "province": "Drenthe",
      "website": null,
      "phone": "0031521342960",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.757508,
+     "lon": 6.235209
     },
     {
      "name": "Arie Molenaar Motors",
@@ -1997,7 +2417,9 @@
      "province": "Utrecht",
      "website": "https://www.ariemolenaarmotors.nl/",
      "phone": "0031306881228",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.006376,
+     "lon": 5.042937
     },
     {
      "name": "Beugol Motoren",
@@ -2007,7 +2429,9 @@
      "province": "Gelderland",
      "website": null,
      "phone": "+31 342-484550",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 52.169322,
+     "lon": 5.642975
     },
     {
      "name": "Vbm Motoren",
@@ -2017,7 +2441,9 @@
      "province": "Noord-Brabant",
      "website": null,
      "phone": "+31 6 22 04 24 82",
-     "type": "dealer"
+     "type": "dealer",
+     "lat": 51.504178,
+     "lon": 5.334279
     }
    ]
   }

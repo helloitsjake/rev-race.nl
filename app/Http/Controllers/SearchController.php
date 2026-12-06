@@ -61,7 +61,7 @@ class SearchController extends Controller
 
     private static function buildIndex(): array
     {
-        return Cache::remember('search-index-v2', 3600, function () {
+        return Cache::remember('search-index-v3', 3600, function () {
             $items = [];
             $add = function (string $type, string $label, string $sub, string $url, string $extra = '', ?int $year = null) use (&$items) {
                 $hay = self::norm($label . ' ' . $extra);

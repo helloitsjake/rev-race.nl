@@ -37,13 +37,16 @@ class PlatformPagesTest extends TestCase
             ->assertDontSee('passende verzekering');
     }
 
-    public function test_kostenpagina_rekent_met_mrb_en_vuistregel(): void
+    public function test_kostenpagina_rekent_met_mrb_en_geschat_verbruik(): void
     {
         $motor = Motor::query()->where('displacement_cc', '>=', 700)->where('displacement_cc', '<', 1000)->first();
 
-        // Utrecht 45/3 = 15, brandstof 500 km x 5,5 l x € 2 = 55, samen € 70.
+        // Utrecht 45/3 = 15, brandstof 500 km x geschat verbruik (vermogen + cc) x € 2.
+        $litres = \App\Support\PlatformData::fuelEstimate($motor->displacement_cc, $motor->power_hp);
+        $expected = number_format(15 + 5 * $litres * 2, 0, ',', '.');
         $this->get('/kosten-motor-per-maand?motor=' . $motor->id)->assertOk()
-            ->assertSee('€ 70<small>per maand</small>', false)
+            ->assertSee('€ ' . $expected . '<small>per maand</small>', false)
+            ->assertSee('Verbruik geschat op ' . $motor->power_hp . ' pk', false)
             ->assertSee('Wat kost de ' . $motor->brand . ' ' . $motor->model, false)
             ->assertSee('<link rel="canonical" href="' . route('platform.costs') . '">', false);
     }

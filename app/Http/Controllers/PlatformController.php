@@ -48,11 +48,11 @@ class PlatformController extends Controller
             'brands' => PlatformData::dealerBrands(),
             'provinces' => PlatformData::dealerProvinces(),
             'total' => PlatformData::dealers()->count(),
-            'shops' => PlatformData::dealers()->groupBy(fn ($d) => PlatformData::shopKey($d))->count(),
-            // Alle vestigingen (samengevoegd per adres) voor de zoeklijst op het overzicht.
-            'allShops' => collect(array_keys(PlatformData::PROVINCES))
-                ->flatMap(fn ($p) => PlatformData::shopsInProvince($p))
-                ->sortBy(fn ($d) => preg_replace("/^'s-/i", '', $d['city']) . ' ' . $d['name'], SORT_NATURAL | SORT_FLAG_CASE)->values(),
+            'shops' => PlatformData::allShops()->count(),
+            'officialCount' => PlatformData::allShops()->where('official', true)->count(),
+            // Alle vestigingen voor de zoeklijst op het overzicht: officiële dealers eerst per plaats.
+            'allShops' => PlatformData::allShops()
+                ->sortBy(fn ($d) => preg_replace("/^'s-/i", '', $d['city']) . ' ' . ($d['official'] ? '0' : '1') . $d['name'], SORT_NATURAL | SORT_FLAG_CASE)->values(),
         ]);
     }
 

@@ -13,9 +13,9 @@
     $min = $provinces->min(); $max = $provinces->max();
     $cheap = $provinces->search($min); $dear = $provinces->search($max);
     $P = \App\Support\PlatformData::PROVINCES;
-    $motorJson = $motors->map(fn ($m) => [$m->id, $m->brand . ' ' . $m->model . ' ' . $m->year, (int) $m->displacement_cc])->values();
+    $motorJson = $motors->map(fn ($m) => [$m->id, $m->brand . ' ' . $m->model . ' ' . $m->year, (int) $m->displacement_cc, (int) $m->power_hp, \App\Support\PlatformData::fuelEstimate($m->displacement_cc, $m->power_hp)])->values();
     $default = $selected;
-    $defLitres = \App\Support\PlatformData::fuelRule($default?->displacement_cc);
+    $defLitres = \App\Support\PlatformData::fuelEstimate($default?->displacement_cc, $default?->power_hp);
     $defProvince = 'utrecht';
     $defKm = 500;
     $defTotal = $provinces[$defProvince] / 3 + $defKm / 100 * $defLitres * $fuel['price'];
@@ -58,14 +58,14 @@
                  data-motors='@json($motorJson)'>
                 <form class="form-card" onsubmit="return false">
                     <div class="form-row">
-                        <label for="calc-motor">Motor</label>
+                        <label for="calc-motor" data-calc-motor-label>Motor</label>
                         <p class="calc__recent" hidden data-recent-hint>Ingevuld met je laatst bekeken motor. <button type="button" data-recent-clear>Wissen</button></p>
                         <select id="calc-motor" name="motor" data-calc-motor @if($default) data-fixed @endif>
                             <option value="">Kies een model (optioneel)</option>
                             @foreach($motors->groupBy('brand') as $brand => $group)
                                 <optgroup label="{{ $brand }}">
                                     @foreach($group as $m)
-                                        <option value="{{ $m->id }}" data-cc="{{ $m->displacement_cc }}" @selected($default && $default->id === $m->id)>{{ $m->model }} {{ $m->year }}{{ $m->displacement_cc ? ' (' . $m->displacement_cc . ' cc)' : '' }}</option>
+                                        <option value="{{ $m->id }}" data-cc="{{ $m->displacement_cc }}" data-l="{{ \App\Support\PlatformData::fuelEstimate($m->displacement_cc, $m->power_hp) }}" @selected($default && $default->id === $m->id)>{{ $m->model }} {{ $m->year }}{{ $m->displacement_cc ? ' (' . $m->displacement_cc . ' cc)' : '' }}</option>
                                     @endforeach
                                 </optgroup>
                             @endforeach
@@ -90,7 +90,7 @@
                         <input id="calc-km" name="km" type="range" min="0" max="3000" step="50" value="{{ $defKm }}" data-calc-km>
                         <div class="calc__range"><span>0</span><span>1.500</span><span>3.000</span></div>
                     </div>
-                    <p class="form-note">Het verbruik vullen we in met een vuistregel op cilinderinhoud. Weet je je eigen verbruik? Pas het aan.</p>
+                    <p class="form-note" data-calc-note>{{ $default ? 'Verbruik geschat op ' . $default->power_hp . ' pk en ' . $default->displacement_cc . ' cc.' : 'Kies je motor, dan schatten we het verbruik op vermogen en cilinderinhoud.' }} Weet je je eigen verbruik? Pas het aan.</p>
                 </form>
                 <div class="calc__out" aria-live="polite">
                     <span class="calc__label">Per maand, zonder verzekering</span>

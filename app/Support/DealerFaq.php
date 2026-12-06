@@ -27,11 +27,15 @@ class DealerFaq
                 'items' => [
                     [
                         'q' => 'Waar vind ik een motorzaak bij mij in de buurt?',
-                        'a' => 'Kies je provincie op de kaart voor alle officiële motordealers bij jou in de buurt, of kies je merk voor alle dealers van dat merk in Nederland. In totaal staan er ' . $shops . ' vestigingen van ' . $brands->count() . ' merken in ons overzicht. De meeste zitten in ' . self::list($topProv) . '.',
+                        'a' => 'Typ je postcode in het zoekveld: dan zie je de motorzaken op volgorde van afstand. Je kunt ook je provincie kiezen op de kaart, of je merk voor alle officiële dealers van dat merk. In totaal staan er ' . $shops . ' vestigingen van ' . $brands->count() . ' merken in ons overzicht. De meeste zitten in ' . self::list($topProv) . '.',
                     ],
                     [
                         'q' => 'Van welke merken staan de dealers erin?',
                         'a' => 'Van ' . self::list($brands->keys()->all()) . '. De meeste dealers hebben ' . self::list($topBrands) . '. Ducati, Triumph, Aprilia, Moto Guzzi en Indian volgen zodra we hun dealerlijst kunnen controleren.',
+                    ],
+                    [
+                        'q' => 'Welke motorzaken staan er in dit overzicht?',
+                        'a' => 'Officiële dealers uit de dealerzoekers van de merken, plus vrije motorzaken en werkplaatsen uit OpenStreetMap, de open kaart die door vrijwilligers wordt bijgehouden. Pure scooter- en brommerwinkels laten we weg. Mis je een zaak, laat het ons weten.',
                     ],
                     [
                         'q' => 'Is een motorzaak vandaag open?',
@@ -72,7 +76,7 @@ class DealerFaq
         $items = [
             [
                 'q' => 'Hoeveel motorzaken zijn er in ' . $province . '?',
-                'a' => 'In ons overzicht staan ' . $shops->count() . ' vestigingen van officiële motordealers in ' . $province . ', verspreid over ' . $cities->count() . ' plaatsen. Samen verkopen ze ' . $brandCounts->count() . ' merken.',
+                'a' => 'In ons overzicht staan ' . $shops->count() . ' motorzaken in ' . $province . ', waarvan ' . $shops->where('official', true)->count() . ' officiële dealers, verspreid over ' . $cities->count() . ' plaatsen. Samen verkopen ze ' . $brandCounts->count() . ' merken.',
             ],
             [
                 'q' => 'In welke plaatsen in ' . $province . ' zit een motordealer?',
