@@ -27,6 +27,7 @@
                 </div>
             </div>
         @endif
+        @if($recent ?? false)<a class="finder__recent" href="#" hidden data-recent-dealer>Dealers voor jouw <b data-recent-label></b></a>@endif
         <p class="finder__count" aria-live="polite"><b data-dir-count>{{ $total }}</b> <span data-dir-noun>{{ $noun ?? 'vestigingen' }}</span> <span data-dir-where>{{ $where ?? '' }}</span></p>
     </div>
     <div class="finder__map">

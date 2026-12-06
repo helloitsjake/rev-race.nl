@@ -100,6 +100,7 @@
 @endpush
 
 @section('content')
+    <div hidden data-remember-motor="{{ json_encode(['id' => $motor->id, 'label' => $motor->shortLabel(), 'brand' => $motor->brand, 'dealer' => \App\Support\PlatformData::dealerBrands()->has($motor->brand) ? route('platform.dealers.brand', \Illuminate\Support\Str::slug($motor->brand)) : null]) }}"></div>
     <header class="chapter chapter--tight">
         <div class="wrap">
             <nav class="crumb" aria-label="Broodkruimel">

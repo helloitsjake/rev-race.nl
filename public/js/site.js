@@ -238,6 +238,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     mobileNav.addEventListener('change', () => { drops.forEach((d) => closeSub(d, false)); document.documentElement.classList.remove('nav-open'); });
 
+    // Je motor reist mee (6-12-2026): model- en vergelijkingspagina's onthouden de motor in deze
+    // browser (alleen gemak, geen account, mag leeg terugkomen). Kosten per maand vult hem in,
+    // motorzaken wijst naar de dealers van dat merk.
+    const RKEY = 'rr_recent_motors';
+    let recent = [];
+    try { recent = JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch (e) { recent = []; }
+    const remember = [...document.querySelectorAll('[data-remember-motor]')].map((el) => { try { return JSON.parse(el.dataset.rememberMotor); } catch (e) { return null; } }).filter(Boolean);
+    if (remember.length) {
+      remember.forEach((m) => { recent = [m, ...recent.filter((r) => r.id !== m.id)]; });
+      recent = recent.slice(0, 4);
+      try { localStorage.setItem(RKEY, JSON.stringify(recent)); } catch (e) { /* privévenster */ }
+    }
+    const last = recent[0];
+    const calcSel = document.querySelector('[data-calc-motor]');
+    if (calcSel && last && !calcSel.hasAttribute('data-fixed') && !calcSel.value && calcSel.querySelector(`option[value="${last.id}"]`)) {
+      calcSel.value = String(last.id);
+      calcSel.dispatchEvent(new Event('change'));
+      const hint = document.querySelector('[data-recent-hint]');
+      if (hint) {
+        hint.hidden = false;
+        hint.querySelector('[data-recent-clear]').addEventListener('click', () => { calcSel.value = ''; calcSel.dispatchEvent(new Event('change')); hint.hidden = true; });
+      }
+    }
+    const recentDealer = document.querySelector('[data-recent-dealer]');
+    if (recentDealer && last && last.dealer) {
+      recentDealer.href = last.dealer;
+      recentDealer.querySelector('[data-recent-label]').textContent = last.label;
+      recentDealer.hidden = false;
+    }
+
     // Deel de uitslag: native deelmenu op mobiel, anders de link kopiëren.
     document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
       const label = b.querySelector('[data-share-label]');

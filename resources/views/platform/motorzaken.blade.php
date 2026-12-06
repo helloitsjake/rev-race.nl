@@ -46,6 +46,7 @@
                 'counts' => $provinces->all(),
                 'total' => $allShops->count(),
                 'where' => 'in Nederland',
+                'recent' => true,
             ])
             <div class="dir dir--all">
                 @foreach($allShops as $d)

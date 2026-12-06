@@ -168,6 +168,8 @@
         $better = fn ($a, $b, bool $higher = true) => $a == $b ? null : (($higher ? $a > $b : $a < $b) ? 'a' : 'b');
     @endphp
 
+    <div hidden data-remember-motor="{{ json_encode(['id' => $motorB->id, 'label' => $motorB->shortLabel(), 'brand' => $motorB->brand, 'dealer' => \App\Support\PlatformData::dealerBrands()->has($motorB->brand) ? route('platform.dealers.brand', \Illuminate\Support\Str::slug($motorB->brand)) : null]) }}"></div>
+    <div hidden data-remember-motor="{{ json_encode(['id' => $motorA->id, 'label' => $motorA->shortLabel(), 'brand' => $motorA->brand, 'dealer' => \App\Support\PlatformData::dealerBrands()->has($motorA->brand) ? route('platform.dealers.brand', \Illuminate\Support\Str::slug($motorA->brand)) : null]) }}"></div>
     <header class="compare-head compare-head--dark">
         <div class="wrap">
             <nav class="crumb" aria-label="Broodkruimel">

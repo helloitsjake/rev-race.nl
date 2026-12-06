@@ -67,6 +67,10 @@
     <link rel="stylesheet" href="{{ asset('css/revrace.css') }}?v={{ filemtime(public_path('css/revrace.css')) }}">
     <script>document.documentElement.classList.add('js')</script>
     @stack('head')
+    {{-- Pagina's alvast ophalen zodra je een link aanwijst of aantikt (6-12-2026). Alleen prefetch,
+         geen prerender: zo draait er geen meting of script voordat iemand echt klikt. Uitgaande
+         kliks (/naar/), deelafbeeldingen en formulieren doen niet mee. --}}
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/naar/*","/og/*","/logout","/rijschool-aanvraag*","/garage*","/profiel*","/ai-*","/api/*","/login","/register"]}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="@yield('bodyClass')">
 <div id="consent-banner" class="consent-banner" hidden role="region" aria-label="Cookievoorkeuren">

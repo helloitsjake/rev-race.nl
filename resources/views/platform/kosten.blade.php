@@ -59,7 +59,8 @@
                 <form class="form-card" onsubmit="return false">
                     <div class="form-row">
                         <label for="calc-motor">Motor</label>
-                        <select id="calc-motor" name="motor" data-calc-motor>
+                        <p class="calc__recent" hidden data-recent-hint>Ingevuld met je laatst bekeken motor. <button type="button" data-recent-clear>Wissen</button></p>
+                        <select id="calc-motor" name="motor" data-calc-motor @if($default) data-fixed @endif>
                             <option value="">Kies een model (optioneel)</option>
                             @foreach($motors->groupBy('brand') as $brand => $group)
                                 <optgroup label="{{ $brand }}">
