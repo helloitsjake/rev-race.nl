@@ -99,7 +99,6 @@
 @php $seoTitle = "{$motorA->shortLabel()} vs {$motorB->shortLabel()}: welke is sneller?"; @endphp
 @section('title', mb_strlen($seoTitle) > 58 ? $seoTitle : $seoTitle . ' | RevRace')
 @section('description', "Op droog asfalt wint de {$dryWinner->shortLabel()} met " . number_format($dryResult['delta_s'], 2, ',', '.') . ' s voorsprong' . ($sameDryRainWinner ? ', ook op nat wegdek' : ", maar op nat wint de {$rainWinner->shortLabel()}") . ". {$motorA->shortLabel()}: {$motorA->power_hp} pk, {$motorA->weight_kg} kg. {$motorB->shortLabel()}: {$motorB->power_hp} pk, {$motorB->weight_kg} kg. Bekijk de race.")
-@section('ogImage', asset('og-image-vergelijk.png'))
 @if($motorA->category === null || $motorB->category === null || $motorA->category !== $motorB->category)
     {{--
         Cross-category vergelijkingen (bv. cruiser tegen supersport) blijven bereikbaar via de
