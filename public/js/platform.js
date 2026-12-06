@@ -167,7 +167,7 @@
         groups.forEach((g) => { g.hidden = !g.querySelector('[data-dir-item]:not([hidden])'); });
         count.textContent = hits.length;
         if (noun) noun.textContent = hits.length === 1 ? one : many;
-        if (where) where.textContent = state.origin ? 'dichtstbij ' + state.label : (state.label ? 'in ' + state.label : baseWhere);
+        if (where) where.textContent = state.origin ? 'op afstand vanaf ' + state.label : (state.label ? 'in ' + state.label : baseWhere);
         if (empty) empty.hidden = hits.length > 0;
         if (reset) reset.hidden = state.filter === 'all';
         if (more) {
