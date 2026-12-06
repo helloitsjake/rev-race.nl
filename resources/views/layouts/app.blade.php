@@ -89,24 +89,68 @@
             <label for="nav-toggle" class="nav__burger" aria-hidden="true"><span></span><span></span><span></span></label>
             <div class="nav__panel">
                 <div class="nav__links">
-                    <a href="{{ route('wizard.index') }}" class="@if(request()->routeIs('wizard.*')) is-active @endif">Motor kiezen</a>
-                    <a href="{{ route('simulation.index') }}" class="@if(request()->routeIs('simulation.*', 'compare.*')) is-active @endif">Vergelijken</a>
-                    <a href="{{ route('kennis.index') }}" class="@if(request()->routeIs('kennis.*')) is-active @endif">Kennisbank</a>
-                    <details class="nav__dropdown @if(request()->routeIs('most-searched.*', 'brands.*', 'segments.*', 'a2-motoren', 'toplijst.*', 'partners.*', 'platform.*')) is-active @endif">
-                        <summary>Ontdekken</summary>
-                        <div class="nav__dropdown-menu">
-                            <a href="{{ route('most-searched.index') }}">Meest gezocht</a>
-                            <a href="{{ route('brands.index') }}">Merken</a>
-                            <a href="{{ route('segments.index') }}">Segmenten</a>
-                            <a href="{{ route('a2-motoren') }}">A2-motoren</a>
-                            <a href="{{ route('partners.index') }}">Partners</a>
-                            <a href="{{ route('platform.costs') }}">Kosten per maand</a>
-                            <a href="{{ route('platform.insurance') }}">Motorverzekering</a>
-                            <a href="{{ route('platform.dealers') }}">Motorzaken</a>
-                            <a href="{{ route('platform.trackdays') }}">Trackdays</a>
+                    {{-- Menu naar de fase van de koper (6-12-2026): kiezen, vergelijken, racen (het circuit),
+                         rijden en kosten (na de aankoop), kennis. Over RevRace en Partners staan in de footer. --}}
+                    <details class="nav__dropdown nav__dropdown--mega @if(request()->routeIs('wizard.*', 'brands.index', 'brands.show', 'brands.model', 'brands.alternatives', 'segments.*', 'a2-motoren', 'a2-motoren.*', 'most-searched.*', 'toplijst.*')) is-active @endif">
+                        <summary>Motor kiezen</summary>
+                        <div class="nav__mega">
+                            <a class="nav__feature" href="{{ route('wizard.index') }}">
+                                <span class="nav__feature-k">In 2 minuten</span>
+                                <b>Welke motor past bij mij?</b>
+                                <span>Vertel hoe je rijdt, wij zetten de drie beste motoren op de grid.</span>
+                                <span class="nav__feature-go">Start de wizard</span>
+                            </a>
+                            <div class="nav__cols">
+                                <div class="nav__col">
+                                    <span class="nav__col-k">Zelf zoeken</span>
+                                    <a href="{{ route('brands.index') }}"><b>Merken</b><small>Alle merken en modellen</small></a>
+                                    <a href="{{ route('segments.index') }}"><b>Segmenten</b><small>Naked, sport, tourer en meer</small></a>
+                                    <a href="{{ route('a2-motoren') }}"><b>A2-motoren</b><small>Tot 35 kW, per segment</small></a>
+                                </div>
+                                <div class="nav__col">
+                                    <span class="nav__col-k">Populair</span>
+                                    <a href="{{ route('most-searched.index') }}"><b>Meest gezocht</b><small>Wat andere rijders bekijken</small></a>
+                                    <a href="{{ route('toplijst.show', 'beste-pk-kg-verhouding') }}"><b>Beste pk per kg</b><small>Toplijst</small></a>
+                                    <a href="{{ route('toplijst.show', 'snelste-0-100-sprint') }}"><b>Snelste 0-100</b><small>Toplijst</small></a>
+                                </div>
+                            </div>
                         </div>
                     </details>
-                    <a href="{{ route('about') }}" class="@if(request()->routeIs('about')) is-active @endif">Over RevRace</a>
+                    <a href="{{ route('simulation.index') }}" class="@if(request()->routeIs('simulation.*', 'compare.*')) is-active @endif">Vergelijken</a>
+                    <details class="nav__dropdown nav__dropdown--mega @if(request()->routeIs('platform.trackdays', 'platform.trackdays.*')) is-active @endif">
+                        <summary>Racen</summary>
+                        <div class="nav__mega nav__mega--race">
+                            <a class="nav__feature nav__feature--race" href="{{ route('platform.trackdays') }}">
+                                <span class="nav__feature-k">Het circuit op</span>
+                                <b>Trackdays vergelijken</b>
+                                <span>Alle organisatoren voor Nederlandse rijders, met beginnersgroepen, instructie en huurmotoren.</span>
+                                <span class="nav__feature-go">Bekijk alle trackdays</span>
+                            </a>
+                            <div class="nav__cols">
+                                <div class="nav__col">
+                                    <span class="nav__col-k">Circuits</span>
+                                    <a href="{{ route('platform.trackdays.circuit', 'assen') }}"><b>TT Circuit Assen</b><small>De meeste organisatoren</small></a>
+                                    <a href="{{ route('platform.trackdays.circuit', 'zandvoort') }}"><b>Circuit Zandvoort</b><small>Een uur van Utrecht</small></a>
+                                    <a href="{{ route('platform.trackdays') }}#circuits"><b>Alle circuits</b><small>Ook België, Frankrijk en Spanje</small></a>
+                                </div>
+                                <div class="nav__col">
+                                    <span class="nav__col-k">Goed voorbereid</span>
+                                    <a href="{{ route('platform.trackdays') }}#trackday-of-training"><b>Je eerste trackday</b><small>Trackday of circuittraining</small></a>
+                                    <a href="{{ route('platform.insurance') }}#circuit"><b>Verzekerd op het circuit?</b><small>Meestal niet, lees waarom</small></a>
+                                    <a href="{{ route('partners.show', 'trackdays4all') }}"><b>Trackdays4all <i class="nav__tag">Partner</i></b><small>Waar wij zelf reden</small></a>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="nav__dropdown @if(request()->routeIs('platform.costs', 'platform.insurance', 'platform.dealers', 'platform.dealers.*')) is-active @endif">
+                        <summary>Rijden &amp; kosten</summary>
+                        <div class="nav__dropdown-menu nav__list">
+                            <a href="{{ route('platform.costs') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span><b>Kosten per maand</b><small>Wegenbelasting en brandstof per model</small></span></a>
+                            <a href="{{ route('platform.insurance') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Motorverzekering</b><small>Aanbieders naast elkaar</small></span></a>
+                            <a href="{{ route('platform.dealers') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span><b>Motorzaak zoeken</b><small>Officiële dealers bij jou in de buurt</small></span></a>
+                        </div>
+                    </details>
+                    <a href="{{ route('kennis.index') }}" class="@if(request()->routeIs('kennis.*')) is-active @endif">Kennisbank</a>
                     @auth
                         <a href="{{ route('garage.index') }}" class="@if(request()->routeIs('garage.*')) is-active @endif">Garage</a>
                         <a href="{{ route('profile.edit') }}" class="@if(request()->routeIs('profile.*')) is-active @endif">Mijn account</a>
@@ -157,6 +201,8 @@
                 <a href="{{ route('toplijst.show', 'beste-pk-kg-verhouding') }}">Beste pk/kg-verhouding</a>
                 <a href="{{ route('toplijst.show', 'hoogste-topsnelheid') }}">Hoogste topsnelheid</a>
                 <a href="{{ route('toplijst.show', 'snelste-0-100-sprint') }}">Snelste 0-100 sprint</a>
+                <a href="{{ route('about') }}">Over RevRace</a>
+                <a href="{{ route('partners.index') }}">Partners</a>
                 <a href="{{ route('how-it-works') }}">Hoe het werkt</a>
                 <a href="{{ route('partners.apply') }}">Partner worden</a>
                 <a href="{{ route('yearly-report.show') }}">Staat van de Nederlandse motorrijder</a>

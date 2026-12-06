@@ -187,6 +187,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (toggle) toggle.addEventListener('change', () => header.classList.toggle('is-open', toggle.checked));
     }
 
+    // Menu: één paneel tegelijk open; sluiten bij klik ernaast of Escape (6-12-2026).
+    const drops = [...document.querySelectorAll('.nav__dropdown')];
+    drops.forEach((d) => d.addEventListener('toggle', () => { if (d.open) drops.forEach((o) => { if (o !== d) o.open = false; }); }));
+    document.addEventListener('click', (e) => { if (!e.target.closest('.nav__dropdown')) drops.forEach((d) => { d.open = false; }); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') drops.forEach((d) => { if (d.open) { d.open = false; d.querySelector('summary').focus(); } }); });
+
     // Scroll-reveal, timing-flash, finishvlag.
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;
