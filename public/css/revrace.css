@@ -2665,3 +2665,84 @@ a.tilemap__tile:hover, button.tilemap__tile:not(:disabled):hover { background: v
   .nav__dropdown[open] > .nav__mega, .nav__dropdown[open] > .nav__dropdown-menu, .nav__toggle-input:checked ~ .nav__panel { animation: none; }
   .nav__links > a, .nav__dropdown > summary, .nav__actions { transition: none; }
 }
+
+/* ---------- vergelijking 2.0 (6-12-2026) ---------- */
+.compare-head--dark { position: relative; margin-top: -68px; padding: calc(68px + clamp(28px, 5vw, 64px)) 0 clamp(8px, 2vw, 16px); background: var(--asphalt); color: var(--paper); }
+.compare-head--dark h1 { color: var(--paper); font-size: clamp(2.25rem, 5vw, 4.25rem); max-width: 18ch; }
+.compare-head--dark .lede { color: var(--paper-60); margin-top: 14px; }
+.compare-head--dark .crumb { color: rgba(236,235,230,.6); }
+.compare-head--dark .crumb a { color: rgba(236,235,230,.8); }
+.compare-head--dark + .race { padding-top: clamp(20px, 3vw, 36px); }
+.race__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.race__acts .race__replay { margin-top: 0; }
+.race__share { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font: 600 14px var(--font-body); cursor: pointer; transition: transform var(--dur) var(--ease-out), background-color var(--dur-fast); }
+.race__share:hover { background: #fff; transform: translateY(-1px); }
+.race__share:active { transform: scale(.98); }
+
+/* timingbord */
+.lane__time .flap { display: inline-block; }
+.lane__time .flap--d { min-width: .62em; text-align: center; padding: 0 1px; margin: 0 1px; border-radius: 2px; background: rgba(236,235,230,.08); color: var(--paper-60); }
+.lane__time .flap--d.is-set { color: var(--paper); animation: flap-set 260ms var(--ease-out); }
+.lane.is-winner .lane__time .flap--d.is-set { background: color-mix(in srgb, var(--c) 30%, transparent); }
+@keyframes flap-set { from { transform: perspective(80px) rotateX(-70deg); } to { transform: none; } }
+
+/* bento */
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(150px, auto); gap: 12px; }
+.bento__tile { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: var(--radius-lg); background: #FBFAF7; border: 1px solid var(--stone-line); color: var(--ink); overflow: hidden; }
+a.bento__tile { transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur); }
+@media (hover: hover) and (pointer: fine) { a.bento__tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--ink-40); } }
+.bento__k { font: 400 12px/1 var(--font-mono); color: var(--ink-60); }
+.bento__big { font: 800 clamp(26px, 2.8vw, 38px)/1.05 var(--font-display); letter-spacing: -.02em; }
+.bento__tile > b { font: 700 20px/1.2 var(--font-display); }
+.bento__sub { font-size: 14px; line-height: 1.45; color: var(--ink-60); }
+.bento__go { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600; display: inline-flex; gap: 8px; color: var(--ink); }
+.bento__go::after { content: "→"; transition: transform var(--dur) var(--ease-out); }
+a.bento__tile:hover .bento__go::after, a.bento__go:hover::after { transform: translateX(4px); }
+.bento__tile--win { grid-column: span 2; grid-row: span 2; background: var(--asphalt); color: var(--paper); border-color: var(--asphalt); background-image: repeating-conic-gradient(rgba(236,235,230,.04) 0 25%, transparent 0 50%); background-size: 32px 32px; background-position: right top; }
+.bento__tile--win .bento__k { color: var(--redline); }
+.bento__tile--win .bento__sub { color: var(--paper-60); }
+.bento__conds { margin-top: auto; border-top: 1px solid var(--asphalt-line); }
+.bento__conds li { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--asphalt-line); font-size: 15px; font-weight: 600; }
+.bento__conds li span { width: 72px; font: 400 13px var(--font-mono); color: var(--paper-60); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.dot--a { background: var(--redline); }
+.dot--b { background: var(--midrange); }
+.bento__bar { display: grid; gap: 4px; margin-top: 6px; }
+.bento__bar-n { font: 700 18px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--ink-60); }
+.bento__bar.is-best .bento__bar-n { color: var(--ink); }
+.bento__bar-t { height: 8px; border-radius: 4px; background: var(--stone-dim); overflow: hidden; }
+.bento__bar-t i { display: block; height: 100%; border-radius: 4px; transform-origin: left; transform: scaleX(var(--w)); background: var(--redline); }
+.bento__bar--b .bento__bar-t i { background: var(--midrange); }
+.js .bento__tile--bar:not(.is-in) .bento__bar-t i { transform: scaleX(0); }
+.bento__tile--bar.is-in .bento__bar-t i { transition: transform 800ms var(--ease-out) 200ms; }
+.bento__tile--cost, .bento__tile--dealer { grid-column: span 2; }
+.bento__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+.bento__pair div { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; }
+.bento__pair b { font: 800 28px/1 var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.bento__pair small { grid-column: 2; font-size: 13px; color: var(--ink-60); margin-top: 4px; }
+.bento__links { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.bento__links a { font-size: 16px; text-decoration: underline; text-decoration-color: var(--stone-line); text-underline-offset: 4px; }
+.bento__links a b { font: 800 24px/1 var(--font-display); }
+.bento__links a:hover { text-decoration-color: var(--ink); }
+.bento__tile--track { background: var(--stone-dim); }
+
+/* specificaties: motornamen blijven staan */
+.spec__row--head { position: sticky; top: 68px; z-index: 2; background: var(--stone); }
+
+/* mobiele actiebalk */
+.mbar { display: none; }
+@media (max-width: 760px) {
+  .mbar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 14px; background: rgba(20,21,24,.94); box-shadow: 0 16px 40px -12px rgba(0,0,0,.6); transform: translateY(140%); transition: transform 320ms var(--ease-out); }
+  .mbar[hidden] { display: none; }
+  .mbar.is-on { transform: none; }
+  .mbar a { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 52px; justify-content: center; border-radius: 10px; color: var(--paper); font: 600 12px var(--font-body); }
+  .mbar a.is-main { background: var(--redline-deep); color: #FFF7F3; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .bento__tile--win, .bento__tile--cost, .bento__tile--dealer, .bento__tile--ins, .bento__tile--track { grid-column: 1 / -1; grid-row: auto; }
+  .bento__tile { padding: 16px; }
+  .compare-head--dark h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+}
+@media (prefers-reduced-motion: reduce) { .bento__bar-t i { transform: scaleX(var(--w)) !important; } .mbar { transition: none; } }
+
+.bento__tile--ins, .bento__tile--track { grid-column: span 2; }
+.bento__a2 { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-top: 6px; }

@@ -238,6 +238,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     mobileNav.addEventListener('change', () => { drops.forEach((d) => closeSub(d, false)); document.documentElement.classList.remove('nav-open'); });
 
+    // Deel de uitslag: native deelmenu op mobiel, anders de link kopiëren.
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+      const label = b.querySelector('[data-share-label]');
+      const payload = { title: b.dataset.shareTitle, text: b.dataset.shareText, url: location.href.split('#')[0] };
+      try {
+        if (navigator.share) { await navigator.share(payload); }
+        else { await navigator.clipboard.writeText(payload.url); label.textContent = 'Link gekopieerd'; setTimeout(() => { label.textContent = 'Deel de uitslag'; }, 2200); }
+        if (window.rrTrack) window.rrTrack('share', { method: navigator.share ? 'native' : 'copy' });
+      } catch (e) { /* gebruiker annuleerde */ }
+    }));
+
+    // Mobiele actiebalk: verschijnt zodra de race uit beeld is gescrold.
+    const mbar = document.querySelector('[data-mbar]');
+    const raceEl = document.querySelector('[data-race]');
+    if (mbar && raceEl && 'IntersectionObserver' in window) {
+      mbar.hidden = false;
+      new IntersectionObserver(([e]) => mbar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(raceEl);
+      const rep = mbar.querySelector('[data-mbar-replay]');
+      if (rep) rep.addEventListener('click', () => setTimeout(() => raceEl.querySelector('[data-race-replay]')?.click(), 450));
+    }
+
     // Scroll-reveal, timing-flash, finishvlag.
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;
@@ -371,6 +392,20 @@ document.addEventListener('DOMContentLoaded', () => {
     return { x: end.x, v: end.v };
   };
   const fmtS = (n) => n.toFixed(2).replace('.', ',') + ' s';
+  // Signature (6-12-2026): de eindtijd klapt om als een timingbord langs de baan. Cijfers rollen
+  // kort door willekeurige waarden en vallen dan van links naar rechts op hun plek.
+  const flap = (el, text) => {
+    if (RUST) { el.textContent = text; return; }
+    el.innerHTML = [...text].map((c, i) => `<span class="flap${/\d/.test(c) ? ' flap--d' : ''}" style="--i:${i}">${c}</span>`).join('');
+    el.querySelectorAll('.flap--d').forEach((d, i) => {
+      const final = d.textContent; let n = 0;
+      const id = setInterval(() => {
+        n++;
+        if (n > 5 + i * 2) { d.textContent = final; d.classList.add('is-set'); clearInterval(id); return; }
+        d.textContent = Math.floor(Math.random() * 10);
+      }, 45);
+    });
+  };
   window.RevRace = { lightsOut, bindFilter, raceTrace, raceAt, RUST };
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -387,7 +422,9 @@ document.addEventListener('DOMContentLoaded', () => {
         bike.style.setProperty('--p', (pos.x / 500).toFixed(4));
         bike.style.setProperty('--v', done ? 0 : (pos.v / vMax).toFixed(3));
         lane.classList.toggle('is-done', done);
-        lane.querySelector('[data-lane-time]').textContent = done ? fmtS(data[key][s].t) : Math.round(pos.v) + ' km/u';
+        const el = lane.querySelector('[data-lane-time]');
+        if (!done) { el.textContent = Math.round(pos.v) + ' km/u'; delete el.dataset.flap; }
+        else if (el.dataset.flap !== key) { el.dataset.flap = key; flap(el, fmtS(data[key][s].t)); }
       });
 
       const run = () => {

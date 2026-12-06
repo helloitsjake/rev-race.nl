@@ -29,6 +29,7 @@
      * elkaar kunnen lopen (Google eist dat het antwoord ook echt op de pagina staat).
      */
     $sameDryRainWinner = $rainWinner->is($dryWinner);
+    $mbarDealer = \App\Support\PlatformData::dealerBrands()->has($motorA->brand) ? route('platform.dealers.brand', \Illuminate\Support\Str::slug($motorA->brand)) : route('platform.dealers');
     $faq = collect([
         [
             'q' => "Welke is sneller, de {$motorA->label()} of de {$motorB->label()}?",
@@ -110,6 +111,9 @@
     @section('robots', 'noindex, follow')
 @endif
 
+@section('bodyClass', 'home-photo')
+@section('ogImage', route('og.compare', $motorA->slug() . '-vs-' . $motorB->slug()))
+
 @push('scripts')
 <script type="application/ld+json">
 {!! json_encode([
@@ -165,7 +169,7 @@
         $better = fn ($a, $b, bool $higher = true) => $a == $b ? null : (($higher ? $a > $b : $a < $b) ? 'a' : 'b');
     @endphp
 
-    <header class="chapter chapter--tight compare-head">
+    <header class="compare-head compare-head--dark">
         <div class="wrap">
             <nav class="crumb" aria-label="Broodkruimel">
                 <a href="{{ route('home') }}">Home</a> <span class="sep">&rarr;</span>
@@ -218,9 +222,17 @@
                     </p>
                 </div>
             @endforeach
-            <button type="button" class="race__replay" data-race-replay hidden>Opnieuw starten</button>
+            <div class="race__acts">
+                <button type="button" class="race__replay" data-race-replay hidden>Opnieuw starten</button>
+                <button type="button" class="race__share" data-share data-share-title="{{ $motorA->shortLabel() }} vs {{ $motorB->shortLabel() }}" data-share-text="Op droog asfalt wint de {{ $dryWinner->shortLabel() }}. Wie wint er bij jou?">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+                    <span data-share-label>Deel de uitslag</span>
+                </button>
+            </div>
         </div>
     </section>
+
+    @include('partials.compare-bento', ['motorA' => $motorA, 'motorB' => $motorB, 'results' => $results])
 
     {{-- Conversie: direct na de uitslag de keuze, met de weg naar het aanbod. --}}
     <section class="chapter chapter--tight" id="kiezen" aria-labelledby="pick-title">
@@ -401,4 +413,9 @@
             <a href="{{ route('outbound', [$motorB, 'marktplaats']) }}?van=vergelijk-balk" rel="nofollow noopener" target="_blank" class="buybar__btn buybar__btn--b">{{ $motorB->shortLabel() }}</a>
         </div>
     </div>
+    <nav class="mbar" aria-label="Snelle acties" data-mbar hidden>
+        <a href="#uitslag" data-mbar-replay><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Opnieuw racen</a>
+        <a href="{{ route('platform.costs', ['motor' => $motorA->id]) }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Kosten</a>
+        <a class="is-main" href="{{ $mbarDealer }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Proefrit</a>
+    </nav>
 @endsection
