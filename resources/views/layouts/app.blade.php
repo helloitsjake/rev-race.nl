@@ -92,6 +92,7 @@
             <input type="checkbox" id="nav-toggle" class="nav__toggle-input" aria-label="Menu openen">
             <label for="nav-toggle" class="nav__burger" aria-hidden="true"><span></span><span></span><span></span></label>
             <div class="nav__panel">
+                <button type="button" class="nav__msearch" data-search-open><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Zoek een motor, merk of plaats</button>
                 <div class="nav__links">
                     {{-- Menu naar de fase van de koper (6-12-2026): kiezen, vergelijken, racen (het circuit),
                          rijden en kosten (na de aankoop), kennis. Over RevRace (over ons, partners, contact) is het zesde kopje. --}}
@@ -172,6 +173,7 @@
                     @endauth
                 </div>
                 <div class="nav__actions">
+                    <button type="button" class="nav__search" data-search-open aria-label="Zoeken (sneltoets /)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Zoeken</span></button>
                     @auth
                         <span class="nav__user">{{ Str::limit(auth()->user()->name, 16) }}</span>
                         <form method="post" action="{{ route('logout') }}">
@@ -206,6 +208,29 @@
 </main>
 
 @unless($embedded ?? false)
+    {{-- Zoeken (6-12-2026): motoren, merken, circuits, motorzaken per plaats, pagina's. Zie SearchController. --}}
+    <div class="search" hidden data-site-search role="dialog" aria-modal="true" aria-label="Zoeken op RevRace">
+        <div class="search__backdrop" data-search-close></div>
+        <div class="search__panel">
+            <div class="search__bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <input type="search" placeholder="Zoek een motor, merk, circuit of plaats" autocomplete="off" spellcheck="false" aria-label="Zoeken" aria-controls="search-results" data-search-input>
+                <button type="button" class="search__close" data-search-close aria-label="Sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <ul class="search__results" id="search-results" role="listbox" data-search-results></ul>
+            <div class="search__empty" data-search-empty>
+                <span class="search__k">Populair</span>
+                <div class="search__chips">
+                    <a href="{{ route('brands.model', ['yamaha', 'yamaha-mt-07-2021']) }}">Yamaha MT-07</a>
+                    <a href="{{ route('a2-motoren') }}">A2-motoren</a>
+                    <a href="{{ route('platform.trackdays.circuit', 'assen') }}">Trackday Assen</a>
+                    <a href="{{ route('platform.dealers') }}">Motorzaak in de buurt</a>
+                    <a href="{{ route('platform.costs') }}">Kosten per maand</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer class="site-footer">
         <div class="wrap footer">
             <a class="nav__logo" href="{{ route('home') }}">@include('partials.brand-icon', ['dark' => true])Rev<span>Race</span></a>

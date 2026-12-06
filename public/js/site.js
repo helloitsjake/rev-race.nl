@@ -238,6 +238,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     mobileNav.addEventListener('change', () => { drops.forEach((d) => closeSub(d, false)); document.documentElement.classList.remove('nav-open'); });
 
+    // Zoeken (6-12-2026): overlay met live resultaten uit /zoeken.json, pijltjes en Enter, Escape sluit.
+    const sBox = document.querySelector('[data-site-search]');
+    if (sBox) {
+      const sIn = sBox.querySelector('[data-search-input]');
+      const sList = sBox.querySelector('[data-search-results]');
+      const sEmpty = sBox.querySelector('[data-search-empty]');
+      const TYPE = { page: 'Pagina', motor: 'Motor', brand: 'Merk', dealer: 'Motorzaak', circuit: 'Circuit', segment: 'Segment', article: 'Kennis' };
+      let sTimer, sCtl, sIdx = -1, lastFocus = null;
+      const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const openSearch = () => {
+        lastFocus = document.activeElement;
+        if (navToggle && navToggle.checked) { navToggle.checked = false; navToggle.dispatchEvent(new Event('change')); }
+        sBox.hidden = false; document.documentElement.classList.add('search-open');
+        requestAnimationFrame(() => sIn.focus());
+      };
+      const closeSearch = () => { sBox.hidden = true; document.documentElement.classList.remove('search-open'); if (lastFocus) lastFocus.focus({ preventScroll: true }); };
+      const mark = (i) => { const items = [...sList.querySelectorAll('a')]; sIdx = Math.max(-1, Math.min(i, items.length - 1)); items.forEach((a, n) => a.setAttribute('aria-selected', String(n === sIdx))); if (items[sIdx]) items[sIdx].scrollIntoView({ block: 'nearest' }); };
+      const render = (rows, q) => {
+        sEmpty.hidden = !!q;
+        sList.innerHTML = rows.length ? rows.map((r) => `<li><a href="${esc(r.url)}" role="option" aria-selected="false"><span class="search__t">${esc(TYPE[r.type] || '')}</span><b>${esc(r.label)}</b><small>${esc(r.sub)}</small></a></li>`).join('')
+          : (q ? `<li class="search__none">Niets gevonden voor "${esc(q)}". Probeer een merk, model of plaats.</li>` : '');
+        sIdx = -1;
+      };
+      sIn.addEventListener('input', () => {
+        clearTimeout(sTimer);
+        const q = sIn.value.trim();
+        if (q.length < 2) { render([], ''); return; }
+        sTimer = setTimeout(async () => {
+          if (sCtl) sCtl.abort();
+          sCtl = new AbortController();
+          try {
+            const res = await fetch('/zoeken.json?q=' + encodeURIComponent(q), { signal: sCtl.signal, headers: { Accept: 'application/json' } });
+            render((await res.json()).results || [], q);
+          } catch (e) { /* afgebroken of offline */ }
+        }, 140);
+      });
+      sIn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); mark(sIdx + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); mark(sIdx - 1); }
+        else if (e.key === 'Enter') { const a = sList.querySelectorAll('a')[sIdx < 0 ? 0 : sIdx]; if (a) { e.preventDefault(); if (window.rrTrack) window.rrTrack('search', { q: sIn.value.trim().slice(0, 40) }); location.href = a.href; } }
+      });
+      sList.addEventListener('click', (e) => { if (e.target.closest('a') && window.rrTrack) window.rrTrack('search', { q: sIn.value.trim().slice(0, 40) }); });
+      document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', openSearch));
+      sBox.querySelectorAll('[data-search-close]').forEach((b) => b.addEventListener('click', closeSearch));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !sBox.hidden) { e.stopPropagation(); closeSearch(); }
+        if (e.key === '/' && sBox.hidden && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
+      }, true);
+    }
+
     // Je motor reist mee (6-12-2026): model- en vergelijkingspagina's onthouden de motor in deze
     // browser (alleen gemak, geen account, mag leeg terugkomen). Kosten per maand vult hem in,
     // motorzaken wijst naar de dealers van dat merk.

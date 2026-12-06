@@ -47,7 +47,7 @@
             ])
             <div class="dir-groups">
             @foreach($shops->groupBy('city')->sortKeys() as $city => $group)
-                <div class="dir-group" data-dir-group>
+                <div class="dir-group" data-dir-group id="plaats-{{ \Illuminate\Support\Str::slug($city) }}">
                     <h3>Motorzaak {{ $city }} <span>{{ $group->count() }}</span></h3>
                     <div class="dir">
                         @foreach($group as $d)
