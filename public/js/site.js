@@ -188,10 +188,55 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Menu: één paneel tegelijk open; sluiten bij klik ernaast of Escape (6-12-2026).
+    // Op mobiel (tot 1080px) is het een doorklikmenu: een kopje schuift het submenu van rechts in,
+    // met Terug en de titel bovenin; het kruisje (de burger) sluit altijd alles.
     const drops = [...document.querySelectorAll('.nav__dropdown')];
-    drops.forEach((d) => d.addEventListener('toggle', () => { if (d.open) drops.forEach((o) => { if (o !== d) o.open = false; }); }));
-    document.addEventListener('click', (e) => { if (!e.target.closest('.nav__dropdown')) drops.forEach((d) => { d.open = false; }); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') drops.forEach((d) => { if (d.open) { d.open = false; d.querySelector('summary').focus(); } }); });
+    const navPanel = document.querySelector('.nav__panel');
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileNav = window.matchMedia('(max-width: 1080px)');
+    const closeSub = (d, animate = true) => {
+      const sub = d.querySelector('.nav__mega, .nav__dropdown-menu');
+      const done = () => { d.open = false; navPanel && navPanel.classList.remove('is-sub'); };
+      if (animate && !RUST && mobileNav.matches && sub) {
+        navPanel.classList.remove('is-sub');
+        sub.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(100%)', opacity: 0 }], { duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)' }).onfinish = done;
+      } else done();
+    };
+    drops.forEach((d) => {
+      const sub = d.querySelector('.nav__mega, .nav__dropdown-menu');
+      const summary = d.querySelector('summary');
+      if (sub && !sub.querySelector('.nav__subhead')) {
+        const head = document.createElement('div');
+        head.className = 'nav__subhead';
+        head.innerHTML = '<button type="button" class="nav__back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg>Terug</button><span class="nav__subtitle"></span>';
+        head.querySelector('.nav__subtitle').textContent = summary.textContent.trim();
+        sub.prepend(head);
+        head.querySelector('.nav__back').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeSub(d); summary.focus({ preventScroll: true }); });
+      }
+      summary.addEventListener('pointerdown', () => { d.dataset.pointer = '1'; });
+      summary.addEventListener('keydown', () => { delete d.dataset.pointer; });
+      d.addEventListener('toggle', () => {
+        if (!d.open) return;
+        drops.forEach((o) => { if (o !== d) o.open = false; });
+        if (mobileNav.matches && navPanel) {
+          navPanel.classList.add('is-sub');
+          sub.scrollTop = 0;
+          if (!d.dataset.pointer) setTimeout(() => { const b = sub.querySelector('.nav__back'); if (b) b.focus({ preventScroll: true }); }, 60);
+        }
+      });
+    });
+    document.addEventListener('click', (e) => { if (!mobileNav.matches && !e.target.closest('.nav__dropdown')) drops.forEach((d) => { d.open = false; }); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = drops.find((d) => d.open);
+      if (open) { closeSub(open, false); open.querySelector('summary').focus(); }
+      else if (navToggle && navToggle.checked) { navToggle.checked = false; navToggle.dispatchEvent(new Event('change')); }
+    });
+    if (navToggle) navToggle.addEventListener('change', () => {
+      document.documentElement.classList.toggle('nav-open', navToggle.checked && mobileNav.matches);
+      if (!navToggle.checked) drops.forEach((d) => closeSub(d, false));
+    });
+    mobileNav.addEventListener('change', () => { drops.forEach((d) => closeSub(d, false)); document.documentElement.classList.remove('nav-open'); });
 
     // Scroll-reveal, timing-flash, finishvlag.
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {

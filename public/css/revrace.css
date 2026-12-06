@@ -2624,3 +2624,44 @@ a.tilemap__tile:hover, button.tilemap__tile:not(:disabled):hover { background: v
   .nav__panel { max-height: calc(100svh - 68px); overflow-y: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .nav__dropdown[open] .nav__mega, .nav__dropdown[open] .nav__dropdown-menu { animation: none; } }
+
+/* ---------- mobiel doorklikmenu (6-12-2026): submenu schuift van rechts in ---------- */
+.nav__subhead { display: none; }
+@media (max-width: 1080px) {
+  html.nav-open, html.nav-open body { overflow: hidden; }
+  .header.is-open { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--stone); }
+  .nav__panel { position: fixed; top: 68px; left: 0; right: 0; bottom: 0; max-height: none; overflow-y: auto; overflow-x: hidden; padding: 8px var(--edge) calc(24px + env(safe-area-inset-bottom)); gap: 24px; border: 0; }
+  .nav__toggle-input:checked ~ .nav__panel { display: flex; animation: navpanel-in 220ms var(--ease-out); }
+  @keyframes navpanel-in { from { opacity: 0; } to { opacity: 1; } }
+  .nav__links > a, .nav__dropdown > summary, .nav__actions { transition: transform 300ms var(--ease-out), opacity 220ms var(--ease-out); }
+  .nav__panel.is-sub .nav__links > a, .nav__panel.is-sub .nav__dropdown > summary, .nav__panel.is-sub .nav__actions { transform: translateX(-22%); opacity: 0; pointer-events: none; }
+  .nav__panel.is-sub { overflow: hidden; }
+  .nav__links > a, .nav__dropdown summary { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0; font: 600 20px/1.2 var(--font-display); letter-spacing: -.01em; color: var(--ink); border-bottom: 1px solid var(--stone-line); }
+  .nav__dropdown summary::after { width: 8px; height: 8px; transform: rotate(-45deg); margin-right: 4px; }
+  .nav__dropdown[open] summary::after { transform: rotate(-45deg); }
+  .nav__links > a.is-active, .nav__dropdown.is-active summary { color: var(--redline-deep); }
+  .nav__links > a::after { display: none; }
+
+  .nav__dropdown[open] > .nav__mega, .nav__dropdown[open] > .nav__dropdown-menu { position: fixed; top: 68px; left: 0; right: 0; bottom: 0; z-index: 3; width: auto; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; padding: 0 var(--edge) calc(28px + env(safe-area-inset-bottom)); background: var(--stone); border: 0; border-radius: 0; box-shadow: none; overflow-y: auto; animation: navsub-in 300ms var(--ease-out); }
+  @keyframes navsub-in { from { transform: translateX(100%); opacity: .4; } to { transform: none; opacity: 1; } }
+  .nav__subhead { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge); background: var(--stone); border-bottom: 1px solid var(--stone-line); }
+  .nav__back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 0; border: 0; background: none; font: 600 16px var(--font-body); color: var(--ink); cursor: pointer; }
+  .nav__back svg { transition: transform var(--dur) var(--ease-out); }
+  .nav__back:active svg { transform: translateX(-3px); }
+  .nav__subtitle { font: 400 12px/1 var(--font-mono); color: var(--ink-60); }
+  .nav__feature { padding: 20px; }
+  .nav__feature b { font-size: 22px; }
+  .nav__feature > span:not(.nav__feature-k):not(.nav__feature-go) { display: block; }
+  .nav__cols { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 0; }
+  .nav__col-k { padding: 10px 0 4px; }
+  .nav__col a, .nav__list a { padding: 14px 0; border-radius: 0; border-bottom: 1px solid var(--stone-line); }
+  .nav__col a:hover, .nav__list a:hover { background: none; }
+  .nav__col b, .nav__list b { font-size: 17px; }
+  .nav__col small, .nav__list small { font-size: 14px; }
+  .nav__list { padding-top: 0; }
+  .nav__list a svg { margin-top: 3px; }
+}
+@media (max-width: 1080px) and (prefers-reduced-motion: reduce) {
+  .nav__dropdown[open] > .nav__mega, .nav__dropdown[open] > .nav__dropdown-menu, .nav__toggle-input:checked ~ .nav__panel { animation: none; }
+  .nav__links > a, .nav__dropdown > summary, .nav__actions { transition: none; }
+}
