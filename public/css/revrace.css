@@ -2828,3 +2828,14 @@ html.search-open, html.search-open body { overflow: hidden; }
   .consent-banner__actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
   .consent-banner__actions .btn { min-width: 0; min-height: 44px; padding: 0 10px; font-size: 14px; }
 }
+
+/* ---------- circuitlijn (6-12-2026): de rode lijn onder de header loopt mee met scrollen, met
+   drie sectormarkeringen zoals op een circuit. Native CSS (scroll-driven animation), zonder script;
+   browsers die het niet kennen tonen gewoon geen lijn. ---------- */
+@supports (animation-timeline: scroll()) {
+  .header__progress { animation: rr-lap linear both; animation-timeline: scroll(root block); }
+  @keyframes rr-lap { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; opacity: .5;
+    background: linear-gradient(90deg, transparent calc(25% - 1px), var(--ink-40) calc(25% - 1px) calc(25% + 1px), transparent calc(25% + 1px) calc(50% - 1px), var(--ink-40) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px) calc(75% - 1px), var(--ink-40) calc(75% - 1px) calc(75% + 1px), transparent calc(75% + 1px)); }
+  html.nav-open .header::after, html.nav-open .header__progress { opacity: 0; }
+}
