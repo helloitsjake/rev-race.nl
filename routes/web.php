@@ -57,6 +57,15 @@ Route::get('/s/{code}', [SimulationController::class, 'showShared'])->name('shar
 Route::get('/naar/{motor}/{destination}', [\App\Http\Controllers\OutboundController::class, 'go'])
     ->middleware('throttle:60,1')
     ->name('outbound');
+// Eigen kliktelling naar partners (6-12-2026), zie App\Support\ClickStore. Geen cookies, geen IP.
+Route::post('/klik', function (\Illuminate\Http\Request $request) {
+    $url = parse_url((string) $request->input('u', ''));
+    if (! empty($url['host'])) {
+        \App\Support\ClickStore::add($url['host'], (string) $request->input('c', ''));
+    }
+
+    return response()->noContent();
+})->middleware('throttle:120,1')->name('click');
 Route::get('/zoeken.json', [\App\Http\Controllers\SearchController::class, 'index'])->middleware('throttle:60,1')->name('search');
 Route::get('/og/vergelijk/{slug}.png', [ComparisonController::class, 'og'])->where('slug', '[a-z0-9\-]+')->name('og.compare');
 Route::get('/vergelijk/{slug}', [ComparisonController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('compare.show');

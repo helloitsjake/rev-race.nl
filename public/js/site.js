@@ -70,6 +70,11 @@ window.rrTrack = (event, params = {}) => {
           window.rrTrack('offer_click', { motor: naar[1], destination: naar[2], source: url.searchParams.get('van') || 'onbekend' });
         } else if (url.searchParams.get('utm_source') === 'rev-race.nl') {
           window.rrTrack('partner_click', { partner: url.hostname.replace(/^www\./, ''), link_url: url.origin + url.pathname });
+          // Ook zelf tellen, zonder cookies: alleen domein en campagne (App\Support\ClickStore).
+          try {
+            const body = new URLSearchParams({ u: url.origin, c: url.searchParams.get('utm_campaign') || url.searchParams.get('utm_content') || '' });
+            if (!(navigator.sendBeacon && navigator.sendBeacon('/klik', body))) fetch('/klik', { method: 'POST', body, keepalive: true });
+          } catch (e) { /* niet erg */ }
         }
       }
     }

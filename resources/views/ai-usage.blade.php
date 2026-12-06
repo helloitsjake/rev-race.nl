@@ -69,6 +69,19 @@
         </div>
     </div>
 
+    <h2>Kliks naar partners en aanbieders, laatste 30 dagen ({{ $clicks->sum('total') }})</h2>
+    <p style="color:#666;font-size:14px">Zelf geteld, zonder cookies: ook van bezoekers die Google Analytics weigeren. Per bestemming, met de pagina-soort (campagne) erachter.</p>
+    @if($clicks->isEmpty())
+        <p>Nog geen kliks geteld.</p>
+    @else
+        <table style="border-collapse:collapse;margin-bottom:32px">
+            <tr><th style="text-align:left;padding:6px 16px 6px 0">Bestemming</th><th style="text-align:right;padding:6px 16px">Kliks</th><th style="text-align:left;padding:6px 0">Vanaf</th></tr>
+            @foreach($clicks as $partner => $row)
+                <tr style="border-top:1px solid #ddd"><td style="padding:6px 16px 6px 0">{{ $partner }}</td><td style="text-align:right;padding:6px 16px"><b>{{ $row['total'] }}</b></td><td style="padding:6px 0;color:#666">{{ collect($row['campaigns'])->sortDesc()->map(fn ($n, $c) => $c . ' ' . $n)->implode(', ') }}</td></tr>
+            @endforeach
+        </table>
+    @endif
+
     <h2>Rijschoolaanvragen ({{ $leadCount }} totaal)</h2>
     <div class="scroll">
         <table>

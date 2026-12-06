@@ -41,6 +41,7 @@ class AiUsageController extends Controller
             // Rijschoolaanvragen (config/leads.php): de eerste leads die RevRace zelf verzamelt.
             'leads' => \App\Support\LeadStore::recent(50),
             'leadCount' => \App\Support\LeadStore::count(),
+            'clicks' => \App\Support\ClickStore::summary(30),
             // Uitgaande kliks naar aanbodsites: het conversiesignaal van de site.
             'outboundBySource' => \App\Models\OutboundClick::query()
                 ->where('created_at', '>=', now()->subDays(30))

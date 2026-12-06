@@ -77,10 +77,10 @@
     <div class="consent-banner__inner wrap">
         <div class="consent-banner__text">
             <p class="consent-banner__title">Cookies op RevRace</p>
-            <p>Mag je bezoek meetellen in Google Analytics? Dat helpt ons RevRace beter te maken. Zonder toestemming tellen we alleen anoniem bezoek, zonder cookies. Functionele cookies (inloggen, beveiliging) staan altijd aan. Meer op de <a href="{{ route('privacy') }}">privacypagina</a>.</p>
+            <p><span class="consent-banner__long">Mag je bezoek meetellen in Google Analytics? Dat helpt ons RevRace beter te maken. Zonder toestemming tellen we alleen anoniem bezoek, zonder cookies. Functionele cookies (inloggen, beveiliging) staan altijd aan. </span><span class="consent-banner__short">Mag je bezoek meetellen in Google Analytics? Zonder toestemming tellen we alleen anoniem. </span>Meer op de <a href="{{ route('privacy') }}">privacypagina</a>.</p>
         </div>
         <div class="consent-banner__actions">
-            <button type="button" class="btn btn--ghost" data-consent-action="reject">Alleen noodzakelijk</button>
+            <button type="button" class="btn btn--paper" data-consent-action="reject">Alleen noodzakelijk</button>
             <button type="button" class="btn btn--primary" data-consent-action="accept">Alles toestaan</button>
         </div>
     </div>
