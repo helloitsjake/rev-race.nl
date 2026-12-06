@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Alle motormerken - RevRace')
-@section('description', 'Overzicht van alle motormerken in de RevRace-database, met alle modellen en vergelijkingen per merk.')
+@section('title', 'Alle motormerken: modellen met pk en gewicht vergeleken | RevRace')
+@section('description', 'Alle motormerken op een rij, van Aprilia tot Yamaha. Per merk alle modellen met vermogen, gewicht en pk per kilo, en race ze tegen elkaar op droog en nat asfalt.')
 
 @push('scripts')
 <script type="application/ld+json">

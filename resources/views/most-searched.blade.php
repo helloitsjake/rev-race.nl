@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Meest gezochte motoren - RevRace')
+@section('title', 'Meest gezochte motoren van deze maand | RevRace')
 @section('description', 'De populairste motoren op RevRace van de afgelopen 30 dagen, gebaseerd op echte simulaties door bezoekers.')
 
 @section('content')

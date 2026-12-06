@@ -1,12 +1,21 @@
 @extends('layouts.app')
 
-@section('title', $brand . ' modellen: alle ' . $motors->count() . ' motoren op een rij - RevRace')
+@php
+    // 6-12-2026: zoekvraag is "{merk} modellen" (benelli modellen: positie 9, 0 kliks). Description
+    // noemt het lichtste en sterkste model, zodat hij per merk uniek is en een reden geeft om te klikken.
+    $seoStrongest = $motors->sortByDesc('power_hp')->first();
+    $seoLightest = $motors->sortBy('weight_kg')->first();
+    $seoDealers = \App\Support\PlatformData::dealerBrands()->has($brand);
+@endphp
+@section('title', $brand . ' modellen: alle ' . $motors->count() . ' motoren met pk en gewicht | RevRace')
 {{--
     Model-aantal in de tekst i.p.v. een vaste zin: bij korte merknamen (BMW, KTM, SWM) kwam de
     vaste tekst onder Ahrefs' "meta description too short"-grens, bij langere merknamen net
     erover. Met het aantal erin is de lengte niet meer afhankelijk van de merknaamlengte.
 --}}
-@section('description', 'Alle ' . $motors->count() . ' ' . $brand . '-modellen in de RevRace-database, met specificaties en directe vergelijkingen tegen andere motoren.')
+@section('description', $motors->count() > 1
+    ? 'Van de ' . $seoLightest->shortLabel() . ' (' . $seoLightest->weight_kg . ' kg) tot de ' . $seoStrongest->shortLabel() . ' (' . $seoStrongest->power_hp . ' pk): alle ' . $motors->count() . ' ' . $brand . '-modellen met vermogen, gewicht en pk/kg. Vergelijk ze en race ze' . ($seoDealers ? ', en vind een ' . $brand . '-dealer.' : '.')
+    : 'De ' . $motors->first()->label() . ' met vermogen, gewicht en pk/kg. Vergelijk hem met andere motoren en race ze tegen elkaar.')
 
 @push('scripts')
 <script type="application/ld+json">

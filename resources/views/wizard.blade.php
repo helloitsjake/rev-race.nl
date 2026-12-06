@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Welke motor past bij mij - RevRace')
-@section('description', 'Beantwoord een paar vragen over je rijstijl en gebruik en krijg advies welke motoren uit de RevRace database bij je passen.')
+@section('title', 'Welke motor past bij mij? Doe de test in 2 minuten | RevRace')
+@section('description', 'Beantwoord een paar vragen over hoe je rijdt en welk rijbewijs je hebt. Je krijgt de drie motoren die het beste bij je passen. Gratis, zonder account en in 2 minuten.')
 
 @php
     $faqs = [

@@ -23,8 +23,8 @@
     ]);
 @endphp
 
-@section('title', 'A2 motoren: alle geschikte modellen op een rij - RevRace')
-@section('description', 'Alle motoren in de RevRace-database die voldoen aan de Europese A2-eisen: maximaal 35 kW en maximaal 0,20 kW per kilo.')
+@section('title', 'A2 motoren: alle ' . $motors->count() . ' modellen tot 35 kW vergeleken | RevRace')
+@section('description', 'Welke motor mag je rijden met een A2-rijbewijs? Alle ' . $motors->count() . ' modellen tot 35 kW (47 pk), per type: naked, sport, adventure, cruiser en retro. Met de sterkste en lichtste A2-motor.')
 
 @push('scripts')
 <script type="application/ld+json">

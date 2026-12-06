@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Beste ' . ($buyingLabel ?? Str::lower($label)) . ': alle modellen op een rij - RevRace')
-@section('description', $description ?? ($label . ' motoren vergelijken op vermogen, gewicht en simulatieresultaten.'))
+@section('title', 'Beste ' . ($buyingLabel ?? Str::lower($label)) . ': alle ' . $motors->count() . ' modellen vergeleken | RevRace')
+@section('description', 'Alle ' . $motors->count() . ' ' . Str::lower($label) . '-modellen vergeleken op pk, gewicht en pk per kilo. ' . ($description ?: 'Race ze tegen elkaar op droog en nat asfalt.'))
 
 @push('scripts')
 <script type="application/ld+json">

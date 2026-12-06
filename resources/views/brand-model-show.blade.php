@@ -48,7 +48,7 @@
 @endphp
 
 @section('title', $motor->label() . ': gewicht ' . $motor->weight_kg . ' kg, ' . $motor->power_hp . ' pk' . ($motor->top_speed_kmh ? ', topsnelheid ' . $motor->top_speed_kmh . ' km/u' : '') . ' - RevRace')
-@section('description', $motor->label() . ' levert ' . $motor->power_hp . ' pk bij ' . $motor->weight_kg . ' kg (' . number_format($motor->powerToWeight(), 2, ',', '.') . ' pk/kg)' . ($motor->top_speed_kmh ? ', topsnelheid ' . $motor->top_speed_kmh . ' km/u' : '') . '. Alle specificaties en directe vergelijkingen.')
+@section('description', 'De ' . $motor->label() . ' weegt ' . $motor->weight_kg . ' kg en levert ' . $motor->power_hp . ' pk (' . number_format($motor->powerToWeight(), 2, ',', '.') . ' pk/kg)' . ($motor->top_speed_kmh ? ', topsnelheid ' . $motor->top_speed_kmh . ' km/u' : '') . '.' . ($motor->isA2Eligible() ? ' A2-geschikt.' : '') . ' Race hem tegen andere modellen en zie wat hij per maand kost.')
 
 @push('scripts')
 <script type="application/ld+json">

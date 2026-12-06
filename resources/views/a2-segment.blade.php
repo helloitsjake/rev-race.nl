@@ -34,7 +34,7 @@
     ]);
 @endphp
 
-@section('title', $a2Label . ': alle ' . $motors->count() . ' geschikte modellen - RevRace')
+@section('title', $a2Label . ': alle ' . $motors->count() . ' modellen tot 35 kW | RevRace')
 @section('description', 'Alle ' . $motors->count() . ' ' . $buyingLabel . '-modellen die je met een A2-rijbewijs mag rijden, vergeleken op vermogen, gewicht en pk per kilo. Sterkste: ' . $strongest->shortLabel() . ' (' . $strongest->power_hp . ' pk).')
 
 @push('scripts')
