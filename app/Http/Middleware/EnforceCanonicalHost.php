@@ -15,6 +15,11 @@ class EnforceCanonicalHost
 {
     public function handle(Request $request, Closure $next): Response
     {
+        // Alleen op productie: lokaal test je ook via 127.0.0.1 of het wifi-adres (telefoon).
+        if (! app()->environment('production')) {
+            return $next($request);
+        }
+
         $canonicalHost = parse_url((string) config('app.url'), PHP_URL_HOST);
 
         if ($canonicalHost && $request->getHost() !== $canonicalHost) {
