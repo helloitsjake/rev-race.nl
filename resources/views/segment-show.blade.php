@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Beste ' . ($buyingLabel ?? Str::lower($label)) . ': alle modellen op een rij - RevRace')
-@section('description', $description ?? ($label . ' motoren vergelijken op vermogen, gewicht en simulatieresultaten.'))
+@section('title', 'Beste ' . ($buyingLabel ?? Str::lower($label)) . ': alle ' . $motors->count() . ' modellen vergeleken | RevRace')
+@section('description', 'Alle ' . $motors->count() . ' ' . Str::lower($label) . '-modellen vergeleken op pk, gewicht en pk per kilo. ' . ($description ?: 'Race ze tegen elkaar op droog en nat asfalt.'))
 
 @push('scripts')
 <script type="application/ld+json">
@@ -43,7 +43,7 @@
                     @if($buyingIntro)
                         <p class="seg-hero__intro">{!! str_replace(
                             ':wizard',
-                            '<a class="accent" href="' . route('wizard.index') . '">wizard</a>',
+                            '<a class="accent" href="' . route('wizard.index') . '">simulator</a>',
                             $buyingIntro
                         ) !!}</p>
                     @endif
@@ -125,8 +125,8 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Nog niet zeker of {{ Str::lower($label) }} bij je past?</h2>
-            <p class="lede">De wizard kijkt naar hoe je rijdt en zet de drie motoren neer die daar het beste bij passen.</p>
-            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Doe de wizard</a>
+            <p class="lede">De simulator kijkt naar hoe je rijdt en zet de drie motoren neer die daar het beste bij passen.</p>
+            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Simuleer jouw nieuwe motor</a>
         </div>
     </section>
 @endsection

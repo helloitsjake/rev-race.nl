@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'RevRace - Welke motor past het beste bij jouw rijstijl?')
+@section('title', 'RevRace: welke motor past bij jou? Vergelijk en race motoren')
 @section('pageClass', 'page--home')
 @section('bodyClass', 'home-photo')
-@section('description', 'Ontdek welke motor bij jouw rijstijl past. Advies op basis van vermogen, gewicht en rijervaring, plus een gratis rijsimulatie om motoren te vergelijken.')
+@section('description', 'Kies hoe je rijdt en zie welke drie motoren het beste passen. Race ze tegen elkaar op droog en nat asfalt, en bekijk kosten, verzekering, dealers en trackdays. Gratis.')
 
 @push('head')
     <meta name="ahrefs-site-verification" content="8f2470a126e81d20eb49805c8cf579484fd2b61a109fa70e1395870349d60250">

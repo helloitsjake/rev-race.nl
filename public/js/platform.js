@@ -120,21 +120,54 @@
       const many = noun ? noun.textContent.trim() : '';
       const one = many === 'dealers' ? 'dealer' : 'vestiging';
       const baseWhere = where ? where.textContent : '';
-      const state = { filter: 'all', q: '', open: !limit, label: '' };
+      const state = { filter: 'all', q: '', open: !limit, label: '', origin: null };
+      const flat = box.querySelector('.dir--all');
+      const groupWrap = box.querySelector('.dir-groups');
+      const locate = box.querySelector('[data-dir-locate]');
+      const PC = /^\s*([1-9]\d{3})\s?([a-zA-Z]{2})?\s*$/;
+      const km = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+      const setOrigin = (o, label) => {
+        state.origin = o; state.label = o ? label : '';
+        items.forEach((el) => {
+          const d = el.querySelector('[data-dist]');
+          if (!o || !el.dataset.lat) { el.dataset.km = 9999; if (d) d.hidden = true; return; }
+          const k = km(o, { lat: +el.dataset.lat, lon: +el.dataset.lon });
+          el.dataset.km = k.toFixed(2);
+          if (d) { d.hidden = false; d.textContent = (k < 10 ? k.toFixed(1).replace('.', ',') : Math.round(k)) + ' km'; }
+        });
+        if (o) {
+          const byKm = (a, b) => a.dataset.km - b.dataset.km;
+          items.sort(byKm);
+          if (flat) items.forEach((el) => flat.appendChild(el));
+          if (groupWrap) {
+            groups.forEach((g) => { const list = g.querySelector('.dir'); [...g.querySelectorAll('[data-dir-item]')].sort(byKm).forEach((el) => list.appendChild(el)); g.dataset.km = Math.min(...[...g.querySelectorAll('[data-dir-item]')].map((el) => +el.dataset.km)); });
+            [...groups].sort((a, b) => a.dataset.km - b.dataset.km).forEach((g) => groupWrap.appendChild(g));
+          }
+        }
+        apply();
+        if (o && window.rrTrack) window.rrTrack('dealer_near', { via: label === 'jouw locatie' ? 'locatie' : 'postcode' });
+      };
+      if (locate && 'geolocation' in navigator) {
+        locate.addEventListener('click', () => {
+          locate.classList.add('is-busy');
+          navigator.geolocation.getCurrentPosition((p) => { locate.classList.remove('is-busy'); if (search) search.value = ''; state.q = ''; setOrigin({ lat: p.coords.latitude, lon: p.coords.longitude }, 'jouw locatie'); },
+            () => { locate.classList.remove('is-busy'); locate.textContent = 'Locatie niet beschikbaar, typ je postcode'; }, { timeout: 8000, maximumAge: 600000 });
+        });
+      } else if (locate) { locate.hidden = true; }
       const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
       const apply = (animate = true) => {
-        const q = norm(state.q);
+        const q = state.origin ? '' : norm(state.q);
         const hits = items.filter((el) => {
           const f = state.filter === 'all' || (key === 'brands' ? el.dataset.brands.split('|').includes(state.filter) : el.dataset.province === state.filter);
           return f && (!q || norm(el.dataset.search).includes(q));
         });
-        const capped = !state.open && !q && state.filter === 'all';
+        const capped = !state.open && !q && (state.filter === 'all' || state.origin);
         items.forEach((el) => { el.hidden = true; });
         hits.forEach((el, i) => { el.hidden = capped && i >= limit; });
         groups.forEach((g) => { g.hidden = !g.querySelector('[data-dir-item]:not([hidden])'); });
         count.textContent = hits.length;
         if (noun) noun.textContent = hits.length === 1 ? one : many;
-        if (where) where.textContent = state.label ? 'in ' + state.label : baseWhere;
+        if (where) where.textContent = state.origin ? 'op afstand vanaf ' + state.label : (state.label ? 'in ' + state.label : baseWhere);
         if (empty) empty.hidden = hits.length > 0;
         if (reset) reset.hidden = state.filter === 'all';
         if (more) {
@@ -157,7 +190,22 @@
       }));
       if (reset) reset.addEventListener('click', () => { tiles.forEach((x) => x.setAttribute('aria-pressed', 'false')); state.filter = 'all'; state.label = ''; apply(); });
       let timer;
-      if (search) search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { state.q = search.value; apply(false); }, 120); });
+      if (search) search.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(async () => {
+          const m = search.value.match(PC);
+          if (m) {
+            const pc = (m[1] + (m[2] || '')).toUpperCase();
+            try {
+              const r = await fetch('/postcode/' + pc, { headers: { Accept: 'application/json' } });
+              if (r.ok) { const o = await r.json(); setOrigin(o, m[1] + (m[2] ? ' ' + m[2].toUpperCase() : '') + (o.place ? ' (' + o.place + ')' : '')); return; }
+            } catch (e) { /* offline */ }
+          }
+          if (state.origin) { state.origin = null; state.label = ''; items.forEach((el) => { const d = el.querySelector('[data-dist]'); if (d) d.hidden = true; }); }
+          state.q = search.value; apply(false);
+        }, m_delay(search.value));
+      });
+      function m_delay(v) { return PC.test(v) ? 350 : 120; }
       if (more) more.querySelector('button').addEventListener('click', () => { state.open = true; apply(false); });
       apply(false);
     });

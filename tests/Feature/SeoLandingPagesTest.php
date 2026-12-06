@@ -127,4 +127,19 @@ class SeoLandingPagesTest extends TestCase
         $this->assertCount($expected, $found);
         $this->assertCount($expected, array_unique($found));
     }
+
+    public function test_vergelijking_heeft_deelafbeelding_en_titel_met_vraag(): void
+    {
+        preg_match('#/vergelijk/([^<]+)</loc>#', $this->get('/sitemaps/vergelijkingen-1.xml')->getContent(), $m);
+        $slug = $m[1];
+
+        $html = $this->get('/vergelijk/' . $slug)->assertOk()->getContent();
+        $this->assertStringContainsString('welke is sneller?', $html);
+        $this->assertStringContainsString('/og/vergelijk/' . $slug . '.png', $html);
+
+        if (function_exists('imagettftext')) {
+            $this->get('/og/vergelijk/' . $slug . '.png')->assertOk()->assertHeader('Content-Type', 'image/png');
+            @unlink(\App\Support\OgImage::path($slug . '-v1'));
+        }
+    }
 }

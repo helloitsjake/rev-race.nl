@@ -13,8 +13,9 @@
             <label class="finder__search">
                 <span class="sr-only">Zoek op plaats, postcode of naam</span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-                <input type="search" placeholder="Plaats, postcode of naam, bijvoorbeeld Zwolle" autocomplete="off" data-dir-search>
+                <input type="search" placeholder="Postcode, plaats of naam, bijvoorbeeld 3511 AB" autocomplete="off" data-dir-search>
             </label>
+            <button type="button" class="finder__locate" data-dir-locate><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>Gebruik mijn locatie</button>
         @endif
         @if(! empty($brands) && $brands->count() > 1)
             <div class="filter-scroll finder__brands">
@@ -27,6 +28,7 @@
                 </div>
             </div>
         @endif
+        @if($recent ?? false)<a class="finder__recent" href="#" hidden data-recent-dealer>Dealers voor jouw <b data-recent-label></b></a>@endif
         <p class="finder__count" aria-live="polite"><b data-dir-count>{{ $total }}</b> <span data-dir-noun>{{ $noun ?? 'vestigingen' }}</span> <span data-dir-where>{{ $where ?? '' }}</span></p>
     </div>
     <div class="finder__map">

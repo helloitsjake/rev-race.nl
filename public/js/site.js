@@ -70,6 +70,11 @@ window.rrTrack = (event, params = {}) => {
           window.rrTrack('offer_click', { motor: naar[1], destination: naar[2], source: url.searchParams.get('van') || 'onbekend' });
         } else if (url.searchParams.get('utm_source') === 'rev-race.nl') {
           window.rrTrack('partner_click', { partner: url.hostname.replace(/^www\./, ''), link_url: url.origin + url.pathname });
+          // Ook zelf tellen, zonder cookies: alleen domein en campagne (App\Support\ClickStore).
+          try {
+            const body = new URLSearchParams({ u: url.origin, c: url.searchParams.get('utm_campaign') || url.searchParams.get('utm_content') || '' });
+            if (!(navigator.sendBeacon && navigator.sendBeacon('/klik', body))) fetch('/klik', { method: 'POST', body, keepalive: true });
+          } catch (e) { /* niet erg */ }
         }
       }
     }
@@ -185,6 +190,158 @@ document.addEventListener('DOMContentLoaded', () => {
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
       const toggle = document.getElementById('nav-toggle');
       if (toggle) toggle.addEventListener('change', () => header.classList.toggle('is-open', toggle.checked));
+    }
+
+    // Menu: één paneel tegelijk open; sluiten bij klik ernaast of Escape (6-12-2026).
+    // Op mobiel (tot 1080px) is het een doorklikmenu: een kopje schuift het submenu van rechts in,
+    // met Terug en de titel bovenin; het kruisje (de burger) sluit altijd alles.
+    const drops = [...document.querySelectorAll('.nav__dropdown')];
+    const navPanel = document.querySelector('.nav__panel');
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileNav = window.matchMedia('(max-width: 1080px)');
+    const closeSub = (d, animate = true) => {
+      const sub = d.querySelector('.nav__mega, .nav__dropdown-menu');
+      const done = () => { d.open = false; navPanel && navPanel.classList.remove('is-sub'); };
+      if (animate && !RUST && mobileNav.matches && sub) {
+        navPanel.classList.remove('is-sub');
+        sub.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(100%)', opacity: 0 }], { duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)' }).onfinish = done;
+      } else done();
+    };
+    drops.forEach((d) => {
+      const sub = d.querySelector('.nav__mega, .nav__dropdown-menu');
+      const summary = d.querySelector('summary');
+      if (sub && !sub.querySelector('.nav__subhead')) {
+        const head = document.createElement('div');
+        head.className = 'nav__subhead';
+        head.innerHTML = '<button type="button" class="nav__back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg>Terug</button><span class="nav__subtitle"></span>';
+        head.querySelector('.nav__subtitle').textContent = summary.textContent.trim();
+        sub.prepend(head);
+        head.querySelector('.nav__back').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeSub(d); summary.focus({ preventScroll: true }); });
+      }
+      summary.addEventListener('pointerdown', () => { d.dataset.pointer = '1'; });
+      summary.addEventListener('keydown', () => { delete d.dataset.pointer; });
+      d.addEventListener('toggle', () => {
+        if (!d.open) return;
+        drops.forEach((o) => { if (o !== d) o.open = false; });
+        if (mobileNav.matches && navPanel) {
+          navPanel.classList.add('is-sub');
+          sub.scrollTop = 0;
+          if (!d.dataset.pointer) setTimeout(() => { const b = sub.querySelector('.nav__back'); if (b) b.focus({ preventScroll: true }); }, 60);
+        }
+      });
+    });
+    document.addEventListener('click', (e) => { if (!mobileNav.matches && !e.target.closest('.nav__dropdown')) drops.forEach((d) => { d.open = false; }); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = drops.find((d) => d.open);
+      if (open) { closeSub(open, false); open.querySelector('summary').focus(); }
+      else if (navToggle && navToggle.checked) { navToggle.checked = false; navToggle.dispatchEvent(new Event('change')); }
+    });
+    if (navToggle) navToggle.addEventListener('change', () => {
+      document.documentElement.classList.toggle('nav-open', navToggle.checked && mobileNav.matches);
+      if (!navToggle.checked) drops.forEach((d) => closeSub(d, false));
+    });
+    mobileNav.addEventListener('change', () => { drops.forEach((d) => closeSub(d, false)); document.documentElement.classList.remove('nav-open'); });
+
+    // Zoeken (6-12-2026): overlay met live resultaten uit /zoeken.json, pijltjes en Enter, Escape sluit.
+    const sBox = document.querySelector('[data-site-search]');
+    if (sBox) {
+      const sIn = sBox.querySelector('[data-search-input]');
+      const sList = sBox.querySelector('[data-search-results]');
+      const sEmpty = sBox.querySelector('[data-search-empty]');
+      const TYPE = { page: 'Pagina', motor: 'Motor', brand: 'Merk', dealer: 'Motorzaak', circuit: 'Circuit', segment: 'Segment', article: 'Kennis' };
+      let sTimer, sCtl, sIdx = -1, lastFocus = null;
+      const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const openSearch = () => {
+        lastFocus = document.activeElement;
+        if (navToggle && navToggle.checked) { navToggle.checked = false; navToggle.dispatchEvent(new Event('change')); }
+        sBox.hidden = false; document.documentElement.classList.add('search-open');
+        requestAnimationFrame(() => sIn.focus());
+      };
+      const closeSearch = () => { sBox.hidden = true; document.documentElement.classList.remove('search-open'); if (lastFocus) lastFocus.focus({ preventScroll: true }); };
+      const mark = (i) => { const items = [...sList.querySelectorAll('a')]; sIdx = Math.max(-1, Math.min(i, items.length - 1)); items.forEach((a, n) => a.setAttribute('aria-selected', String(n === sIdx))); if (items[sIdx]) items[sIdx].scrollIntoView({ block: 'nearest' }); };
+      const render = (rows, q) => {
+        sEmpty.hidden = !!q;
+        sList.innerHTML = rows.length ? rows.map((r) => `<li><a href="${esc(r.url)}" role="option" aria-selected="false"><span class="search__t">${esc(TYPE[r.type] || '')}</span><b>${esc(r.label)}</b><small>${esc(r.sub)}</small></a></li>`).join('')
+          : (q ? `<li class="search__none">Niets gevonden voor "${esc(q)}". Probeer een merk, model of plaats.</li>` : '');
+        sIdx = -1;
+      };
+      sIn.addEventListener('input', () => {
+        clearTimeout(sTimer);
+        const q = sIn.value.trim();
+        if (q.length < 2) { render([], ''); return; }
+        sTimer = setTimeout(async () => {
+          if (sCtl) sCtl.abort();
+          sCtl = new AbortController();
+          try {
+            const res = await fetch('/zoeken.json?q=' + encodeURIComponent(q), { signal: sCtl.signal, headers: { Accept: 'application/json' } });
+            render((await res.json()).results || [], q);
+          } catch (e) { /* afgebroken of offline */ }
+        }, 140);
+      });
+      sIn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); mark(sIdx + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); mark(sIdx - 1); }
+        else if (e.key === 'Enter') { const a = sList.querySelectorAll('a')[sIdx < 0 ? 0 : sIdx]; if (a) { e.preventDefault(); if (window.rrTrack) window.rrTrack('search', { q: sIn.value.trim().slice(0, 40) }); location.href = a.href; } }
+      });
+      sList.addEventListener('click', (e) => { if (e.target.closest('a') && window.rrTrack) window.rrTrack('search', { q: sIn.value.trim().slice(0, 40) }); });
+      document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', openSearch));
+      sBox.querySelectorAll('[data-search-close]').forEach((b) => b.addEventListener('click', closeSearch));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !sBox.hidden) { e.stopPropagation(); closeSearch(); }
+        if (e.key === '/' && sBox.hidden && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
+      }, true);
+    }
+
+    // Je motor reist mee (6-12-2026): model- en vergelijkingspagina's onthouden de motor in deze
+    // browser (alleen gemak, geen account, mag leeg terugkomen). Kosten per maand vult hem in,
+    // motorzaken wijst naar de dealers van dat merk.
+    const RKEY = 'rr_recent_motors';
+    let recent = [];
+    try { recent = JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch (e) { recent = []; }
+    const remember = [...document.querySelectorAll('[data-remember-motor]')].map((el) => { try { return JSON.parse(el.dataset.rememberMotor); } catch (e) { return null; } }).filter(Boolean);
+    if (remember.length) {
+      remember.forEach((m) => { recent = [m, ...recent.filter((r) => r.id !== m.id)]; });
+      recent = recent.slice(0, 4);
+      try { localStorage.setItem(RKEY, JSON.stringify(recent)); } catch (e) { /* privévenster */ }
+    }
+    const last = recent[0];
+    const calcSel = document.querySelector('[data-calc-motor]');
+    if (calcSel && last && !calcSel.hasAttribute('data-fixed') && !calcSel.value && calcSel.querySelector(`option[value="${last.id}"]`)) {
+      calcSel.value = String(last.id);
+      calcSel.dispatchEvent(new Event('change'));
+      const hint = document.querySelector('[data-recent-hint]');
+      if (hint) {
+        hint.hidden = false;
+        hint.querySelector('[data-recent-clear]').addEventListener('click', () => { calcSel.value = ''; calcSel.dispatchEvent(new Event('change')); hint.hidden = true; });
+      }
+    }
+    const recentDealer = document.querySelector('[data-recent-dealer]');
+    if (recentDealer && last && last.dealer) {
+      recentDealer.href = last.dealer;
+      recentDealer.querySelector('[data-recent-label]').textContent = last.label;
+      recentDealer.hidden = false;
+    }
+
+    // Deel de uitslag: native deelmenu op mobiel, anders de link kopiëren.
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+      const label = b.querySelector('[data-share-label]');
+      const payload = { title: b.dataset.shareTitle, text: b.dataset.shareText, url: location.href.split('#')[0] };
+      try {
+        if (navigator.share) { await navigator.share(payload); }
+        else { await navigator.clipboard.writeText(payload.url); label.textContent = 'Link gekopieerd'; setTimeout(() => { label.textContent = 'Deel de uitslag'; }, 2200); }
+        if (window.rrTrack) window.rrTrack('share', { method: navigator.share ? 'native' : 'copy' });
+      } catch (e) { /* gebruiker annuleerde */ }
+    }));
+
+    // Mobiele actiebalk: verschijnt zodra de race uit beeld is gescrold.
+    const mbar = document.querySelector('[data-mbar]');
+    const raceEl = document.querySelector('[data-race]');
+    if (mbar && raceEl && 'IntersectionObserver' in window) {
+      mbar.hidden = false;
+      new IntersectionObserver(([e]) => mbar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(raceEl);
+      const rep = mbar.querySelector('[data-mbar-replay]');
+      if (rep) rep.addEventListener('click', () => setTimeout(() => raceEl.querySelector('[data-race-replay]')?.click(), 450));
     }
 
     // Scroll-reveal, timing-flash, finishvlag.
@@ -320,6 +477,20 @@ document.addEventListener('DOMContentLoaded', () => {
     return { x: end.x, v: end.v };
   };
   const fmtS = (n) => n.toFixed(2).replace('.', ',') + ' s';
+  // Signature (6-12-2026): de eindtijd klapt om als een timingbord langs de baan. Cijfers rollen
+  // kort door willekeurige waarden en vallen dan van links naar rechts op hun plek.
+  const flap = (el, text) => {
+    if (RUST) { el.textContent = text; return; }
+    el.innerHTML = [...text].map((c, i) => `<span class="flap${/\d/.test(c) ? ' flap--d' : ''}" style="--i:${i}">${c}</span>`).join('');
+    el.querySelectorAll('.flap--d').forEach((d, i) => {
+      const final = d.textContent; let n = 0;
+      const id = setInterval(() => {
+        n++;
+        if (n > 5 + i * 2) { d.textContent = final; d.classList.add('is-set'); clearInterval(id); return; }
+        d.textContent = Math.floor(Math.random() * 10);
+      }, 45);
+    });
+  };
   window.RevRace = { lightsOut, bindFilter, raceTrace, raceAt, RUST };
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -336,7 +507,9 @@ document.addEventListener('DOMContentLoaded', () => {
         bike.style.setProperty('--p', (pos.x / 500).toFixed(4));
         bike.style.setProperty('--v', done ? 0 : (pos.v / vMax).toFixed(3));
         lane.classList.toggle('is-done', done);
-        lane.querySelector('[data-lane-time]').textContent = done ? fmtS(data[key][s].t) : Math.round(pos.v) + ' km/u';
+        const el = lane.querySelector('[data-lane-time]');
+        if (!done) { el.textContent = Math.round(pos.v) + ' km/u'; delete el.dataset.flap; }
+        else if (el.dataset.flap !== key) { el.dataset.flap = key; flap(el, fmtS(data[key][s].t)); }
       });
 
       const run = () => {

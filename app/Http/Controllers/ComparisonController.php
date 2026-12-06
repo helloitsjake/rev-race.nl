@@ -11,6 +11,25 @@ use Illuminate\View\View;
 
 class ComparisonController extends Controller
 {
+    /**
+     * Deelafbeelding voor een vergelijking (6-12-2026), zie App\Support\OgImage. Alleen de
+     * canonieke richting; zonder GD-freetype een redirect naar de standaardafbeelding.
+     */
+    public function og(string $slug, SimulationService $simulations): \Symfony\Component\HttpFoundation\Response
+    {
+        [$slugA, $slugB] = $this->splitSlug($slug);
+        $motors = Motor::query()->get();
+        $motorA = $motors->first(fn (Motor $motor) => $motor->slug() === $slugA);
+        $motorB = $motors->first(fn (Motor $motor) => $motor->slug() === $slugB);
+        abort_if(! $motorA || ! $motorB || $motorA->is($motorB), 404);
+
+        $file = \App\Support\OgImage::compare($motorA, $motorB, $this->results($motorA, $motorB, $simulations), "{$slugA}-vs-{$slugB}-v1");
+
+        return $file
+            ? response()->file($file, ['Content-Type' => 'image/png', 'Cache-Control' => 'public, max-age=2592000'])
+            : redirect(asset('og-image.png'));
+    }
+
     public function show(string $slug, SimulationService $simulations): View|RedirectResponse
     {
         [$slugA, $slugB] = $this->splitSlug($slug);
@@ -43,31 +62,7 @@ class ComparisonController extends Controller
         // veilig en ontlast de simulatieloop onder crawllast (Ahrefs zag hier TTFB tot 25s en
         // enkele volledige timeouts, vermoedelijk PHP-FPM-verzadiging op shared hosting).
         // updated_at in de key voorkomt verstopte cache na een correctie op "klopt dit niet?".
-        $cacheKey = sprintf(
-            'compare:%d:%d:%s:%s',
-            $motorA->id,
-            $motorB->id,
-            $motorA->updated_at?->timestamp,
-            $motorB->updated_at?->timestamp,
-        );
-
-        $results = Cache::remember($cacheKey, now()->addDays(30), function () use ($motorA, $motorB, $simulations) {
-            $conditions = ['dry' => 'Droog', 'wet' => 'Vochtig', 'rain' => 'Nat'];
-            $results = [];
-
-            foreach ($conditions as $key => $label) {
-                $results[$key] = [
-                    'label' => $label,
-                    'result' => $simulations->race($motorA, $motorB, [
-                        'road_type' => 'straight',
-                        'road_condition' => $key,
-                        'distance_m' => 500,
-                    ]),
-                ];
-            }
-
-            return $results;
-        });
+        $results = $this->results($motorA, $motorB, $simulations);
 
         $related = $this->relatedComparisons($motors, $motorA, $motorB);
 
@@ -174,5 +169,27 @@ class ComparisonController extends Controller
             : [$first, $second];
 
         return "{$a->slug()}-vs-{$b->slug()}";
+    }
+
+    /**
+     * Uitslag droog, vochtig en nat over 500 meter. De uitkomst hangt alleen af van motorA/motorB
+     * (vaste afstand, geen rijdersgewicht), dus cachen op id's + updated_at is veilig en ontlast de
+     * simulatieloop onder crawllast. updated_at in de key voorkomt verstopte cache na een correctie.
+     */
+    private function results(Motor $motorA, Motor $motorB, SimulationService $simulations): array
+    {
+        $cacheKey = sprintf('compare:%d:%d:%s:%s', $motorA->id, $motorB->id, $motorA->updated_at?->timestamp, $motorB->updated_at?->timestamp);
+
+        return Cache::remember($cacheKey, now()->addDays(30), function () use ($motorA, $motorB, $simulations) {
+            $results = [];
+            foreach (['dry' => 'Droog', 'wet' => 'Vochtig', 'rain' => 'Nat'] as $key => $label) {
+                $results[$key] = [
+                    'label' => $label,
+                    'result' => $simulations->race($motorA, $motorB, ['road_type' => 'straight', 'road_condition' => $key, 'distance_m' => 500]),
+                ];
+            }
+
+            return $results;
+        });
     }
 }

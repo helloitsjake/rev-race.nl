@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kennis - RevRace')
+@section('title', 'Kennisbank: motor kiezen, rijbewijs en nieuwe modellen | RevRace')
 @section('description', 'Alles wat je moet weten over motorrijden: van je eerste motor als beginner tot verdieping voor ervaren rijders, en het laatste nieuws over nieuwe modellen.')
 
 @push('scripts')

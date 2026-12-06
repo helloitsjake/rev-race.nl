@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $partner->name . ' - RevRace partners')
+@section('title', $partner->name . ': ' . Str::lower($partner->category ?? 'partner') . (config('partners.' . $partner->slug . '.ridden') ? ', waar wij zelf reden' : '') . ' | RevRace')
 @section('description', $partner->description)
 
 @php

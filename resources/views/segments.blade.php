@@ -31,7 +31,7 @@
         <div class="wrap">
             <h1>Welk type motor past bij welke rijstijl?</h1>
             <div class="seg-hero__body">
-                <p class="lede">Zes segmenten, {{ $motors->count() }} motoren, allemaal op dezelfde schaal: vermogen omhoog, gewicht naar rechts. Zo zie je in één oogopslag waar een segment zit. Twijfel je nog? De <a class="accent" href="{{ route('wizard.index') }}">wizard</a> vertaalt je rijstijl direct naar een advies.</p>
+                <p class="lede">Zes segmenten, {{ $motors->count() }} motoren, allemaal op dezelfde schaal: vermogen omhoog, gewicht naar rechts. Zo zie je in één oogopslag waar een segment zit. Twijfel je nog? De <a class="accent" href="{{ route('wizard.index') }}">simulator</a> vertaalt je rijstijl direct naar een advies.</p>
             </div>
         </div>
     </header>

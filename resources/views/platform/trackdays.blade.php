@@ -50,7 +50,7 @@
     </section>
 
     @if($listed->isNotEmpty())
-        <section class="chapter chapter--dark chapter--tight">
+        <section class="chapter chapter--dark chapter--tight" id="circuits">
             <div class="wrap">
                 @include('platform._tracklist', ['listed' => $listed])
             </div>

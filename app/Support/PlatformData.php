@@ -62,7 +62,26 @@ class PlatformData
 
     public static function mrb(): array
     {
-        return self::load('mrb');
+        $mrb = self::load('mrb');
+        if (! empty($mrb['fuel'])) {
+            $mrb['fuel'] = FuelPrice::current($mrb['fuel']);
+        }
+
+        return $mrb;
+    }
+
+    /**
+     * Geschat verbruik in liter per 100 km (6-12-2026), op vermogen én cilinderinhoud. Er staat geen
+     * fabrieksverbruik in de database; dit is een schatting die aansluit bij typische WMTC-waarden
+     * (MT-07 ±4,1, CBR500R ±3,5, S1000RR ±6,7, Hayabusa ±6,6). Zonder vermogen: fuelRule op cc.
+     */
+    public static function fuelEstimate(?int $cc, ?int $hp): float
+    {
+        if (! $hp) {
+            return self::fuelRule($cc);
+        }
+
+        return round(min(8.0, max(2.8, 2.4 + 0.018 * $hp + 0.0006 * (int) $cc)), 1);
     }
 
     /** MRB per kwartaal per provincie, [slug => bedrag]. */
@@ -95,7 +114,7 @@ class PlatformData
         if ($mrb->isEmpty() || ! $fuelPrice) {
             return null;
         }
-        $litres = self::fuelRule($motor->displacement_cc);
+        $litres = self::fuelEstimate($motor->displacement_cc, $motor->power_hp);
         $fuel = $kmPerMonth / 100 * $litres * $fuelPrice;
 
         return [
@@ -141,9 +160,38 @@ class PlatformData
     }
 
     /** [provincieslug => aantal vestigingen] voor provincies met genoeg vestigingen. */
+    /**
+     * Vrije motorzaken en werkplaatsen uit OpenStreetMap (6-12-2026), zie
+     * Data/dealer-scripts/geo_merge.py. Al ontdubbeld tegen de officiële dealers. Licentie ODbL:
+     * naamsvermelding "© OpenStreetMap-bijdragers" op elke pagina die ze toont.
+     */
+    public static function independents(): Collection
+    {
+        return collect(self::load('motorzaken-osm')['shops'] ?? [])
+            ->map(fn ($d) => $d + [
+                'brand' => null,
+                'brands' => [],
+                'type' => $d['kind'] ?? 'motorzaak',
+                'province_slug' => array_search($d['province'] ?? '', self::PROVINCES, true) ?: null,
+            ])
+            ->filter(fn ($d) => $d['province_slug'] && ! empty($d['name']) && ! empty($d['city']))
+            ->values();
+    }
+
+    /** Alle vestigingen: officiële dealers samengevoegd per adres (met hun merken) plus vrije zaken. */
+    public static function allShops(): Collection
+    {
+        $official = self::dealers()
+            ->groupBy(fn ($d) => self::shopKey($d))
+            ->map(fn ($group) => $group->first() + ['brands' => $group->pluck('brand')->unique()->sort()->values()->all(), 'official' => true])
+            ->values();
+
+        return $official->concat(self::independents()->map(fn ($d) => $d + ['official' => false]))->values();
+    }
+
     public static function dealerProvinces(): Collection
     {
-        return self::dealers()->unique(fn ($d) => self::shopKey($d))->countBy('province_slug')->filter(fn ($n) => $n >= self::MIN_DEALERS)
+        return self::allShops()->countBy('province_slug')->filter(fn ($n) => $n >= self::MIN_DEALERS)
             ->sortKeys();
     }
 
@@ -154,10 +202,8 @@ class PlatformData
      */
     public static function shopsInProvince(string $slug): Collection
     {
-        return self::dealers()->where('province_slug', $slug)
-            ->groupBy(fn ($d) => self::shopKey($d))
-            ->map(fn ($group) => $group->first() + ['brands' => $group->pluck('brand')->unique()->sort()->values()->all()])
-            ->sortBy([['city', 'asc'], ['name', 'asc']])
+        return self::allShops()->where('province_slug', $slug)
+            ->sortBy([['city', 'asc'], ['official', 'desc'], ['name', 'asc']])
             ->values();
     }
 

@@ -34,7 +34,7 @@
     ]);
 @endphp
 
-@section('title', $a2Label . ': alle ' . $motors->count() . ' geschikte modellen - RevRace')
+@section('title', $a2Label . ': alle ' . $motors->count() . ' modellen tot 35 kW | RevRace')
 @section('description', 'Alle ' . $motors->count() . ' ' . $buyingLabel . '-modellen die je met een A2-rijbewijs mag rijden, vergeleken op vermogen, gewicht en pk per kilo. Sterkste: ' . $strongest->shortLabel() . ' (' . $strongest->power_hp . ' pk).')
 
 @push('scripts')
@@ -77,7 +77,7 @@
                     <p class="lede">{{ $intro }}</p>
                     <p class="seg-hero__intro">
                         Hieronder alle {{ $motors->count() }} {{ Str::lower($label) }}-modellen die zonder drosselkit binnen de A2-grenzen vallen.
-                        Twijfel je tussen segmenten? De <a class="accent" href="{{ route('wizard.index', ['ervaring' => 'beginner']) }}">wizard</a> kiest op basis van je rijstijl.
+                        Twijfel je tussen segmenten? De <a class="accent" href="{{ route('wizard.index', ['ervaring' => 'beginner']) }}">simulator</a> kiest op basis van je rijstijl.
                     </p>
                 </div>
                 <dl class="seg-facts">
@@ -188,8 +188,8 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Welke {{ $a2Label }} past bij jou?</h2>
-            <p class="lede">De wizard zet de A2-motoren neer die het beste passen bij hoe jij rijdt.</p>
-            <a class="btn btn--primary" href="{{ route('wizard.index', ['ervaring' => 'beginner']) }}">Doe de wizard</a>
+            <p class="lede">Simuleer jouw nieuwe motor: we zetten de A2-motoren neer die het beste passen bij hoe jij rijdt.</p>
+            <a class="btn btn--primary" href="{{ route('wizard.index', ['ervaring' => 'beginner']) }}">Simuleer jouw nieuwe motor</a>
         </div>
     </section>
 @endsection

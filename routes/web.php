@@ -57,6 +57,37 @@ Route::get('/s/{code}', [SimulationController::class, 'showShared'])->name('shar
 Route::get('/naar/{motor}/{destination}', [\App\Http\Controllers\OutboundController::class, 'go'])
     ->middleware('throttle:60,1')
     ->name('outbound');
+// Postcode naar coördinaten voor "dichtstbijzijnde motorzaak" (6-12-2026), via PDOK Locatieserver
+// (open overheidsdata). Via onze server zodat het IP van de bezoeker niet naar derden gaat; gecachet.
+Route::get('/postcode/{pc}', function (string $pc) {
+    $pc = strtoupper(preg_replace('/\s+/', '', $pc));
+    abort_unless(preg_match('/^[1-9]\d{3}([A-Z]{2})?$/', $pc), 404);
+    $hit = \Illuminate\Support\Facades\Cache::remember('pc:' . $pc, now()->addDays(60), function () use ($pc) {
+        $q = strlen($pc) === 6 ? 'postcode:' . $pc : 'postcode:' . $pc . '*';
+        $res = \Illuminate\Support\Facades\Http::timeout(6)->get('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free', ['q' => $q, 'rows' => 1, 'fl' => 'centroide_ll,woonplaatsnaam']);
+        $doc = $res->ok() ? ($res->json('response.docs.0') ?? null) : null;
+        if (! $doc || ! preg_match('/POINT\(([\d.]+) ([\d.]+)\)/', $doc['centroide_ll'] ?? '', $m)) {
+            return null;
+        }
+
+        return ['lat' => (float) $m[2], 'lon' => (float) $m[1], 'place' => $doc['woonplaatsnaam'] ?? null];
+    });
+    abort_unless($hit, 404);
+
+    return response()->json($hit)->header('Cache-Control', 'public, max-age=2592000');
+})->middleware('throttle:60,1')->name('postcode');
+
+// Eigen kliktelling naar partners (6-12-2026), zie App\Support\ClickStore. Geen cookies, geen IP.
+Route::post('/klik', function (\Illuminate\Http\Request $request) {
+    $url = parse_url((string) $request->input('u', ''));
+    if (! empty($url['host'])) {
+        \App\Support\ClickStore::add($url['host'], (string) $request->input('c', ''));
+    }
+
+    return response()->noContent();
+})->middleware('throttle:120,1')->name('click');
+Route::get('/zoeken.json', [\App\Http\Controllers\SearchController::class, 'index'])->middleware('throttle:60,1')->name('search');
+Route::get('/og/vergelijk/{slug}.png', [ComparisonController::class, 'og'])->where('slug', '[a-z0-9\-]+')->name('og.compare');
 Route::get('/vergelijk/{slug}', [ComparisonController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('compare.show');
 Route::get('/toplijst/{slug}', [ToplijstController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('toplijst.show');
 Route::get('/merken', [BrandController::class, 'index'])->middleware('cache.public:3600,86400,604800')->name('brands.index');
