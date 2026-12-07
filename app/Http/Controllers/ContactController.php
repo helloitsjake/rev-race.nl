@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Mail\ContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
@@ -18,8 +17,9 @@ class ContactController extends Controller
             'website' => ['prohibited'],
         ]);
 
-        Mail::to('jake@helloitsme.online')->send(
-            new ContactMessage($data['name'], $data['email'], $data['message'])
+        \App\Support\Inbox::send(
+            new ContactMessage($data['name'], $data['email'], $data['message']),
+            ['type' => 'contact', 'name' => $data['name'], 'email' => $data['email'], 'message' => $data['message']]
         );
 
         return back()->with('status', 'Bedankt, je bericht is verstuurd.')

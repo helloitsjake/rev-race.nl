@@ -6,7 +6,6 @@ use App\Mail\PartnerApplicationReceived;
 use App\Models\PartnerApplication;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 
 class PartnerApplicationController extends Controller
 {
@@ -27,7 +26,7 @@ class PartnerApplicationController extends Controller
 
         $application = PartnerApplication::query()->create($data);
 
-        Mail::to('jake@helloitsme.online')->send(new PartnerApplicationReceived($application));
+        \App\Support\Inbox::send(new PartnerApplicationReceived($application), ['type' => 'partner', 'id' => $application->id]);
 
         return back()->with('status', 'Bedankt voor je aanmelding, we nemen snel contact met je op.')
             ->with('track', ['event' => 'generate_lead', 'lead_type' => 'partner']);

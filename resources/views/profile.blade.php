@@ -24,7 +24,6 @@
                 <div class="pass__row"><span>Account</span><b>{{ $user->isPremium() ? 'Premium' : 'Gratis' }}</b></div>
                 <div class="pass__row"><span>Lengte</span><b>{{ $user->height_cm ? $user->height_cm . ' cm' : '-' }}</b></div>
                 <div class="pass__row"><span>Gewicht</span><b>{{ $user->weight_kg ? $user->weight_kg . ' kg' : '-' }}</b></div>
-                <div class="pass__row"><span>Leeftijd</span><b>{{ $user->birthdate ? $user->birthdate->age . ' jaar' : '-' }}</b></div>
                 <div class="pass__row"><span>Rijstijl</span><b>{{ $user->riding_style ? ucfirst($user->riding_style) : '-' }}</b></div>
                 <div class="pass__row"><span>Rijervaring</span><b>{{ $user->riding_experience_years !== null ? $user->riding_experience_years . ' jaar' : '-' }}</b></div>
                 <div class="pass__row"><span>Rijbewijs</span><b>{{ $user->license_category ? 'Categorie ' . $user->license_category : '-' }}</b></div>
@@ -57,15 +56,9 @@
                         <input class="field" id="weight_kg" name="weight_kg" type="number" min="35" max="180" value="{{ old('weight_kg', $user->weight_kg) }}">
                     </div>
                 </div>
-                <div class="auth-row form-grid">
-                    <div>
-                        <label for="birthdate">Geboortedatum</label>
-                        <input class="field" id="birthdate" name="birthdate" type="date" value="{{ old('birthdate', $user->birthdate?->format('Y-m-d')) }}">
-                    </div>
-                    <div>
-                        <label for="riding_experience_years">Jaren rijervaring</label>
-                        <input class="field" id="riding_experience_years" name="riding_experience_years" type="number" min="0" max="70" value="{{ old('riding_experience_years', $user->riding_experience_years) }}">
-                    </div>
+                <div class="auth-row">
+                    <label for="riding_experience_years">Jaren rijervaring</label>
+                    <input class="field" id="riding_experience_years" name="riding_experience_years" type="number" min="0" max="70" value="{{ old('riding_experience_years', $user->riding_experience_years) }}">
                 </div>
                 <div class="auth-row">
                     <label for="riding_style">Rijstijl</label>
@@ -77,6 +70,20 @@
                 </div>
                 <button class="btn btn--primary" type="submit" style="width:100%">Profiel opslaan</button>
             </form>
+
+            {{-- Account verwijderen (7-12-2026): recht op verwijdering zonder dat je hoeft te mailen. --}}
+            <details class="account-delete">
+                <summary>Account verwijderen</summary>
+                <form method="post" action="{{ route('profile.destroy') }}">
+                    @csrf
+                    @method('DELETE')
+                    <p>Je account, profiel en garage worden direct en definitief verwijderd. Gedeelde uitslagen blijven werken, maar zonder je naam.</p>
+                    <label for="delete_password">Bevestig met je wachtwoord</label>
+                    <input class="field" id="delete_password" name="password" type="password" autocomplete="current-password" required>
+                    @error('password', 'deleteAccount')<p class="account-delete__error" role="alert">{{ $message }}</p>@enderror
+                    <button class="btn btn--ghost" type="submit">Definitief verwijderen</button>
+                </form>
+            </details>
         </div>
     </header>
 @endsection

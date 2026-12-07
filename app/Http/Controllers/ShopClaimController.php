@@ -9,8 +9,6 @@ use App\Support\ShopStats;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 
 /**
  * "Is dit jouw zaak?" (7-12-2026): een motorzaak claimt gratis zijn vermelding. Levert ons een
@@ -71,12 +69,8 @@ class ShopClaimController extends Controller
         ClaimStore::add($claim);
         ShopStats::add($claim['shop'], 'claim');
 
-        // De claim staat al veilig in ClaimStore; een mislukte mail mag de bezoeker niet raken.
-        try {
-            Mail::to('jake@helloitsme.online')->send(new ShopClaimReceived($claim));
-        } catch (\Throwable $e) {
-            Log::warning('Mail zaakclaim mislukt: ' . $e->getMessage());
-        }
+        // De claim staat al veilig in ClaimStore; Inbox vangt een mislukte mail af.
+        \App\Support\Inbox::send(new ShopClaimReceived($claim), ['type' => 'zaakclaim', 'shop' => $claim['shop']]);
 
         return redirect()->route('platform.dealers.claim', [$provincie, $plaats, $zaak])
             ->with('claimed', true)

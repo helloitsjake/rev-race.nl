@@ -16,3 +16,6 @@ Schedule::call(function (): void {
         ->where('created_at', '<', now()->subHours(25))
         ->delete();
 })->hourly();
+
+// IP-adressen bij AI-zoekopdrachten na 30 dagen weg (privacyverklaring, 7-12-2026).
+Schedule::call(fn () => \App\Models\AiUsageLog::pruneIps())->daily();

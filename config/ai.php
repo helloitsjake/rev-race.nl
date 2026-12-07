@@ -27,7 +27,7 @@ return [
     /*
      * Waar de waarschuwingsmail naartoe gaat.
      */
-    'alert_email' => env('AI_ALERT_EMAIL', 'jake@helloitsme.online'),
+    'alert_email' => env('AI_ALERT_EMAIL', env('REVRACE_INBOX', 'hallo@zkdn.nl')),
 
     /*
      * Token voor /ai-gebruik, de pagina waar het AI-verbruik in te zien is. Leeg
