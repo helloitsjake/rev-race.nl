@@ -27,7 +27,7 @@ class DealerFaq
                 'items' => [
                     [
                         'q' => 'Waar vind ik een motorzaak bij mij in de buurt?',
-                        'a' => 'Typ je postcode in het zoekveld: dan zie je de motorzaken op volgorde van afstand. Je kunt ook je provincie kiezen op de kaart, of je merk voor alle officiële dealers van dat merk. In totaal staan er ' . $shops . ' vestigingen van ' . $brands->count() . ' merken in ons overzicht. De meeste zitten in ' . self::list($topProv) . '.',
+                        'a' => 'Typ je postcode in het zoekveld of tik op "Mijn locatie": de kaart zoomt in en de lijst toont de motorzaken op volgorde van afstand. Je kunt ook gewoon over de kaart schuiven, of filteren op merk, soort zaak en "nu open". In totaal staan er ' . $shops . ' vestigingen van ' . $brands->count() . ' merken in ons overzicht. De meeste zitten in ' . self::list($topProv) . '.',
                     ],
                     [
                         'q' => 'Van welke merken staan de dealers erin?',
@@ -35,11 +35,11 @@ class DealerFaq
                     ],
                     [
                         'q' => 'Welke motorzaken staan er in dit overzicht?',
-                        'a' => 'Officiële dealers uit de dealerzoekers van de merken, plus vrije motorzaken en werkplaatsen uit OpenStreetMap, de open kaart die door vrijwilligers wordt bijgehouden. Pure scooter- en brommerwinkels laten we weg. Mis je een zaak, laat het ons weten.',
+                        'a' => 'Drie bronnen. Officiële dealers uit de dealerzoekers van de merken. Motorzaken en occasionhandelaren uit de open data van de RDW: bedrijven die door de RDW erkend zijn voor de handel in voertuigen en een motorzaak zijn. En motorzaken en werkplaatsen uit OpenStreetMap, de open kaart die door vrijwilligers wordt bijgehouden. Pure scooter- en brommerwinkels laten we weg. Mis je een zaak, laat het ons weten.',
                     ],
                     [
                         'q' => 'Is een motorzaak vandaag open?',
-                        'a' => 'Openingstijden verschillen per zaak en per seizoen: in de winter zijn veel motorzaken korter of op minder dagen open. Kijk op de website van de zaak of bel even; bij elke vestiging staan de website, het telefoonnummer en een routelink.',
+                        'a' => 'Openingstijden verschillen per zaak en per seizoen: in de winter zijn veel motorzaken korter of op minder dagen open. Kijk op de website van de zaak of bel even; bij elke vestiging staan de website, het telefoonnummer en een routelink. Waar de openingstijden bekend zijn, zie je meteen of de zaak nu open is.',
                     ],
                 ],
             ],
@@ -106,6 +106,49 @@ class DealerFaq
         ];
 
         return collect([['title' => 'Motorzaken in ' . $province, 'items' => $items]]);
+    }
+
+    /** FAQ per plaats (7-12-2026), alleen met wat we echt weten uit de lijst. */
+    public static function city(array $city, string $province, Collection $shops, Collection $nearby, ?array $circuit): Collection
+    {
+        $c = $city['city'];
+        $brandCounts = $shops->concat($nearby)->flatMap(fn ($s) => $s['brands'])->countBy()->sortDesc();
+        $official = $shops->where('official', true);
+        $items = [
+            [
+                'q' => 'Hoeveel motorzaken zijn er in ' . $c . '?',
+                'a' => 'In ' . $c . ' staan ' . $shops->count() . ' motorzaken in ons overzicht' . ($official->count() ? ', waarvan ' . $official->count() . ' officiële ' . ($official->count() === 1 ? 'dealer' : 'dealers') : '') . '. Binnen 20 kilometer van het centrum zitten er nog ' . $nearby->count() . ', onder meer in ' . self::list($nearby->pluck('city')->unique()->take(4)->values()->all()) . '.',
+            ],
+            [
+                'q' => 'Welke motorzaken zitten er in ' . $c . '?',
+                'a' => self::list($shops->map(fn ($s) => $s['name'] . ($s['street'] ? ' (' . $s['street'] . ')' : ''))->values()->all()) . '.',
+            ],
+        ];
+        if ($brandCounts->isNotEmpty()) {
+            $items[] = [
+                'q' => 'Welke motormerken kan ik in en rond ' . $c . ' kopen?',
+                'a' => 'Bij de officiële dealers in en rond ' . $c . ' (tot 20 km): ' . self::list($brandCounts->keys()->all()) . '. Vrije motorzaken en occasionhandelaren verkopen daarnaast vaak meerdere merken door elkaar.',
+            ];
+        }
+        $trade = $shops->concat($nearby)->where('source', 'rdw')->count();
+        if ($trade) {
+            $items[] = [
+                'q' => 'Waar koop ik een occasion motor in ' . $c . '?',
+                'a' => 'Bij een officiële dealer (vaak met garantie op hun occasions) of bij een vrije motorzaak. ' . $trade . ' zaken in en rond ' . $c . ' zijn door de RDW erkend voor de handel in voertuigen. Vraag bij een occasion altijd naar de onderhoudshistorie en check de kilometerstand via de RDW.',
+            ];
+        }
+        if ($circuit) {
+            $items[] = [
+                'q' => 'Wat is het dichtstbijzijnde circuit vanaf ' . $c . '?',
+                'a' => $circuit['name'] . ', ongeveer ' . round($circuit['km'] / 5) * 5 . ' kilometer hemelsbreed. Daar rijden verschillende organisatoren trackdays voor motoren.',
+            ];
+        }
+        $items[] = [
+            'q' => 'Kan ik bij een motorzaak in ' . $c . ' een proefrit maken?',
+            'a' => 'Bij de meeste officiële dealers wel, op afspraak en met een geldig motorrijbewijs. Bel of mail vooraf: niet elke vestiging heeft elk model als demomotor staan, zeker niet buiten het seizoen.',
+        ];
+
+        return collect([['title' => 'Motorzaak ' . $c, 'items' => $items]]);
     }
 
     public static function brand(string $brand, Collection $dealers, Collection $motors): Collection

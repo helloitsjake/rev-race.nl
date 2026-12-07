@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-07",
  "source": "OpenStreetMap (shop=motorcycle), © OpenStreetMap-bijdragers, ODbL",
  "shops": [
   {
@@ -64,21 +64,6 @@
    "lat": 53.149527,
    "lon": 6.568504,
    "osm": "node/2798287827",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "Solex Verhuur Ruinen",
-   "street": "Oldenhave 7",
-   "postcode": "7963 SH",
-   "city": "Ruinen",
-   "province": "Drenthe",
-   "website": "https://www.solexverhuurruinen.nl/",
-   "phone": "+31 522 472 710",
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 52.755159,
-   "lon": 6.350729,
-   "osm": "node/6596155070",
    "kind": "motorzaak"
   },
   {
@@ -999,21 +984,6 @@
    "kind": "werkplaats"
   },
   {
-   "name": "La Souris",
-   "street": "Westerkade 14a",
-   "postcode": "9718 AR",
-   "city": "Groningen",
-   "province": "Groningen",
-   "website": "https://www.lasourisscooters.nl/winkels/groningen",
-   "phone": null,
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 53.21506,
-   "lon": 6.557523,
-   "osm": "node/319789894",
-   "kind": "motorzaak"
-  },
-  {
    "name": "Motorcentrum Groningen",
    "street": "Ulgersmaweg 137",
    "postcode": "9731 BR",
@@ -1246,21 +1216,6 @@
    "lat": 51.594569,
    "lon": 4.793285,
    "osm": "node/1726736720",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "La Souris",
-   "street": "Markendaalseweg 2A",
-   "postcode": "4811 KC",
-   "city": "Breda",
-   "province": "Noord-Brabant",
-   "website": "https://www.lasourisscooters.nl/winkels/breda",
-   "phone": null,
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 51.588208,
-   "lon": 4.771039,
-   "osm": "node/2731484581",
    "kind": "motorzaak"
   },
   {
@@ -1561,21 +1516,6 @@
    "kind": "motorzaak"
   },
   {
-   "name": "La Souris",
-   "street": "Schouwburgring 22",
-   "postcode": "5038 TL",
-   "city": "Tilburg",
-   "province": "Noord-Brabant",
-   "website": "https://www.lasourisscooters.nl/winkels/tilburg",
-   "phone": null,
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 51.554826,
-   "lon": 5.080823,
-   "osm": "node/2851563392",
-   "kind": "motorzaak"
-  },
-  {
    "name": "Louis Motorrad Tilburg",
    "street": "Kraaivenstraat 28",
    "postcode": "5048 AB",
@@ -1697,21 +1637,6 @@
    "lat": 52.282028,
    "lon": 4.800679,
    "osm": "node/3087928597",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "Aniu",
-   "street": "Linnaeuskade 11",
-   "postcode": "1098 BD",
-   "city": "Amsterdam",
-   "province": "Noord-Holland",
-   "website": null,
-   "phone": null,
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 52.355513,
-   "lon": 4.929698,
-   "osm": "node/12816677450",
    "kind": "motorzaak"
   },
   {
@@ -1837,21 +1762,6 @@
    "kind": "motorzaak"
   },
   {
-   "name": "La Souris",
-   "street": "Menno Simonszplein 57",
-   "postcode": "2014 SC",
-   "city": "Haarlem",
-   "province": "Noord-Holland",
-   "website": "https://www.lasourisscooters.nl/winkels/haarlem",
-   "phone": null,
-   "opening_hours": "Tu-Sa 09:30-18:00",
-   "brand_tags": [],
-   "lat": 52.377582,
-   "lon": 4.616849,
-   "osm": "node/11272551691",
-   "kind": "motorzaak"
-  },
-  {
    "name": "Van Heerdt Motoren",
    "street": "Oosterengweg 8A",
    "postcode": "1221 JV",
@@ -1880,21 +1790,6 @@
    "lon": 4.928485,
    "osm": "node/11691578857",
    "kind": "motorzaak"
-  },
-  {
-   "name": "Kane's Pitstop",
-   "street": "Zuideinde 45B",
-   "postcode": "1121 CK",
-   "city": "Landsmeer",
-   "province": "Noord-Holland",
-   "website": "https://www.scooterslandsmeer.nl",
-   "phone": null,
-   "opening_hours": "Tu-Fr 08:30-18:00; Sa 08:30-16:00",
-   "brand_tags": [],
-   "lat": 52.424499,
-   "lon": 4.910543,
-   "osm": "node/9228329934",
-   "kind": "werkplaats"
   },
   {
    "name": "Vespucci Vespa Laren",
@@ -2091,21 +1986,6 @@
    "lat": 52.222814,
    "lon": 6.839986,
    "osm": "node/2756014254",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "La Souris",
-   "street": "Haaksbergerstraat 116",
-   "postcode": "7513 EA",
-   "city": "Enschede",
-   "province": "Overijssel",
-   "website": "https://www.lasourisscooters.nl/",
-   "phone": "+31 85 130 2641",
-   "opening_hours": "Tu-Sa 09:30-18:00",
-   "brand_tags": [],
-   "lat": 52.216655,
-   "lon": 6.88939,
-   "osm": "node/1795619560",
    "kind": "motorzaak"
   },
   {
@@ -2488,21 +2368,6 @@
    "kind": "motorzaak"
   },
   {
-   "name": "La Souris",
-   "street": "Amsterdamsestraatweg 289",
-   "postcode": "3551 CE",
-   "city": "Utrecht",
-   "province": "Utrecht",
-   "website": "https://www.lasourisscooters.nl/winkels/utrecht",
-   "phone": "+31 85 303 3345",
-   "opening_hours": "Tu-Sa 09:30-18:00",
-   "brand_tags": [],
-   "lat": 52.102264,
-   "lon": 5.097586,
-   "osm": "node/2636724418",
-   "kind": "motorzaak"
-  },
-  {
    "name": "MKC Moto",
    "street": "Savannahweg 43",
    "postcode": "3542 AW",
@@ -2532,21 +2397,6 @@
    "lat": 52.12634,
    "lon": 5.092725,
    "osm": "node/3041159268",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "fatbike2go",
-   "street": "Amsterdamsestraatweg 198",
-   "postcode": "3551 CN",
-   "city": "Utrecht",
-   "province": "Utrecht",
-   "website": "https://www.fatbike2go.nl",
-   "phone": "+31 6 1141 5525",
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 52.099269,
-   "lon": 5.1022,
-   "osm": "node/2632906953",
    "kind": "motorzaak"
   },
   {
@@ -2625,38 +2475,6 @@
    "kind": "motorzaak"
   },
   {
-   "name": "Harley-Davidson",
-   "street": "Rondweg 1",
-   "postcode": "4524 JL",
-   "city": "Koolbaai",
-   "province": "Zeeland",
-   "website": null,
-   "phone": null,
-   "opening_hours": null,
-   "brand_tags": [
-    "Harley-Davidson"
-   ],
-   "lat": 18.036783,
-   "lon": -63.079413,
-   "osm": "way/366416753",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "Kawaski Dealership",
-   "street": "Union Road",
-   "postcode": "4524 JL",
-   "city": "Koolbaai",
-   "province": "Zeeland",
-   "website": null,
-   "phone": null,
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 18.038067,
-   "lon": -63.0794,
-   "osm": "way/366427635",
-   "kind": "motorzaak"
-  },
-  {
    "name": "Japparts",
    "street": "Walstraat 21",
    "postcode": "4501 JH",
@@ -2699,53 +2517,6 @@
    "lat": 51.407358,
    "lon": 3.843044,
    "osm": "node/2773977241",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "Harley Adventures Curaçao",
-   "street": "Pater Euwensweg 62",
-   "postcode": "4524 JL",
-   "city": "Sluis",
-   "province": "Zeeland",
-   "website": "https://harleyadventurescuracao.com/",
-   "phone": "+59995213677",
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 12.109618,
-   "lon": -68.944462,
-   "osm": "node/9919282217",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "Splash in the Sun",
-   "street": "Rondweg 1",
-   "postcode": "4524 JL",
-   "city": "Sluis",
-   "province": "Zeeland",
-   "website": null,
-   "phone": null,
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 18.012202,
-   "lon": -63.039276,
-   "osm": "way/522576918",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "Yamaha",
-   "street": "Caya G.F. Betico Croes MOR z/n",
-   "postcode": "4524 JL",
-   "city": "Sluis",
-   "province": "Zeeland",
-   "website": null,
-   "phone": null,
-   "opening_hours": null,
-   "brand_tags": [
-    "Yamaha"
-   ],
-   "lat": 12.517562,
-   "lon": -70.006422,
-   "osm": "way/377181513",
    "kind": "motorzaak"
   },
   {
@@ -2794,36 +2565,6 @@
    "kind": "motorzaak"
   },
   {
-   "name": "Curacao Buggy Adventures",
-   "street": "Bapor Kibra",
-   "postcode": "4524 JL",
-   "city": "Willemstad",
-   "province": "Zeeland",
-   "website": null,
-   "phone": "+5999 636 3182",
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 12.090333,
-   "lon": -68.900985,
-   "osm": "way/374313569",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "Eric's ATV Adventure",
-   "street": "Bapor Kibra",
-   "postcode": "4524 JL",
-   "city": "Willemstad",
-   "province": "Zeeland",
-   "website": null,
-   "phone": null,
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 12.08676,
-   "lon": -68.896607,
-   "osm": "way/374313567",
-   "kind": "motorzaak"
-  },
-  {
    "name": "Bolman motoren",
    "street": "Zonweg 47",
    "postcode": "2516 AK",
@@ -2837,51 +2578,6 @@
    "lon": 4.346677,
    "osm": "node/2714667372",
    "kind": "werkplaats"
-  },
-  {
-   "name": "Collections 2-Wielershop",
-   "street": "Viandenstraat 7A",
-   "postcode": "2552 CA",
-   "city": "'s-Gravenhage",
-   "province": "Zuid-Holland",
-   "website": "http://home.wanadoo.nl/collections/",
-   "phone": null,
-   "opening_hours": "Mo-Th 10:00-18:00, Fr 10:00-21:00, Sa 10:00-16:00",
-   "brand_tags": [],
-   "lat": 52.053359,
-   "lon": 4.236464,
-   "osm": "node/1692302463",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "Erik de Wit",
-   "street": "Badhuisstraat 72",
-   "postcode": "2584 HK",
-   "city": "'s-Gravenhage",
-   "province": "Zuid-Holland",
-   "website": "http://www.bromshop.nl",
-   "phone": "+31 70 352 0916",
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 52.105325,
-   "lon": 4.27936,
-   "osm": "node/1618163524",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "Mi-Scoot",
-   "street": "Oude Middenweg 241C",
-   "postcode": "2491 AH",
-   "city": "'s-Gravenhage",
-   "province": "Zuid-Holland",
-   "website": "https://www.mi-scoot.nl/",
-   "phone": "+31 70 3175335",
-   "opening_hours": "Mo 13:00-18:00; Tu-Fr 09:00-18:00; Sa 09:30-17:00; Su off",
-   "brand_tags": [],
-   "lat": 52.075728,
-   "lon": 4.403367,
-   "osm": "node/2608619097",
-   "kind": "motorzaak"
   },
   {
    "name": "Motoport Den Haag",
@@ -2911,21 +2607,6 @@
    "lat": 52.071697,
    "lon": 4.288657,
    "osm": "node/4844266821",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "Revro2wielers",
-   "street": "Thomsonplein 12A",
-   "postcode": "2565 KT",
-   "city": "'s-Gravenhage",
-   "province": "Zuid-Holland",
-   "website": "https://www.revro2wielers.nl",
-   "phone": "+31 70 204 4020",
-   "opening_hours": "Tu-Fr 09:30-17:30; Sa 10:00-15:00",
-   "brand_tags": [],
-   "lat": 52.07964,
-   "lon": 4.271043,
-   "osm": "node/5111168320",
    "kind": "motorzaak"
   },
   {
@@ -2988,21 +2669,6 @@
    "lat": 52.137968,
    "lon": 4.550326,
    "osm": "node/5839966787",
-   "kind": "motorzaak"
-  },
-  {
-   "name": "La souris",
-   "street": "Lange Mare 78",
-   "postcode": "2312 GT",
-   "city": "Leiden",
-   "province": "Zuid-Holland",
-   "website": null,
-   "phone": null,
-   "opening_hours": null,
-   "brand_tags": [],
-   "lat": 52.161293,
-   "lon": 4.490588,
-   "osm": "node/2916995599",
    "kind": "motorzaak"
   },
   {

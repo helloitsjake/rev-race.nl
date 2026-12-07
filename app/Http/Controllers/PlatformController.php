@@ -50,9 +50,11 @@ class PlatformController extends Controller
             'total' => PlatformData::dealers()->count(),
             'shops' => PlatformData::allShops()->count(),
             'officialCount' => PlatformData::allShops()->where('official', true)->count(),
-            // Alle vestigingen voor de zoeklijst op het overzicht: officiële dealers eerst per plaats.
+            'cities' => PlatformData::cities(),
+            // Alle vestigingen voor de motorkaart: officiële dealers eerst, dan op plaats. Met de kaart
+            // erbij sorteert motorkaart.js op afstand tot het midden van de kaart.
             'allShops' => PlatformData::allShops()
-                ->sortBy(fn ($d) => preg_replace("/^'s-/i", '', $d['city']) . ' ' . ($d['official'] ? '0' : '1') . $d['name'], SORT_NATURAL | SORT_FLAG_CASE)->values(),
+                ->sortBy(fn ($d) => ($d['official'] ? '0' : '1') . preg_replace("/^'[st][- ]/i", '', $d['city']) . ' ' . $d['name'], SORT_NATURAL | SORT_FLAG_CASE)->values(),
         ]);
     }
 
@@ -65,6 +67,62 @@ class PlatformController extends Controller
             'province' => PlatformData::PROVINCES[$provincie],
             'shops' => PlatformData::shopsInProvince($provincie),
             'provinces' => PlatformData::dealerProvinces(),
+        ]);
+    }
+
+    /** Plaatspagina (7-12-2026): de zaken in de plaats plus die in de buurt, gesorteerd op afstand tot het centrum. */
+    public function dealersCity(string $provincie, string $plaats): View
+    {
+        $city = PlatformData::cities()->get($provincie . '/' . $plaats);
+        abort_unless($city, 404);
+
+        $center = ['lat' => $city['lat'], 'lon' => $city['lon']];
+        $inCity = PlatformData::shopsInCity($provincie, $plaats);
+        $nearby = PlatformData::allShops()
+            ->filter(fn ($d) => ! ($d['province_slug'] === $provincie && $d['city_slug'] === $plaats) && ! empty($d['lat']))
+            ->map(fn ($d) => $d + ['km' => PlatformData::km($center, $d)])
+            ->filter(fn ($d) => $d['km'] <= 20)->sortBy('km')->take(30)->values();
+
+        return view('platform.motorzaken-plaats', [
+            'city' => $city,
+            'province' => PlatformData::PROVINCES[$provincie],
+            'shops' => $inCity,
+            'nearby' => $nearby,
+            'circuit' => PlatformData::nearestCircuit($center),
+            'otherCities' => PlatformData::cities()
+                ->reject(fn ($c, $k) => $k === $provincie . '/' . $plaats)
+                ->map(fn ($c) => $c + ['km' => PlatformData::km($center, $c)])
+                ->sortBy('km')->take(8),
+            'mrb' => PlatformData::mrbByProvince()->get($provincie),
+        ]);
+    }
+
+    /** Pagina per zaak (7-12-2026). */
+    public function dealersShop(string $provincie, string $plaats, string $zaak): View
+    {
+        $shop = PlatformData::findShop($provincie, $plaats, $zaak);
+        abort_unless($shop, 404);
+
+        $nearby = PlatformData::nearestShops($shop, 7, $shop);
+        $brandDealers = collect();
+        if (! $shop['official']) {
+            // Voor een vrije zaak: de dichtstbijzijnde officiële dealer per merk, binnen 40 km.
+            $brandDealers = PlatformData::allShops()->where('official', true)
+                ->map(fn ($d) => $d + ['km' => PlatformData::km($shop, $d)])
+                ->filter(fn ($d) => $d['km'] <= 40)->sortBy('km')
+                ->flatMap(fn ($d) => collect($d['brands'])->map(fn ($b) => ['brand' => $b, 'shop' => $d]))
+                ->unique('brand')->take(8)->values();
+        }
+
+        return view('platform.motorzaak', [
+            'shop' => $shop,
+            'province' => PlatformData::PROVINCES[$provincie],
+            'cityUrl' => PlatformData::cityUrl($shop),
+            'nearby' => $nearby,
+            'brandDealers' => $brandDealers,
+            'circuit' => PlatformData::nearestCircuit($shop),
+            'mrb' => PlatformData::mrbByProvince()->get($provincie),
+            'motors' => $shop['official'] ? Motor::query()->whereIn('brand', $shop['brands'])->count() : 0,
         ]);
     }
 

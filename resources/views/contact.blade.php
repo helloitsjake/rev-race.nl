@@ -35,7 +35,7 @@
                 </div>
                 <div class="form-row" style="margin-bottom:0.4rem">
                     <label for="message">Bericht</label>
-                    <textarea id="message" name="message" rows="5" required>{{ old('message') }}</textarea>
+                    <textarea id="message" name="message" rows="5" required>{{ old('message', request('onderwerp') ? 'Over: ' . Str::limit((string) request('onderwerp'), 120) . "\n\n" : '') }}</textarea>
                 </div>
                 <div class="form-foot">
                     <button class="btn btn--primary" type="submit">Versturen</button>

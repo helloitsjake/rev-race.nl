@@ -4,7 +4,9 @@
     /*
      * Motorzaken per provincie (4-12-2026, nieuwe opzet 5-12-2026). Vestigingen gegroepeerd per
      * plaats (plaatsnamen zijn zoektermen: "motorzaak zwolle"), filter op merk in de browser.
+     * 7-12-2026: op de motorkaart, met links naar de plaatspagina's.
      */
+    $cityPages = \App\Support\PlatformData::cities()->where('province_slug', $slug);
     $P = \App\Support\PlatformData::PROVINCES;
     $brandCounts = $shops->flatMap(fn ($s) => $s['brands'])->countBy()->sortDesc();
     $cities = $shops->pluck('city')->unique()->sort()->values();
@@ -17,6 +19,7 @@
 
 @push('scripts')
 <script src="{{ asset('js/platform.js') }}?v={{ filemtime(public_path('js/platform.js')) }}" defer></script>
+<script src="{{ asset('js/motorkaart.js') }}?v={{ filemtime(public_path('js/motorkaart.js')) }}" defer></script>
 @endpush
 
 @section('content')
@@ -34,31 +37,29 @@
     ])
 
     <section class="chapter chapter--tight pull-section">
-        <div class="wrap" data-dirlist data-key="brands">
-            @include('platform._finder', [
+        <div class="wrap">
+            @include('platform._motorkaart', [
+                'shops' => $shops,
                 'title' => 'Zoek in ' . $province,
-                'text' => 'Typ je postcode of plaats, of kies een merk. Woon je op de grens? Tik op de provincie ernaast.',
-                'search' => true,
-                'brands' => $brandCounts,
-                'counts' => $provinces->all(),
-                'current' => $slug,
-                'total' => $shops->count(),
                 'where' => 'in ' . $province,
+                'fit' => true,
             ])
-            <div class="dir-groups">
-            @foreach($shops->groupBy('city')->sortKeys() as $city => $group)
-                <div class="dir-group" data-dir-group id="plaats-{{ \Illuminate\Support\Str::slug($city) }}">
-                    <h3>Motorzaak {{ $city }} <span>{{ $group->count() }}</span></h3>
-                    <div class="dir">
-                        @foreach($group as $d)
-                            @include('platform._dealer-card', ['d' => $d, 'showBrands' => true, 'showPlace' => false])
-                        @endforeach
-                    </div>
+            @if($cityPages->isNotEmpty())
+                <div class="citygrid__head" id="plaats">
+                    <h2>Motorzaak per plaats in {{ $province }}</h2>
+                    <p class="mrb-sub">Per plaats ook de zaken in de buurt, tot 20 kilometer.</p>
                 </div>
-            @endforeach
-            </div>
-            <p class="tdl__empty" hidden data-dir-empty>Geen vestigingen van dit merk in {{ $province }}.</p>
-            <p class="cmp-note" style="margin-top:28px">Officiële dealers uit de dealerzoekers van de merken; vrije motorzaken en werkplaatsen: © <a class="accent" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-bijdragers</a> (ODbL). Klopt er iets niet of mis je een zaak? <a class="accent" href="{{ route('contact') }}">Laat het weten</a>.</p>
+                <ul class="citygrid">
+                    @foreach($cityPages->sortBy('city', SORT_NATURAL | SORT_FLAG_CASE) as $c)
+                        <li><a href="{{ route('platform.dealers.city', [$c['province_slug'], $c['slug']]) }}"><span>Motorzaak {{ $c['city'] }}</span><b>{{ $c['count'] }}</b></a></li>
+                    @endforeach
+                </ul>
+            @endif
+            <nav class="dir-provs" aria-label="Andere provincies">
+                @foreach($provinces->sortDesc() as $ps => $n)
+                    @if($ps !== $slug)<a href="{{ route('platform.dealers.province', $ps) }}">Motorzaak {{ $P[$ps] }} <span>{{ $n }}</span></a>@endif
+                @endforeach
+            </nav>
         </div>
     </section>
 

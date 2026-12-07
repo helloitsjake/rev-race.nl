@@ -51,6 +51,30 @@ class PlatformPagesTest extends TestCase
             ->assertSee('<link rel="canonical" href="' . route('platform.costs') . '">', false);
     }
 
+    public function test_plaatspagina_en_pagina_per_zaak(): void
+    {
+        // Utrecht heeft twee zaken (dealer + RDW-zaak): eigen plaatspagina. Amersfoort één: niet.
+        $this->get('/motorzaken/utrecht/utrecht')->assertOk()
+            ->assertSee('Motorzaak Utrecht')
+            ->assertSee('Kruiswijk Motoren')
+            ->assertSee('"@type":"ItemList"', false)
+            ->assertSee('"@type":"FAQPage"', false)
+            ->assertSee('data-mx', false);
+        $this->get('/motorzaken/utrecht/amersfoort')->assertNotFound();
+
+        $this->get('/motorzaken/utrecht/utrecht/kruiswijk-motoren')->assertOk()
+            ->assertSee('<h1>Kruiswijk Motoren</h1>', false)
+            ->assertSee('"@type":"MotorcycleDealer"', false)
+            ->assertSee('erkend voor de handel in voertuigen')
+            ->assertSee('Moto Utrecht')
+            ->assertSee('vrijdag');
+        $this->get('/motorzaken/utrecht/utrecht/bestaat-niet')->assertNotFound();
+
+        $this->get('/sitemaps/paginas.xml')->assertOk()
+            ->assertSee(route('platform.dealers.shop', ['utrecht', 'utrecht', 'kruiswijk-motoren']), false)
+            ->assertSee(route('platform.dealers.city', ['utrecht', 'utrecht']), false);
+    }
+
     public function test_dealers_per_merk_en_provincie(): void
     {
         $this->get('/merken/honda/dealers')->assertOk()
@@ -59,7 +83,7 @@ class PlatformPagesTest extends TestCase
 
         // Zelfde zaak voor twee merken wordt op de provinciepagina één kaart met beide merken.
         $html = $this->get('/motorzaken/utrecht')->assertOk()->getContent();
-        $this->assertSame(1, substr_count($html, '<h3>Moto Utrecht</h3>'));
+        $this->assertSame(1, substr_count($html, '>Moto Utrecht</a></h3>'));
         $this->assertStringContainsString('<span>Honda</span><span>Yamaha</span>', $html);
 
         // Te weinig dealers: geen dunne pagina.

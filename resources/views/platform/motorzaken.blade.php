@@ -5,6 +5,9 @@
      * Motorzaken (4-12-2026). Officiële dealers per merk uit de dealerlocators van de importeurs
      * (resources/data/dealers.json). Wat Google Maps niet doet: de koppeling met de motoren. Elke
      * modelpagina linkt naar de dealers van dat merk.
+     *
+     * 7-12-2026: motorkaart (zoeken op de kaart), plus vrije zaken uit RDW open data, een pagina per
+     * plaats en per zaak.
      */
     $P = \App\Support\PlatformData::PROVINCES;
     $checked = \Illuminate\Support\Carbon::parse(\App\Support\PlatformData::load('dealers')['generated'] ?? now())->locale('nl')->translatedFormat('j F Y');
@@ -12,55 +15,56 @@
     $maxBrand = $brands->max();
 @endphp
 
-@section('title', 'Motorzaak in de buurt: ' . $shops . ' motorzaken en dealers op afstand | RevRace')
-@section('description', 'Vind een motorzaak bij jou in de buurt: ' . $shops . ' motorzaken, waarvan ' . $officialCount . ' officiële dealers van ' . $brands->count() . ' merken. Typ je postcode en zie de dichtstbijzijnde, met adres, website en route.')
+@section('title', 'Motorzaak in de buurt: ' . $shops . ' motorzaken en dealers op de kaart | RevRace')
+@section('description', 'Zoek een motorzaak op de kaart: ' . $shops . ' motorzaken, occasionhandelaren en werkplaatsen, waarvan ' . $officialCount . ' officiële dealers van ' . $brands->count() . ' merken. Typ je postcode en zie wat het dichtstbij zit.')
 
 @section('bodyClass', 'home-photo')
 
 @push('scripts')
 <script src="{{ asset('js/platform.js') }}?v={{ filemtime(public_path('js/platform.js')) }}" defer></script>
+<script src="{{ asset('js/motorkaart.js') }}?v={{ filemtime(public_path('js/motorkaart.js')) }}" defer></script>
+@endpush
+@push('head')
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 @endpush
 
 @section('content')
     @include('platform._hero', [
         'crumbs' => [['Motorzaken', null]],
         'title' => 'Motorzaak bij jou in de buurt',
-        'lead' => $shops . ' motorzaken in Nederland: officiële dealers van ' . $brands->count() . ' merken plus vrije motorzaken en werkplaatsen. Typ je postcode en zie welke het dichtstbij zit.',
+        'lead' => $shops . ' motorzaken in Nederland op één kaart: officiële dealers van ' . $brands->count() . ' merken, occasionhandelaren en werkplaatsen. Schuif over de kaart of typ je postcode.',
         'photo' => ['base' => 'images/pagina/motorzaken', 'widths' => [800, 1400, 2000], 'pos' => '40% 40%', 'ratio' => .893],
         'stats' => [
             ['label' => 'Vestigingen', 'value' => $shops],
             ['label' => 'Officiële dealers', 'value' => $officialCount],
-            ['label' => 'Merken', 'value' => $brands->count()],
+            ['label' => 'Plaatsen', 'value' => $cities->count()],
         ],
         'note' => 'Peildatum ' . $checked,
         'pull' => true,
     ])
 
-    <section class="chapter chapter--tight pull-section" id="provincie">
-        <div class="wrap" data-dirlist data-key="brands" data-limit="12">
-            @include('platform._finder', [
-                'title' => 'Zoek een motorzaak',
-                'text' => 'Typ je postcode voor de dichtstbijzijnde zaken, of zoek op plaats en merk.',
-                'search' => true,
-                'brands' => $allShops->flatMap(fn ($s) => $s['brands'])->countBy()->sortDesc(),
-                'counts' => $provinces->all(),
-                'total' => $allShops->count(),
+    <section class="chapter chapter--tight pull-section" id="kaart">
+        <div class="wrap">
+            @include('platform._motorkaart', [
+                'shops' => $allShops,
+                'title' => 'Zoek op de kaart',
                 'where' => 'in Nederland',
-                'recent' => true,
             ])
-            <div class="dir dir--all">
-                @foreach($allShops as $d)
-                    @include('platform._dealer-card', ['d' => $d, 'showBrands' => true])
-                @endforeach
-            </div>
-            <p class="tdl__empty" hidden data-dir-empty>Geen motorzaak gevonden. Probeer een plaats in de buurt, of kies je provincie op de kaart.</p>
-            <div class="dir-more" hidden data-dir-more><button type="button" class="btn btn--ghost"><span>Toon alle <span data-dir-more-n></span> motorzaken</span></button></div>
-            <p class="cmp-note" style="margin-top:18px">Officiële dealers uit de dealerzoekers van de merken. Vrije motorzaken en werkplaatsen: © <a class="accent" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-bijdragers</a> (ODbL). Mis je een zaak of klopt er iets niet? <a class="accent" href="{{ route('contact') }}">Laat het weten</a>.</p>
             <nav class="dir-provs" aria-label="Motorzaken per provincie">
                 @foreach($provinces->sortDesc() as $slug => $n)
                     <a href="{{ route('platform.dealers.province', $slug) }}">Motorzaak {{ $P[$slug] }} <span>{{ $n }}</span></a>
                 @endforeach
             </nav>
+            <div class="citygrid__head" id="plaats">
+                <h2>Motorzaak per plaats</h2>
+                <p class="mrb-sub">De {{ $cities->count() }} plaatsen met twee of meer motorzaken. Per plaats zie je ook de zaken in de buurt.</p>
+            </div>
+            <ul class="citygrid">
+                @foreach($cities->sortBy('city', SORT_NATURAL | SORT_FLAG_CASE) as $c)
+                    <li><a href="{{ route('platform.dealers.city', [$c['province_slug'], $c['slug']]) }}"><span>Motorzaak {{ $c['city'] }}</span><b>{{ $c['count'] }}</b></a></li>
+                @endforeach
+            </ul>
         </div>
     </section>
 
