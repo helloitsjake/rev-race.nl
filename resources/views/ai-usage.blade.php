@@ -69,6 +69,46 @@
         </div>
     </div>
 
+    @php
+        $shopNames = \App\Support\PlatformData::allShops()->keyBy(fn ($d) => \App\Support\ShopStats::key($d));
+        $th = 'style="text-align:right;padding:6px 12px"';
+    @endphp
+    <h2>Motorzaken, laatste 30 dagen ({{ $shopStats->sum('view') }} weergaven, {{ $shopStats->sum('clicks') }} kliks, {{ $shopStats->count() }} zaken)</h2>
+    <p style="color:#666;font-size:14px">Zelf geteld, zonder cookies. Weergave = pagina van de zaak geopend (één keer per sessie). Kaart = zaak aangeklikt op de motorkaart. Kliks = website + route + bellen.</p>
+    @if($shopStats->isEmpty())
+        <p>Nog niets geteld.</p>
+    @else
+        <table style="border-collapse:collapse;margin-bottom:32px">
+            <tr><th style="text-align:left;padding:6px 12px 6px 0">Zaak</th><th {!! $th !!}>Weergaven</th><th {!! $th !!}>Kaart</th><th {!! $th !!}>Website</th><th {!! $th !!}>Route</th><th {!! $th !!}>Bellen</th><th {!! $th !!}>Claim</th></tr>
+            @foreach($shopStats->take(100) as $key => $r)
+                @php $s = $shopNames->get($key); @endphp
+                <tr style="border-top:1px solid #ddd">
+                    <td style="padding:6px 12px 6px 0">@if($s)<a href="{{ \App\Support\PlatformData::shopUrl($s) }}">{{ $s['name'] }}</a> <span style="color:#666">{{ $s['city'] }}{{ $s['official'] ? ', officieel' : '' }}</span>@else{{ $key }}@endif</td>
+                    <td {!! $th !!}><b>{{ $r['view'] }}</b></td><td {!! $th !!}>{{ $r['map'] }}</td><td {!! $th !!}>{{ $r['website'] }}</td><td {!! $th !!}>{{ $r['route'] }}</td><td {!! $th !!}>{{ $r['phone'] }}</td><td {!! $th !!}>{{ $r['claim'] ?: '' }}</td>
+                </tr>
+            @endforeach
+        </table>
+    @endif
+
+    <h2>Geclaimde zaken ({{ $claims->count() }})</h2>
+    @if($claims->isEmpty())
+        <p>Nog geen claims.</p>
+    @else
+        <table style="border-collapse:collapse;margin-bottom:32px">
+            <tr><th style="text-align:left;padding:6px 12px 6px 0">Datum</th><th style="text-align:left;padding:6px 12px">Zaak</th><th style="text-align:left;padding:6px 12px">Wie</th><th style="text-align:left;padding:6px 12px">Cijfers</th><th style="text-align:left;padding:6px 12px">Partner?</th><th style="text-align:left;padding:6px 0">Aanpassingen</th></tr>
+            @foreach($claims as $c)
+                <tr style="border-top:1px solid #ddd;vertical-align:top">
+                    <td style="padding:6px 12px 6px 0;white-space:nowrap">{{ \Illuminate\Support\Carbon::parse($c['created_at'])->format('d-m-Y') }}</td>
+                    <td style="padding:6px 12px"><a href="{{ $c['url'] }}">{{ $c['shop_name'] }}</a>, {{ $c['city'] }}</td>
+                    <td style="padding:6px 12px">{{ $c['name'] }} ({{ $c['role'] }})<br><a href="mailto:{{ $c['email'] }}">{{ $c['email'] }}</a>{{ $c['phone'] ? ' · ' . $c['phone'] : '' }}</td>
+                    <td style="padding:6px 12px">{{ $c['stats'] ? 'ja' : 'nee' }}</td>
+                    <td style="padding:6px 12px">{!! $c['partner'] ? '<b>JA</b>' : 'nee' !!}</td>
+                    <td style="padding:6px 0;max-width:360px">{{ \Illuminate\Support\Str::limit($c['changes'], 300) }}</td>
+                </tr>
+            @endforeach
+        </table>
+    @endif
+
     <h2>Kliks naar partners en aanbieders, laatste 30 dagen ({{ $clicks->sum('total') }})</h2>
     <p style="color:#666;font-size:14px">Zelf geteld, zonder cookies: ook van bezoekers die Google Analytics weigeren. Per bestemming, met de pagina-soort (campagne) erachter.</p>
     @if($clicks->isEmpty())

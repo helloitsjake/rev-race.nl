@@ -20,6 +20,9 @@
             <h2 id="rijschool">Rijschoolaanvragen</h2>
             <p>Vraag je via RevRace een motorrijschool aan, dan bewaren we je naam, e-mailadres, postcode, eventueel je telefoonnummer, het rijbewijs dat je wilt halen en wanneer je wilt beginnen. Met jouw toestemming geven we die gegevens door aan maximaal drie motorrijscholen in jouw regio, zodat zij contact met je kunnen opnemen. We gebruiken ze niet voor iets anders en verkopen ze niet aan andere partijen. We bewaren je aanvraag maximaal twaalf maanden. Intrekken of laten verwijderen kan altijd: mail naar <a class="accent" href="{{ route('contact') }}">ons via het contactformulier</a> of antwoord op de bevestigingsmail.</p>
 
+            <h2 id="motorzaken">Motorzaken die hun vermelding claimen</h2>
+            <p>Claim je als motorzaak je vermelding, dan bewaren we je naam, je rol, je zakelijke e-mailadres, eventueel je telefoonnummer en wat je wilt laten aanpassen. We gebruiken dat om je vermelding bij te werken, om je (als je dat aanvinkt) maandelijks de bezoekcijfers van je pagina te sturen en, alleen als je daarom vraagt, om je te informeren over een partnerplek. Afmelden of laten verwijderen kan altijd via <a class="accent" href="{{ route('contact') }}">het contactformulier</a>.</p>
+
             <h2>Partnerlinks</h2>
             <p>Op sommige pagina's staan links naar partners, zoals een verzekeraar. Die zijn gemarkeerd als partner. Sluit je via zo'n link iets af, dan kan RevRace daar een vergoeding voor krijgen. Voor jou verandert de prijs niet, en we geven geen persoonsgegevens door: de partner ziet alleen dat je via RevRace kwam.</p>
 
@@ -29,6 +32,7 @@
                 <li><strong>Functioneel, altijd aan.</strong> Sessiecookies voor inloggen en CSRF-beveiliging. Zonder deze cookies werkt inloggen niet.</li>
                 <li><strong>Analytisch, alleen na toestemming.</strong> Google Analytics, geladen via Google Tag Manager (geen advertentie-tags). Daarmee zien we welke pagina's, vergelijkingen en tools gebruikt worden. Zonder jouw toestemming plaatst Google Analytics geen cookies en stuurt het niets door. Er wordt niet geadverteerd op basis van deze gegevens.</li>
                 <li><strong>Anonieme bezoekstatistiek, zonder cookies.</strong> Ahrefs Web Analytics telt bezoeken zonder cookies en zonder gegevens waarmee je herkenbaar bent. Daarvoor is geen toestemming nodig.</li>
+                <li><strong>Eigen tellers, zonder cookies.</strong> We tellen zelf hoe vaak er op een partnerlink geklikt wordt en hoe vaak de pagina van een motorzaak bekeken of aangeklikt wordt. Per dag opgeteld, zonder IP-adres of iets waarmee je herkenbaar bent. Zodat een weergave niet dubbel telt als je de pagina herlaadt, onthoudt je browser dat tot je het tabblad sluit.</li>
             </ul>
             <p style="margin-top:0.6em">Je kiest bij je eerste bezoek of je de analytische cookies toestaat. Die keuze kun je op elk moment wijzigen via <button type="button" class="accent" style="background:none;border:none;padding:0;font:inherit;cursor:pointer;text-decoration:underline" data-consent-open>cookie-instellingen</button>, ook onderaan elke pagina te vinden.</p>
 

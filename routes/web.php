@@ -86,6 +86,17 @@ Route::post('/klik', function (\Illuminate\Http\Request $request) {
 
     return response()->noContent();
 })->middleware('throttle:120,1')->name('click');
+// Bezoek en kliks per motorzaak (7-12-2026), zie App\Support\ShopStats. Geen cookies, geen IP.
+Route::post('/zaak-stat', function (\Illuminate\Http\Request $request) {
+    \App\Support\ShopStats::add((string) $request->input('z', ''), (string) $request->input('a', ''));
+
+    return response()->noContent();
+})->middleware('throttle:120,1')->name('shop-stat');
+// "Is dit jouw zaak?": gratis claimen. Niet publiek gecachet (formulier met CSRF), niet indexeren.
+Route::get('/motorzaken/{provincie}/{plaats}/{zaak}/claimen', [\App\Http\Controllers\ShopClaimController::class, 'show'])->name('platform.dealers.claim');
+Route::post('/motorzaken/{provincie}/{plaats}/{zaak}/claimen', [\App\Http\Controllers\ShopClaimController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('platform.dealers.claim.store');
 Route::get('/zoeken.json', [\App\Http\Controllers\SearchController::class, 'index'])->middleware('throttle:60,1')->name('search');
 Route::get('/og/vergelijk/{slug}.png', [ComparisonController::class, 'og'])->where('slug', '[a-z0-9\-]+')->name('og.compare');
 Route::get('/vergelijk/{slug}', [ComparisonController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('compare.show');

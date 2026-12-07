@@ -353,6 +353,9 @@
         .setLngLat([it.lon, it.lat]).setHTML(html).addTo(map);
       popup.on('close', () => { if (selected === id) { map.setFeatureState({ source: 'shops', id }, { selected: false }); it.el.classList.remove('is-selected'); selected = null; } });
       track('dealer_map', { action: 'stip' });
+      // Telt als "vertoond op de kaart" voor die zaak (App\Support\ShopStats, zonder cookies).
+      const zaak = (a.getAttribute('href').match(/\/motorzaken\/([^/]+\/[^/]+\/[^/?#]+)/) || [])[1];
+      if (window.rrShopStat && zaak) window.rrShopStat(zaak, 'map');
     };
 
     let meMarker = null;

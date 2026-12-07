@@ -58,6 +58,32 @@ window.rrTrack = (event, params = {}) => {
     });
   });
 
+  // Bezoek en kliks per motorzaak (7-12-2026), zelf geteld zonder cookies: App\Support\ShopStats.
+  // Een weergave telt één keer per zaak per sessie (sessionStorage, geen identificatie), zodat
+  // herladen de cijfers niet opblaast. window.rrShopStat gebruikt motorkaart.js ook.
+  window.rrShopStat = (zaak, actie) => {
+    if (!zaak) return;
+    try {
+      const body = new URLSearchParams({ z: zaak, a: actie });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/zaak-stat', body))) fetch('/zaak-stat', { method: 'POST', body, keepalive: true });
+    } catch (e) { /* niet erg */ }
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    const shop = document.querySelector('[data-shop-stat]');
+    if (!shop) return;
+    const zaak = shop.dataset.shopStat;
+    let seen = false;
+    try { seen = sessionStorage.getItem('rr-zaak:' + zaak) === '1'; sessionStorage.setItem('rr-zaak:' + zaak, '1'); } catch (e) { /* privémodus: gewoon tellen */ }
+    if (!seen) window.rrShopStat(zaak, 'view');
+  });
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('[data-stat]');
+    const shop = a && document.querySelector('[data-shop-stat]');
+    if (!shop) return;
+    window.rrShopStat(shop.dataset.shopStat, a.dataset.stat);
+    window.rrTrack('shop_click', { action: a.dataset.stat, shop: shop.dataset.shopStat });
+  });
+
   // Kliks, gedelegeerd zodat ook later ingevoegde knoppen (simulatie-uitslag) meetellen.
   document.addEventListener('click', (ev) => {
     const a = ev.target.closest('a[href]');

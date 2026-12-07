@@ -42,6 +42,9 @@ class AiUsageController extends Controller
             'leads' => \App\Support\LeadStore::recent(50),
             'leadCount' => \App\Support\LeadStore::count(),
             'clicks' => \App\Support\ClickStore::summary(30),
+            // Motorzaken (7-12-2026): bezoek en kliks per zaak plus claims, het bewijs voor het partnermodel.
+            'shopStats' => \App\Support\ShopStats::summary(30),
+            'claims' => \App\Support\ClaimStore::recent(100),
             // Uitgaande kliks naar aanbodsites: het conversiesignaal van de site.
             'outboundBySource' => \App\Models\OutboundClick::query()
                 ->where('created_at', '>=', now()->subDays(30))
