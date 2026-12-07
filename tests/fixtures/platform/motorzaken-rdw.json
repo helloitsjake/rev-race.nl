@@ -1,0 +1,22 @@
+{
+ "generated": "2026-12-07",
+ "source": "test",
+ "shops": [
+  {
+   "name": "Kruiswijk Motoren",
+   "street": "Kade 9",
+   "postcode": "3512 BB",
+   "city": "Utrecht",
+   "province": "Utrecht",
+   "website": null,
+   "phone": null,
+   "opening_hours": "Mo-Fr 09:00-18:00; Sa 10:00-16:00",
+   "brand_tags": [],
+   "lat": 52.095,
+   "lon": 5.11,
+   "rdw": "1",
+   "kind": "motorzaak",
+   "trade": true
+  }
+ ]
+}

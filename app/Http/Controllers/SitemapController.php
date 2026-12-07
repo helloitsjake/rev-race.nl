@@ -100,6 +100,12 @@ class SitemapController extends Controller
         foreach (PlatformData::dealerProvinces()->keys() as $slug) {
             $urls->push([route('platform.dealers.province', $slug), null]);
         }
+        foreach (PlatformData::cities() as $c) {
+            $urls->push([route('platform.dealers.city', [$c['province_slug'], $c['slug']]), null]);
+        }
+        foreach (PlatformData::allShops() as $d) {
+            $urls->push([PlatformData::shopUrl($d), null]);
+        }
         foreach (PlatformData::dealerBrands()->keys() as $brand) {
             $urls->push([route('platform.dealers.brand', Str::slug($brand)), null]);
         }

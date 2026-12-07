@@ -49,6 +49,7 @@ class PlatformData
     public static function flush(): void
     {
         self::$cache = [];
+        self::$shops = null;
     }
 
     // ---------- verzekering ----------
@@ -159,15 +160,17 @@ class PlatformData
         return self::dealers()->countBy('brand')->filter(fn ($n) => $n >= self::MIN_DEALERS)->sortKeys();
     }
 
-    /** [provincieslug => aantal vestigingen] voor provincies met genoeg vestigingen. */
     /**
-     * Vrije motorzaken en werkplaatsen uit OpenStreetMap (6-12-2026), zie
-     * Data/dealer-scripts/geo_merge.py. Al ontdubbeld tegen de officiële dealers. Licentie ODbL:
-     * naamsvermelding "© OpenStreetMap-bijdragers" op elke pagina die ze toont.
+     * Vrije motorzaken (6-12-2026, uitgebreid 7-12-2026). Twee bronnen, al ontdubbeld tegen de
+     * officiële dealers en tegen elkaar:
+     * - OpenStreetMap shop=motorcycle (Data/dealer-scripts/geo_merge.py), licentie ODbL: naamsvermelding
+     *   "© OpenStreetMap-bijdragers" op elke pagina die ze toont;
+     * - RDW open data: erkende bedrijven met een handelserkenning en een motornaam (rdw_merge.py), CC0.
      */
     public static function independents(): Collection
     {
-        return collect(self::load('motorzaken-osm')['shops'] ?? [])
+        return collect(self::load('motorzaken-osm')['shops'] ?? [])->map(fn ($d) => $d + ['source' => 'osm'])
+            ->concat(collect(self::load('motorzaken-rdw')['shops'] ?? [])->map(fn ($d) => $d + ['source' => 'rdw']))
             ->map(fn ($d) => $d + [
                 'brand' => null,
                 'brands' => [],
@@ -178,17 +181,125 @@ class PlatformData
             ->values();
     }
 
-    /** Alle vestigingen: officiële dealers samengevoegd per adres (met hun merken) plus vrije zaken. */
+    private static ?Collection $shops = null;
+
+    /**
+     * Alle vestigingen: officiële dealers samengevoegd per adres (met hun merken) plus vrije zaken.
+     * Elke vestiging krijgt een plaats-slug en een eigen slug binnen die plaats (7-12-2026), voor
+     * /motorzaken/{provincie}/{plaats}/{zaak}. Slugs zijn stabiel zolang naam en adres gelijk blijven.
+     */
     public static function allShops(): Collection
     {
+        if (self::$shops) {
+            return self::$shops;
+        }
         $official = self::dealers()
             ->groupBy(fn ($d) => self::shopKey($d))
-            ->map(fn ($group) => $group->first() + ['brands' => $group->pluck('brand')->unique()->sort()->values()->all(), 'official' => true])
+            ->map(fn ($group) => $group->first() + ['brands' => $group->pluck('brand')->unique()->sort()->values()->all(), 'official' => true, 'source' => 'merk'])
             ->values();
 
-        return $official->concat(self::independents()->map(fn ($d) => $d + ['official' => false]))->values();
+        $all = $official->concat(self::independents()->map(fn ($d) => $d + ['official' => false]))
+            ->map(fn ($d) => ['city' => self::CITY_ALIAS[$d['city']] ?? $d['city']] + $d)
+            ->map(fn ($d) => $d + ['city_slug' => self::citySlug($d['city'])])
+            ->sortBy(fn ($d) => ($d['official'] ? '0' : '1') . $d['name'] . ($d['street'] ?? ''))
+            ->values();
+
+        $taken = [];
+
+        return self::$shops = $all->map(function ($d) use (&$taken) {
+            $base = Str::slug(preg_replace('/\s*\b(b\.?v\.?|v\.?o\.?f\.?)$/i', '', $d['name'])) ?: 'motorzaak';
+            $slug = $base;
+            $street = Str::slug(preg_replace('/\s*\d.*$/', '', (string) ($d['street'] ?? '')));
+            $k = $d['province_slug'] . '/' . $d['city_slug'] . '/';
+            if (isset($taken[$k . $slug]) && $street) {
+                $slug = $base . '-' . $street;
+            }
+            for ($i = 2; isset($taken[$k . $slug]); $i++) {
+                $slug = $base . '-' . $i;
+            }
+            $taken[$k . $slug] = true;
+
+            return $d + ['slug' => $slug, 'kind_label' => $d['official'] ? 'Officiële dealer' : (($d['type'] ?? '') === 'werkplaats' ? 'Werkplaats' : 'Motorzaak')];
+        })->values();
     }
 
+    /** Zo zoeken mensen: "motorzaak den haag", niet "'s-gravenhage". */
+    public const CITY_ALIAS = ["'s-Gravenhage" => 'Den Haag', "'s-Hertogenbosch" => 'Den Bosch'];
+
+    /** "'s-Hertogenbosch" -> "s-hertogenbosch", "Damwâld" -> "damwald". */
+    public static function citySlug(string $city): string
+    {
+        return Str::slug(str_replace("'", '', $city));
+    }
+
+    /** Minimaal aantal zaken voor een eigen plaatspagina; daaronder alleen in de provincie. */
+    public const MIN_CITY = 2;
+
+    /**
+     * Plaatsen met genoeg zaken, [provincie/plaats => [...]]. Een plaatsnaam kan in twee
+     * provincies voorkomen (Hengelo), dus de sleutel bevat de provincie.
+     */
+    public static function cities(): Collection
+    {
+        return self::allShops()->groupBy(fn ($d) => $d['province_slug'] . '/' . $d['city_slug'])
+            ->filter(fn ($g) => $g->count() >= self::MIN_CITY)
+            ->map(fn ($g) => [
+                'city' => $g->first()['city'],
+                'slug' => $g->first()['city_slug'],
+                'province_slug' => $g->first()['province_slug'],
+                'count' => $g->count(),
+                'official' => $g->where('official', true)->count(),
+                'lat' => round($g->avg('lat'), 5),
+                'lon' => round($g->avg('lon'), 5),
+            ])
+            ->sortByDesc('count');
+    }
+
+    public static function shopsInCity(string $province, string $city): Collection
+    {
+        return self::allShops()->where('province_slug', $province)->where('city_slug', $city)
+            ->sortBy([['official', 'desc'], ['name', 'asc']])->values();
+    }
+
+    public static function findShop(string $province, string $city, string $slug): ?array
+    {
+        return self::allShops()->first(fn ($d) => $d['province_slug'] === $province && $d['city_slug'] === $city && $d['slug'] === $slug);
+    }
+
+    /** Afstand in km, hemelsbreed. */
+    public static function km(array $a, array $b): float
+    {
+        if (empty($a['lat']) || empty($b['lat'])) {
+            return INF;
+        }
+        $r = M_PI / 180;
+        $h = sin(($b['lat'] - $a['lat']) * $r / 2) ** 2 + cos($a['lat'] * $r) * cos($b['lat'] * $r) * sin(($b['lon'] - $a['lon']) * $r / 2) ** 2;
+
+        return 2 * 6371 * asin(sqrt($h));
+    }
+
+    /** De $n dichtstbijzijnde zaken bij een punt, met 'km', zonder $except. */
+    public static function nearestShops(array $point, int $n = 6, ?array $except = null): Collection
+    {
+        return self::allShops()
+            ->filter(fn ($d) => ! empty($d['lat']) && ! ($except && $d['slug'] === $except['slug'] && $d['city_slug'] === $except['city_slug'] && $d['province_slug'] === $except['province_slug']))
+            ->map(fn ($d) => $d + ['km' => self::km($point, $d)])
+            ->sortBy('km')->take($n)->values();
+    }
+
+    public static function shopUrl(array $d): string
+    {
+        return route('platform.dealers.shop', [$d['province_slug'], $d['city_slug'], $d['slug']]);
+    }
+
+    /** URL van de plaatspagina, of null als de plaats te weinig zaken heeft. */
+    public static function cityUrl(array $d): ?string
+    {
+        return self::cities()->has($d['province_slug'] . '/' . $d['city_slug'])
+            ? route('platform.dealers.city', [$d['province_slug'], $d['city_slug']]) : null;
+    }
+
+    /** [provincieslug => aantal vestigingen] voor provincies met genoeg vestigingen. */
     public static function dealerProvinces(): Collection
     {
         return self::allShops()->countBy('province_slug')->filter(fn ($n) => $n >= self::MIN_DEALERS)
@@ -218,6 +329,24 @@ class PlatformData
     }
 
     // ---------- trackdays ----------
+
+    /** Ligging van de circuits dichtbij, voor "circuit in de buurt" op de pagina van een zaak (benadering). */
+    public const CIRCUIT_POINTS = [
+        'assen' => [52.9614, 6.5236], 'zandvoort' => [52.3888, 4.5409], 'lelystad' => [52.4600, 5.5250],
+        'zolder' => [50.9894, 5.2578], 'spa-francorchamps' => [50.4372, 5.9714], 'mettet' => [50.3036, 4.6497],
+        'meppen' => [52.7000, 7.3300],
+    ];
+
+    /** Dichtstbijzijnde circuit met trackdays, met 'km'. */
+    public static function nearestCircuit(array $point): ?array
+    {
+        $circuits = self::circuits();
+
+        return collect(self::CIRCUIT_POINTS)
+            ->filter(fn ($p, $slug) => $circuits->has($slug))
+            ->map(fn ($p, $slug) => $circuits[$slug] + ['km' => self::km($point, ['lat' => $p[0], 'lon' => $p[1]]), 'listed' => self::listedCircuits()->has($slug)])
+            ->sortBy('km')->first();
+    }
 
     public static function trackdays(): array
     {

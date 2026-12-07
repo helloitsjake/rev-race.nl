@@ -61,7 +61,7 @@ class SearchController extends Controller
 
     private static function buildIndex(): array
     {
-        return Cache::remember('search-index-v3', 3600, function () {
+        return Cache::remember('search-index-v4', 3600, function () {
             $items = [];
             $add = function (string $type, string $label, string $sub, string $url, string $extra = '', ?int $year = null) use (&$items) {
                 $hay = self::norm($label . ' ' . $extra);
@@ -91,9 +91,13 @@ class SearchController extends Controller
             }
             foreach (PlatformData::dealerProvinces() as $slug => $n) {
                 $add('dealer', 'Motorzaken provincie ' . PlatformData::PROVINCES[$slug], $n . ' motorzaken', route('platform.dealers.province', $slug), 'dealer motorzaak provincie');
-                foreach (PlatformData::shopsInProvince($slug)->groupBy('city') as $city => $shops) {
-                    $add('dealer', 'Motorzaak ' . $city, $shops->count() . ' in ' . $city . ' · ' . PlatformData::PROVINCES[$slug], route('platform.dealers.province', $slug) . '#plaats-' . Str::slug($city), 'dealer motorzaak ' . $shops->pluck('name')->implode(' '));
-                }
+            }
+            // 7-12-2026: plaatspagina's en elke zaak met een eigen pagina.
+            foreach (PlatformData::cities() as $c) {
+                $add('dealer', 'Motorzaak ' . $c['city'], $c['count'] . ' motorzaken · ' . PlatformData::PROVINCES[$c['province_slug']], route('platform.dealers.city', [$c['province_slug'], $c['slug']]), 'dealer motorzaak plaats');
+            }
+            foreach (PlatformData::allShops() as $d) {
+                $add('dealer', $d['name'], $d['kind_label'] . ' · ' . $d['city'], PlatformData::shopUrl($d), 'motorzaak ' . $d['city'] . ' ' . implode(' ', $d['brands']));
             }
             foreach (PlatformData::listedCircuits() as $slug => $c) {
                 $add('circuit', $c['name'], 'Trackdays · ' . $c['count'] . ' organisatoren', route('platform.trackdays.circuit', $slug), 'trackday circuit ' . ($c['city'] ?? ''));

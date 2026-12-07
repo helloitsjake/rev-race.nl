@@ -107,6 +107,8 @@ Route::controller(\App\Http\Controllers\PlatformController::class)->middleware('
     Route::get('/kosten-motor-per-maand', 'costs')->name('platform.costs');
     Route::get('/motorzaken', 'dealers')->name('platform.dealers');
     Route::get('/motorzaken/{provincie}', 'dealersProvince')->name('platform.dealers.province');
+    Route::get('/motorzaken/{provincie}/{plaats}', 'dealersCity')->name('platform.dealers.city');
+    Route::get('/motorzaken/{provincie}/{plaats}/{zaak}', 'dealersShop')->name('platform.dealers.shop');
     Route::get('/trackdays', 'trackdays')->name('platform.trackdays');
     Route::get('/trackdays/{circuit}', 'trackdaysCircuit')->name('platform.trackdays.circuit');
 });
