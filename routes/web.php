@@ -47,6 +47,8 @@ Route::get('/kennis/{article}', [PageController::class, 'kennisShow'])->middlewa
 Route::get('/over-ons', [PageController::class, 'about'])->middleware('cache.public:3600,86400,604800')->name('about');
 Route::get('/hoe-het-werkt', [PageController::class, 'howItWorks'])->middleware('cache.public:3600,86400,604800')->name('how-it-works');
 Route::get('/privacy', [PageController::class, 'privacy'])->middleware('cache.public:3600,86400,604800')->name('privacy');
+Route::view('/disclaimer', 'legal.disclaimer')->middleware('cache.public:3600,86400,604800')->name('disclaimer');
+Route::view('/voorwaarden', 'legal.voorwaarden')->middleware('cache.public:3600,86400,604800')->name('terms');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:5,1')
@@ -152,6 +154,7 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/garage/share', [GarageController::class, 'share'])->name('garage.share');
     Route::get('/profiel', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profiel', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profiel', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 Route::get('/api/motors', [MotorController::class, 'search'])->name('api.motors.search');

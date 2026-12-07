@@ -24,7 +24,7 @@ class MotorReportController extends Controller
 
         $report = MotorReport::query()->create($data);
 
-        Mail::to('jake@helloitsme.online')->send(new MotorReportReceived($report));
+        \App\Support\Inbox::send(new MotorReportReceived($report), ['type' => 'melding', 'id' => $report->id]);
 
         return back()->with('status', 'Bedankt voor de melding, we controleren dit zo snel mogelijk.');
     }

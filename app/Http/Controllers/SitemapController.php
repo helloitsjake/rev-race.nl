@@ -56,7 +56,7 @@ class SitemapController extends Controller
 
         $urls = collect([
             'home', 'wizard.index', 'simulation.index', 'most-searched.index', 'partners.index',
-            'partners.apply', 'how-it-works', 'kennis.index', 'about', 'privacy', 'contact', 'yearly-report.show',
+            'partners.apply', 'how-it-works', 'kennis.index', 'about', 'privacy', 'disclaimer', 'terms', 'contact', 'yearly-report.show',
         ])->map(fn ($name) => [route($name), null]);
 
         foreach (['brands.index', 'segments.index', 'a2-motoren'] as $name) {

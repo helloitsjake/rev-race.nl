@@ -3077,3 +3077,22 @@ html.search-open, html.search-open body { overflow: hidden; }
 .claim__done p { margin-top: 10px; color: var(--ink-60); }
 .claim__done .btn { margin-top: 18px; }
 @media (max-width: 860px) { .claim { grid-template-columns: 1fr; } }
+
+/* Account verwijderen (7-12-2026) */
+.account-delete { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--stone-line); }
+.account-delete summary { cursor: pointer; font-size: 14px; color: var(--ink-60); }
+.account-delete summary:hover { color: var(--ink); }
+.account-delete form { display: grid; gap: 10px; margin-top: 14px; }
+.account-delete p { font-size: 14px; color: var(--ink-60); }
+.account-delete label { font-weight: 600; font-size: 14px; }
+.account-delete .account-delete__error { color: var(--redline); }
+.account-delete .btn { justify-self: start; }
+
+/* Juridische pagina's (7-12-2026) */
+.legal__table { overflow-x: auto; margin: 0 0 1.4em; }
+.legal__table table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+.legal__table th { text-align: left; font-weight: 600; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--ink); }
+.legal__table td { vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--stone-line); color: var(--ink-60); }
+.legal__table td:first-child { color: var(--ink); font-weight: 600; }
+.legal__list { margin: 0 0 1.1em 1.2em; color: var(--ink-60); display: grid; gap: .4em; }
+.legal__btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; }

@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     {{--
-        Meting (zie MEETPLAN.md): Consent Mode v2. Sinds 7-12-2026 meet GA4 privacyvriendelijk
-        ingesteld zonder toestemming vooraf (analytics_storage standaard 'granted', Google Signals
-        en advertentiesignalen uit), met de mogelijkheid om af te melden via Cookie-instellingen.
+        Meting (zie MEETPLAN.md): Consent Mode v2. Met ANALYTICS_CONSENTLESS=true (config/revrace.php)
+        meet GA4 privacyvriendelijk ingesteld zonder toestemming vooraf (analytics_storage standaard
+        'granted') met afmelden via Cookie-instellingen; anders pas na "Meetellen mag".
         Advertentiesignalen staan altijd op 'denied'. Een afmelding staat in localStorage
         'revrace_consent' (site.js) en wordt altijd gerespecteerd. Eigen events gaan via dataLayer met een
         'rr'-object (rrTrack in site.js, of 'track' in de sessie voor events na een redirect).
@@ -19,7 +19,7 @@
         try { c = JSON.parse(localStorage.getItem('revrace_consent')); } catch (e) {}
         try { if (m) localStorage.setItem('revrace_intern', m[1]); intern = localStorage.getItem('revrace_intern') === '1'; } catch (e) {}
         gtag('consent', 'default', {
-            analytics_storage: c && c.analytics === false ? 'denied' : 'granted',
+            analytics_storage: @if(config('revrace.analytics_consentless')) c && c.analytics === false ? 'denied' : 'granted' @else c && c.analytics ? 'granted' : 'denied' @endif,
             ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
             functionality_storage: 'granted', security_storage: 'granted'
         });
@@ -75,11 +75,15 @@
     <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/naar/*","/og/*","/logout","/rijschool-aanvraag*","/garage*","/profiel*","/ai-*","/api/*","/login","/register"]}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="@yield('bodyClass')">
-<div id="consent-banner" class="consent-banner" hidden role="region" aria-label="Cookievoorkeuren">
+<div id="consent-banner" class="consent-banner" hidden role="region" aria-label="Cookievoorkeuren" @unless(config('revrace.analytics_consentless')) data-consent-ask @endunless>
     <div class="consent-banner__inner wrap">
         <div class="consent-banner__text">
             <p class="consent-banner__title">Meten op RevRace</p>
+            @if(config('revrace.analytics_consentless'))
             <p><span class="consent-banner__long">We meten bezoek met Google Analytics, privacyvriendelijk ingesteld: zonder advertenties, zonder delen met Google voor eigen doeleinden en zonder je te volgen op andere sites. Liever niet meegeteld? Dat kan hier. </span><span class="consent-banner__short">We meten bezoek privacyvriendelijk met Google Analytics. Liever niet meegeteld? </span>Meer op de <a href="{{ route('privacy') }}">privacypagina</a>.</p>
+            @else
+            <p><span class="consent-banner__long">Mag je bezoek meetellen in Google Analytics? Dat helpt ons RevRace beter te maken. Zonder toestemming tellen we alleen anoniem bezoek, zonder cookies. Functionele cookies (inloggen, beveiliging) staan altijd aan. </span><span class="consent-banner__short">Mag je bezoek meetellen in Google Analytics? Zonder toestemming tellen we alleen anoniem. </span>Meer op de <a href="{{ route('privacy') }}">privacypagina</a>.</p>
+            @endif
         </div>
         <div class="consent-banner__actions">
             <button type="button" class="btn btn--paper" data-consent-action="reject">Niet meetellen</button>
@@ -249,10 +253,13 @@
                 <a href="{{ route('partners.apply') }}">Partner worden</a>
                 <a href="{{ route('yearly-report.show') }}">Staat van de Nederlandse motorrijder</a>
                 <a href="{{ route('privacy') }}">Privacy</a>
+                <a href="{{ route('disclaimer') }}">Disclaimer</a>
+                <a href="{{ route('terms') }}">Voorwaarden</a>
                 <button type="button" class="footer__link-btn" data-consent-open>Cookie-instellingen</button>
                 <a href="{{ route('contact') }}">Contact</a>
             </div>
-            <small>© {{ date('Y') }} RevRace · Jake en Rory Andreas</small>
+            @php $co = config('revrace.company'); @endphp
+            <small>© {{ date('Y') }} RevRace, een product van <a href="{{ $co['url'] }}" rel="noopener">{{ $co['name'] }}</a>@if($co['kvk']) · KvK {{ $co['kvk'] }}@endif · gemaakt door Jake en Rory Andreas</small>
         </div>
     </footer>
 @endunless

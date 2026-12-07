@@ -36,6 +36,27 @@ class AiUsageLog extends Model
         'cost_usd',
     ];
 
+    /** IP-adressen bewaren we 30 dagen (privacyverklaring, 7-12-2026). */
+    public const IP_RETENTION_DAYS = 30;
+
+    protected static function booted(): void
+    {
+        // Opruimen bij het schrijven in plaats van via de scheduler: draait de cron niet, dan
+        // blijven de IP-adressen toch niet langer staan dan beloofd. Ongeveer 1 op de 20 keer.
+        static::created(function (): void {
+            if (random_int(1, 20) === 1) {
+                static::pruneIps();
+            }
+        });
+    }
+
+    public static function pruneIps(): int
+    {
+        return static::query()->whereNotNull('ip_address')
+            ->where('created_at', '<', now()->subDays(self::IP_RETENTION_DAYS))
+            ->update(['ip_address' => null]);
+    }
+
     protected function casts(): array
     {
         return [
