@@ -33,7 +33,8 @@ window.rrTrack = (event, params = {}) => {
 
   document.addEventListener('DOMContentLoaded', () => {
     const banner = document.getElementById('consent-banner');
-    if (!getConsent() && banner) banner.hidden = false;
+    // Geen banner vooraf meer (7-12-2026): GA4 meet privacyvriendelijk zonder toestemming.
+    // Afmelden kan via Cookie-instellingen onderaan elke pagina (data-consent-open).
 
     if (banner) {
       banner.addEventListener('click', (event) => {

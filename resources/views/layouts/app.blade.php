@@ -3,9 +3,11 @@
 <head>
     <meta charset="utf-8">
     {{--
-        Meting (zie MEETPLAN.md): Consent Mode v2. GTM laadt altijd, maar alles staat standaard
-        op 'denied'; de GA4-tags in GTM vuren pas met analytics_storage = granted. De keuze staat
-        in localStorage 'revrace_consent' (site.js). Eigen events gaan via dataLayer met een
+        Meting (zie MEETPLAN.md): Consent Mode v2. Sinds 7-12-2026 meet GA4 privacyvriendelijk
+        ingesteld zonder toestemming vooraf (analytics_storage standaard 'granted', Google Signals
+        en advertentiesignalen uit), met de mogelijkheid om af te melden via Cookie-instellingen.
+        Advertentiesignalen staan altijd op 'denied'. Een afmelding staat in localStorage
+        'revrace_consent' (site.js) en wordt altijd gerespecteerd. Eigen events gaan via dataLayer met een
         'rr'-object (rrTrack in site.js, of 'track' in de sessie voor events na een redirect).
         ?intern=1 markeert dit apparaat als intern verkeer (?intern=0 zet het terug).
     --}}
@@ -17,7 +19,7 @@
         try { c = JSON.parse(localStorage.getItem('revrace_consent')); } catch (e) {}
         try { if (m) localStorage.setItem('revrace_intern', m[1]); intern = localStorage.getItem('revrace_intern') === '1'; } catch (e) {}
         gtag('consent', 'default', {
-            analytics_storage: c && c.analytics ? 'granted' : 'denied',
+            analytics_storage: c && c.analytics === false ? 'denied' : 'granted',
             ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
             functionality_storage: 'granted', security_storage: 'granted'
         });
@@ -76,12 +78,12 @@
 <div id="consent-banner" class="consent-banner" hidden role="region" aria-label="Cookievoorkeuren">
     <div class="consent-banner__inner wrap">
         <div class="consent-banner__text">
-            <p class="consent-banner__title">Cookies op RevRace</p>
-            <p><span class="consent-banner__long">Mag je bezoek meetellen in Google Analytics? Dat helpt ons RevRace beter te maken. Zonder toestemming tellen we alleen anoniem bezoek, zonder cookies. Functionele cookies (inloggen, beveiliging) staan altijd aan. </span><span class="consent-banner__short">Mag je bezoek meetellen in Google Analytics? Zonder toestemming tellen we alleen anoniem. </span>Meer op de <a href="{{ route('privacy') }}">privacypagina</a>.</p>
+            <p class="consent-banner__title">Meten op RevRace</p>
+            <p><span class="consent-banner__long">We meten bezoek met Google Analytics, privacyvriendelijk ingesteld: zonder advertenties, zonder delen met Google voor eigen doeleinden en zonder je te volgen op andere sites. Liever niet meegeteld? Dat kan hier. </span><span class="consent-banner__short">We meten bezoek privacyvriendelijk met Google Analytics. Liever niet meegeteld? </span>Meer op de <a href="{{ route('privacy') }}">privacypagina</a>.</p>
         </div>
         <div class="consent-banner__actions">
-            <button type="button" class="btn btn--paper" data-consent-action="reject">Alleen noodzakelijk</button>
-            <button type="button" class="btn btn--primary" data-consent-action="accept">Alles toestaan</button>
+            <button type="button" class="btn btn--paper" data-consent-action="reject">Niet meetellen</button>
+            <button type="button" class="btn btn--primary" data-consent-action="accept">Meetellen mag</button>
         </div>
     </div>
 </div>
