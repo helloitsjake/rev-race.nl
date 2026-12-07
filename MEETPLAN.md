@@ -39,6 +39,15 @@ en de layout pusht dat event één keer.
 | `wizard_no_match` | wizard vindt niets | | nee |
 | `garage_add` | motor in garage gezet | motor_ids | nee |
 | `share` | uitslag of garage gedeeld | method | nee |
+| `shop_click` | klik op website, route of bellen op een zaakpagina | action, shop | nee |
+| `dealer_map` / `dealer_near` | motorkaart: filter, stip, lijst/kaart; zoeken op postcode of locatie | action, value / via | nee |
+| `search`, `list_filter`, `cost_calc` | zoeken in het menu, filter op een lijst, kostencalculator | q, list, value, motor_id | nee |
+
+**Per motorzaak, zonder cookies (7-12-2026).** `App\Support\ShopStats` telt per zaak per dag:
+weergave (één keer per sessie), kaart (stip aangeklikt), website, route, bellen en claim, via
+`POST /zaak-stat`. Claims (`/motorzaken/{p}/{c}/{z}/claimen`) staan in
+`storage/app/leads/zaakclaims.jsonl`. Beide in het dashboard `/ai-gebruik/{token}`. GTM versie 5
+stuurt de events hierboven door; GA4 heeft dimensies shop, action, value, list en q.
 
 Elke pageview krijgt `content_group` = de Laravel-routenaam (`compare.show`, `wizard.index`,
 …). Zo zie je in GA4 per paginasoort wat er gebeurt, zonder 27.000 losse URL's.

@@ -62,7 +62,7 @@
 @section('bodyClass', 'home-photo')
 
 @section('content')
-    <header class="shophero on-dark">
+    <header class="shophero on-dark" data-shop-stat="{{ \App\Support\ShopStats::key($d) }}">
         <div class="wrap shophero__inner">
             <div class="shophero__text">
                 @include('platform._breadcrumb', ['crumbs' => array_values(array_filter([
@@ -76,12 +76,12 @@
                 <address class="shophero__addr">{{ $d['street'] ?? '' }}@if(! empty($d['street']))<br>@endif{{ $d['postcode'] ?? '' }} {{ $d['city'] }}</address>
                 <div class="shophero__actions">
                     @if($siteOut)
-                        <a class="btn btn--primary" href="{{ $siteOut }}" target="_blank" rel="noopener">Naar de website <svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7"/></svg></a>
-                        <a class="btn btn--ghost" href="{{ $route }}" target="_blank" rel="noopener">Route plannen</a>
+                        <a class="btn btn--primary" href="{{ $siteOut }}" target="_blank" rel="noopener" data-stat="website">Naar de website <svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7"/></svg></a>
+                        <a class="btn btn--ghost" href="{{ $route }}" target="_blank" rel="noopener" data-stat="route">Route plannen</a>
                     @else
-                        <a class="btn btn--primary" href="{{ $route }}" target="_blank" rel="noopener">Route plannen</a>
+                        <a class="btn btn--primary" href="{{ $route }}" target="_blank" rel="noopener" data-stat="route">Route plannen</a>
                     @endif
-                    @if(! empty($d['phone']))<a class="btn btn--ghost" href="tel:{{ preg_replace('/[^0-9+]/', '', $d['phone']) }}">Bellen</a>@endif
+                    @if(! empty($d['phone']))<a class="btn btn--ghost" href="tel:{{ preg_replace('/[^0-9+]/', '', $d['phone']) }}" data-stat="phone">Bellen</a>@endif
                 </div>
             </div>
             <div class="shophero__map" data-mini-map data-lat="{{ $d['lat'] }}" data-lon="{{ $d['lon'] }}" data-kind="{{ $d['official'] ? 'official' : ($d['type'] ?? 'motorzaak') }}"
@@ -100,8 +100,8 @@
                     <div><dt>Soort</dt><dd>{{ $d['kind_label'] }}</dd></div>
                     <div><dt>Adres</dt><dd>{{ $d['street'] ?? '' }}@if(! empty($d['street'])), @endif{{ $d['postcode'] ?? '' }} {{ $d['city'] }}</dd></div>
                     @if($brands)<div><dt>Merken</dt><dd>@foreach($brands as $b)<a href="{{ route('platform.dealers.brand', \Illuminate\Support\Str::slug($b)) }}">{{ $b }}</a>{{ $loop->last ? '' : ', ' }}@endforeach</dd></div>@endif
-                    @if($site)<div><dt>Website</dt><dd><a href="{{ $siteOut }}" target="_blank" rel="noopener">{{ preg_replace('#^https?://(www\.)?#', '', rtrim($site, '/')) }}</a></dd></div>@endif
-                    @if(! empty($d['phone']))<div><dt>Telefoon</dt><dd><a href="tel:{{ preg_replace('/[^0-9+]/', '', $d['phone']) }}">{{ $d['phone'] }}</a></dd></div>@endif
+                    @if($site)<div><dt>Website</dt><dd><a href="{{ $siteOut }}" target="_blank" rel="noopener" data-stat="website">{{ preg_replace('#^https?://(www\.)?#', '', rtrim($site, '/')) }}</a></dd></div>@endif
+                    @if(! empty($d['phone']))<div><dt>Telefoon</dt><dd><a href="tel:{{ preg_replace('/[^0-9+]/', '', $d['phone']) }}" data-stat="phone">{{ $d['phone'] }}</a></dd></div>@endif
                     <div><dt>Bron</dt><dd>{{ $source }}</dd></div>
                 </dl>
             </div>
@@ -119,8 +119,8 @@
                 @endif
                 <div class="shopclaim">
                     <h3>Is dit jouw zaak?</h3>
-                    <p>Klopt er iets niet, of wil je je openingstijden, website of merken aanvullen? Laat het ons weten, dan passen we het aan.</p>
-                    <a class="btn btn--ghost" href="{{ route('contact') }}?onderwerp={{ urlencode('Vermelding ' . $d['name'] . ', ' . $d['city']) }}">Gegevens aanpassen</a>
+                    <p>Claim gratis je vermelding: pas je gegevens aan en ontvang elke maand hoe vaak je pagina bekeken is.</p>
+                    <a class="btn btn--ghost" href="{{ route('platform.dealers.claim', [$d['province_slug'], $d['city_slug'], $d['slug']]) }}">Zaak claimen</a>
                 </div>
             </aside>
         </div>

@@ -3052,3 +3052,28 @@ html.search-open, html.search-open body { overflow: hidden; }
   .shopinfo__facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 .shop-brands { margin-bottom: clamp(56px, 7vw, 96px); }
+
+/* Zaak claimen (7-12-2026) */
+.claim { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.claim__back { display: table; margin-bottom: 22px; font-size: 14px; color: var(--ink-60); text-decoration: none; }
+.claim__back:hover { color: var(--ink); }
+.claim h1 { font-size: clamp(2rem, 3.6vw, 3.2rem); text-wrap: balance; }
+.claim .lede { margin-top: 18px; }
+.claim__shop { display: grid; gap: 2px; margin-top: 26px; padding: 16px 18px; border-left: 3px solid var(--redline); background: var(--stone-dim); border-radius: 0 var(--radius) var(--radius) 0; }
+.claim__shop span { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-60); }
+.claim__shop b { font-size: 18px; }
+.claim__shop small { font-size: 14px; color: var(--ink-60); }
+.claim__gets { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 16px; }
+.claim__gets li { display: grid; gap: 3px; padding-left: 26px; position: relative; }
+.claim__gets li::before { content: ""; position: absolute; left: 0; top: .45em; width: 12px; height: 7px; border-left: 2px solid var(--redline); border-bottom: 2px solid var(--redline); transform: rotate(-45deg); }
+.claim__gets span { font-size: 15px; color: var(--ink-60); line-height: 1.5; }
+.claim__opt { font-weight: 400; color: var(--ink-60); }
+.claim__checks { display: grid; gap: 12px; margin: 4px 0 22px; }
+.claim__check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; cursor: pointer; }
+.claim__check input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--redline); }
+.claim__errors { margin-bottom: 18px; padding: 12px 14px; border-left: 3px solid var(--redline); background: var(--stone); font-size: 14px; }
+.claim__errors p + p { margin-top: 4px; }
+.claim__done h2 { font-size: 24px; }
+.claim__done p { margin-top: 10px; color: var(--ink-60); }
+.claim__done .btn { margin-top: 18px; }
+@media (max-width: 860px) { .claim { grid-template-columns: 1fr; } }
