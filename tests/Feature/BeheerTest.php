@@ -86,6 +86,8 @@ class BeheerTest extends TestCase
         $this->assertSame('email', $claim['status']);
         $this->assertSame('12345678', $claim['kvk']);
         Mail::assertSent(ClaimVerifyEmail::class, fn ($m) => $m->hasTo('piet@motoutrecht.example'));
+        // Tekstmail: de link moet letterlijk bruikbaar zijn, niet met &amp; erin (8-12-2026 live misgegaan).
+        Mail::assertSent(ClaimVerifyEmail::class, fn ($m) => str_contains($m->render(), '&signature=') && ! str_contains($m->render(), '&amp;'));
         Mail::assertNotSent(ShopClaimReceived::class);
         $this->get('/motorzaken/utrecht/utrecht/moto-utrecht/claimen')->assertSee('Check je mail');
     }

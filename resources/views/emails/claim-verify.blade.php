@@ -1,8 +1,8 @@
-Hoi {{ $claim['first_name'] }},
+Hoi {!! $claim['first_name'] !!},
 
-Je hebt {{ $claim['shop_name'] }} in {{ $claim['city'] }} geclaimd op RevRace. Bevestig je e-mailadres met deze link:
+Je hebt {!! $claim['shop_name'] !!} in {!! $claim['city'] !!} geclaimd op RevRace. Bevestig je e-mailadres met deze link:
 
-{{ $link }}
+{!! $link !!}
 
 De link werkt 7 dagen. Daarna controleren we je aanvraag. Klopt alles, dan krijgt je zaak het vinkje "Geverifieerd" en sturen we je de badge voor je eigen website.
 
