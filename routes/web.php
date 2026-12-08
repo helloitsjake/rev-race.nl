@@ -99,6 +99,39 @@ Route::get('/motorzaken/{provincie}/{plaats}/{zaak}/claimen', [\App\Http\Control
 Route::post('/motorzaken/{provincie}/{plaats}/{zaak}/claimen', [\App\Http\Controllers\ShopClaimController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('platform.dealers.claim.store');
+
+// Bevestigingslink uit de claimmail (8-12-2026). Ondertekend en 7 dagen geldig.
+Route::get('/zaak-bevestigen/{id}', [\App\Http\Controllers\ShopClaimController::class, 'verify'])
+    ->middleware(['signed:relative', 'throttle:20,1'])->where('id', '[a-f0-9]{16}')->name('platform.dealers.claim.verify');
+
+// De badge voor geverifieerde zaken: varianten met kopieerbare code (8-12-2026). Niet indexeren.
+Route::get('/badge', function (\Illuminate\Http\Request $request) {
+    $shop = null;
+    if (preg_match('#^([a-z0-9\-]+)/([a-z0-9\-]+)/([a-z0-9\-]+)$#', (string) $request->query('zaak'), $m)) {
+        $shop = \App\Support\PlatformData::findShop($m[1], $m[2], $m[3]);
+    }
+
+    return view('platform.badge', ['shop' => $shop]);
+})->name('badge');
+
+// Beheer (8-12-2026): eigen inlog met wachtwoord plus authenticator-code, los van gewone accounts.
+Route::prefix('beheer')->name('beheer.')->group(function (): void {
+    $c = \App\Http\Controllers\Beheer\LoginController::class;
+    Route::get('/inloggen', [$c, 'show'])->name('login');
+    Route::post('/inloggen', [$c, 'login'])->middleware('throttle:5,1')->name('login.store');
+    Route::post('/uitloggen', [$c, 'logout'])->name('logout');
+    Route::get('/instellen', [$c, 'setupForm'])->middleware('throttle:10,1')->name('setup');
+    Route::post('/instellen', [$c, 'setup'])->middleware('throttle:5,1')->name('setup.store');
+
+    Route::middleware('beheer')->group(function (): void {
+        $d = \App\Http\Controllers\Beheer\DashboardController::class;
+        Route::get('/', [$d, 'index'])->name('index');
+        Route::post('/claims/{id}/goedkeuren', [$d, 'approve'])->name('claims.approve');
+        Route::post('/claims/{id}/bijna-klaar', [$d, 'nudge'])->name('claims.nudge');
+        Route::post('/claims/{id}/opnieuw', [$d, 'recheck'])->name('claims.recheck');
+        Route::post('/claims/{id}/afwijzen', [$d, 'reject'])->name('claims.reject');
+    });
+});
 Route::get('/zoeken.json', [\App\Http\Controllers\SearchController::class, 'index'])->middleware('throttle:60,1')->name('search');
 Route::get('/og/vergelijk/{slug}.png', [ComparisonController::class, 'og'])->where('slug', '[a-z0-9\-]+')->name('og.compare');
 Route::get('/vergelijk/{slug}', [ComparisonController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('compare.show');

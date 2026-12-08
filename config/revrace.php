@@ -11,6 +11,10 @@ return [
     // geaccepteerd en het delen van gegevens met Google uit staat; de privacytekst volgt deze vlag.
     'analytics_consentless' => (bool) env('ANALYTICS_CONSENTLESS', false),
 
+    // /beheer (8-12-2026): de instelpagina voor een beheerder (wachtwoord plus authenticator) is
+    // alleen open zolang BEHEER_SETUP=true in .env staat. Na het instellen weer uitzetten.
+    'beheer_setup' => (bool) env('BEHEER_SETUP', false),
+
     // Bedrijfsgegevens voor de footer en de juridische pagina's. Leeg = regel niet tonen.
     'company' => [
         'name' => 'ZKDN',

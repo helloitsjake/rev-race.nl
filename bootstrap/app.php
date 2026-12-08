@@ -19,7 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(prepend: [StripGuestCookiesOnPublicPages::class]);
         $middleware->web(append: [EnforceCanonicalHost::class]);
-        $middleware->alias(['cache.public' => SetPublicCacheHeaders::class]);
+        $middleware->alias(['cache.public' => SetPublicCacheHeaders::class, 'beheer' => \App\Http\Middleware\EnsureBeheer::class]);
 
         // /motoren/{motor}/melding staat op een publiek gecachte modelpagina (cache.public),
         // waar StripGuestCookiesOnPublicPages de sessiecookie van gasten weghaalt — een normaal

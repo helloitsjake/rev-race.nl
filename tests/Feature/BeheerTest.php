@@ -1,0 +1,176 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Mail\ClaimAlmostDone;
+use App\Mail\ClaimApproved;
+use App\Mail\ClaimVerifyEmail;
+use App\Mail\ShopClaimReceived;
+use App\Support\Beheer;
+use App\Support\ClaimStore;
+use App\Support\PlatformData;
+use App\Support\ShopStats;
+use App\Support\Totp;
+use App\Support\VerifiedShops;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Tests\TestCase;
+
+/** Claimen met verificatie, het beheer en het vinkje (8-12-2026). */
+class BeheerTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private string $storage;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        PlatformData::$dir = base_path('tests/fixtures/platform');
+        PlatformData::flush();
+        VerifiedShops::flush();
+        $this->storage = sys_get_temp_dir() . '/rr-beheer-' . uniqid();
+        mkdir($this->storage . '/app', 0777, true);
+        mkdir($this->storage . '/framework/views', 0777, true);
+        $this->app->useStoragePath($this->storage);
+        Http::fake([
+            'motoutrecht.example*' => Http::response('<footer>Moto Utrecht · KvK 12345678</footer>'),
+            'opendata.rdw.nl*' => Http::response([['naam_bedrijf' => 'MOTO UTRECHT']]),
+        ]);
+    }
+
+    protected function tearDown(): void
+    {
+        exec('rm -rf ' . escapeshellarg($this->storage));
+        PlatformData::$dir = null;
+        PlatformData::flush();
+        VerifiedShops::flush();
+        parent::tearDown();
+    }
+
+    private function claim(array $extra = []): array
+    {
+        $this->post('/motorzaken/utrecht/utrecht/moto-utrecht/claimen', $extra + [
+            'first_name' => 'Piet', 'last_name' => 'Jansen', 'role' => 'Eigenaar', 'email' => 'piet@motoutrecht.example',
+            'kvk' => '1234 5678', 'stats' => '1', 'partner' => '1', 'authorized' => '1', 'changes' => 'Zaterdag open tot 16:00',
+        ])->assertRedirect('/motorzaken/utrecht/utrecht/moto-utrecht/claimen');
+
+        return ClaimStore::all()->first();
+    }
+
+    private function login(): void
+    {
+        $secret = Totp::newSecret();
+        Beheer::save('jake@example.nl', 'Jake Andreas', 'een-lang-wachtwoord', $secret);
+        $res = $this->post('/beheer/inloggen', ['email' => 'jake@example.nl', 'password' => 'een-lang-wachtwoord', 'code' => Totp::at($secret, intdiv(time(), 30))]);
+        $res->assertRedirect('/beheer');
+        $this->withCookie(Beheer::COOKIE, $res->getCookie(Beheer::COOKIE)->getValue());
+    }
+
+    public function test_totp_volgt_rfc_6238(): void
+    {
+        // RFC 6238 testvector: geheim "12345678901234567890", T=59 -> 94287082 (laatste 6 cijfers).
+        $this->assertSame('287082', Totp::at('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 1));
+        $this->assertSame(1, Totp::verify('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', '287082', null, 59));
+        $this->assertNull(Totp::verify('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', '287082', 1, 59), 'een gebruikte code werkt niet nog een keer');
+    }
+
+    public function test_claimen_vraagt_kvk_en_bevestiging(): void
+    {
+        Mail::fake();
+        $this->post('/motorzaken/utrecht/utrecht/moto-utrecht/claimen', ['first_name' => 'Piet', 'last_name' => 'J', 'role' => 'Eigenaar', 'email' => 'p@x.nl', 'kvk' => '123', 'authorized' => '1'])
+            ->assertSessionHasErrors('kvk');
+
+        $claim = $this->claim();
+        $this->assertSame('email', $claim['status']);
+        $this->assertSame('12345678', $claim['kvk']);
+        Mail::assertSent(ClaimVerifyEmail::class, fn ($m) => $m->hasTo('piet@motoutrecht.example'));
+        Mail::assertNotSent(ShopClaimReceived::class);
+        $this->get('/motorzaken/utrecht/utrecht/moto-utrecht/claimen')->assertSee('Check je mail');
+    }
+
+    public function test_bevestigen_draait_checks_en_seint_jake(): void
+    {
+        Mail::fake();
+        $claim = $this->claim();
+        $this->get('/zaak-bevestigen/' . $claim['id'])->assertForbidden(); // zonder handtekening
+
+        $link = null;
+        Mail::assertSent(ClaimVerifyEmail::class, function ($m) use (&$link) { $link = $m->link; return true; });
+        $this->get($link)->assertOk()->assertSee('je e-mailadres is bevestigd', false);
+
+        $claim = ClaimStore::find($claim['id']);
+        $this->assertSame('review', $claim['status']);
+        $this->assertSame('ok', $claim['verdict']);
+        $this->assertTrue($claim['checks']['domain']['ok']);
+        $this->assertTrue($claim['checks']['kvk']['ok']);
+        $this->assertTrue($claim['checks']['rdw']['ok']);
+        Mail::assertSent(ShopClaimReceived::class);
+    }
+
+    public function test_beheer_vraagt_inlog_met_code(): void
+    {
+        $this->get('/beheer')->assertRedirect('/beheer/inloggen');
+        $this->get('/beheer/inloggen')->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->get('/beheer/instellen')->assertNotFound(); // BEHEER_SETUP staat uit
+
+        $secret = Totp::newSecret();
+        Beheer::save('jake@example.nl', 'Jake', 'een-lang-wachtwoord', $secret);
+        $this->post('/beheer/inloggen', ['email' => 'jake@example.nl', 'password' => 'een-lang-wachtwoord', 'code' => '000000'])->assertSessionHasErrors('email');
+        $this->post('/beheer/inloggen', ['email' => 'jake@example.nl', 'password' => 'fout', 'code' => Totp::at($secret, intdiv(time(), 30))])->assertSessionHasErrors('email');
+
+        $this->login();
+        $this->get('/beheer')->assertOk()->assertSee('Claims te beoordelen');
+    }
+
+    public function test_instellen_alleen_met_vlag(): void
+    {
+        config(['revrace.beheer_setup' => true]);
+        $this->get('/beheer/instellen')->assertOk()->assertSee('Beheerder instellen');
+        $secret = session('beheer_setup_secret');
+        $this->post('/beheer/instellen', ['name' => 'Jake', 'email' => 'jake@example.nl', 'password' => 'een-lang-wachtwoord', 'password_confirmation' => 'een-lang-wachtwoord', 'code' => Totp::at($secret, intdiv(time(), 30))])
+            ->assertRedirect('/beheer/inloggen');
+        $this->assertNotNull(Beheer::find('jake@example.nl'));
+    }
+
+    public function test_goedkeuren_geeft_vinkje_en_welkomstmail(): void
+    {
+        Mail::fake();
+        $claim = $this->claim();
+        Mail::assertSent(ClaimVerifyEmail::class, function ($m) use (&$link) { $link = $m->link; return true; });
+        $this->get($link);
+
+        $this->login();
+        $this->get('/beheer?tab=claims')->assertOk()->assertSee('Moto Utrecht')->assertSee('Definitief goedkeuren');
+        $this->post('/beheer/claims/' . $claim['id'] . '/goedkeuren')->assertRedirect('/beheer?tab=claims');
+
+        VerifiedShops::flush();
+        $this->assertTrue(VerifiedShops::has('utrecht/utrecht/moto-utrecht'));
+        Mail::assertSent(ClaimApproved::class, fn ($m) => $m->hasTo('piet@motoutrecht.example') && str_contains($m->snippet, '/motorzaken/utrecht/utrecht/moto-utrecht'));
+        $this->get('/motorzaken/utrecht/utrecht/moto-utrecht')->assertSee('Geverifieerd');
+        $this->get('/motorzaken/utrecht/utrecht/moto-utrecht/claimen')->assertSee('al geverifieerd');
+
+        $this->post('/beheer/claims/' . $claim['id'] . '/afwijzen');
+        VerifiedShops::flush();
+        $this->assertFalse(VerifiedShops::has('utrecht/utrecht/moto-utrecht'), 'vinkje intrekken');
+    }
+
+    public function test_bijna_klaar_mail_noemt_wat_ontbreekt(): void
+    {
+        Mail::fake();
+        $claim = $this->claim(['email' => 'piet@gmail.com', 'kvk' => '87654321']);
+        $this->login();
+        $this->post('/beheer/claims/' . $claim['id'] . '/bijna-klaar')->assertRedirect();
+        Mail::assertSent(ClaimAlmostDone::class, fn ($m) => $m->missing === ['email', 'proof'] && $m->link !== null);
+    }
+
+    public function test_badgepagina(): void
+    {
+        $this->get('/badge?zaak=utrecht/utrecht/moto-utrecht')->assertOk()
+            ->assertSee('noindex', false)
+            ->assertSee('/motorzaken/utrecht/utrecht/moto-utrecht', false)
+            ->assertSee('images/badge/licht.png', false);
+        $this->get('/badge')->assertOk();
+    }
+}
