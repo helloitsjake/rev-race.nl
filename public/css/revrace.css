@@ -3096,3 +3096,24 @@ html.search-open, html.search-open body { overflow: hidden; }
 .legal__table td:first-child { color: var(--ink); font-weight: 600; }
 .legal__list { margin: 0 0 1.1em 1.2em; color: var(--ink-60); display: grid; gap: .4em; }
 .legal__btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; }
+
+/* Claimen met verificatie, vinkje Geverifieerd en badgepagina (8-12-2026) */
+.claim--single { grid-template-columns: minmax(0, 720px); }
+.claim__hint { margin: 0 0 18px; font-size: 14px; color: var(--ink-60); line-height: 1.5; }
+.verified-icon { flex: none; vertical-align: -3px; color: var(--telemetry); }
+.shop-verified { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 11px 6px 8px; border-radius: 999px; background: rgba(60,196,124,.14); color: var(--paper); font: 600 13px/1 var(--font-display); letter-spacing: .01em; }
+.shopclaim--verified h3 { display: flex; align-items: center; gap: 8px; }
+.shopclaim--verified .verified-icon { color: #1F7A4A; width: 20px; height: 20px; }
+.mx-card__ok { display: inline-flex; margin-left: 6px; vertical-align: -2px; }
+.mx-card__ok .verified-icon { color: #1F7A4A; width: 15px; height: 15px; }
+.badgepage { display: grid; gap: 28px; max-width: 880px; }
+.badgepage__variants { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+.badgepage__variant { display: grid; gap: 10px; justify-items: start; align-content: start; padding: 18px; border: 1px solid var(--stone-line); border-radius: var(--radius-lg); background: #fff; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+.badgepage__variant:hover { border-color: var(--ink-60); }
+.badgepage__variant[aria-pressed="true"] { border-color: var(--redline); box-shadow: 0 0 0 1px var(--redline); }
+.badgepage__variant.is-dark { background: #2A2B30; color: var(--paper); }
+.badgepage__variant small { font-size: 13px; color: var(--ink-60); }
+.badgepage__variant.is-dark small { color: var(--paper-60); }
+.badgepage__code { position: relative; min-width: 0; }
+.badgepage__code pre { margin: 0; padding: 16px 16px 58px; border-radius: var(--radius); background: var(--asphalt); color: #E7E5DE; font: 13px/1.6 var(--font-mono); overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+.badgepage__code .btn { position: absolute; right: 10px; bottom: 10px; }

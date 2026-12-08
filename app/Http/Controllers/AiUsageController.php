@@ -28,7 +28,13 @@ class AiUsageController extends Controller
             throw new NotFoundHttpException;
         }
 
-        return view('ai-usage', [
+        return view('ai-usage', $this->payload($guard));
+    }
+
+    /** De cijfers van deze pagina, ook gebruikt door /beheer (8-12-2026). */
+    public function payload(AiSpendGuard $guard): array
+    {
+        return [
             'spentToday' => $guard->spentToday(),
             'budget' => $guard->dailyBudget(),
             'userLimit' => $guard->userLimit(),
@@ -54,7 +60,7 @@ class AiUsageController extends Controller
                 ->where('created_at', '>=', now()->subDays(30))
                 ->selectRaw('motor_id, count(*) as kliks')
                 ->groupBy('motor_id')->orderByDesc('kliks')->limit(15)->get(),
-        ]);
+        ];
     }
 
     /**

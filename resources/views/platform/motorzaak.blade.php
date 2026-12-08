@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @php
+    $verified = \App\Support\VerifiedShops::has($shop);
     /*
      * Pagina per motorzaak (7-12-2026). Doel: gevonden worden op de naam van de zaak ("{naam}
      * openingstijden", "{naam} {plaats}") en de bezoeker verder helpen: route, website, zaken in de
@@ -73,6 +74,7 @@
                 ]))])
                 <span class="shophero__kind is-{{ $d['official'] ? 'official' : ($d['type'] ?? 'motorzaak') }}">{{ $d['kind_label'] }}@if($brands) · {{ implode(', ', $brands) }}@endif</span>
                 <h1>{{ $d['name'] }}</h1>
+                @if($verified)<span class="shop-verified" title="Deze zaak heeft zijn vermelding geclaimd en is door RevRace gecontroleerd">@include('platform._verified-icon')Geverifieerd</span>@endif
                 <address class="shophero__addr">{{ $d['street'] ?? '' }}@if(! empty($d['street']))<br>@endif{{ $d['postcode'] ?? '' }} {{ $d['city'] }}</address>
                 <div class="shophero__actions">
                     @if($siteOut)
@@ -117,11 +119,18 @@
                         <p>Volgens OpenStreetMap. Rond feestdagen en in de winter kan het afwijken: check de website.</p>
                     </div>
                 @endif
-                <div class="shopclaim">
-                    <h3>Is dit jouw zaak?</h3>
-                    <p>Claim gratis je vermelding: pas je gegevens aan en ontvang elke maand hoe vaak je pagina bekeken is.</p>
-                    <a class="btn btn--ghost" href="{{ route('platform.dealers.claim', [$d['province_slug'], $d['city_slug'], $d['slug']]) }}">Zaak claimen</a>
-                </div>
+                @if($verified)
+                    <div class="shopclaim shopclaim--verified">
+                        <h3>@include('platform._verified-icon') Geverifieerde zaak</h3>
+                        <p>{{ $d['name'] }} heeft deze vermelding geclaimd en wij hebben gecontroleerd dat de aanvraag van de zaak zelf komt.</p>
+                    </div>
+                @else
+                    <div class="shopclaim">
+                        <h3>Is dit jouw zaak?</h3>
+                        <p>Claim gratis je vermelding: pas je gegevens aan, krijg het vinkje Geverifieerd en ontvang elke maand hoe vaak je pagina bekeken is.</p>
+                        <a class="btn btn--ghost" href="{{ route('platform.dealers.claim', [$d['province_slug'], $d['city_slug'], $d['slug']]) }}">Zaak claimen</a>
+                    </div>
+                @endif
             </aside>
         </div>
     </section>

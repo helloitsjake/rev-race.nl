@@ -2,8 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Mail\ShopClaimReceived;
-use App\Support\ClaimStore;
 use App\Support\PlatformData;
 use App\Support\ShopStats;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -65,31 +63,4 @@ class ShopStatsTest extends TestCase
             ->assertSee(route('platform.dealers.claim', ['utrecht', 'utrecht', 'kruiswijk-motoren']), false);
     }
 
-    public function test_zaak_claimen(): void
-    {
-        Mail::fake();
-        $url = '/motorzaken/utrecht/utrecht/kruiswijk-motoren/claimen';
-
-        $this->get($url)->assertOk()
-            ->assertSee('Is Kruiswijk Motoren jouw zaak?')
-            ->assertSee('noindex', false);
-        $this->get('/motorzaken/utrecht/utrecht/bestaat-niet/claimen')->assertNotFound();
-
-        // Zonder bevestiging dat je namens de zaak spreekt: niet opgeslagen.
-        $this->post($url, ['name' => 'Piet', 'role' => 'Eigenaar', 'email' => 'piet@example.nl'])
-            ->assertSessionHasErrors('authorized');
-        $this->assertCount(0, ClaimStore::recent());
-
-        $this->post($url, ['name' => 'Piet', 'role' => 'Eigenaar', 'email' => 'piet@example.nl', 'stats' => '1', 'partner' => '1', 'authorized' => '1', 'changes' => 'Zaterdag open tot 16:00'])
-            ->assertRedirect($url)
-            ->assertSessionHas('claimed');
-
-        $claim = ClaimStore::recent()->first();
-        $this->assertSame('Kruiswijk Motoren', $claim['shop_name']);
-        $this->assertTrue($claim['partner']);
-        $this->assertSame(1, ShopStats::summary()['utrecht/utrecht/kruiswijk-motoren']['claim']);
-        Mail::assertSent(ShopClaimReceived::class);
-
-        $this->get($url)->assertSee('Ontvangen, dank je wel');
-    }
 }

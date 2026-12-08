@@ -5,43 +5,89 @@ namespace App\Support;
 use Illuminate\Support\Collection;
 
 /**
- * Claims van motorzaken ("Is dit jouw zaak?", 7-12-2026) als JSON-regels in
- * storage/app/leads/zaakclaims.jsonl. Staat los van de mail, zodat er niets verloren gaat als
- * de mail niet aankomt. Dit is de warme lijst voor het partnermodel.
+ * Claims van motorzaken ("Is dit jouw zaak?"), sinds 8-12-2026 met verificatie. Eén JSON-bestand
+ * per site (storage/app/beheer/claims.json), sleutel = claim-id, zodat de status te wijzigen is.
+ *
+ * Status:
+ *  - email:    ingediend, wacht op bevestiging van het e-mailadres
+ *  - review:   e-mail bevestigd, checks gedraaid, wacht op Jake in /beheer
+ *  - approved: goedgekeurd, zaak heeft het vinkje
+ *  - rejected: afgewezen
  */
 class ClaimStore
 {
+    public const STATUSES = ['email', 'review', 'approved', 'rejected'];
+
     public static function path(): string
     {
-        return storage_path('app/leads/zaakclaims.jsonl');
+        return storage_path('app/beheer/claims.json');
     }
 
-    public static function add(array $claim): void
+    public static function create(array $claim): array
     {
-        $dir = dirname(self::path());
-        if (! is_dir($dir)) {
-            mkdir($dir, 0750, true);
-        }
+        $claim = $claim + [
+            'id' => bin2hex(random_bytes(8)),
+            'status' => 'email',
+            'email_verified_at' => null,
+            'checks' => [],
+            'verdict' => 'incomplete',
+            'log' => [],
+            'created_at' => now()->toIso8601String(),
+        ];
+        JsonFile::update(self::path(), function (array $all) use ($claim) {
+            $all[$claim['id']] = $claim;
 
-        file_put_contents(
-            self::path(),
-            json_encode($claim + ['created_at' => now()->toIso8601String()], JSON_UNESCAPED_UNICODE) . "\n",
-            FILE_APPEND | LOCK_EX
-        );
+            return $all;
+        });
+
+        return $claim;
+    }
+
+    public static function find(string $id): ?array
+    {
+        return JsonFile::read(self::path())[$id] ?? null;
+    }
+
+    /** Wijzig één claim; $fn krijgt de claim en geeft hem gewijzigd terug. */
+    public static function update(string $id, callable $fn): ?array
+    {
+        $out = null;
+        JsonFile::update(self::path(), function (array $all) use ($id, $fn, &$out) {
+            if (isset($all[$id])) {
+                $all[$id] = $out = array_merge($fn($all[$id]), ['updated_at' => now()->toIso8601String()]);
+            }
+
+            return $all;
+        });
+
+        return $out;
+    }
+
+    /** Voeg een regel toe aan het logboek van een claim (mail verstuurd, goedgekeurd, ...). */
+    public static function log(string $id, string $what): void
+    {
+        self::update($id, function (array $c) use ($what) {
+            $c['log'][] = ['at' => now()->toIso8601String(), 'what' => $what];
+
+            return $c;
+        });
     }
 
     /** @return Collection<int, array<string, mixed>> nieuwste eerst */
+    public static function all(): Collection
+    {
+        return collect(JsonFile::read(self::path()))->sortByDesc('created_at')->values();
+    }
+
+    /** Aantal claims dat op Jake wacht. */
+    public static function waiting(): int
+    {
+        return self::all()->where('status', 'review')->count();
+    }
+
+    /** Voor oude aanroepen (dashboard): de laatste claims. */
     public static function recent(int $limit = 100): Collection
     {
-        if (! is_file(self::path())) {
-            return collect();
-        }
-
-        return collect(file(self::path(), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES))
-            ->map(fn (string $line) => json_decode($line, true))
-            ->filter()
-            ->reverse()
-            ->take($limit)
-            ->values();
+        return self::all()->take($limit);
     }
 }

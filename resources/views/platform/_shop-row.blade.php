@@ -16,7 +16,7 @@
         <span class="mx-card__open" data-mx-open hidden></span>
         <span class="mx-card__dist" data-mx-dist @unless(isset($d['km'])) hidden @endunless>@isset($d['km']){{ $d['km'] < 10 ? number_format($d['km'], 1, ',', '') : round($d['km']) }} km @endisset</span>
     </div>
-    <h3><a href="{{ \App\Support\PlatformData::shopUrl($d) }}">{{ $d['name'] }}</a></h3>
+    <h3><a href="{{ \App\Support\PlatformData::shopUrl($d) }}">{{ $d['name'] }}@if(\App\Support\VerifiedShops::has($d))<span class="mx-card__ok" title="Geverifieerd">@include('platform._verified-icon')<span class="sr-only">Geverifieerd</span></span>@endif</a></h3>
     <p class="mx-card__addr">{{ $d['street'] ?? '' }}@if(! empty($d['street'])), @endif{{ $d['city'] }}</p>
     @if($brands)
         <p class="mx-card__brands">@foreach(array_slice($brands, 0, 4) as $b)<span>{{ $b }}</span>@endforeach @if(count($brands) > 4)<span>+{{ count($brands) - 4 }}</span>@endif</p>

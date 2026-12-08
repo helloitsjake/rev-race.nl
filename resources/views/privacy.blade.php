@@ -33,7 +33,7 @@
                         <tr><td>Simulaties</td><td>Account of IP-adres.</td><td>Misbruik en overbelasting voorkomen.</td><td>25 uur.</td></tr>
                         <tr><td>AI-zoekfunctie</td><td>Je zoekopdracht, account of IP-adres.</td><td>Kosten bewaken en misbruik voorkomen.</td><td>IP-adres 30 dagen. De zoekopdracht zelf langer, zonder IP-adres.</td></tr>
                         <tr><td>Contactformulier en meldingen over een motor</td><td>Naam, e-mailadres, je bericht.</td><td>Je vraag beantwoorden.</td><td>Tot je vraag is afgehandeld, maximaal 12 maanden.</td></tr>
-                        <tr><td>Partner worden of je zaak claimen</td><td>Naam, rol, zakelijk e-mailadres, telefoonnummer, je bericht.</td><td>Je aanvraag afhandelen en, als je dat aanvinkt, je elke maand de cijfers van je pagina sturen of je informeren over een partnerplek.</td><td>Zolang we contact hebben, en daarna maximaal 24 maanden.</td></tr>
+                        <tr><td>Partner worden of je zaak claimen</td><td>Naam, rol, zakelijk e-mailadres, telefoonnummer, je bericht. Bij claimen ook het KvK-nummer van de zaak.</td><td>Je aanvraag afhandelen. Bij claimen controleren we automatisch of je e-mailadres bij de website van de zaak hoort, of het KvK-nummer op die website staat en of de zaak in de open data van de RDW voorkomt. Daarna, als je dat aanvinkt, je elke maand de cijfers van je pagina sturen of je informeren over een partnerplek.</td><td>Zolang we contact hebben, en daarna maximaal 24 maanden.</td></tr>
                         <tr><td>Gedeelde uitslag of garage</td><td>De motoren en instellingen, geen naam.</td><td>De link laten werken.</td><td>Tot je hem verwijdert.</td></tr>
                     </tbody>
                 </table>

@@ -17,7 +17,7 @@ class ShopClaimReceived extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Zaak geclaimd op RevRace: ' . $this->claim['shop_name'] . ', ' . $this->claim['city'],
+            subject: 'Claim te beoordelen: ' . $this->claim['shop_name'] . ', ' . $this->claim['city'],
             replyTo: [$this->claim['email']],
         );
     }
