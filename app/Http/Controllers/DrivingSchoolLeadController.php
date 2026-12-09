@@ -49,10 +49,13 @@ class DrivingSchoolLeadController extends Controller
             'licence' => $data['licence'],
             'start' => $data['start'],
             'source' => $data['source'] ?? null,
-            'consent' => 'Toestemming om gegevens te delen met maximaal 3 motorrijscholen in de regio',
+            'consent' => 'Toestemming om gegevens te delen met een motorrijschool in de regio (exclusief, bij geen reactie een volgende)',
         ];
 
         LeadStore::add($lead);
+        // Leadmachine (9-12-2026): ook in het leadboek met status en locatie, voor verdelen in /beheer.
+        $geo = \App\Support\Geo::postcode($lead['postcode']);
+        \App\Support\LeadBook::create($lead + ['lat' => $geo['lat'] ?? null, 'lon' => $geo['lon'] ?? null, 'city' => $geo['city'] ?? null]);
 
         $this->notify($lead);
 
@@ -83,14 +86,14 @@ class DrivingSchoolLeadController extends Controller
                 'Starten: ' . $start,
                 'Vanaf pagina: ' . ($lead['source'] ?: '-'),
                 '',
-                'Alle aanvragen staan ook in het dashboard.',
+                'Verdeel de lead in het beheer: ' . route('beheer.index', ['tab' => 'leads']),
             ]));
         }
 
         $this->send($lead['email'], 'We zoeken een motorrijschool voor je', implode("\n", [
             'Hoi ' . $lead['name'] . ',',
             '',
-            'Bedankt voor je aanvraag op RevRace. We zoeken een motorrijschool bij jou in de buurt (' . $lead['postcode'] . ') en geven je aanvraag door aan maximaal drie rijscholen. Die nemen daarna zelf contact met je op.',
+            'Bedankt voor je aanvraag op RevRace. We zoeken een motorrijschool bij jou in de buurt (' . $lead['postcode'] . ') en geven je aanvraag door aan één rijschool, die daarna zelf contact met je opneemt. Hoor je binnen twee werkdagen niets, dan zoeken we een andere rijschool voor je.',
             '',
             'Je koos: ' . $licence . ', ' . mb_strtolower($start) . '.',
             '',

@@ -14,9 +14,9 @@
             <div class="lead-card__intro">
                 <p class="eyebrow">Gratis en vrijblijvend</p>
                 <h2>{{ $title ?? 'Motorrijbewijs halen? Wij zoeken een rijschool bij jou in de buurt.' }}</h2>
-                <p class="lede">{{ $text ?? 'Laat je postcode en wensen achter. Wij zoeken een motorrijschool in jouw regio en geven je aanvraag door, de rijschool neemt daarna zelf contact op.' }}</p>
+                <p class="lede">{{ $text ?? 'Laat je postcode en wensen achter. Wij zoeken een motorrijschool in jouw regio en geven je aanvraag door aan één rijschool, die daarna zelf contact opneemt.' }}</p>
                 <ul class="lead-card__points">
-                    <li>Je gegevens gaan naar maximaal 3 rijscholen in jouw regio, nergens anders heen</li>
+                    <li>Je aanvraag gaat naar één rijschool in jouw regio, je wordt niet door tien scholen gebeld</li>
                     <li>Je zit nergens aan vast</li>
                     <li>Intrekken kan altijd, met één mailtje</li>
                 </ul>
@@ -63,7 +63,7 @@
                 </div>
                 <label class="form-consent" for="{{ $id }}-consent">
                     <input type="checkbox" id="{{ $id }}-consent" name="consent" value="1" required>
-                    <span>RevRace mag mijn gegevens doorgeven aan maximaal 3 motorrijscholen in mijn regio. Meer in de <a class="accent" href="{{ route('privacy') }}#rijschool">privacyverklaring</a>.</span>
+                    <span>RevRace mag mijn gegevens doorgeven aan een motorrijschool in mijn regio (en als die niet reageert, aan een volgende). Meer in de <a class="accent" href="{{ route('privacy') }}#rijschool">privacyverklaring</a>.</span>
                 </label>
                 <div class="form-foot">
                     <button class="btn btn--red" type="submit">Zoek een rijschool voor me</button>

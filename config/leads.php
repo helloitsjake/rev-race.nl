@@ -17,7 +17,16 @@ return [
 
     // Waar een melding van een nieuwe aanvraag heen gaat. Leeg = alleen opslaan (dashboard).
     // Let op: Hostnet weigerde in okt 2026 mail naar jake@helloitsme.online (550).
-    'notify_email' => env('LEADS_NOTIFY_EMAIL'),
+    'notify_email' => env('LEADS_NOTIFY_EMAIL', env('REVRACE_INBOX')),
+
+    // Leadmachine (9-12-2026, keuzes Jake): elke lead gaat exclusief naar één rijschool. Prijs per lead,
+    // de eerste lead per rijschool is gratis, geen vaste lasten. Een premium partnerplek in de vinder is
+    // een apart maandbedrag (op aanvraag). Reageert een school niet binnen reassign_hours, dan mag de lead
+    // naar de volgende school.
+    'price' => 50,
+    'free_first' => 1,
+    'reassign_hours' => 48,
+    'default_radius_km' => 25,
 
     // Kennisartikelen (slug) waaronder het rijschoolformulier staat.
     'articles' => [

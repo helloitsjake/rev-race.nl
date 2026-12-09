@@ -1,0 +1,123 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Mail\LeadToSchool;
+use App\Support\Beheer;
+use App\Support\LeadBook;
+use App\Support\SchoolPartners;
+use App\Support\Totp;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+use Tests\TestCase;
+
+/** Leadmachine: aanvraag, aanmelden als rijschool, exclusief doorsturen, eerste lead gratis (9-12-2026). */
+class LeadmachineTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private string $storage;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config(['leads.enabled' => true, 'leads.notify_email' => 'hello@example.nl', 'revrace.inbox' => 'hello@example.nl']);
+        $this->storage = sys_get_temp_dir() . '/rr-leads-' . uniqid();
+        mkdir($this->storage . '/app', 0777, true);
+        mkdir($this->storage . '/framework/views', 0777, true);
+        $this->app->useStoragePath($this->storage);
+        Http::fake(['api.pdok.nl/*' => Http::response(['response' => ['docs' => [['centroide_ll' => 'POINT(5.12 52.09)', 'woonplaatsnaam' => 'Utrecht']]]])]);
+        Mail::fake();
+    }
+
+    protected function tearDown(): void
+    {
+        exec('rm -rf ' . escapeshellarg($this->storage));
+        parent::tearDown();
+    }
+
+    private function login(): void
+    {
+        $secret = Totp::newSecret();
+        Beheer::save('jake@example.nl', 'Jake', 'een-lang-wachtwoord', $secret);
+        $res = $this->post('/beheer/inloggen', ['email' => 'jake@example.nl', 'password' => 'een-lang-wachtwoord', 'code' => Totp::at($secret, intdiv(time(), 30))]);
+        $this->withCookie(Beheer::COOKIE, $res->getCookie(Beheer::COOKIE)->getValue());
+    }
+
+    private function lead(string $email = 'sanne@example.nl'): array
+    {
+        $this->post('/rijschool-aanvraag', ['name' => 'Sanne', 'email' => $email, 'postcode' => '3511 AB', 'licence' => 'A2', 'start' => 'zsm', 'consent' => '1'])->assertRedirect();
+
+        return LeadBook::all()->firstWhere('email', $email);
+    }
+
+    private function join(): array
+    {
+        $this->post('/voor-rijscholen', ['name' => 'Rijschool Wierenga', 'contact' => 'André', 'email' => 'andre@example.nl', 'phone' => '0612345678',
+            'rijschoolnummer' => '6231 a1', 'postcode' => '3500 AA', 'radius_km' => '25', 'premium' => '1', 'terms' => '1'])->assertRedirect('/voor-rijscholen');
+
+        return SchoolPartners::all()->first();
+    }
+
+    public function test_aanvraag_komt_in_leadboek_met_locatie(): void
+    {
+        $l = $this->lead();
+        $this->assertSame('new', $l['status']);
+        $this->assertSame('Utrecht', $l['city']);
+        $this->assertEqualsWithDelta(52.09, $l['lat'], 0.01);
+    }
+
+    public function test_rijschool_meldt_zich_aan_en_wordt_tegen_cbr_gecontroleerd(): void
+    {
+        $this->get('/voor-rijscholen')->assertOk()->assertSee('de eerste lead is gratis', false)->assertSee('€ 50', false);
+        $p = $this->join();
+        $this->assertSame('pending', $p['status']);
+        $this->assertSame('6231A1', $p['rijschoolnummer']);
+        $this->assertTrue($p['cbr_match']);
+        $this->assertTrue($p['premium_interest']);
+        $this->assertFalse($p['premium']);
+    }
+
+    public function test_lead_exclusief_doorsturen_eerste_gratis_daarna_50(): void
+    {
+        $p = $this->join();
+        $this->login();
+        $this->post('/beheer/rijscholen/' . $p['id'], ['action' => 'activate']);
+        $this->get('/beheer?tab=leads')->assertOk();
+
+        $l = $this->lead();
+        $this->get('/beheer?tab=leads')->assertSee('Naar Rijschool Wierenga', false)->assertSee('gratis', false);
+        $this->post('/beheer/leads/' . $l['id'] . '/naar/' . $p['id'])->assertRedirect();
+        Mail::assertSent(LeadToSchool::class, fn ($m) => $m->hasTo('andre@example.nl') && $m->price === 0);
+        $this->assertSame('sent', LeadBook::find($l['id'])['status']);
+
+        // Binnen 48 uur niet nog eens doorsturen: exclusief.
+        $this->post('/beheer/leads/' . $l['id'] . '/naar/' . $p['id']);
+        $this->assertCount(1, LeadBook::find($l['id'])['assignments']);
+
+        $l2 = $this->lead('tim@example.nl');
+        $this->post('/beheer/leads/' . $l2['id'] . '/naar/' . $p['id']);
+        Mail::assertSent(LeadToSchool::class, fn ($m) => $m->price === 50);
+        $this->assertSame(2, SchoolPartners::find($p['id'])['leads_received']);
+        $this->get('/beheer?tab=leads')->assertSee('€ 50', false);
+    }
+
+    public function test_premium_partner_bovenaan_in_vinder(): void
+    {
+        $p = $this->join();
+        $this->login();
+        $this->post('/beheer/rijscholen/' . $p['id'], ['action' => 'activate']);
+        $this->post('/beheer/rijscholen/' . $p['id'], ['action' => 'premium']);
+        $this->get('/motorrijschool')->assertOk()->assertSee('RevRace-partner', false)->assertSee('Voor rijscholen', false);
+    }
+
+    public function test_niet_actieve_partner_krijgt_geen_lead(): void
+    {
+        $p = $this->join();
+        $l = $this->lead();
+        $this->login();
+        $this->post('/beheer/leads/' . $l['id'] . '/naar/' . $p['id'])->assertNotFound();
+        Mail::assertNotSent(LeadToSchool::class);
+    }
+}

@@ -8,6 +8,9 @@ use App\Http\Controllers\ShopClaimController;
 use App\Mail\ClaimAlmostDone;
 use App\Mail\ClaimApproved;
 use App\Mail\ShopMonthlyReport;
+use App\Mail\LeadToSchool;
+use App\Support\LeadBook;
+use App\Support\SchoolPartners;
 use App\Support\JsonFile;
 use App\Models\MotorReport;
 use App\Models\PartnerApplication;
@@ -34,7 +37,7 @@ use Throwable;
  */
 class DashboardController extends Controller
 {
-    public const TABS = ['overzicht' => 'Overzicht', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
+    public const TABS = ['overzicht' => 'Overzicht', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
 
     public function index(Request $request, AiSpendGuard $guard): View
     {
@@ -55,6 +58,19 @@ class DashboardController extends Controller
             'reports' => MotorReport::query()->with('motor')->latest()->limit(50)->get(),
             'leadCount' => LeadStore::count(),
         ];
+        $data['leadsNew'] = LeadBook::all()->where('status', 'new')->count();
+        $data['partnersPending'] = SchoolPartners::all()->where('status', 'pending')->count();
+        if ($tab === 'leads') {
+            $data['leads'] = LeadBook::all()->map(fn ($l) => $l + [
+                'partners' => SchoolPartners::forPoint(isset($l['lat']) ? $l : null),
+                'nearby' => self::nearbySchools($l),
+            ]);
+            $data['revenue'] = LeadBook::all()->flatMap(fn ($l) => $l['assignments'] ?? [])
+                ->groupBy(fn ($a) => substr($a['at'], 0, 7))->map(fn ($g) => ['count' => $g->count(), 'paid' => $g->where('price', '>', 0)->count(), 'sum' => $g->sum('price')])->sortKeysDesc();
+        }
+        if ($tab === 'rijscholen') {
+            $data['schoolPartners'] = SchoolPartners::all()->values();
+        }
         if ($tab === 'zaken') {
             $data['report'] = self::reportStatus();
         }
@@ -183,5 +199,76 @@ class DashboardController extends Controller
         }
 
         return redirect()->route('beheer.index', ['tab' => 'zaken'])->with('status', $ok . ' maandrapport' . ($ok === 1 ? '' : 'en') . ' over ' . $r['label'] . ' verstuurd' . ($fail ? ', ' . $fail . ' mislukt (zie log)' : '') . '.');
+    }
+
+    /** De 3 dichtstbijzijnde motorrijscholen uit de vinder (geen partner nodig), om te benaderen. */
+    public static function nearbySchools(array $lead): \Illuminate\Support\Collection
+    {
+        if (! isset($lead['lat'])) {
+            return collect();
+        }
+        $file = resource_path('data/rijscholen.json');
+        $schools = is_file($file) ? (json_decode(file_get_contents($file), true)['schools'] ?? []) : [];
+
+        return collect($schools)->map(fn ($s) => $s + ['km' => PlatformData::km($lead, $s)])->sortBy('km')->take(3)->values();
+    }
+
+    /** Lead exclusief naar een rijschoolpartner sturen (9-12-2026). */
+    public function sendLead(string $id, string $partner): RedirectResponse
+    {
+        $lead = LeadBook::find($id);
+        $p = SchoolPartners::find($partner);
+        abort_unless($lead && $p && $p['status'] === 'active', 404);
+        $last = collect($lead['assignments'] ?? [])->last();
+        if ($last && now()->diffInHours(\Illuminate\Support\Carbon::parse($last['at'])) < config('leads.reassign_hours') && $lead['status'] === 'sent') {
+            return back()->with('status', 'Deze lead is minder dan ' . config('leads.reassign_hours') . ' uur geleden naar ' . $last['name'] . ' gegaan. Exclusief betekent: eerst wachten.');
+        }
+        $price = SchoolPartners::nextPrice($p);
+        try {
+            Mail::to($p['email'])->send(new LeadToSchool($lead, $p, $price));
+        } catch (Throwable $e) {
+            Log::error('Lead doorsturen mislukt', ['lead' => $id, 'error' => $e->getMessage()]);
+
+            return back()->with('status', 'De mail naar ' . $p['name'] . ' kon niet verstuurd worden. Probeer het opnieuw.');
+        }
+        LeadBook::update($id, function ($l) use ($p, $price) {
+            $l['status'] = 'sent';
+            $l['assignments'][] = ['partner' => $p['id'], 'name' => $p['name'], 'price' => $price, 'at' => now()->toIso8601String()];
+            $l['log'][] = ['at' => now()->toIso8601String(), 'what' => 'Doorgestuurd naar ' . $p['name'] . ($price ? ' (€ ' . $price . ')' : ' (gratis eerste lead)')];
+
+            return $l;
+        });
+        SchoolPartners::update($p['id'], fn ($x) => array_merge($x, ['leads_received' => ($x['leads_received'] ?? 0) + 1]));
+
+        return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Lead doorgestuurd naar ' . $p['name'] . ($price ? ' voor € ' . $price . '.' : ', gratis als eerste lead.'));
+    }
+
+    public function leadStatus(Request $request, string $id): RedirectResponse
+    {
+        $status = (string) $request->input('status');
+        abort_unless(LeadBook::find($id) && array_key_exists($status, LeadBook::STATUSES), 404);
+        LeadBook::update($id, function ($l) use ($status) {
+            $l['status'] = $status;
+            $l['log'][] = ['at' => now()->toIso8601String(), 'what' => 'Status: ' . LeadBook::STATUSES[$status]];
+
+            return $l;
+        });
+
+        return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Status bijgewerkt.');
+    }
+
+    /** Rijschoolpartner: activeren, pauzeren, premium aan of uit. */
+    public function partnerUpdate(Request $request, string $id): RedirectResponse
+    {
+        abort_unless(SchoolPartners::find($id), 404);
+        $action = (string) $request->input('action');
+        SchoolPartners::update($id, fn ($p) => array_merge($p, match ($action) {
+            'activate' => ['status' => 'active'],
+            'pause' => ['status' => 'paused'],
+            'premium' => ['premium' => ! ($p['premium'] ?? false)],
+            default => [],
+        }));
+
+        return redirect()->route('beheer.index', ['tab' => 'rijscholen'])->with('status', 'Rijschool bijgewerkt.');
     }
 }

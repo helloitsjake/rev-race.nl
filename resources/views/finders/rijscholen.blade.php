@@ -68,5 +68,12 @@
 
     @include('partials.rijschool-lead', ['source' => 'motorrijscholen', 'title' => 'Wil je dat wij een rijschool voor je zoeken?'])
 
+    <section class="chapter chapter--tight">
+        <div class="wrap guide-cta">
+            <div><b>Heb je een motorrijschool?</b><span>Ontvang exclusieve aanvragen van motorleerlingen uit jouw regio. De eerste is gratis, daarna € {{ config('leads.price') }} per lead.</span></div>
+            <a class="btn btn--ghost" href="{{ route('schools.join') }}">Voor rijscholen</a>
+        </div>
+    </section>
+
     @include('platform._faq-groups', ['groups' => $groups, 'heading' => 'Motorrijschool kiezen', 'lead' => 'Waar je op let, en waar de cijfers vandaan komen.'])
 @endsection
