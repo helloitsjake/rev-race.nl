@@ -1,0 +1,202 @@
+{
+ "updated": "2026-12-09",
+ "provinces": {
+  "groningen": {
+   "motors": 28891,
+   "population": 602833,
+   "per1000": 47.9
+  },
+  "friesland": {
+   "motors": 34857,
+   "population": 664222,
+   "per1000": 52.5
+  },
+  "drenthe": {
+   "motors": 30385,
+   "population": 506529,
+   "per1000": 60.0
+  },
+  "overijssel": {
+   "motors": 57350,
+   "population": 1195789,
+   "per1000": 48.0
+  },
+  "flevoland": {
+   "motors": 17409,
+   "population": 456395,
+   "per1000": 38.1
+  },
+  "gelderland": {
+   "motors": 97126,
+   "population": 2161358,
+   "per1000": 44.9
+  },
+  "utrecht": {
+   "motors": 49555,
+   "population": 1409144,
+   "per1000": 35.2
+  },
+  "noord-holland": {
+   "motors": 109307,
+   "population": 2992016,
+   "per1000": 36.5
+  },
+  "zuid-holland": {
+   "motors": 128470,
+   "population": 3863397,
+   "per1000": 33.3
+  },
+  "zeeland": {
+   "motors": 20821,
+   "population": 392969,
+   "per1000": 53.0
+  },
+  "noord-brabant": {
+   "motors": 114040,
+   "population": 2664047,
+   "per1000": 42.8
+  },
+  "limburg": {
+   "motors": 51048,
+   "population": 1135328,
+   "per1000": 45.0
+  }
+ },
+ "register_total": 876961,
+ "brands": [
+  {
+   "brand": "Honda",
+   "n": 170907
+  },
+  {
+   "brand": "Yamaha",
+   "n": 136486
+  },
+  {
+   "brand": "BMW",
+   "n": 112590
+  },
+  {
+   "brand": "Suzuki",
+   "n": 92173
+  },
+  {
+   "brand": "Kawasaki",
+   "n": 86774
+  },
+  {
+   "brand": "Harley-Davidson",
+   "n": 65531
+  },
+  {
+   "brand": "KTM",
+   "n": 30504
+  },
+  {
+   "brand": "Ducati",
+   "n": 30005
+  },
+  {
+   "brand": "Triumph",
+   "n": 28775
+  },
+  {
+   "brand": "Moto Guzzi",
+   "n": 12588
+  }
+ ],
+ "new_since": "2025-01-01",
+ "new_brands": [
+  {
+   "brand": "Kawasaki",
+   "n": 6682
+  },
+  {
+   "brand": "Yamaha",
+   "n": 6121
+  },
+  {
+   "brand": "BMW",
+   "n": 5749
+  },
+  {
+   "brand": "Honda",
+   "n": 5319
+  },
+  {
+   "brand": "CFMoto",
+   "n": 3096
+  },
+  {
+   "brand": "Suzuki",
+   "n": 2566
+  },
+  {
+   "brand": "Triumph",
+   "n": 2045
+  },
+  {
+   "brand": "KTM",
+   "n": 1962
+  },
+  {
+   "brand": "Harley-Davidson",
+   "n": 1319
+  },
+  {
+   "brand": "Piaggio",
+   "n": 1173
+  }
+ ],
+ "trend": [
+  {
+   "year": 2019,
+   "n": 646046
+  },
+  {
+   "year": 2020,
+   "n": 654387
+  },
+  {
+   "year": 2021,
+   "n": 666597
+  },
+  {
+   "year": 2022,
+   "n": 677787
+  },
+  {
+   "year": 2023,
+   "n": 690724
+  },
+  {
+   "year": 2024,
+   "n": 703315
+  },
+  {
+   "year": 2025,
+   "n": 720591
+  },
+  {
+   "year": 2026,
+   "n": 739259
+  }
+ ],
+ "median_year": 2005,
+ "over40": 143102,
+ "over40_base": 876001,
+ "sources": {
+  "cbs_motors": [
+   "CBS, Motorfietsen actief; voertuigkenmerken, regio's, 1 januari (85238NED), stand 2026",
+   "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/85238NED/table"
+  ],
+  "cbs_pop": [
+   "CBS, Bevolking op 1 januari 2025 (37259ned)",
+   "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/37259ned/table"
+  ],
+  "rdw": [
+   "RDW open data, Gekentekende voertuigen (m9d7-ebf2), voertuigsoort Motorfiets, niet geexporteerd, opgevraagd 9 december 2026",
+   "https://opendata.rdw.nl/Voertuigen/Open-Data-RDW-Gekentekende_voertuigen/m9d7-ebf2"
+  ]
+ }
+}

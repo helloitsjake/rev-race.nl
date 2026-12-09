@@ -3196,3 +3196,34 @@ html.search-open, html.search-open body { overflow: hidden; }
 .kpass__grid dt { font-size: 13px; color: var(--ink-60); }
 .kpass__grid dd { margin: 2px 0 0; font: 700 17px var(--font-display); }
 .guide-calc__text .lede { margin-top: 14px; }
+
+/* Motorkaart van Nederland (9-12-2026) */
+.mk { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.mk--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .mk, .mk--two { grid-template-columns: 1fr; } }
+.mk h2 { margin-top: 6px; text-wrap: balance; }
+.mk .lede { margin-top: 14px; }
+.mk__fig { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.mk__fig figcaption { font: 600 14px var(--font-display); color: var(--ink-60); }
+.mk-chart { width: 100%; height: auto; overflow: visible; }
+.mk-chart .mk-l { font: 500 15px var(--font-body); fill: var(--ink); }
+.mk--two .mk-chart .mk-l { font-size: 20px; }
+.mk--two .mk-chart .mk-v { font-size: 18px; }
+.mk-chart .mk-v { font: 600 13px var(--font-display); fill: var(--ink-60); font-variant-numeric: tabular-nums; }
+.mk-chart .mk-b { fill: #C9C6BD; }
+.mk-chart .mk-b.is-hot { fill: var(--redline); }
+.mk__src { font-size: 13px; color: var(--ink-60); margin: 0; }
+.mk-years { list-style: none; margin: 20px 0 10px; padding: 0; display: grid; gap: 6px; }
+.mk-years li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 80px; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.mk-years span { color: var(--paper-60); font-size: 14px; }
+.mk-years i { display: block; height: 10px; width: var(--w); background: var(--asphalt-line); border-radius: 3px; }
+.mk-years li:last-child i { background: var(--redline); }
+.mk-years b { font: 700 14px var(--font-display); text-align: right; }
+.mk-big { display: grid; gap: 4px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--asphalt-line); border-radius: var(--radius-lg); }
+.mk-big b { font: 800 clamp(48px, 6vw, 72px)/1 var(--font-display); color: var(--redline); }
+.mk-big span { color: var(--paper-60); }
+.mk-press { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+@media (max-width: 860px) { .mk-press { grid-template-columns: 1fr; } }
+.mk-press__box { display: grid; gap: 10px; padding: 22px; border-radius: var(--radius-lg); background: var(--stone-dim); }
+.mk-press__box pre { margin: 0; white-space: pre-wrap; font: 14px/1.5 var(--font-mono); }
+.mk-press__box .btn { justify-self: start; }

@@ -40,4 +40,13 @@ class GuideController extends Controller
             'provinces' => PlatformData::mrbByProvince()->sort(),
         ]);
     }
+
+    /** Motorkaart van Nederland (9-12-2026): data-PR uit CBS en RDW, bedoeld om naar te linken. */
+    public function map(): View
+    {
+        $path = resource_path('data/motorkaart.json');
+        abort_unless(is_file($path), 404);
+
+        return view('guides.motorkaart', ['d' => json_decode(file_get_contents($path), true)]);
+    }
 }

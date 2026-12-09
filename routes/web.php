@@ -160,6 +160,7 @@ Route::controller(\App\Http\Controllers\GuideController::class)->middleware('cac
     Route::get('/motorrijbewijs', 'licence')->name('guides.licence');
     Route::get('/motorbeurs-utrecht', 'fair')->name('guides.fair');
     Route::get('/wegenbelasting-motor', 'roadTax')->name('guides.roadtax');
+    Route::get('/motorkaart-van-nederland', 'map')->name('guides.map');
 });
 Route::controller(\App\Http\Controllers\PlatformController::class)->middleware('cache.public:3600,86400,604800')->group(function (): void {
     Route::get('/motorverzekering', 'insurance')->name('platform.insurance');
