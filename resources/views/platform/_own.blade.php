@@ -23,7 +23,7 @@
                 @if($cost)
                     <a class="own-card" href="{{ route('platform.costs', ['motor' => $motor->id]) }}">
                         <span class="own-card__label">Kosten per maand</span>
-                        <span class="own-card__value">± € {{ $eur(($cost['total_min'] + $cost['total_max']) / 2) }} <small>per maand</small></span>
+                        <span class="own-card__value">€ {{ $eur($cost['total_min']) }} tot {{ $eur($cost['total_max']) }} <small>per maand, afhankelijk van je provincie</small></span>
                         <p>Wegenbelasting plus brandstof bij {{ $cost['km'] }} km, zonder verzekering.</p>
                         <span class="own-card__go">Reken het uit voor jou</span>
                     </a>

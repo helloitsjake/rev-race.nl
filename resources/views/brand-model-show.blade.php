@@ -48,7 +48,10 @@
 @endphp
 
 @section('title', $motor->label() . ': gewicht ' . $motor->weight_kg . ' kg, ' . $motor->power_hp . ' pk' . ($motor->top_speed_kmh ? ', topsnelheid ' . $motor->top_speed_kmh . ' km/u' : '') . ' - RevRace')
-@section('description', 'De ' . $motor->label() . ' weegt ' . $motor->weight_kg . ' kg en levert ' . $motor->power_hp . ' pk (' . number_format($motor->powerToWeight(), 2, ',', '.') . ' pk/kg)' . ($motor->top_speed_kmh ? ', topsnelheid ' . $motor->top_speed_kmh . ' km/u' : '') . '.' . ($motor->isA2Eligible() ? ' A2-geschikt.' : '') . ' Race hem tegen andere modellen en zie wat hij per maand kost.')
+@php
+    $seoCost = \App\Support\PlatformData::monthlyCost($motor);
+@endphp
+@section('description', 'De ' . $motor->label() . ' weegt ' . $motor->weight_kg . ' kg en levert ' . $motor->power_hp . ' pk (' . number_format($motor->powerToWeight(), 2, ',', '.') . ' pk/kg)' . ($motor->top_speed_kmh ? ', topsnelheid ' . $motor->top_speed_kmh . ' km/u' : '') . '.' . ($motor->isA2Eligible() ? ' A2-geschikt.' : '') . ($seoCost ? ' Kost € ' . number_format($seoCost['total_min'], 0, ',', '.') . ' tot ' . number_format($seoCost['total_max'], 0, ',', '.') . ' per maand aan belasting en brandstof.' : '') . ' Race hem tegen andere modellen.')
 
 @push('scripts')
 <script type="application/ld+json">

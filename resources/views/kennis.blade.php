@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kennisbank: motor kiezen, rijbewijs en nieuwe modellen | RevRace')
+@section('robots', 'noindex, follow')
 @section('description', 'Alles wat je moet weten over motorrijden: van je eerste motor als beginner tot verdieping voor ervaren rijders, en het laatste nieuws over nieuwe modellen.')
 
 @push('scripts')
@@ -44,7 +45,7 @@
     <div class="wrap kb-hero">
         <p class="turn"><b>T3</b> Kennisbank</p>
         <h1>Van rijbewijs tot circuit, uitgelegd</h1>
-        <p class="lede">Kort en helder, onderbouwd met officiële bronnen. Geschreven door Jake en Rory Andreas, zelf rijders op de weg en op het circuit.</p>
+        <p class="lede">Kort en helder, onderbouwd met officiële bronnen. Van de redactie van RevRace, met bronnen.</p>
     </div>
 
     @if($briefings->isNotEmpty())

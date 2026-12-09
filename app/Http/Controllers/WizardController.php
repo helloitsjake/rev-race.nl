@@ -80,7 +80,7 @@ class WizardController extends Controller
         $reasonParts = [];
 
         if ($hasAnswers) {
-            $advice = $advisor->advise($ervaring, $voorkeur, $terrein);
+            $advice = $advisor->advise($ervaring, $voorkeur, $terrein, is_numeric($lengte) ? (int) $lengte : null, is_numeric($leeftijd) ? (int) $leeftijd : null);
             $topCategories = $advice['categories'];
             $anyMatches = $advice['matches'];
 

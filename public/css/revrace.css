@@ -3117,3 +3117,9 @@ html.search-open, html.search-open body { overflow: hidden; }
 .badgepage__code { position: relative; min-width: 0; }
 .badgepage__code pre { margin: 0; padding: 16px 16px 58px; border-radius: var(--radius); background: var(--asphalt); color: #E7E5DE; font: 13px/1.6 var(--font-mono); overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
 .badgepage__code .btn { position: absolute; right: 10px; bottom: 10px; }
+/* Vergelijking: volgende stap in de kop (9-12-2026) */
+.compare-head__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.compare-head--dark .compare-head__acts .btn--ghost { border-color: var(--asphalt-line); color: var(--paper); }
+.compare-head--dark .compare-head__acts .btn--ghost:hover { border-color: var(--paper-60); }
+.shopinfo__extra { margin-top: 14px; color: var(--ink-60); max-width: 68ch; }
+.shopfacts__lead { margin: 10px 0 0; color: var(--paper-60); max-width: 70ch; }

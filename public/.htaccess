@@ -13,6 +13,10 @@
     RewriteCond %{HTTP_HOST} !^www\. [NC]
     RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+    # /index.php nooit als eigen pagina (9-12-2026: gaf 200, dubbele content met de homepage)
+    RewriteCond %{THE_REQUEST} \s/index\.php[\s?/] [NC]
+    RewriteRule ^index\.php(.*)$ /$1 [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -30,4 +34,18 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Statische bestanden lang cachen (9-12-2026). CSS en JS hebben ?v=filemtime, dus een nieuwe versie
+# komt altijd door. Let op: op Hostnet serveert nginx statische bestanden zelf; daar hoort dezelfde
+# regel in Plesk bij "Aanvullende nginx-richtlijnen" (zie DEPLOY-notities).
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>

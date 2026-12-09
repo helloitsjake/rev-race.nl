@@ -52,6 +52,20 @@ window.rrTrack = (event, params = {}) => {
       });
     });
 
+    // Wizard gestart: de eerste keuze in het formulier (9-12-2026), tegenover wizard_complete.
+    const wiz = document.querySelector('[data-wizard-form]');
+    if (wiz) wiz.addEventListener('change', () => window.rrTrack('wizard_start', {}), { once: true });
+
+    // CTA in beeld (9-12-2026): data-cta-view="naam" telt één keer per pagina als de knop half zichtbaar is.
+    if ('IntersectionObserver' in window) {
+      const seen = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        seen.unobserve(en.target);
+        window.rrTrack('cta_view', { cta: en.target.dataset.ctaView });
+      }), { threshold: 0.5 });
+      document.querySelectorAll('[data-cta-view]').forEach((el) => seen.observe(el));
+    }
+
     // Events die al in de HTML staan (bijvoorbeeld een wizard-uitslag): data-track-view.
     document.querySelectorAll('[data-track-view]').forEach((el) => {
       let params = {};

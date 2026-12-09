@@ -65,11 +65,20 @@ class MotorAdvisorTest extends TestCase
 
     public function test_bochten_voor_ervaren_rijders_kiest_een_licht_middengewicht_boven_de_zwaarste_superbike(): void
     {
-        $this->motor('Triumph', 'Daytona 675', 2009, 126, 162, 'sport');
+        // Gelijke bouwjaren, zodat alleen gewicht en vermogen tellen (recentheid weegt sinds 9-12-2026 mee).
+        $this->motor('Triumph', 'Daytona 675', 2019, 126, 162, 'sport');
         $this->motor('Ducati', 'Panigale V4 R', 2019, 221, 193, 'sport');
-        $this->motor('Kawasaki', 'ZX-14R', 2016, 200, 268, 'sport');
+        $this->motor('Kawasaki', 'ZX-14R', 2019, 200, 268, 'sport');
 
-        $this->assertSame('Triumph Daytona 675 2009', $this->names('ervaren', 'bochten')[0]);
+        $this->assertSame('Triumph Daytona 675 2019', $this->names('ervaren', 'bochten')[0]);
+    }
+
+    public function test_een_recente_motor_wint_van_een_vergelijkbare_oude(): void
+    {
+        $this->motor('Honda', 'Shadow 750', 2010, 45, 251, 'cruiser');
+        $this->motor('Honda', 'Rebel 500', 2024, 46, 191, 'cruiser');
+
+        $this->assertSame('Honda Rebel 500 2024', $this->names('beginner', 'relax')[0]);
     }
 
     public function test_snelheid_zet_het_meeste_vermogen_per_kilo_bovenaan(): void

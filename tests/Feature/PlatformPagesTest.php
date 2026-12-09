@@ -70,7 +70,7 @@ class PlatformPagesTest extends TestCase
             ->assertSee('vrijdag');
         $this->get('/motorzaken/utrecht/utrecht/bestaat-niet')->assertNotFound();
 
-        $this->get('/sitemaps/paginas.xml')->assertOk()
+        $this->get('/sitemaps/motorzaken.xml')->assertOk()
             ->assertSee(route('platform.dealers.shop', ['utrecht', 'utrecht', 'kruiswijk-motoren']), false)
             ->assertSee(route('platform.dealers.city', ['utrecht', 'utrecht']), false);
     }
@@ -129,9 +129,15 @@ class PlatformPagesTest extends TestCase
     {
         $this->get('/sitemaps/paginas.xml')->assertOk()
             ->assertSee(route('platform.insurance'), false)
+            ->assertSee(route('platform.trackdays.circuit', 'assen'), false);
+        // Motorzaken staan sinds 9-12-2026 in een eigen sitemap met een eigen lastmod.
+        $this->get('/sitemaps/motorzaken.xml')->assertOk()
+            ->assertSee(route('platform.dealers'), false)
             ->assertSee(route('platform.dealers.brand', 'honda'), false)
-            ->assertSee(route('platform.trackdays.circuit', 'assen'), false)
+            ->assertSee('/motorzaken/utrecht/utrecht/kruiswijk-motoren', false)
+            ->assertSee('<lastmod>', false)
             ->assertDontSee(route('platform.dealers.brand', 'yamaha'), false);
+        $this->get('/sitemap.xml')->assertSee(route('sitemaps.motorzaken'), false);
     }
 
     public function test_zonder_data_geen_paginas(): void

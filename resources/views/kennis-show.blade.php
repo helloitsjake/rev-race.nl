@@ -2,12 +2,18 @@
 
 @section('title', $article->title . ' - RevRace')
 @section('description', $article->meta_description ?: $article->excerpt)
+{{-- Kennisbank op noindex tot de artikelen herschreven zijn (besluit Jake 9-12-2026). Per artikel weer aan
+     via config revrace.kennis_indexable. --}}
+@section('robots', $article->isIndexable() ? 'index, follow' : 'noindex, follow')
 
 @php
+    // Artikelen die op een externe bron gebaseerd zijn, krijgen "RevRace redactie" als auteur, niet Jake
+    // en Rory: zij hebben ze niet zelf geschreven (9-12-2026).
+    $authorName = $article->displayAuthor();
     // "Jake en Rory Andreas" wordt twee personen voor het schema en twee gezichten in de byline.
-    $authorNames = $article->author_name === 'Jake en Rory Andreas'
+    $authorNames = $authorName === 'Jake en Rory Andreas'
         ? ['Jake Andreas', 'Rory Andreas']
-        : array_filter([$article->author_name]);
+        : array_filter([$authorName]);
     $faces = ['Jake Andreas' => ['jake-202.jpg', '52% 18%'], 'Rory Andreas' => ['rory-203.jpg', '24% 22%']];
 
     $body = $article->renderedBody();
@@ -43,7 +49,7 @@
     'image' => $article->cover_image_url,
     'datePublished' => $article->published_at?->toIso8601String(),
     'dateModified' => $article->updated_at?->toIso8601String(),
-    'author' => $article->author_name
+    'author' => $authorName && $authorName !== 'RevRace redactie'
         ? array_map(fn ($name) => ['@type' => 'Person', 'name' => $name], $authorNames)
         : ['@type' => 'Organization', 'name' => 'RevRace'],
     'publisher' => ['@type' => 'Organization', 'name' => 'RevRace'],
@@ -60,14 +66,14 @@
             <p class="lede">{{ $article->excerpt }}</p>
         @endif
         <div class="byline">
-            @if($article->author_name)
+            @if($authorName)
                 <span class="authors">
                     <span class="faces">
                         @foreach($authorNames as $name)
                             @isset($faces[$name])<img src="{{ asset('images/team/'.$faces[$name][0]) }}" alt="" style="object-position:{{ $faces[$name][1] }}" width="38" height="38">@endisset
                         @endforeach
                     </span>
-                    {{ $article->author_name }}
+                    {{ $authorName }}
                 </span>
             @endif
             @if($article->published_at)<span>{{ $article->published_at->translatedFormat('j F Y') }}</span>@endif
@@ -113,14 +119,14 @@
                 </div>
             @endif
 
-            @if($article->author_name)
+            @if($authorName)
                 <div class="authorbox">
                     <span class="faces">
                         @foreach($authorNames as $name)
                             @isset($faces[$name])<img src="{{ asset('images/team/'.$faces[$name][0]) }}" alt="{{ $name }}" style="object-position:{{ $faces[$name][1] }}" width="56" height="56">@endisset
                         @endforeach
                     </span>
-                    <div><b>{{ $article->author_name }}</b>@if($article->author_bio)<p>{{ $article->author_bio }}</p>@endif</div>
+                    <div><b>{{ $authorName }}</b>@if($article->author_bio)<p>{{ $article->author_bio }}</p>@endif</div>
                 </div>
             @endif
         </div>

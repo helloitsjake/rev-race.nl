@@ -1,6 +1,7 @@
 @extends('layouts.app', ['embedded' => true])
 
 @section('title', 'RevRace embed')
+@section('robots', 'noindex, follow')
 
 @section('content')
     <header class="chapter chapter--tight" style="padding-bottom:0">

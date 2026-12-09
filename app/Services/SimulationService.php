@@ -6,6 +6,22 @@ use App\Models\Motor;
 
 class SimulationService
 {
+    /** Gemiddelde rijder als er niets is ingevuld (9-12-2026: leeg veld rekende met 0 kg). */
+    public const DEFAULT_RIDER_KG = 75;
+
+    /** Maximale remvertraging op droog asfalt, voor elke modus gelijk (ongeveer 1 g, goede rijder). */
+    private const BRAKE_DECEL = 9.8;
+
+    /** Van krukas naar achterwiel gaat ongeveer 10% verloren (ketting, versnellingsbak). */
+    private const DRIVETRAIN_EFFICIENCY = 0.9;
+
+    public static function riderKg(mixed $kg): int
+    {
+        $kg = (int) $kg;
+
+        return $kg > 0 ? min($kg, 200) : self::DEFAULT_RIDER_KG;
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -14,8 +30,8 @@ class SimulationService
         $condition = $this->condition($options['road_condition'] ?? 'dry');
         $distance = (int) ($options['distance_m'] ?? 500);
         $roadType = $options['road_type'] ?? 'straight';
-        $riderA = (int) ($options['rider_a_kg'] ?? 0);
-        $riderB = (int) ($options['rider_b_kg'] ?? $riderA);
+        $riderA = self::riderKg($options['rider_a_kg'] ?? 0);
+        $riderB = self::riderKg($options['rider_b_kg'] ?? $riderA);
 
         $a = $this->simulate($motorA, $distance, $condition, $riderA, $roadType);
         $b = $this->simulate($motorB, $distance, $condition, $riderB, $roadType);
@@ -44,7 +60,7 @@ class SimulationService
         $condition = $this->condition($roadCondition);
         $speedMs = $speedKmh / 3.6;
         $weightFactor = (200 / max($motor->weight_kg, 1)) ** 0.15;
-        $decel = 9.5 * $condition['mu_b'] * $weightFactor;
+        $decel = self::BRAKE_DECEL * $condition['mu_b'] * $weightFactor;
         $distance = ($speedMs ** 2) / (2 * $decel);
 
         return [
@@ -107,7 +123,7 @@ class SimulationService
 
             $driveForce = min(
                 ($motor->torque_nm * $this->torqueFactor($motor, $velocity) * $gearRatio[$gear]) / 0.305,
-                ($motor->power_hp * 745.7) / max($velocity, 1),
+                ($motor->power_hp * 745.7 * self::DRIVETRAIN_EFFICIENCY) / max($velocity, 1),
                 $maxForce,
             );
 
@@ -141,7 +157,7 @@ class SimulationService
         $shiftSpeed = [0, 0, 18, 30, 44, 58, 75];
         $gearRatio = [0, 12.5, 8.8, 6.8, 5.5, 4.6, 4.0];
         $totalMass = $motor->weight_kg + $extraMass;
-        $brakingDecel = 12.5 * $condition['mu_b'];
+        $brakingDecel = self::BRAKE_DECEL * $condition['mu_b'];
         $maxForce = $condition['mu_t'] * $totalMass * $gravity;
         // Bochtsnelheid: de bandengrip bepaalt de basis, een lichtere motor stuurt sneller in en houdt
         // meer reserve. Lichter is dus iets sneller door de bocht, zwaarder iets langzamer.
@@ -214,7 +230,7 @@ class SimulationService
 
                 $driveForce = $velocity < $target ? min(
                     ($motor->torque_nm * $this->torqueFactor($motor, $velocity) * $gearRatio[$gear]) / 0.305,
-                    ($motor->power_hp * 745.7) / max($velocity, 1),
+                    ($motor->power_hp * 745.7 * self::DRIVETRAIN_EFFICIENCY) / max($velocity, 1),
                     $maxForce,
                 ) : 0;
 
@@ -237,14 +253,33 @@ class SimulationService
         return ['time' => $time, 'samples' => $samples];
     }
 
+    /**
+     * Hoeveel van het koppel er bij lage snelheid al is. Twins, boxers en eencilinders trekken vroeg,
+     * driecilinders en V4's zitten ertussen, viercilinders in lijn komen later op toeren, elektrisch
+     * heeft alles vanaf stilstand. (9-12-2026: eerder telde elke 'v' in de omschrijving als twin, en
+     * eencilinders en elektrisch kregen de slappe viercilindercurve.)
+     */
     private function torqueFactor(Motor $motor, float $velocity): float
     {
-        $engine = strtolower($motor->engine_type);
+        [$start, $full] = match (self::engineClass($motor->engine_type)) {
+            'electric' => [1.0, 1.0],
+            'twin' => [0.85, 8.0],
+            'triple' => [0.76, 11.0],
+            default => [0.68, 15.0],
+        };
 
-        if (str_contains($engine, 'twin') || str_contains($engine, 'v')) {
-            return $velocity < 8 ? 0.85 + ($velocity / 8 * 0.15) : 1.0;
-        }
+        return $velocity < $full ? $start + ($velocity / $full * (1 - $start)) : 1.0;
+    }
 
-        return $velocity < 15 ? 0.68 + ($velocity / 15 * 0.32) : 1.0;
+    public static function engineClass(?string $engineType): string
+    {
+        $e = strtolower((string) $engineType);
+
+        return match (true) {
+            str_contains($e, 'elektr') || str_contains($e, 'electric') => 'electric',
+            str_contains($e, 'inline-3') || str_contains($e, 'triple') || str_contains($e, 'driecilinder') || str_starts_with($e, 'v4') => 'triple',
+            str_contains($e, 'twin') || str_contains($e, 'boxer') || str_contains($e, 'single') || str_contains($e, 'eencilinder') || str_contains($e, 'tweecilinder') => 'twin',
+            default => 'four',
+        };
     }
 }

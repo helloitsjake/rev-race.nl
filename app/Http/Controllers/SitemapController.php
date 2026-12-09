@@ -31,10 +31,14 @@ class SitemapController extends Controller
 
     public function index(): Response
     {
+        // Per bestand een eigen lastmod (9-12-2026): eerder kreeg alles de laatste wijziging van een motor
+        // (14 oktober), waardoor Google de nieuwe motorzaken- en plaatspagina's niet als nieuw zag.
         $lastmod = Motor::query()->max('updated_at');
+        $pagesLastmod = max(array_filter([(string) $lastmod, $this->dataLastmod(['verzekeraars', 'mrb', 'trackdays']), (string) Article::query()->max('updated_at')]));
         $files = [
-            ['loc' => route('sitemaps.pages'), 'lastmod' => $lastmod],
+            ['loc' => route('sitemaps.pages'), 'lastmod' => $pagesLastmod],
             ['loc' => route('sitemaps.models'), 'lastmod' => $lastmod],
+            ['loc' => route('sitemaps.motorzaken'), 'lastmod' => $this->shopsLastmod()],
         ];
         for ($n = 1; $n <= $this->comparisonFileCount(); $n++) {
             $files[] = ['loc' => route('sitemaps.comparisons', $n), 'lastmod' => $lastmod];
@@ -56,7 +60,7 @@ class SitemapController extends Controller
 
         $urls = collect([
             'home', 'wizard.index', 'simulation.index', 'most-searched.index', 'partners.index',
-            'partners.apply', 'how-it-works', 'kennis.index', 'about', 'privacy', 'disclaimer', 'terms', 'contact', 'yearly-report.show',
+            'partners.apply', 'how-it-works', 'about', 'privacy', 'disclaimer', 'terms', 'contact', 'yearly-report.show',
         ])->map(fn ($name) => [route($name), null]);
 
         foreach (['brands.index', 'segments.index', 'a2-motoren'] as $name) {
@@ -80,7 +84,7 @@ class SitemapController extends Controller
         foreach (Partner::query()->verified()->get() as $partner) {
             $urls->push([route('partners.show', $partner), $partner->updated_at]);
         }
-        foreach (Article::query()->published()->get() as $article) {
+        foreach (Article::query()->published()->get()->filter->isIndexable() as $article) {
             $urls->push([route('kennis.show', $article), $article->updated_at]);
         }
         foreach (array_keys(ToplijstController::lists()) as $slug) {
@@ -91,29 +95,58 @@ class SitemapController extends Controller
         $platform = [
             'platform.insurance' => ! empty(PlatformData::insurance()['insurers']),
             'platform.costs' => PlatformData::mrbByProvince()->isNotEmpty(),
-            'platform.dealers' => PlatformData::dealers()->isNotEmpty(),
             'platform.trackdays' => PlatformData::organizers()->isNotEmpty(),
         ];
         foreach (array_keys(array_filter($platform)) as $name) {
             $urls->push([route($name), null]);
         }
-        foreach (PlatformData::dealerProvinces()->keys() as $slug) {
-            $urls->push([route('platform.dealers.province', $slug), null]);
-        }
-        foreach (PlatformData::cities() as $c) {
-            $urls->push([route('platform.dealers.city', [$c['province_slug'], $c['slug']]), null]);
-        }
-        foreach (PlatformData::allShops() as $d) {
-            $urls->push([PlatformData::shopUrl($d), null]);
-        }
-        foreach (PlatformData::dealerBrands()->keys() as $brand) {
-            $urls->push([route('platform.dealers.brand', Str::slug($brand)), null]);
-        }
         foreach (PlatformData::listedCircuits()->keys() as $slug) {
-            $urls->push([route('platform.trackdays.circuit', $slug), null]);
+            $urls->push([route('platform.trackdays.circuit', $slug), $this->dataLastmod(['trackdays'])]);
         }
 
         return $this->urlset($urls->all());
+    }
+
+    /** Motorzaken (9-12-2026): overzicht, provincies, plaatsen, zaken en merken in een eigen sitemap. */
+    public function motorzaken(): Response
+    {
+        $at = $this->shopsLastmod();
+        $urls = collect();
+        if (PlatformData::dealers()->isNotEmpty()) {
+            $urls->push([route('platform.dealers'), $at]);
+        }
+        foreach (PlatformData::dealerProvinces()->keys() as $slug) {
+            $urls->push([route('platform.dealers.province', $slug), $at]);
+        }
+        foreach (PlatformData::cities() as $c) {
+            $urls->push([route('platform.dealers.city', [$c['province_slug'], $c['slug']]), $at]);
+        }
+        $verified = \App\Support\VerifiedShops::all();
+        foreach (PlatformData::allShops() as $d) {
+            $key = \App\Support\ShopStats::key($d);
+            $urls->push([PlatformData::shopUrl($d), $verified[$key]['at'] ?? $at]);
+        }
+        foreach (PlatformData::dealerBrands()->keys() as $brand) {
+            $urls->push([route('platform.dealers.brand', Str::slug($brand)), $at]);
+        }
+
+        return $this->urlset($urls->all());
+    }
+
+    /** Laatste wijziging van de genoemde databestanden in resources/data, als ISO-datum. */
+    private function dataLastmod(array $names): ?string
+    {
+        $times = array_filter(array_map(fn ($n) => @filemtime(resource_path('data/' . $n . '.json')) ?: null, $names));
+
+        return $times ? date(DATE_ATOM, max($times)) : null;
+    }
+
+    private function shopsLastmod(): ?string
+    {
+        $data = $this->dataLastmod(['dealers', 'motorzaken-rdw', 'motorzaken-osm']);
+        $verified = @filemtime(\App\Support\VerifiedShops::path()) ?: null;
+
+        return $verified && (! $data || $verified > strtotime($data)) ? date(DATE_ATOM, $verified) : $data;
     }
 
     public function models(): Response

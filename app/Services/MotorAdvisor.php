@@ -22,7 +22,7 @@ class MotorAdvisor
             'relax' => ['cruiser' => 2, 'retro' => 2, 'tourer' => 1],
         ],
         'terrein' => [
-            'snelweg' => ['tourer' => 3, 'adventure' => 1, 'cruiser' => 1],
+            'snelweg' => ['tourer' => 4, 'adventure' => 2, 'cruiser' => 1],
             'binnendoor' => ['naked' => 3, 'sport' => 1, 'retro' => 1],
             'bergen' => ['adventure' => 2, 'sport' => 2, 'naked' => 1],
         ],
@@ -57,13 +57,14 @@ class MotorAdvisor
      * @param  array<int, string>  $terrein
      * @return array{matches: Collection<int, Motor>, categories: array<int, string>}
      */
-    public function advise(string $ervaring, ?string $voorkeur, array $terrein = []): array
+    public function advise(string $ervaring, ?string $voorkeur, array $terrein = [], ?int $lengte = null, ?int $leeftijd = null): array
     {
         $categories = $this->topCategories($this->scoreCategories($voorkeur, $terrein));
-        $motors = $this->match($categories, $ervaring);
+        // Onder de 20 mag je wettelijk hooguit A2 rijden, wat je ervaring ook is (9-12-2026).
+        $motors = $this->match($categories, $leeftijd !== null && $leeftijd < 20 ? 'beginner' : $ervaring);
 
         return [
-            'matches' => $this->rank($motors, $voorkeur, $ervaring),
+            'matches' => $this->rank($motors, $voorkeur, $ervaring, $lengte),
             'categories' => $categories,
         ];
     }
@@ -154,8 +155,9 @@ class MotorAdvisor
      *
      * @return Collection<int, Motor>
      */
-    private function rank(Collection $motors, ?string $voorkeur, string $ervaring): Collection
+    private function rank(Collection $motors, ?string $voorkeur, string $ervaring, ?int $lengte = null): Collection
     {
+        $thisYear = (int) date('Y');
         $bounds = $motors->groupBy('category')->map(function (Collection $group) {
             $ptw = $group->map(fn (Motor $motor) => $motor->powerToWeight());
             $kg = $group->pluck('weight_kg');
@@ -167,7 +169,7 @@ class MotorAdvisor
         });
 
         return $motors
-            ->map(function (Motor $motor) use ($voorkeur, $ervaring, $bounds) {
+            ->map(function (Motor $motor) use ($voorkeur, $ervaring, $bounds, $thisYear, $lengte) {
                 $b = $bounds[$motor->category];
                 $sport = ($motor->powerToWeight() - $b['ptwMin']) / $b['ptwRange'];
                 $light = 1 - ($motor->weight_kg - $b['kgMin']) / $b['kgRange'];
@@ -184,7 +186,22 @@ class MotorAdvisor
                 // uitgekeken bent.
                 $ervaringScore = $ervaring === 'beginner' ? 1 - abs($sport - 0.5) * 1.4 : 0.0;
 
-                $motor->matchScore = ($voorkeurScore * 3) + ($ervaringScore * 2);
+                // Recent telt mee (9-12-2026): wie nu een motor zoekt, wil geen advies uit 2001. Een motor
+                // van dit jaar scoort 1, vijftien jaar of ouder 0.
+                $recent = max(0, min(1, 1 - ($thisYear - (int) $motor->year) / 15));
+
+                // Beginners zijn geholpen met een lichte motor: makkelijker te keren en op te vangen.
+                $beginnerLight = $ervaring === 'beginner' ? $light : 0.0;
+
+                // Zithoogte tegen lengte, alleen waar we de zithoogte kennen: binnenbeenlengte is grofweg
+                // 45% van je lengte, en tot 3 cm erboven kom je nog met je voeten bij de grond.
+                $seatPenalty = 0.0;
+                if ($lengte && $motor->seat_height_mm) {
+                    $reach = $lengte * 4.5 + 30; // mm
+                    $seatPenalty = max(0, ($motor->seat_height_mm - $reach) / 60);
+                }
+
+                $motor->matchScore = ($voorkeurScore * 3) + ($ervaringScore * 2) + ($recent * 2.5) + ($beginnerLight * 1.2) - min($seatPenalty, 2);
 
                 return $motor;
             })
