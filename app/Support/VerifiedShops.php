@@ -42,6 +42,26 @@ class VerifiedShops
         self::$cache = null;
     }
 
+    /** Premium (9-12-2026): uitgelicht en hoger in de vinder, € 50 per maand (zelf factureren). */
+    public static function isPremium(array|string $shop): bool
+    {
+        $key = is_array($shop) ? ShopStats::key($shop) : $shop;
+
+        return ! empty(self::all()[$key]['premium']);
+    }
+
+    public static function togglePremium(string $key): void
+    {
+        JsonFile::update(self::path(), function (array $all) use ($key) {
+            if (isset($all[$key])) {
+                $all[$key]['premium'] = empty($all[$key]['premium']);
+            }
+
+            return $all;
+        });
+        self::$cache = null;
+    }
+
     public static function remove(string $key): void
     {
         JsonFile::update(self::path(), function (array $all) use ($key) {

@@ -14,7 +14,7 @@
         ]],
         ['title' => 'Kosten', 'items' => [
             ['q' => 'Wat kost het?', 'a' => 'De eerste lead is gratis. Daarna € ' . $price . ' per lead, exclusief btw. Je betaalt alleen voor leads die je krijgt, met één factuur per maand. Geen abonnement, geen opstartkosten.'],
-            ['q' => 'Wat is een premium partner?', 'a' => 'Een premium partner staat uitgelicht in de rijschoolvinder op RevRace, bovenaan in zijn regio en met het label Partner. Daar hoort een vast maandbedrag bij. Vink het aan in het formulier, dan sturen we je de mogelijkheden.'],
+            ['q' => 'Wat is een premium partner?', 'a' => 'Een premium partner staat uitgelicht in de rijschoolvinder op RevRace, bovenaan in zijn regio en met het label Partner. Dat kost € ' . config('leads.premium_price') . ' per maand, maandelijks opzegbaar. Vink het aan in het formulier, dan zetten we het voor je klaar.'],
         ]],
     ]);
 @endphp

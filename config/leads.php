@@ -27,6 +27,16 @@ return [
     'free_first' => 1,
     'reassign_hours' => 48,
     'default_radius_km' => 25,
+    'premium_price' => 50, // per maand: uitgelicht en hoger in de vinder
+
+    // Conceptmails in hello@rev-race.nl (IMAP, map Concepten). Zelfde account als de verzendende mail.
+    'drafts' => [
+        'host' => env('LEADS_IMAP_HOST', env('MAIL_HOST')),
+        'port' => (int) env('LEADS_IMAP_PORT', 993),
+        'user' => env('LEADS_IMAP_USER', env('MAIL_USERNAME')),
+        'password' => env('LEADS_IMAP_PASSWORD', env('MAIL_PASSWORD')),
+        'folder' => env('LEADS_IMAP_DRAFTS', 'INBOX.Drafts'),
+    ],
 
     // Kennisartikelen (slug) waaronder het rijschoolformulier staat.
     'articles' => [

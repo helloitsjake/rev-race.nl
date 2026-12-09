@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Mail\LeadToSchool;
 use App\Support\Beheer;
+use App\Support\DrivingSchools;
 use App\Support\LeadBook;
+use App\Support\MailDrafts;
 use App\Support\SchoolPartners;
 use App\Support\Totp;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -29,10 +31,12 @@ class LeadmachineTest extends TestCase
         $this->app->useStoragePath($this->storage);
         Http::fake(['api.pdok.nl/*' => Http::response(['response' => ['docs' => [['centroide_ll' => 'POINT(5.12 52.09)', 'woonplaatsnaam' => 'Utrecht']]]])]);
         Mail::fake();
+        MailDrafts::fake();
     }
 
     protected function tearDown(): void
     {
+        MailDrafts::$fake = null;
         exec('rm -rf ' . escapeshellarg($this->storage));
         parent::tearDown();
     }
@@ -119,5 +123,67 @@ class LeadmachineTest extends TestCase
         $this->login();
         $this->post('/beheer/leads/' . $l['id'] . '/naar/' . $p['id'])->assertNotFound();
         Mail::assertNotSent(LeadToSchool::class);
+    }
+
+    private function trial(string $email = 'sanne@example.nl'): array
+    {
+        $this->post('/rijschool-aanvraag', ['name' => 'Sanne', 'email' => $email, 'postcode' => '3511 AB', 'licence' => 'A2', 'start' => 'zsm', 'consent' => '1', 'school' => '6231A1'])->assertRedirect();
+
+        return LeadBook::all()->firstWhere('email', $email);
+    }
+
+    public function test_proefles_bij_gekozen_school_zet_concept_klaar(): void
+    {
+        $this->get('/motorrijschool')->assertSee('Vraag een proefles aan', false)->assertSee('/motorrijschool/6231A1/proefles', false);
+        $this->get('/motorrijschool/6231A1/proefles')->assertOk()->assertSee('Proefles aanvragen bij Andre Wierenga', false)->assertSee('name="school" value="6231A1"', false);
+        $this->get('/motorrijschool/XXXX/proefles')->assertNotFound();
+
+        $l = $this->trial();
+        $this->assertSame('sent', LeadBook::find($l['id'])['status']);
+        $this->assertSame('eerste', LeadBook::find($l['id'])['draft']['situation']);
+        $d = MailDrafts::$fake[0];
+        $this->assertStringContainsString('Proefles-aanvraag via RevRace: Sanne', $d['subject']);
+        $this->assertStringContainsString('Deze eerste aanvraag is gratis', $d['body']);
+        $this->assertStringContainsString('€ 50 per maand', $d['body']);
+        $this->assertStringContainsString('sanne@example.nl', $d['body']);
+
+        $this->trial('tim@example.nl');
+        $d2 = MailDrafts::$fake[1];
+        $this->assertStringContainsString('halen we Andre Wierenga', $d2['body']);
+        $this->assertSame(2, DrivingSchools::status('6231A1')['leads']);
+    }
+
+    public function test_niet_betaald_van_de_site_en_terug(): void
+    {
+        $this->trial();
+        $this->login();
+        $this->get('/beheer?tab=leads')->assertSee('Niet betaald: van de site halen', false)->assertSee('klaar in Concepten', false);
+        $this->post('/beheer/vinder/6231A1', ['action' => 'remove'])->assertRedirect();
+        $this->assertTrue(DrivingSchools::isRemoved('6231A1'));
+        $this->get('/motorrijschool')->assertDontSee('/motorrijschool/6231A1/proefles', false);
+        $this->get('/motorrijschool/6231A1/proefles')->assertNotFound();
+        $this->get('/beheer?tab=rijscholen')->assertSee('Van de site gehaald', false);
+        $this->post('/beheer/vinder/6231A1', ['action' => 'restore']);
+        $this->assertFalse(DrivingSchools::isRemoved('6231A1'));
+    }
+
+    public function test_partner_krijgt_concept_met_prijs(): void
+    {
+        $p = $this->join();
+        $this->login();
+        $this->post('/beheer/rijscholen/' . $p['id'], ['action' => 'activate']);
+        $this->trial();
+        $this->assertStringContainsString('gratis, dit is jullie eerste lead', MailDrafts::$fake[0]['body']);
+        $this->assertSame('andre@example.nl', MailDrafts::$fake[0]['to']);
+        $this->trial('tim@example.nl');
+        $this->assertStringContainsString('Kosten: € 50', MailDrafts::$fake[1]['body']);
+    }
+
+    public function test_concept_bevat_imap_bericht(): void
+    {
+        $m = MailDrafts::message('hello@example.nl', 'info@school.nl', 'Proefles-aanvraag', "Hallo,\nTest é");
+        $this->assertStringContainsString('To: info@school.nl', $m);
+        $this->assertStringContainsString('Content-Type: text/plain; charset=UTF-8', $m);
+        $this->assertStringContainsString(base64_encode("Hallo,\nTest é"), str_replace("\r\n", '', $m));
     }
 }

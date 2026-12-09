@@ -70,6 +70,7 @@ class DashboardController extends Controller
         }
         if ($tab === 'rijscholen') {
             $data['schoolPartners'] = SchoolPartners::all()->values();
+            $data['removedSchools'] = collect(\App\Support\DrivingSchools::removedNumbers())->map(fn ($nr) => \App\Support\DrivingSchools::find($nr))->filter()->values();
         }
         if ($tab === 'zaken') {
             $data['report'] = self::reportStatus();
@@ -105,7 +106,45 @@ class DashboardController extends Controller
             $msg = $claim['shop_name'] . ' is geverifieerd, maar de welkomstmail kon niet verstuurd worden. Probeer het later opnieuw of mail zelf.';
         }
 
+        // Leadmachine (9-12-2026): premiumaanbod als concept in hello@, Jake verstuurt zelf.
+        $ok = \App\Support\MailDrafts::put($claim['email'], 'Uitgelicht op RevRace: ' . $claim['shop_name'], implode("\n", [
+            'Hallo ' . ($claim['first_name'] ?? '') . ',',
+            '',
+            'Welkom als geverifieerde locatie op RevRace. ' . $claim['shop_name'] . ' staat nu met een vinkje op de Motorkaart en in onze dealer- en motorzaakvinder, en je ontvangt elke maand een rapport met hoe vaak bezoekers je zaak bekeken.',
+            '',
+            'Wil je meer opvallen? Als premium partner sta je uitgelicht en hoger in de vinder in jouw regio, met het label Partner. Dat kost € ' . config('leads.premium_price') . ' per maand, maandelijks opzegbaar.',
+            '',
+            'Interesse? Antwoord gewoon op deze mail, dan zetten we het voor je aan.',
+            '',
+            'Groet,',
+            'Jake van RevRace',
+            'https://www.rev-race.nl',
+        ]), config('revrace.inbox'));
+        ClaimStore::log($id, $ok ? 'Concept premiumaanbod klaargezet' : 'Concept premiumaanbod MISLUKT');
+        $msg .= $ok ? ' Het premiumaanbod staat als concept in je mailbox.' : ' Het concept met het premiumaanbod kon niet klaargezet worden.';
+
         return redirect()->route('beheer.index', ['tab' => 'claims'])->with('status', $msg);
+    }
+
+    public function shopPremium(string $id): RedirectResponse
+    {
+        $claim = ClaimStore::find($id);
+        abort_unless($claim && $claim['status'] === 'approved', 404);
+        VerifiedShops::togglePremium($claim['shop']);
+        $on = VerifiedShops::isPremium($claim['shop']);
+        ClaimStore::log($id, $on ? 'Premium aan' : 'Premium uit');
+
+        return back()->with('status', $claim['shop_name'] . ($on ? ' is nu premium (€ ' . config('leads.premium_price') . ' per maand, zelf factureren).' : ' is geen premium meer.'));
+    }
+
+    /** Rijschool uit de vinder halen of terugzetten (9-12-2026, regel Jake: niet betalen is van de site). */
+    public function schoolListing(Request $request, string $nr): RedirectResponse
+    {
+        abort_unless(\App\Support\DrivingSchools::find($nr), 404);
+        $remove = $request->input('action') === 'remove';
+        \App\Support\DrivingSchools::setRemoved($nr, $remove);
+
+        return back()->with('status', \App\Support\DrivingSchools::find($nr)['name'] . ($remove ? ' is uit de rijschoolvinder gehaald (zichtbaar binnen 24 uur door de cache).' : ' staat weer in de rijschoolvinder.'));
     }
 
     public function nudge(string $id): RedirectResponse

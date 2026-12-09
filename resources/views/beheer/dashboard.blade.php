@@ -108,11 +108,15 @@
                         <dl class="bh-dl">
                             <dt>E-mail</dt><dd><a href="mailto:{{ $l['email'] }}">{{ $l['email'] }}</a></dd>
                             <dt>Telefoon</dt><dd>{{ $l['phone'] ?: '-' }}</dd>
+                            @if(! empty($l['school_name']))
+                                <dt>Gekozen school</dt><dd><b>{{ $l['school_name'] }}</b> · {{ \App\Support\DrivingSchools::status($l['school'])['leads'] ?? 0 }}e aanvraag{{ \App\Support\DrivingSchools::partner($l['school']) ? ' · partner' : ' · geen partner' }}</dd>
+                                <dt>Concept</dt><dd>@if(! empty($l['draft']['ok']))<span class="bh-tick">✓ klaar in Concepten</span> aan {{ $l['draft']['to'] ?: 'jezelf (geen mailadres, bellen)' }}@else<b style="color:var(--bad)">niet gelukt, mail zelf</b>@endif</dd>
+                            @endif
                             @foreach($l['assignments'] ?? [] as $a)<dt>Doorgestuurd</dt><dd>{{ $a['name'] }}, {{ $date($a['at']) }}, {{ $a['price'] ? '€ ' . $a['price'] : 'gratis' }}</dd>@endforeach
                         </dl>
                         <div style="display:grid;gap:10px;min-width:0">
                             @if($l['partners']->isNotEmpty())
-                                <b style="font:700 13.5px var(--display)">Partners in de buurt</b>
+                                <b style="font:700 13.5px var(--font-display)">Partners in de buurt</b>
                                 @foreach($l['partners'] as $p)
                                     <form method="post" action="{{ route('beheer.leads.send', [$l['id'], $p['id']]) }}" style="margin:0">@csrf<button class="bh-btn {{ $loop->first && $l['status'] === 'new' ? 'bh-btn--go' : '' }}" type="submit" style="width:100%;justify-content:space-between">Naar {{ $p['name'] }} <small style="opacity:.75;font-weight:500">{{ round($p['km']) }} km · {{ \App\Support\SchoolPartners::nextPrice($p) ? '€ ' . \App\Support\SchoolPartners::nextPrice($p) : 'gratis' }}{{ $p['premium'] ? ' · premium' : '' }}</small></button></form>
                                 @endforeach
@@ -127,6 +131,13 @@
                         </div>
                     </div>
                     <div class="bh-actions">
+                        @if(! empty($l['school']) && ! \App\Support\DrivingSchools::partner($l['school']))
+                            @if(\App\Support\DrivingSchools::isRemoved($l['school']))
+                                <span class="bh-pill is-rejected">Van de site gehaald</span>
+                            @else
+                                <form method="post" action="{{ route('beheer.schools.listing', $l['school']) }}" onsubmit="return confirm('{{ addslashes($l['school_name']) }} uit de rijschoolvinder halen?')">@csrf<input type="hidden" name="action" value="remove"><button class="bh-btn bh-btn--quiet" type="submit">Niet betaald: van de site halen</button></form>
+                            @endif
+                        @endif
                         @foreach(['nomatch' => 'Geen match', 'withdrawn' => 'Ingetrokken', 'new' => 'Terug naar nieuw'] as $st => $lab)
                             @if($l['status'] !== $st)<form method="post" action="{{ route('beheer.leads.status', $l['id']) }}">@csrf<input type="hidden" name="status" value="{{ $st }}"><button class="bh-btn bh-btn--quiet" type="submit">{{ $lab }}</button></form>@endif
                         @endforeach
@@ -166,6 +177,14 @@
                 <div class="bh-empty">Nog geen rijscholen aangemeld. Stuur rijscholen naar /voor-rijscholen.</div>
             @endforelse
         </section>
+        @if($removedSchools->isNotEmpty())
+            <section class="bh-section">
+                <h2>Van de site gehaald ({{ $removedSchools->count() }})</h2>
+                <ul class="bh-checks">
+                    @foreach($removedSchools as $r)<li style="grid-template-columns:minmax(0,1fr) auto"><span>{{ $r['name'] }}, {{ $r['city'] }}</span><form method="post" action="{{ route('beheer.schools.listing', $r['rijschoolnummer']) }}" style="margin:0">@csrf<input type="hidden" name="action" value="restore"><button class="bh-btn bh-btn--quiet" type="submit">Terugzetten</button></form></li>@endforeach
+                </ul>
+            </section>
+        @endif
     @endif
 
     @if($tab === 'claims')
@@ -228,6 +247,7 @@
                             @if($c['status'] === 'rejected')
                                 <form method="post" action="{{ route('beheer.claims.approve', $c['id']) }}">@csrf<button class="bh-btn" type="submit">Toch goedkeuren</button></form>
                             @elseif($c['status'] === 'approved')
+                                <form method="post" action="{{ route('beheer.claims.premium', $c['id']) }}">@csrf<button class="bh-btn" type="submit">{{ \App\Support\VerifiedShops::isPremium($c['shop']) ? 'Premium uitzetten' : 'Premium aanzetten (€ ' . config('leads.premium_price') . '/mnd)' }}</button></form>
                                 <form method="post" action="{{ route('beheer.claims.reject', $c['id']) }}" onsubmit="return this.dataset.ok === '1' || (this.dataset.ok = '1', this.querySelector('button').textContent = 'Klik nogmaals om in te trekken', false)">@csrf<button class="bh-btn bh-btn--quiet" type="submit">Vinkje intrekken</button></form>
                             @else
                                 <form method="post" action="{{ route('beheer.claims.reject', $c['id']) }}" onsubmit="return this.dataset.ok === '1' || (this.dataset.ok = '1', this.querySelector('button').textContent = 'Klik nogmaals om af te wijzen', false)">@csrf<button class="bh-btn bh-btn--quiet" type="submit">Afwijzen</button></form>

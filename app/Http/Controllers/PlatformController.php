@@ -54,7 +54,7 @@ class PlatformController extends Controller
             // Alle vestigingen voor de motorkaart: officiële dealers eerst, dan op plaats. Met de kaart
             // erbij sorteert motorkaart.js op afstand tot het midden van de kaart.
             'allShops' => PlatformData::allShops()
-                ->sortBy(fn ($d) => ($d['official'] ? '0' : '1') . preg_replace("/^'[st][- ]/i", '', $d['city']) . ' ' . $d['name'], SORT_NATURAL | SORT_FLAG_CASE)->values(),
+                ->sortBy(fn ($d) => (\App\Support\VerifiedShops::isPremium($d) ? '0' : '1') . ($d['official'] ? '0' : '1') . preg_replace("/^'[st][- ]/i", '', $d['city']) . ' ' . $d['name'], SORT_NATURAL | SORT_FLAG_CASE)->values(),
         ]);
     }
 
@@ -81,7 +81,7 @@ class PlatformController extends Controller
         $nearby = PlatformData::allShops()
             ->filter(fn ($d) => ! ($d['province_slug'] === $provincie && $d['city_slug'] === $plaats) && ! empty($d['lat']))
             ->map(fn ($d) => $d + ['km' => PlatformData::km($center, $d)])
-            ->filter(fn ($d) => $d['km'] <= 20)->sortBy('km')->take(30)->values();
+            ->filter(fn ($d) => $d['km'] <= 20)->sortBy(fn ($d) => (\App\Support\VerifiedShops::isPremium($d) ? 0 : 1000) + $d['km'])->take(30)->values();
 
         return view('platform.motorzaken-plaats', [
             'city' => $city,

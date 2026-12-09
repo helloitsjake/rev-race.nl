@@ -20,7 +20,8 @@ class FinderController extends Controller
         $d = $this->load('rijscholen');
         $pct = fn ($x) => round($x * 100) . '%';
         $premium = \App\Support\SchoolPartners::premiumNumbers();
-        $items = collect($d['schools'])->map(function ($s) use ($pct, $premium) {
+        $removed = \App\Support\DrivingSchools::removedNumbers();
+        $items = collect($d['schools'])->reject(fn ($s) => in_array($s['rijschoolnummer'] ?? null, $removed, true))->map(function ($s) use ($pct, $premium) {
             $avd = $s['motor']['AVD'] ?? null;
             $avb = $s['motor']['AVB'] ?? null;
             $enough = $avd && $avd['exams'] >= self::MIN_EXAMS && $avd['pass'] !== null;
@@ -40,6 +41,8 @@ class FinderController extends Controller
                 'lat' => $s['lat'],
                 'lon' => $s['lon'],
                 'url' => $s['website'] ?: $s['cbr_url'],
+                // Leadmachine (9-12-2026): proefles aanvragen bij precies deze school.
+                'action' => config('leads.enabled') && ! empty($s['rijschoolnummer']) ? [route('finders.trial', $s['rijschoolnummer']), 'Vraag een proefles aan'] : null,
                 'sort' => ($isPremium ? -1000000 : 0) + ($above ? 0 : 1) * 100000 - ($avd['exams'] ?? 0),
                 'extra' => $enough
                     ? 'AVD ' . $pct($avd['pass']) . ' geslaagd (' . $avd['exams'] . ' examens, gemiddeld ' . $pct($avd['loc_avg']) . ')'
