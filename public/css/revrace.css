@@ -3227,3 +3227,26 @@ html.search-open, html.search-open body { overflow: hidden; }
 .mk-press__box { display: grid; gap: 10px; padding: 22px; border-radius: var(--radius-lg); background: var(--stone-dim); }
 .mk-press__box pre { margin: 0; white-space: pre-wrap; font: 14px/1.5 var(--font-mono); }
 .mk-press__box .btn { justify-self: start; }
+
+/* Rondetijden per circuit (9-12-2026) */
+.laps { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+@media (max-width: 900px) { .laps { grid-template-columns: 1fr; } }
+.laps__head h2 { margin-top: 6px; }
+.laps__head p { color: var(--paper-60); margin-top: 12px; max-width: 60ch; }
+.laps__pick { display: grid; gap: 8px; margin-top: 22px; }
+.laps__pick label { font: 600 14px var(--font-display); }
+.laps__pick select { width: 100%; max-width: 420px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--asphalt-line); background: var(--asphalt-raise); color: var(--paper); font: 500 15px var(--font-body); }
+.laps__you { display: grid; gap: 2px; margin-top: 18px; padding: 18px 20px; border-radius: var(--radius-lg); border: 1px solid var(--redline); max-width: 420px; }
+.laps__you span { color: var(--paper-60); font-size: 14px; }
+.laps__you b { font: 800 44px/1.05 var(--font-mono); color: var(--paper); font-variant-numeric: tabular-nums; }
+.laps__you small { color: var(--paper-60); }
+.laps__you a { margin-top: 8px; color: var(--paper); font-weight: 600; }
+.laps__boards { display: grid; gap: 22px; }
+.laps__board h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--paper-60); margin-bottom: 8px; }
+.laps__board ol { list-style: none; margin: 0; padding: 0; }
+.laps__board li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--asphalt-line); }
+.laps__board li:first-child .laps__pos { color: var(--redline); }
+.laps__board li.is-you { background: rgba(228,67,30,.12); }
+.laps__pos { font: 800 18px var(--font-display); color: var(--paper-60); }
+.laps__board a { color: var(--paper); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.laps__board b { font: 600 15px var(--font-mono); font-variant-numeric: tabular-nums; }

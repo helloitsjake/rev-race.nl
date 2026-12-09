@@ -12,6 +12,13 @@ class SimulationService
     /** Maximale remvertraging op droog asfalt, voor elke modus gelijk (ongeveer 1 g, goede rijder). */
     private const BRAKE_DECEL = 9.8;
 
+    /**
+     * Kalibratie van de bochtstralen in config/circuits.php (9-12-2026): met factor 2,6 rijdt een moderne
+     * superbike rond de 1:36 op Assen, in de buurt van snelle clubtijden. Alle motoren delen dezelfde factor,
+     * dus de onderlinge verschillen blijven eerlijk.
+     */
+    private const LAP_RADIUS_FACTOR = 2.6;
+
     /** Van krukas naar achterwiel gaat ongeveer 10% verloren (ketting, versnellingsbak). */
     private const DRIVETRAIN_EFFICIENCY = 0.9;
 
@@ -148,7 +155,7 @@ class SimulationService
      * @param  array<string, float>  $condition
      * @return array{time: float, samples: array<int, array{x: float, v: int}>}
      */
-    private function twisty(Motor $motor, int $distance, array $condition, int $extraMass): array
+    private function twisty(Motor $motor, int $distance, array $condition, int $extraMass, ?array $customPattern = null, float $startVelocity = 0.5): array
     {
         $dt = 0.005;
         $rho = 1.2;
@@ -162,6 +169,11 @@ class SimulationService
         // Bochtsnelheid: de bandengrip bepaalt de basis, een lichtere motor stuurt sneller in en houdt
         // meer reserve. Lichter is dus iets sneller door de bocht, zwaarder iets langzamer.
         $cornerSkillFactor = max(0.95, min(1.06, 1 + (215 - $motor->weight_kg) / 600));
+        // Hellingshoek per type (9-12-2026): grondspeling en banden bepalen hoe ver je kunt hellen. Een
+        // cruiser of tourer schraapt eerder dan een sportmotor, dus neemt dezelfde bocht langzamer.
+        $cornerSkillFactor *= match ($motor->category) {
+            'sport' => 1.05, 'naked' => 1.02, 'retro', 'adventure' => 0.98, 'tourer' => 0.95, 'cruiser' => 0.88, default => 1.0,
+        };
 
         $pattern = [
             ['type' => 'straight', 'distance' => 120],
@@ -175,6 +187,10 @@ class SimulationService
             ['type' => 'straight', 'distance' => 80],
             ['type' => 'corner', 'distance' => 65, 'radius' => 40],
         ];
+
+        if ($customPattern !== null) {
+            $pattern = $customPattern;
+        }
 
         $segments = [];
         $covered = 0;
@@ -211,10 +227,13 @@ class SimulationService
             $velocityLimit[$i] = min($velocityLimit[$i], $nextLimit);
         }
 
-        $velocity = 0.5;
+        $velocity = min($startVelocity, $velocityLimit[0]);
         $position = 0.0;
         $time = 0.0;
         $gear = 1;
+        while ($gear < 6 && $velocity > $shiftSpeed[$gear + 1]) {
+            $gear++;
+        }
         $samples = [];
         $lastSample = -1.0;
 
@@ -251,6 +270,32 @@ class SimulationService
         }
 
         return ['time' => $time, 'samples' => $samples];
+    }
+
+    /**
+     * Rondetijd op een vereenvoudigde circuitlayout (config/circuits.php, 9-12-2026). Vliegende ronde: we
+     * rijden twee rondes achter elkaar en nemen de tweede, zodat de snelheid over de finish meetelt.
+     *
+     * @return array{time: float, vmax: int}|null
+     */
+    public function lap(Motor $motor, string $circuit, string $roadCondition = 'dry', int $riderKg = self::DEFAULT_RIDER_KG): ?array
+    {
+        $c = config('circuits.' . $circuit);
+        if (! $c) {
+            return null;
+        }
+        $scale = $c['length'] / array_sum(array_map(fn ($s) => $s[1], $c['segments']));
+        $pattern = array_map(fn ($s) => $s[0] === 'corner'
+            ? ['type' => 'corner', 'distance' => (int) round($s[1] * $scale), 'radius' => $s[2] * self::LAP_RADIUS_FACTOR]
+            : ['type' => 'straight', 'distance' => (int) round($s[1] * $scale)], $c['segments']);
+        $length = array_sum(array_column($pattern, 'distance'));
+        $condition = $this->condition($roadCondition);
+
+        $first = $this->twisty($motor, $length, $condition, self::riderKg($riderKg), $pattern);
+        $finishSpeed = (end($first['samples'])['v'] ?? 100) / 3.6;
+        $lap = $this->twisty($motor, $length, $condition, self::riderKg($riderKg), $pattern, $finishSpeed);
+
+        return ['time' => round($lap['time'], 2), 'vmax' => max(array_column($lap['samples'], 'v'))];
     }
 
     /**
