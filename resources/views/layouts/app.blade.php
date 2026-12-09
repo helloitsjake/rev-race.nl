@@ -63,7 +63,7 @@
     <meta name="twitter:image" content="@yield('ogImage', asset('og-image.png'))">
 
     <script type="application/ld+json">
-    {!! json_encode(['@'.'context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'RevRace', 'url' => 'https://www.rev-race.nl']) !!}
+    {!! json_encode(['@'.'context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'RevRace', 'url' => 'https://www.rev-race.nl', 'logo' => asset('images/brand/icon-512.png'), 'email' => 'hello@rev-race.nl', 'description' => 'Nederlands motorplatform: motor kiezen, vergelijken en laten racen, kosten per maand, motorzaken en trackdays.', 'founder' => [['@'.'type' => 'Person', 'name' => 'Jake Andreas'], ['@'.'type' => 'Person', 'name' => 'Rory Andreas']], 'parentOrganization' => ['@'.'type' => 'Organization', 'name' => 'ZKDN', 'url' => 'https://www.zkdn.nl']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
     </script>
     <link rel="preload" href="{{ asset('fonts/inter-tight-800.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('css/revrace.css') }}?v={{ filemtime(public_path('css/revrace.css')) }}">
@@ -100,8 +100,9 @@
             <div class="nav__panel">
                 <button type="button" class="nav__msearch" data-search-open><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Zoek een motor, merk of plaats</button>
                 <div class="nav__links">
-                    {{-- Menu naar de fase van de koper (6-12-2026): kiezen, vergelijken, racen (het circuit),
-                         rijden en kosten (na de aankoop), kennis. Over RevRace (over ons, partners, contact) is het zesde kopje. --}}
+                    {{-- Menu (9-12-2026): motor kiezen, de race-simulator (de kernfeature, eerder verstopt onder
+                         "Vergelijken"), het circuit (trackdays, eerder "Racen"), rijden en kosten (met de kennisbank),
+                         en Over RevRace. Partners en partner worden staan in de footer. --}}
                     <details class="nav__dropdown nav__dropdown--mega @if(request()->routeIs('wizard.*', 'brands.index', 'brands.show', 'brands.model', 'brands.alternatives', 'segments.*', 'a2-motoren', 'a2-motoren.*', 'most-searched.*', 'toplijst.*')) is-active @endif">
                         <summary>Motor kiezen</summary>
                         <div class="nav__mega">
@@ -127,9 +128,9 @@
                             </div>
                         </div>
                     </details>
-                    <a href="{{ route('simulation.index') }}" class="@if(request()->routeIs('simulation.*', 'compare.*')) is-active @endif">Vergelijken</a>
+                    <a href="{{ route('simulation.index') }}" class="@if(request()->routeIs('simulation.*', 'compare.*')) is-active @endif">Race-simulator</a>
                     <details class="nav__dropdown nav__dropdown--mega @if(request()->routeIs('platform.trackdays', 'platform.trackdays.*')) is-active @endif">
-                        <summary>Racen</summary>
+                        <summary>Circuit</summary>
                         <div class="nav__mega nav__mega--race">
                             <a class="nav__feature nav__feature--race" href="{{ route('platform.trackdays') }}">
                                 <span class="nav__feature-k">Het circuit op</span>
@@ -153,23 +154,21 @@
                             </div>
                         </div>
                     </details>
-                    <details class="nav__dropdown @if(request()->routeIs('platform.costs', 'platform.insurance', 'platform.dealers', 'platform.dealers.*')) is-active @endif">
+                    <details class="nav__dropdown @if(request()->routeIs('platform.costs', 'platform.insurance', 'platform.dealers', 'platform.dealers.*', 'kennis.*')) is-active @endif">
                         <summary>Rijden &amp; kosten</summary>
                         <div class="nav__dropdown-menu nav__list">
                             <a href="{{ route('platform.costs') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span><b>Kosten per maand</b><small>Wegenbelasting en brandstof per model</small></span></a>
                             <a href="{{ route('platform.insurance') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Motorverzekering</b><small>Aanbieders naast elkaar</small></span></a>
-                            <a href="{{ route('platform.dealers') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span><b>Motorzaak zoeken</b><small>Officiële dealers bij jou in de buurt</small></span></a>
+                            <a href="{{ route('platform.dealers') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span><b>Motorzaak zoeken</b><small>Dealers en motorzaken bij jou in de buurt</small></span></a>
+                            <a href="{{ route('kennis.index') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg><span><b>Kennisbank</b><small>Uitleg, tips en nieuws</small></span></a>
                         </div>
                     </details>
-                    <a href="{{ route('kennis.index') }}" class="@if(request()->routeIs('kennis.*')) is-active @endif">Kennisbank</a>
-                    <details class="nav__dropdown nav__dropdown--end @if(request()->routeIs('about', 'partners.*', 'how-it-works', 'yearly-report.*', 'contact')) is-active @endif">
+                    <details class="nav__dropdown nav__dropdown--end @if(request()->routeIs('about', 'how-it-works', 'yearly-report.*', 'contact')) is-active @endif">
                         <summary>Over RevRace</summary>
                         <div class="nav__dropdown-menu nav__list">
                             <a href="{{ route('about') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14c1.6.6 2.6 2.4 3 5"/></svg><span><b>Over ons</b><small>Jake en Rory, en waarom we RevRace bouwen</small></span></a>
                             <a href="{{ route('how-it-works') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></svg><span><b>Hoe het werkt</b><small>Zo berekenen we een motorvergelijking</small></span></a>
                             <a href="{{ route('yearly-report.show') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>Staat van de motorrijder</b><small>Ons jaaroverzicht in cijfers</small></span></a>
-                            <a href="{{ route('partners.index') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span><b>Partners</b><small>Met wie we samenwerken</small></span></a>
-                            <a href="{{ route('partners.apply') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span><b>Partner worden</b><small>Voor trackdays, rijscholen en dealers</small></span></a>
                             <a href="{{ route('contact') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg><span><b>Contact</b><small>Vraag, tip of fout gezien?</small></span></a>
                         </div>
                     </details>
@@ -244,6 +243,13 @@
                 {{-- Enige sitebrede plek die naar deze 3 pagina's linkt: stonden zonder deze
                      footer-links nergens bereikbaar vanuit navigatie en waren daardoor orphan
                      (Ahrefs "Orphan page", 18 aug), ondanks vermelding in de sitemap. --}}
+                <a href="{{ route('simulation.index') }}">Race-simulator</a>
+                <a href="{{ route('wizard.index') }}">Welke motor past bij mij</a>
+                <a href="{{ route('a2-motoren') }}">A2-motoren</a>
+                <a href="{{ route('platform.costs') }}">Kosten per maand</a>
+                <a href="{{ route('platform.insurance') }}">Motorverzekering</a>
+                <a href="{{ route('platform.dealers') }}">Motorzaken</a>
+                <a href="{{ route('platform.trackdays') }}">Trackdays</a>
                 <a href="{{ route('toplijst.show', 'beste-pk-kg-verhouding') }}">Beste pk/kg-verhouding</a>
                 <a href="{{ route('toplijst.show', 'hoogste-topsnelheid') }}">Hoogste topsnelheid</a>
                 <a href="{{ route('toplijst.show', 'snelste-0-100-sprint') }}">Snelste 0-100 sprint</a>
@@ -251,6 +257,7 @@
                 <a href="{{ route('partners.index') }}">Partners</a>
                 <a href="{{ route('how-it-works') }}">Hoe het werkt</a>
                 <a href="{{ route('partners.apply') }}">Partner worden</a>
+                <a href="{{ route('badge') }}">Badge voor je website</a>
                 <a href="{{ route('yearly-report.show') }}">Staat van de Nederlandse motorrijder</a>
                 <a href="{{ route('privacy') }}">Privacy</a>
                 <a href="{{ route('disclaimer') }}">Disclaimer</a>

@@ -134,7 +134,7 @@ class SeoLandingPagesTest extends TestCase
         $slug = $m[1];
 
         $html = $this->get('/vergelijk/' . $slug)->assertOk()->getContent();
-        $this->assertStringContainsString('welke is sneller?', $html);
+        $this->assertStringContainsString('wie is sneller?', $html);
         $this->assertStringContainsString('/og/vergelijk/' . $slug . '.png', $html);
 
         if (function_exists('imagettftext')) {

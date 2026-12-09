@@ -675,6 +675,8 @@
     e?.preventDefault();
     if (runBtn.disabled) return;
     if (selected.A.id === selected.B.id) { message('Kies twee verschillende motoren.'); return; }
+    // Start meten (9-12-2026): zo zien we waar mensen afhaken, bij de keuze, de limiet of na de uitslag.
+    if (window.rrTrack) window.rrTrack('race_start', { road_type: options.road_type, road_condition: options.road_condition, source: 'simulatie' });
     if (options.road_type === 'topspeed') {
       const missing = [selected.A, selected.B].find((m) => !m.top_speed_kmh);
       if (missing) { message(`Van de ${missing.label} is geen opgegeven topsnelheid bekend. Kies een andere soort race.`); return; }

@@ -1,5 +1,5 @@
 {{-- llms.txt volgens llmstxt.org: gecureerde markdown-index voor LLM's en agents.
-     Bewust de hubpagina's en eigen kennisartikelen, niet alle ~11.000 URL's (dat is sitemap.xml). --}}
+     Bewust de hubpagina's, niet alle URL's (dat is sitemap.xml). Platformsecties toegevoegd 9-12-2026. --}}
 # RevRace
 @php
 $out = [];
@@ -53,6 +53,19 @@ $out[] = '- [Kennisbank]('.route('kennis.index').'): '.$guides->count().' eigen 
     .$newsCount.' herschreven berichten over nieuwe modellen.';
 $out[] = '- [Over ons]('.route('about').'): wie RevRace bouwt en waarom, plus de uitgangspunten van '
     .'het platform.';
+$out[] = '';
+$out[] = '## Rijden, kosten en zaken';
+$out[] = '';
+$out[] = '- [Kosten van een motor per maand]('.route('platform.costs').'): wegenbelasting per provincie en '
+    .'gewichtsklasse, brandstof en verzekering per model, met de tarieven van de Belastingdienst.';
+$out[] = '- [Motorverzekering]('.route('platform.insurance').'): aanbieders van motorverzekeringen naast '
+    .'elkaar, met uitleg over WA, beperkt casco en allrisk.';
+$out[] = '- [Motorzaken]('.route('platform.dealers').'): '.\App\Support\PlatformData::allShops()->count().' dealers, '
+    .'motorzaken en werkplaatsen in Nederland op een kaart, per provincie en per plaats, uit de '
+    .'dealerzoekers van de merken, RDW open data en OpenStreetMap. Zaken met het vinkje Geverifieerd '
+    .'hebben hun vermelding geclaimd en zijn door RevRace gecontroleerd.';
+$out[] = '- [Trackdays]('.route('platform.trackdays').'): organisatoren van trackdays en circuittrainingen '
+    .'voor Nederlandse rijders, per circuit (Assen, Zandvoort en circuits in het buitenland).';
 $out[] = '';
 $out[] = '## Segmenten';
 $out[] = '';

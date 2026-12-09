@@ -281,7 +281,8 @@ function bindChoices() {
 function payload() {
   const useProfile = qs('[data-use-profile]')?.checked;
   const riderA = useProfile ? Number(qs('[name="rider_a_kg"]')?.value || 0) : Number(cfg.preselectRiderA || 0);
-  const riderB = useProfile ? Number(qs('[name="rider_b_kg"]')?.value || riderA) : 0;
+  // Zonder profiel rijden beide met hetzelfde gewicht (9-12-2026: B reed met 0 kg); 0 = server rekent 75 kg.
+  const riderB = useProfile ? Number(qs('[name="rider_b_kg"]')?.value || riderA) : riderA;
 
   const body = {
     motor_a_id: Number(qs('[data-motor-id="A"]').value),
@@ -537,6 +538,7 @@ function renderChart(result) {
 
 async function runSimulation(event) {
   event.preventDefault();
+  if (window.rrTrack) window.rrTrack('race_start', { road_type: options.road_type, road_condition: options.road_condition, source: 'paneel' });
 
   const run = qs('[data-run]');
   if (run) run.disabled = true;

@@ -28,6 +28,40 @@
         return [str_replace(['-', ','], [' t/m ', ', '], $days), $m[2] === 'off' ? 'gesloten' : str_replace(['-', ','], [' tot ', ', '], $m[2])];
     })->values() : collect();
     $within10 = $nearby->where('km', '<=', 10)->count();
+
+    // Eigen feiten per zaak (9-12-2026): de pagina's leken voor de helft op elkaar. Alles uit de data die er
+    // al is: openingsdagen, aantal zaken in de plaats, de dichtstbijzijnde andere dealer van hetzelfde merk.
+    $openDays = [];
+    foreach ($hours ? explode(';', $hours) : [] as $rule) {
+        if (! preg_match('/^\s*([A-Za-z,\- ]+?)\s+(\S.*)$/', trim($rule), $m) || str_contains($m[2], 'off')) {
+            continue;
+        }
+        $order = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+        foreach (explode(',', $m[1]) as $part) {
+            $range = array_map('trim', explode('-', trim($part)));
+            $from = array_search($range[0], $order, true);
+            $to = array_search($range[1] ?? $range[0], $order, true);
+            if ($from !== false && $to !== false) {
+                for ($i = $from; $i <= $to; $i++) {
+                    $openDays[$order[$i]] = true;
+                }
+            }
+        }
+    }
+    $inCity = \App\Support\PlatformData::shopsInCity($d['province_slug'], $d['city_slug'])->count();
+    $sameBrand = null;
+    if ($d['official'] && $brands) {
+        $sameBrand = \App\Support\PlatformData::allShops()
+            ->filter(fn ($o) => $o['official'] && in_array($brands[0], $o['brands'] ?? [], true) && \App\Support\ShopStats::key($o) !== \App\Support\ShopStats::key($d))
+            ->map(fn ($o) => $o + ['km' => \App\Support\PlatformData::km($d, $o)])
+            ->sortBy('km')->first();
+    }
+    $facts = array_values(array_filter([
+        $inCity > 1 ? $d['name'] . ' is een van de ' . $inCity . ' motorzaken in ' . $d['city'] . '.' : 'Het is de enige motorzaak in ' . $d['city'] . ' op onze kaart.',
+        $openDays ? 'Volgens OpenStreetMap is de zaak ' . count($openDays) . ' dagen per week open' . (isset($openDays['Sa']) ? ', ook op zaterdag' : ', niet op zaterdag') . (isset($openDays['Su']) ? ' en zelfs op zondag' : '') . '.' : null,
+        $sameBrand ? 'De dichtstbijzijnde andere ' . $brands[0] . '-dealer is ' . $sameBrand['name'] . ' in ' . $sameBrand['city'] . ', op ongeveer ' . max(1, round($sameBrand['km'])) . ' kilometer.' : null,
+        ($d['source'] ?? '') === 'rdw' ? 'De zaak staat bij de RDW geregistreerd als erkend bedrijf in de motorhandel.' : null,
+    ]));
     $source = match ($d['source'] ?? '') {
         'merk' => 'Officiële dealer volgens de dealerzoeker van ' . (count($brands) ? implode(' en ', $brands) : 'het merk') . '.',
         'rdw' => 'Door de RDW erkend voor de handel in voertuigen (erkenning bedrijfsvoorraad). Bron: RDW open data.',
@@ -98,6 +132,7 @@
             <div class="shopinfo__main">
                 <h2>Over {{ $d['name'] }}</h2>
                 <p class="lede">{{ $d['name'] }} is een {{ $kindWord }} in {{ $d['city'] }}, in de provincie {{ $province }}.@if($within10) Binnen 10 kilometer zitten nog {{ $within10 }} andere motorzaken.@endif @if($circuit) Het dichtstbijzijnde circuit is {{ $circuit['name'] }}, ongeveer {{ round($circuit['km'] / 5) * 5 }} kilometer hemelsbreed.@endif</p>
+                @if($facts)<p class="shopinfo__extra">{{ implode(' ', $facts) }}</p>@endif
                 <dl class="shopinfo__facts">
                     <div><dt>Soort</dt><dd>{{ $d['kind_label'] }}</dd></div>
                     <div><dt>Adres</dt><dd>{{ $d['street'] ?? '' }}@if(! empty($d['street'])), @endif{{ $d['postcode'] ?? '' }} {{ $d['city'] }}</dd></div>

@@ -15,6 +15,10 @@ return [
     // alleen open zolang BEHEER_SETUP=true in .env staat. Na het instellen weer uitzetten.
     'beheer_setup' => (bool) env('BEHEER_SETUP', false),
 
+    // Kennisbank (9-12-2026): alle artikelen noindex tot ze herschreven zijn met eigen inhoud. Zet hier de
+    // slugs van herschreven artikelen in om ze weer te laten indexeren (en in de sitemap op te nemen).
+    'kennis_indexable' => [],
+
     // Bedrijfsgegevens voor de footer en de juridische pagina's. Leeg = regel niet tonen.
     'company' => [
         'name' => 'ZKDN',

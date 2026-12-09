@@ -63,4 +63,16 @@ class Article extends Model
 
         return (string) $converter->convert($this->body);
     }
+
+    /** Mag Google dit artikel indexeren? Standaard niet tot het herschreven is (9-12-2026). */
+    public function isIndexable(): bool
+    {
+        return in_array($this->slug, config('revrace.kennis_indexable', []), true);
+    }
+
+    /** Auteur zoals getoond: artikelen op basis van een externe bron zijn van de redactie. */
+    public function displayAuthor(): ?string
+    {
+        return $this->source_url ? 'RevRace redactie' : $this->author_name;
+    }
 }

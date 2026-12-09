@@ -126,30 +126,23 @@
         </section>
     @endif
 
-    {{-- T3: kennisbank --}}
-    @if($articles->isNotEmpty())
-        @php($feature = $articles->first())
-        <section class="chapter">
-            <div class="wrap">
-                <div class="sec-head" data-reveal>
-                    <div><p class="turn"><b>T3</b> Kennisbank</p><h2>Wat je wilt weten voordat je tekent</h2></div>
-                    <p>Geschreven voor wie net begint en voor wie al jaren rijdt. Met bronnen, zonder verkooppraat.</p>
-                </div>
-                <div class="kb">
-                    <a class="feature" href="{{ route('kennis.show', $feature) }}" data-reveal>
-                        <svg class="feature__line" viewBox="0 0 400 260" fill="none" aria-hidden="true"><path d="M10 230 C 120 230, 150 40, 250 50 S 360 200, 395 120" stroke="#141518" stroke-width="2"/><path d="M10 230 C 120 230, 150 40, 250 50 S 360 200, 395 120" stroke="#E4431E" stroke-width="2" stroke-dasharray="4 10"/><circle cx="250" cy="50" r="7" fill="#E4431E"/></svg>
-                        <span class="kicker">{{ $feature->category }}</span>
-                        <div><h3>{{ $feature->title }}</h3>@if($feature->excerpt)<p>{{ $feature->excerpt }}</p>@endif</div>
-                    </a>
-                    <div class="kb-list">
-                        @foreach($articles->slice(1) as $article)
-                            <a href="{{ route('kennis.show', $article) }}" data-reveal style="--d:{{ $loop->index * 60 }}ms"><span class="kicker">{{ $article->category }}</span><h4><span>{{ $article->title }}</span></h4>{!! $arrow !!}</a>
-                        @endforeach
-                    </div>
-                </div>
+    {{-- T3: na de keuze (9-12-2026). Vervangt de kennisbank op de homepage: die gaat op noindex tot hij
+         herschreven is, en motorzaken, kosten, verzekering en trackdays stonden nergens op de homepage. --}}
+    @php($shopCount = \App\Support\PlatformData::allShops()->count())
+    <section class="chapter">
+        <div class="wrap">
+            <div class="sec-head" data-reveal>
+                <div><p class="turn"><b>T3</b> Na de keuze</p><h2>Wat hij kost, waar je hem koopt en waar je hem rijdt</h2></div>
+                <p>Van wegenbelasting per provincie tot de motorzaak om de hoek en je eerste trackday.</p>
             </div>
-        </section>
-    @endif
+            <div class="routes">
+                <a class="route" href="{{ route('platform.dealers') }}" data-reveal><span class="route__no">01</span><h3>Motorzaak zoeken</h3><p>{{ $shopCount }} dealers en motorzaken op de kaart, met route en openingstijden.</p><span class="route__go">{!! $arrow !!}</span></a>
+                <a class="route" href="{{ route('platform.costs') }}" data-reveal style="--d:60ms"><span class="route__no">02</span><h3>Kosten per maand</h3><p>Wegenbelasting, brandstof en verzekering per model en per provincie.</p><span class="route__go">{!! $arrow !!}</span></a>
+                <a class="route" href="{{ route('platform.insurance') }}" data-reveal style="--d:120ms"><span class="route__no">03</span><h3>Motorverzekering</h3><p>Aanbieders naast elkaar, en waar je op let bij WA, beperkt casco en allrisk.</p><span class="route__go">{!! $arrow !!}</span></a>
+                <a class="route" href="{{ route('platform.trackdays') }}" data-reveal style="--d:180ms"><span class="route__no">04</span><h3>Trackdays</h3><p>Alle organisatoren voor Nederlandse rijders, ook met beginnersgroepen en huurmotoren.</p><span class="route__go">{!! $arrow !!}</span></a>
+            </div>
+        </div>
+    </section>
 
     {{-- T4: Jake en Rory --}}
     @include('partials.riders', ['turn' => 'T4'])

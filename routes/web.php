@@ -229,5 +229,6 @@ Route::middleware('cache.public:3600,86400,604800')->group(function (): void {
     Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
     Route::get('/sitemaps/paginas.xml', [\App\Http\Controllers\SitemapController::class, 'pages'])->name('sitemaps.pages');
     Route::get('/sitemaps/modellen.xml', [\App\Http\Controllers\SitemapController::class, 'models'])->name('sitemaps.models');
+    Route::get('/sitemaps/motorzaken.xml', [\App\Http\Controllers\SitemapController::class, 'motorzaken'])->name('sitemaps.motorzaken');
     Route::get('/sitemaps/vergelijkingen-{n}.xml', [\App\Http\Controllers\SitemapController::class, 'comparisons'])->whereNumber('n')->name('sitemaps.comparisons');
 });
