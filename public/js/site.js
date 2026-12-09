@@ -76,6 +76,12 @@ window.rrTrack = (event, params = {}) => {
       document.querySelectorAll('[data-cta-view]').forEach((el) => seen.observe(el));
     }
 
+    // Klik op een CTA met data-cta="naam" (9-12-2026, o.a. proefles per rijschool): cta_click.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-cta]');
+      if (a) window.rrTrack('cta_click', { cta: a.dataset.cta });
+    });
+
     // Events die al in de HTML staan (bijvoorbeeld een wizard-uitslag): data-track-view.
     document.querySelectorAll('[data-track-view]').forEach((el) => {
       let params = {};
