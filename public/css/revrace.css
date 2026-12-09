@@ -3251,3 +3251,26 @@ html.search-open, html.search-open body { overflow: hidden; }
 .laps__board a { color: var(--paper); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .laps__board b { font: 600 15px var(--font-mono); font-variant-numeric: tabular-nums; }
 .mx__toggle-open[hidden] { display: none; }
+
+/* Footer in vijf groepen (9-12-2026) */
+.footer__cols { flex-basis: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 24px; padding: 8px 0 20px; }
+@media (max-width: 960px) { .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .footer__cols { grid-template-columns: 1fr; } }
+.footer__cols div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.footer__cols b { font: 700 13px var(--font-display); color: var(--paper); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.footer__cols .footer__sub { margin-top: 10px; }
+.footer__cols a { color: var(--paper-60); transition: color var(--dur-fast); }
+.footer__cols a:hover { color: var(--paper); }
+.footer__legal { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.footer__legal a { color: var(--paper-60); }
+.footer__legal a:hover { color: var(--paper); }
+
+/* Zwevende knop Direct simuleren (9-12-2026) */
+.sim-fab { position: fixed; z-index: 45; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px 15px 18px; border-radius: 999px; background: var(--redline-deep); color: #fff; font: 700 16px var(--font-display); text-decoration: none; box-shadow: 0 10px 30px -8px rgba(189,51,17,.6), 0 2px 6px rgba(20,21,24,.2); transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast); animation: fab-in var(--dur) var(--ease-out); }
+.sim-fab:hover { background: var(--redline-press); transform: translateY(-2px); }
+.sim-fab:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+.sim-fab[hidden] { display: none; }
+.sim-fab__short { display: none; }
+@media (max-width: 640px) { .sim-fab { padding: 13px 16px; font-size: 15px; } .sim-fab__long { display: none; } .sim-fab__short { display: inline; } }
+@keyframes fab-in { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sim-fab { animation: none; transition: none; } }
