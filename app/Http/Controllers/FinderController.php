@@ -40,8 +40,9 @@ class FinderController extends Controller
                 'province' => $s['province'] ?? null,
                 'lat' => $s['lat'],
                 'lon' => $s['lon'],
-                'url' => $s['website'] ?: $s['cbr_url'],
-                // Leadmachine (9-12-2026): proefles aanvragen bij precies deze school.
+                // Leadmachine (9-12-2026, Jake): nooit naar de site van de rijschool, de hele kaart en de
+                // kaartstip gaan naar onze proeflespagina. Zo houden we de bezoeker en de lead.
+                'url' => config('leads.enabled') && ! empty($s['rijschoolnummer']) ? route('finders.trial', $s['rijschoolnummer']) : null,
                 'action' => config('leads.enabled') && ! empty($s['rijschoolnummer']) ? [route('finders.trial', $s['rijschoolnummer']), 'Vraag een proefles aan'] : null,
                 'sort' => ($isPremium ? -1000000 : 0) + ($above ? 0 : 1) * 100000 - ($avd['exams'] ?? 0),
                 'extra' => $enough

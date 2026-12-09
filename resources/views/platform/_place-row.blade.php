@@ -10,7 +10,7 @@
         <span class="mx-card__open" data-mx-open hidden></span>
         <span class="mx-card__dist" data-mx-dist hidden></span>
     </div>
-    <h3>@if(! empty($d['url']))<a href="{{ $d['url'] }}" @if(str_starts_with($d['url'], 'http')) target="_blank" rel="noopener nofollow" @endif data-stat-ext>{{ $d['name'] }}</a>@else<a href="#">{{ $d['name'] }}</a>@endif</h3>
+    <h3>@if(! empty($d['url']))<a href="{{ $d['url'] }}" @if(! str_starts_with($d['url'], url('/'))) target="_blank" rel="noopener nofollow" data-stat-ext @endif>{{ $d['name'] }}</a>@else<a href="#">{{ $d['name'] }}</a>@endif</h3>
     <p class="mx-card__addr">{{ $d['street'] ?? '' }}@if(! empty($d['street'])), @endif{{ $d['city'] }}</p>
     @if(! empty($d['extra']))<p class="mx-card__brands"><span>{{ $d['extra'] }}</span></p>@endif
     @if(! empty($d['action']))<a class="mx-card__act" href="{{ $d['action'][0] }}" rel="nofollow" data-cta="proefles">{{ $d['action'][1] }} <span aria-hidden="true">→</span></a>@endif
