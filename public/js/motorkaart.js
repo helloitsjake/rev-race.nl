@@ -350,7 +350,7 @@
       const html = '<div class="mx-pop is-' + it.kind + '"><span class="mx-pop__kind">' + it.el.querySelector('.mx-card__kind').textContent + '</span>'
         + '<a class="mx-pop__name" href="' + a.getAttribute('href') + '">' + a.innerHTML + '</a>'
         + '<span class="mx-pop__addr">' + it.el.querySelector('.mx-card__addr').innerHTML + '</span>'
-        + '<a class="mx-pop__go" href="' + a.getAttribute('href') + '">Bekijk zaak <svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"/></svg></a></div>';
+        + '<a class="mx-pop__go" href="' + a.getAttribute('href') + '">' + (it.el.querySelector('.mx-card__act') ? 'Vraag een proefles aan' : 'Bekijk zaak') + ' <svg width="13" height="13" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"/></svg></a></div>';
       if (popup) popup.remove();
       popup = new window.maplibregl.Popup({ offset: 14, closeButton: true, maxWidth: '280px', className: 'mx-popup' })
         .setLngLat([it.lon, it.lat]).setHTML(html).addTo(map);
