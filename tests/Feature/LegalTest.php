@@ -16,7 +16,7 @@ class LegalTest extends TestCase
 
     public function test_juridische_paginas_en_footer(): void
     {
-        $this->get('/privacy')->assertOk()->assertSee('RevRace is een product van ZKDN')->assertSee('hallo@zkdn.nl')->assertSee('alleen met je toestemming');
+        $this->get('/privacy')->assertOk()->assertSee('RevRace is een product van ZKDN')->assertSee('hello@rev-race.nl')->assertSee('alleen met je toestemming');
         $this->get('/disclaimer')->assertOk()->assertSee('Simulaties zijn een benadering');
         $this->get('/voorwaarden')->assertOk()->assertSee('16 jaar of ouder');
         $this->get('/')->assertSee('een product van', false)->assertSee(route('terms'), false);
@@ -45,7 +45,7 @@ class LegalTest extends TestCase
     {
         Mail::fake();
         $this->post('/contact', ['name' => 'Piet', 'email' => 'piet@example.nl', 'message' => 'Hoi'])->assertRedirect();
-        Mail::assertSent(ContactMessage::class, fn ($m) => $m->hasTo('hallo@zkdn.nl'));
+        Mail::assertSent(ContactMessage::class, fn ($m) => $m->hasTo('hello@rev-race.nl'));
 
         // Mailserver weigert: geen foutpagina, bericht bewaard.
         $this->app->useStoragePath($dir = sys_get_temp_dir() . '/rr-inbox-' . uniqid());

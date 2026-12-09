@@ -16,7 +16,6 @@ return [
     'enabled' => (bool) env('LEADS_FORM_ENABLED', false),
 
     // Waar een melding van een nieuwe aanvraag heen gaat. Leeg = alleen opslaan (dashboard).
-    // Let op: Hostnet weigerde in okt 2026 mail naar jake@helloitsme.online (550).
     'notify_email' => env('LEADS_NOTIFY_EMAIL', env('REVRACE_INBOX')),
 
     // Leadmachine (9-12-2026, keuzes Jake): elke lead gaat exclusief naar één rijschool. Prijs per lead,
