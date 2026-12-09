@@ -119,6 +119,7 @@
                                     <a href="{{ route('segments.index') }}"><b>Segmenten</b><small>Naked, sport, tourer en meer</small></a>
                                     <a href="{{ route('a2-motoren') }}"><b>A2-motoren</b><small>Tot 35 kW, per segment</small></a>
                                     <a href="{{ route('guides.licence') }}"><b>Motorrijbewijs halen</b><small>Kosten, stappen, A1, A2 of A</small></a>
+                                    <a href="{{ route('finders.schools') }}"><b>Motorrijschool zoeken</b><small>Rijscholen en theoriecursussen op de kaart</small></a>
                                     <a href="{{ route('kenteken.index') }}"><b>Kenteken check</b><small>Bouwjaar, vermogen, A2, terugroepacties</small></a>
                                 </div>
                                 <div class="nav__col">
@@ -235,6 +236,8 @@
                 <a href="{{ route('guides.licence') }}">Motorrijbewijs halen</a>
                 <a href="{{ route('guides.roadtax') }}">Wegenbelasting motor</a>
                 <a href="{{ route('kenteken.index') }}">Kenteken check motor</a>
+                <a href="{{ route('finders.schools') }}">Motorrijschool zoeken</a>
+                <a href="{{ route('finders.theory') }}">Theorie dagcursus motor</a>
                 <a href="{{ route('guides.fair') }}">MOTORbeurs Utrecht</a>
                 <a href="{{ route('guides.map') }}">Motorkaart van Nederland</a>
                     <a href="{{ route('platform.trackdays.circuit', 'assen') }}">Trackday Assen</a>

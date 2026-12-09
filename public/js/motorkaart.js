@@ -215,7 +215,7 @@
       more.hidden = sorted.length <= state.limit;
       more.querySelector('span').textContent = Math.min(PAGE, sorted.length - state.limit);
       count.textContent = hits.length;
-      noun.textContent = hits.length === 1 ? 'motorzaak' : 'motorzaken';
+      noun.textContent = hits.length === 1 ? (box.dataset.nounOne || 'motorzaak') : (box.dataset.nounMany || 'motorzaken');
       where.textContent = state.origin && !fixedOrigin && state.originFromSearch ? 'dichtstbij ' + state.originLabel
         : state.q.trim() ? 'voor "' + state.q.trim() + '"'
         : state.bounds && userMoved ? 'in dit kaartgebied' : baseWhere;

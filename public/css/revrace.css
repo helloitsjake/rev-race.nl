@@ -3250,3 +3250,4 @@ html.search-open, html.search-open body { overflow: hidden; }
 .laps__pos { font: 800 18px var(--font-display); color: var(--paper-60); }
 .laps__board a { color: var(--paper); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .laps__board b { font: 600 15px var(--font-mono); font-variant-numeric: tabular-nums; }
+.mx__toggle-open[hidden] { display: none; }

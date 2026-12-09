@@ -12,16 +12,24 @@
     $where     "in Nederland", "in Utrecht"
     $origin    optioneel ['lat', 'lon', 'label']: vaste oorsprong voor afstanden (plaatspagina)
     $fit       true: kaart past zich aan de zaken aan (provincie, plaats); anders heel Nederland
+    Sinds 9-12-2026 ook voor andere vinders (rijscholen, theoriecursussen):
+    $kindLabels [kind => label] voor de filterknoppen (kleuren: official rood, motorzaak zwart, werkplaats amber)
+    $noun       [enkelvoud, meervoud]
+    $row        partial per item (standaard platform._shop-row); items met 'kind' bepalen zelf hun soort
+    $credit     bronregel onder de kaart (HTML, zelf escapen)
 --}}
 @php
     $brandCounts = $shops->flatMap(fn ($s) => $s['brands'] ?? [])->countBy()->sortDesc();
-    $kinds = $shops->countBy(fn ($d) => $d['official'] ? 'official' : (($d['type'] ?? '') === 'werkplaats' ? 'werkplaats' : 'motorzaak'));
+    $kinds = $shops->countBy(fn ($d) => $d['kind'] ?? ($d['official'] ? 'official' : (($d['type'] ?? '') === 'werkplaats' ? 'werkplaats' : 'motorzaak')));
+    $kindLabels = $kindLabels ?? ['official' => 'Officiële dealers', 'motorzaak' => 'Motorzaken', 'werkplaats' => 'Werkplaatsen'];
+    $noun = $noun ?? ['motorzaak', 'motorzaken'];
+    $row = $row ?? 'platform._shop-row';
 @endphp
-<div class="mx" data-mx @if(! empty($origin)) data-origin="{{ $origin['lat'] }},{{ $origin['lon'] }}" data-origin-label="{{ $origin['label'] }}" @endif data-fit="{{ ! empty($fit) ? '1' : '0' }}">
+<div class="mx" data-mx data-noun-one="{{ $noun[0] }}" data-noun-many="{{ $noun[1] }}" @if(! empty($origin)) data-origin="{{ $origin['lat'] }},{{ $origin['lon'] }}" data-origin-label="{{ $origin['label'] }}" @endif data-fit="{{ ! empty($fit) ? '1' : '0' }}">
     <div class="mx__bar">
         <div class="mx__head">
             <h2>{{ $title }}</h2>
-            <p class="mx__count" aria-live="polite"><b data-mx-count>{{ $shops->count() }}</b> <span data-mx-noun>motorzaken</span> <span data-mx-where>{{ $where }}</span></p>
+            <p class="mx__count" aria-live="polite"><b data-mx-count>{{ $shops->count() }}</b> <span data-mx-noun>{{ $noun[1] }}</span> <span data-mx-where>{{ $where }}</span></p>
         </div>
         <div class="mx__controls">
             <label class="mx__search">
@@ -34,7 +42,7 @@
         <div class="mx__filters">
             <div class="mx__chips" role="group" aria-label="Soort zaak">
                 <button type="button" data-mx-kind="all" aria-pressed="true">Alles</button>
-                @foreach(['official' => 'Officiële dealers', 'motorzaak' => 'Motorzaken', 'werkplaats' => 'Werkplaatsen'] as $k => $label)
+                @foreach($kindLabels as $k => $label)
                     @if(($kinds[$k] ?? 0) > 0)<button type="button" data-mx-kind="{{ $k }}" aria-pressed="false"><i class="mx-dot is-{{ $k }}" aria-hidden="true"></i>{{ $label }} <small>{{ $kinds[$k] }}</small></button>@endif
                 @endforeach
             </div>
@@ -54,10 +62,10 @@
     <div class="mx__body">
         <div class="mx__list" data-mx-list tabindex="-1">
             @foreach($shops as $d)
-                @include('platform._shop-row', ['d' => $d])
+                @include($row, ['d' => $d])
             @endforeach
             <button type="button" class="mx__more" data-mx-more hidden>Toon <span>30</span> meer</button>
-            <p class="mx__empty" hidden data-mx-empty>Geen motorzaak in dit gebied. Zoom uit of <button type="button" data-mx-clear>wis de filters</button>.</p>
+            <p class="mx__empty" hidden data-mx-empty>Geen {{ $noun[0] }} in dit gebied. Zoom uit of <button type="button" data-mx-clear>wis de filters</button>.</p>
         </div>
         <div class="mx__map">
             <div class="mx__canvas" data-mx-map role="region" aria-label="Kaart met motorzaken"></div>
@@ -73,5 +81,5 @@
         <span class="mx__switch-map"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/></svg>Kaart</span>
         <span class="mx__switch-list"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Lijst</span>
     </button>
-    <p class="mx__credit">Kaart: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-bijdragers</a>. Zaken: dealerzoekers van de merken, RDW open data en OpenStreetMap (ODbL). Mis je een zaak? <a href="{{ route('contact') }}">Laat het weten</a>.</p>
+    <p class="mx__credit">Kaart: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-bijdragers</a>. {!! $credit ?? 'Zaken: dealerzoekers van de merken, RDW open data en OpenStreetMap (ODbL).' !!} Mis je er een? <a href="{{ route('contact') }}">Laat het weten</a>.</p>
 </div>
