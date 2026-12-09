@@ -127,6 +127,7 @@
     const items = [...box.querySelectorAll('[data-mx-item]')].map((el, i) => ({
       el, i, id: i + 1,
       lat: el.dataset.lat ? +el.dataset.lat : NaN, lon: el.dataset.lon ? +el.dataset.lon : NaN,
+      premium: el.dataset.premium === '1',
       kind: el.dataset.kind,
       brands: el.dataset.brands ? el.dataset.brands.split('|') : [],
       search: norm(el.dataset.search),
@@ -209,7 +210,9 @@
       const hits = base.filter((it) => matches(it, true));
       const ref = state.origin || state.center;
       if (state.origin) items.forEach((it) => { it.km = km(state.origin, it); it.dist.hidden = false; it.dist.textContent = fmtKm(it.km); });
-      const sorted = [...hits].sort(ref ? (a, b) => km(ref, a) - km(ref, b) : (a, b) => a.i - b.i);
+      // Premium partners (9-12-2026) binnen 25 km van het referentiepunt eerst, daarna op afstand.
+      const near = (it) => it.premium && km(ref, it) <= 25 ? 0 : 1;
+      const sorted = [...hits].sort(ref ? (a, b) => near(a) - near(b) || km(ref, a) - km(ref, b) : (a, b) => a.i - b.i);
       items.forEach((it) => { it.el.hidden = true; });
       sorted.forEach((it, n) => { it.el.hidden = n >= state.limit; list.insertBefore(it.el, more); });
       more.hidden = sorted.length <= state.limit;

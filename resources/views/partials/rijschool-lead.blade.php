@@ -14,15 +14,20 @@
             <div class="lead-card__intro">
                 <p class="eyebrow">Gratis en vrijblijvend</p>
                 <h2>{{ $title ?? 'Motorrijbewijs halen? Wij zoeken een rijschool bij jou in de buurt.' }}</h2>
-                <p class="lede">{{ $text ?? 'Laat je postcode en wensen achter. Wij zoeken een motorrijschool in jouw regio en geven je aanvraag door, de rijschool neemt daarna zelf contact op.' }}</p>
+                <p class="lede">{{ $text ?? 'Laat je postcode en wensen achter. Wij zoeken een motorrijschool in jouw regio en geven je aanvraag door aan één rijschool, die daarna zelf contact opneemt.' }}</p>
                 <ul class="lead-card__points">
-                    <li>Je gegevens gaan naar maximaal 3 rijscholen in jouw regio, nergens anders heen</li>
+                    @if(! empty($school))
+                    <li>Je aanvraag gaat alleen naar {{ $school['name'] }}</li>
+                    @else
+                    <li>Je aanvraag gaat naar één rijschool in jouw regio, je wordt niet door tien scholen gebeld</li>
+                    @endif
                     <li>Je zit nergens aan vast</li>
                     <li>Intrekken kan altijd, met één mailtje</li>
                 </ul>
             </div>
             <form class="form-card lead-card__form" method="post" action="{{ route('leads.store') }}">
                 <input type="hidden" name="source" value="{{ $source ?? request()->path() }}">
+                @if(! empty($school))<input type="hidden" name="school" value="{{ $school['rijschoolnummer'] }}">@endif
                 <div class="form-honeypot" aria-hidden="true">
                     <label for="{{ $id }}-website">Laat dit veld leeg</label>
                     <input type="text" id="{{ $id }}-website" name="website" tabindex="-1" autocomplete="off">
@@ -63,10 +68,10 @@
                 </div>
                 <label class="form-consent" for="{{ $id }}-consent">
                     <input type="checkbox" id="{{ $id }}-consent" name="consent" value="1" required>
-                    <span>RevRace mag mijn gegevens doorgeven aan maximaal 3 motorrijscholen in mijn regio. Meer in de <a class="accent" href="{{ route('privacy') }}#rijschool">privacyverklaring</a>.</span>
+                    <span>@if(! empty($school))RevRace mag mijn aanvraag doorsturen naar {{ $school['name'] }}. @else RevRace mag mijn gegevens doorgeven aan een motorrijschool in mijn regio (en als die niet reageert, aan een volgende).@endif Meer in de <a class="accent" href="{{ route('privacy') }}#rijschool">privacyverklaring</a>.</span>
                 </label>
                 <div class="form-foot">
-                    <button class="btn btn--red" type="submit">Zoek een rijschool voor me</button>
+                    <button class="btn btn--red" type="submit">{{ ! empty($school) ? 'Vraag de proefles aan' : 'Zoek een rijschool voor me' }}</button>
                 </div>
             </form>
         </div>

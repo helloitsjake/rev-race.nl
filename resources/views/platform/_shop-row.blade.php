@@ -6,13 +6,14 @@
 @php
     $kind = $d['official'] ? 'official' : (($d['type'] ?? '') === 'werkplaats' ? 'werkplaats' : 'motorzaak');
     $brands = array_values(array_filter($d['brands'] ?? []));
+    $premium = \App\Support\VerifiedShops::isPremium($d);
 @endphp
-<article class="mx-card is-{{ $kind }}" data-mx-item @if(! empty($d['lat'])) data-lat="{{ $d['lat'] }}" data-lon="{{ $d['lon'] }}" @endif data-kind="{{ $kind }}"
+<article class="mx-card is-{{ $kind }}{{ $premium ? ' is-premium' : '' }}" data-mx-item @if($premium) data-premium="1" @endif @if(! empty($d['lat'])) data-lat="{{ $d['lat'] }}" data-lon="{{ $d['lon'] }}" @endif data-kind="{{ $kind }}"
          data-brands="{{ implode('|', $brands) }}" @if(! empty($d['opening_hours'])) data-hours="{{ $d['opening_hours'] }}" @endif
          data-search="{{ mb_strtolower($d['name'] . ' ' . $d['city'] . ' ' . ($d['postcode'] ?? '') . ' ' . implode(' ', $brands)) }}"
          @isset($d['km']) data-km0="{{ round($d['km'], 2) }}" @endisset>
     <div class="mx-card__top">
-        <span class="mx-card__kind">{{ $d['kind_label'] }}</span>
+        <span class="mx-card__kind">{{ $premium ? 'RevRace-partner · ' : '' }}{{ $d['kind_label'] }}</span>
         <span class="mx-card__open" data-mx-open hidden></span>
         <span class="mx-card__dist" data-mx-dist @unless(isset($d['km'])) hidden @endunless>@isset($d['km']){{ $d['km'] < 10 ? number_format($d['km'], 1, ',', '') : round($d['km']) }} km @endisset</span>
     </div>

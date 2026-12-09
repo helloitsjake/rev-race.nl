@@ -1,10 +1,9 @@
 <?php
 
 return [
-    // Waar meldingen van formulieren heen gaan (contact, partner, melding, zaakclaim). Sinds
-    // 7-12-2026 hallo@zkdn.nl: RevRace valt onder ZKDN, en de mailserver van Hostnet weigerde
-    // jake@helloitsme.online (550, user unknown), waardoor meldingen verloren gingen.
-    'inbox' => env('REVRACE_INBOX', 'hallo@zkdn.nl'),
+    // Waar meldingen van formulieren heen gaan (contact, partner, melding, zaakclaim, leads).
+    // Sinds 9-12-2026 overal hello@rev-race.nl (eigen mailbox, keuze Jake).
+    'inbox' => env('REVRACE_INBOX', 'hello@rev-race.nl'),
 
     // GA4 zonder toestemming vooraf (privacyvriendelijk ingesteld, afmelden via
     // cookie-instellingen). Alleen aanzetten als in het GA4-account de verwerkersovereenkomst is
@@ -26,6 +25,6 @@ return [
         'url' => 'https://www.zkdn.nl',
         'kvk' => env('COMPANY_KVK', ''),
         'address' => env('COMPANY_ADDRESS', ''),
-        'email' => 'hallo@zkdn.nl',
+        'email' => env('REVRACE_INBOX', 'hello@rev-race.nl'),
     ],
 ];

@@ -8,6 +8,9 @@ use App\Http\Controllers\ShopClaimController;
 use App\Mail\ClaimAlmostDone;
 use App\Mail\ClaimApproved;
 use App\Mail\ShopMonthlyReport;
+use App\Mail\LeadToSchool;
+use App\Support\LeadBook;
+use App\Support\SchoolPartners;
 use App\Support\JsonFile;
 use App\Models\MotorReport;
 use App\Models\PartnerApplication;
@@ -34,7 +37,7 @@ use Throwable;
  */
 class DashboardController extends Controller
 {
-    public const TABS = ['overzicht' => 'Overzicht', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
+    public const TABS = ['overzicht' => 'Overzicht', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
 
     public function index(Request $request, AiSpendGuard $guard): View
     {
@@ -55,6 +58,20 @@ class DashboardController extends Controller
             'reports' => MotorReport::query()->with('motor')->latest()->limit(50)->get(),
             'leadCount' => LeadStore::count(),
         ];
+        $data['leadsNew'] = LeadBook::all()->where('status', 'new')->count();
+        $data['partnersPending'] = SchoolPartners::all()->where('status', 'pending')->count();
+        if ($tab === 'leads') {
+            $data['leads'] = LeadBook::all()->map(fn ($l) => $l + [
+                'partners' => SchoolPartners::forPoint(isset($l['lat']) ? $l : null),
+                'nearby' => self::nearbySchools($l),
+            ]);
+            $data['revenue'] = LeadBook::all()->flatMap(fn ($l) => $l['assignments'] ?? [])
+                ->groupBy(fn ($a) => substr($a['at'], 0, 7))->map(fn ($g) => ['count' => $g->count(), 'paid' => $g->where('price', '>', 0)->count(), 'sum' => $g->sum('price')])->sortKeysDesc();
+        }
+        if ($tab === 'rijscholen') {
+            $data['schoolPartners'] = SchoolPartners::all()->values();
+            $data['removedSchools'] = collect(\App\Support\DrivingSchools::removedNumbers())->map(fn ($nr) => \App\Support\DrivingSchools::find($nr))->filter()->values();
+        }
         if ($tab === 'zaken') {
             $data['report'] = self::reportStatus();
         }
@@ -89,7 +106,45 @@ class DashboardController extends Controller
             $msg = $claim['shop_name'] . ' is geverifieerd, maar de welkomstmail kon niet verstuurd worden. Probeer het later opnieuw of mail zelf.';
         }
 
+        // Leadmachine (9-12-2026): premiumaanbod als concept in hello@, Jake verstuurt zelf.
+        $ok = \App\Support\MailDrafts::put($claim['email'], 'Uitgelicht op RevRace: ' . $claim['shop_name'], implode("\n", [
+            'Hallo ' . ($claim['first_name'] ?? '') . ',',
+            '',
+            'Welkom als geverifieerde locatie op RevRace. ' . $claim['shop_name'] . ' staat nu met een vinkje op de Motorkaart en in onze dealer- en motorzaakvinder, en je ontvangt elke maand een rapport met hoe vaak bezoekers je zaak bekeken.',
+            '',
+            'Wil je meer opvallen? Als premium partner sta je uitgelicht en hoger in de vinder in jouw regio, met het label Partner. Dat kost € ' . config('leads.premium_price') . ' per maand, maandelijks opzegbaar.',
+            '',
+            'Interesse? Antwoord gewoon op deze mail, dan zetten we het voor je aan.',
+            '',
+            'Groet,',
+            'Jake van RevRace',
+            'https://www.rev-race.nl',
+        ]), config('revrace.inbox'));
+        ClaimStore::log($id, $ok ? 'Concept premiumaanbod klaargezet' : 'Concept premiumaanbod MISLUKT');
+        $msg .= $ok ? ' Het premiumaanbod staat als concept in je mailbox.' : ' Het concept met het premiumaanbod kon niet klaargezet worden.';
+
         return redirect()->route('beheer.index', ['tab' => 'claims'])->with('status', $msg);
+    }
+
+    public function shopPremium(string $id): RedirectResponse
+    {
+        $claim = ClaimStore::find($id);
+        abort_unless($claim && $claim['status'] === 'approved', 404);
+        VerifiedShops::togglePremium($claim['shop']);
+        $on = VerifiedShops::isPremium($claim['shop']);
+        ClaimStore::log($id, $on ? 'Premium aan' : 'Premium uit');
+
+        return back()->with('status', $claim['shop_name'] . ($on ? ' is nu premium (€ ' . config('leads.premium_price') . ' per maand, zelf factureren).' : ' is geen premium meer.'));
+    }
+
+    /** Rijschool uit de vinder halen of terugzetten (9-12-2026, regel Jake: niet betalen is van de site). */
+    public function schoolListing(Request $request, string $nr): RedirectResponse
+    {
+        abort_unless(\App\Support\DrivingSchools::find($nr), 404);
+        $remove = $request->input('action') === 'remove';
+        \App\Support\DrivingSchools::setRemoved($nr, $remove);
+
+        return back()->with('status', \App\Support\DrivingSchools::find($nr)['name'] . ($remove ? ' is uit de rijschoolvinder gehaald (zichtbaar binnen 24 uur door de cache).' : ' staat weer in de rijschoolvinder.'));
     }
 
     public function nudge(string $id): RedirectResponse
@@ -183,5 +238,76 @@ class DashboardController extends Controller
         }
 
         return redirect()->route('beheer.index', ['tab' => 'zaken'])->with('status', $ok . ' maandrapport' . ($ok === 1 ? '' : 'en') . ' over ' . $r['label'] . ' verstuurd' . ($fail ? ', ' . $fail . ' mislukt (zie log)' : '') . '.');
+    }
+
+    /** De 3 dichtstbijzijnde motorrijscholen uit de vinder (geen partner nodig), om te benaderen. */
+    public static function nearbySchools(array $lead): \Illuminate\Support\Collection
+    {
+        if (! isset($lead['lat'])) {
+            return collect();
+        }
+        $file = resource_path('data/rijscholen.json');
+        $schools = is_file($file) ? (json_decode(file_get_contents($file), true)['schools'] ?? []) : [];
+
+        return collect($schools)->map(fn ($s) => $s + ['km' => PlatformData::km($lead, $s)])->sortBy('km')->take(3)->values();
+    }
+
+    /** Lead exclusief naar een rijschoolpartner sturen (9-12-2026). */
+    public function sendLead(string $id, string $partner): RedirectResponse
+    {
+        $lead = LeadBook::find($id);
+        $p = SchoolPartners::find($partner);
+        abort_unless($lead && $p && $p['status'] === 'active', 404);
+        $last = collect($lead['assignments'] ?? [])->last();
+        if ($last && now()->diffInHours(\Illuminate\Support\Carbon::parse($last['at'])) < config('leads.reassign_hours') && $lead['status'] === 'sent') {
+            return back()->with('status', 'Deze lead is minder dan ' . config('leads.reassign_hours') . ' uur geleden naar ' . $last['name'] . ' gegaan. Exclusief betekent: eerst wachten.');
+        }
+        $price = SchoolPartners::nextPrice($p);
+        try {
+            Mail::to($p['email'])->send(new LeadToSchool($lead, $p, $price));
+        } catch (Throwable $e) {
+            Log::error('Lead doorsturen mislukt', ['lead' => $id, 'error' => $e->getMessage()]);
+
+            return back()->with('status', 'De mail naar ' . $p['name'] . ' kon niet verstuurd worden. Probeer het opnieuw.');
+        }
+        LeadBook::update($id, function ($l) use ($p, $price) {
+            $l['status'] = 'sent';
+            $l['assignments'][] = ['partner' => $p['id'], 'name' => $p['name'], 'price' => $price, 'at' => now()->toIso8601String()];
+            $l['log'][] = ['at' => now()->toIso8601String(), 'what' => 'Doorgestuurd naar ' . $p['name'] . ($price ? ' (€ ' . $price . ')' : ' (gratis eerste lead)')];
+
+            return $l;
+        });
+        SchoolPartners::update($p['id'], fn ($x) => array_merge($x, ['leads_received' => ($x['leads_received'] ?? 0) + 1]));
+
+        return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Lead doorgestuurd naar ' . $p['name'] . ($price ? ' voor € ' . $price . '.' : ', gratis als eerste lead.'));
+    }
+
+    public function leadStatus(Request $request, string $id): RedirectResponse
+    {
+        $status = (string) $request->input('status');
+        abort_unless(LeadBook::find($id) && array_key_exists($status, LeadBook::STATUSES), 404);
+        LeadBook::update($id, function ($l) use ($status) {
+            $l['status'] = $status;
+            $l['log'][] = ['at' => now()->toIso8601String(), 'what' => 'Status: ' . LeadBook::STATUSES[$status]];
+
+            return $l;
+        });
+
+        return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Status bijgewerkt.');
+    }
+
+    /** Rijschoolpartner: activeren, pauzeren, premium aan of uit. */
+    public function partnerUpdate(Request $request, string $id): RedirectResponse
+    {
+        abort_unless(SchoolPartners::find($id), 404);
+        $action = (string) $request->input('action');
+        SchoolPartners::update($id, fn ($p) => array_merge($p, match ($action) {
+            'activate' => ['status' => 'active'],
+            'pause' => ['status' => 'paused'],
+            'premium' => ['premium' => ! ($p['premium'] ?? false)],
+            default => [],
+        }));
+
+        return redirect()->route('beheer.index', ['tab' => 'rijscholen'])->with('status', 'Rijschool bijgewerkt.');
     }
 }

@@ -132,6 +132,11 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
         Route::post('/claims/{id}/opnieuw', [$d, 'recheck'])->name('claims.recheck');
         Route::post('/claims/{id}/afwijzen', [$d, 'reject'])->name('claims.reject');
         Route::post('/rapporten', [$d, 'reports'])->name('reports');
+        Route::post('/leads/{id}/naar/{partner}', [$d, 'sendLead'])->name('leads.send');
+        Route::post('/leads/{id}/status', [$d, 'leadStatus'])->name('leads.status');
+        Route::post('/rijscholen/{id}', [$d, 'partnerUpdate'])->name('partners.update');
+        Route::post('/vinder/{nr}', [$d, 'schoolListing'])->name('schools.listing');
+        Route::post('/claims/{id}/premium', [$d, 'shopPremium'])->name('claims.premium');
     });
 });
 Route::get('/zoeken.json', [\App\Http\Controllers\SearchController::class, 'index'])->middleware('throttle:60,1')->name('search');
@@ -162,6 +167,13 @@ Route::controller(\App\Http\Controllers\GuideController::class)->middleware('cac
     Route::get('/wegenbelasting-motor', 'roadTax')->name('guides.roadtax');
     Route::get('/motorkaart-van-nederland', 'map')->name('guides.map');
 });
+// Leadmachine (9-12-2026): rijscholen melden zich aan als leadpartner. Niet publiek gecachet (formulier met CSRF).
+Route::get('/voor-rijscholen', [\App\Http\Controllers\SchoolPartnerController::class, 'show'])->name('schools.join');
+Route::post('/voor-rijscholen', [\App\Http\Controllers\SchoolPartnerController::class, 'store'])->middleware('throttle:5,1')->name('schools.join.store');
+
+// Proefles aanvragen bij één rijschool (9-12-2026). Formulier zonder CSRF (rijschool-aanvraag is uitgezonderd), dus cachebaar.
+Route::get('/motorrijschool/{nummer}/proefles', [\App\Http\Controllers\DrivingSchoolLeadController::class, 'trial'])->middleware('cache.public:1800,3600,86400')->name('finders.trial');
+
 // Vinders naast de motorzaken (9-12-2026).
 Route::controller(\App\Http\Controllers\FinderController::class)->middleware('cache.public:3600,86400,604800')->group(function (): void {
     Route::get('/motorrijschool', 'schools')->name('finders.schools');

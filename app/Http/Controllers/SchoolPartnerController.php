@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Support\Geo;
+use App\Support\SchoolPartners;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
+
+/**
+ * Voor rijscholen (9-12-2026, leadmachine): aanmelden als leadpartner. Het rijschoolnummer wordt
+ * gecontroleerd tegen de CBR-data van de rijschoolvinder; Jake activeert daarna in /beheer.
+ */
+class SchoolPartnerController extends Controller
+{
+    public function show(): View
+    {
+        return view('finders.voor-rijscholen', ['schoolCount' => count($this->schools())]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $request->merge(['rijschoolnummer' => strtoupper(preg_replace('/\s+/', '', (string) $request->input('rijschoolnummer')))]);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'contact' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:191'],
+            'phone' => ['required', 'string', 'max:30'],
+            'rijschoolnummer' => ['required', 'string', 'max:12'],
+            'kvk' => ['nullable', 'digits:8'],
+            'postcode' => ['required', 'string', 'regex:/^[1-9][0-9]{3}\s?[A-Za-z]{2}$/'],
+            'radius_km' => ['required', 'in:10,25,40'],
+            'premium' => ['nullable', 'boolean'],
+            'terms' => ['accepted'],
+            'website' => ['prohibited'],
+        ], [
+            'terms.accepted' => 'Ga akkoord met de spelregels en de prijs per lead.',
+            'postcode.regex' => 'Vul de postcode van je rijschool in, bijvoorbeeld 1234 AB.',
+        ]);
+
+        $cbr = collect($this->schools())->firstWhere('rijschoolnummer', $data['rijschoolnummer']);
+        $geo = $cbr ? ['lat' => $cbr['lat'], 'lon' => $cbr['lon'], 'city' => $cbr['city']] : Geo::postcode($data['postcode']);
+        $partner = SchoolPartners::create([
+            'name' => $data['name'],
+            'contact' => $data['contact'],
+            'email' => mb_strtolower($data['email']),
+            'phone' => $data['phone'],
+            'rijschoolnummer' => $data['rijschoolnummer'],
+            'kvk' => $data['kvk'] ?? ($cbr['kvk'] ?? null),
+            'postcode' => strtoupper($data['postcode']),
+            'radius_km' => (int) $data['radius_km'],
+            'premium_interest' => (bool) ($data['premium'] ?? false),
+            'cbr_match' => (bool) $cbr,
+            'cbr_name' => $cbr['name'] ?? null,
+            'lat' => $geo['lat'] ?? null,
+            'lon' => $geo['lon'] ?? null,
+            'city' => $geo['city'] ?? null,
+        ]);
+
+        try {
+            Mail::raw(implode("\n", [
+                'Nieuwe rijschool aangemeld als leadpartner.', '',
+                'Rijschool: ' . $partner['name'] . ($cbr ? ' (gevonden bij CBR als ' . $cbr['name'] . ')' : ' (rijschoolnummer NIET gevonden bij CBR)'),
+                'Contact: ' . $partner['contact'] . ', ' . $partner['email'] . ', ' . $partner['phone'],
+                'Werkgebied: ' . $partner['radius_km'] . ' km rond ' . $partner['postcode'],
+                'Interesse premium: ' . ($partner['premium_interest'] ? 'JA' : 'nee'), '',
+                'Controleren en activeren: ' . route('beheer.index', ['tab' => 'rijscholen']),
+            ]), fn ($m) => $m->to(config('revrace.inbox'))->subject('Rijschool aangemeld: ' . $partner['name']));
+            Mail::raw(implode("\n", [
+                'Hallo ' . $partner['contact'] . ',', '',
+                'Bedankt voor je aanmelding als leadpartner van RevRace. We controleren je gegevens en activeren je account binnen twee werkdagen. Daarna sturen we je aanvragen van motorleerlingen in jouw werkgebied (' . $partner['radius_km'] . ' km rond ' . $partner['postcode'] . ').', '',
+                'Zo werkt het: elke aanvraag krijg je exclusief. De eerste is gratis, daarna € ' . config('leads.price') . ' per aanvraag (excl. btw), op een maandfactuur. Geen abonnement en geen vaste kosten.', '',
+                'Vragen? Beantwoord gewoon deze mail.', '',
+                'Groet,', 'Jake van RevRace', 'https://www.rev-race.nl',
+            ]), fn ($m) => $m->to($partner['email'])->replyTo(config('revrace.inbox'))->subject('Je aanmelding als leadpartner van RevRace'));
+        } catch (Throwable $e) {
+            Log::error('Aanmelding rijschool: mail mislukt', ['error' => $e->getMessage()]);
+        }
+
+        return redirect()->route('schools.join')->with('joined', $partner['name'])
+            ->with('track', ['event' => 'generate_lead', 'lead_type' => 'rijschool_partner']);
+    }
+
+    private function schools(): array
+    {
+        $file = resource_path('data/rijscholen.json');
+
+        return is_file($file) ? (json_decode(file_get_contents($file), true)['schools'] ?? []) : [];
+    }
+}

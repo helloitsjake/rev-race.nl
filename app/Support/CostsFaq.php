@@ -99,7 +99,7 @@ class CostsFaq
                 'items' => [
                     [
                         'q' => 'Wat kost een motorrijbewijs?',
-                        'a' => 'Het CBR rekent in 2026 ' . $eur(self::CBR_THEORIE, 2) . ' voor het theorie-examen motor. Daarbij komen de twee praktijkexamens, voertuigbeheersing (AVB) en verkeersdeelname (AVD), en vooral de rijlessen: die zijn het grootste deel van de kosten en verschillen per rijschool en per regio.' . (config('leads.enabled') ? ' Via RevRace vraag je gratis een prijs aan bij motorrijscholen bij jou in de buurt.' : ''),
+                        'a' => 'Het CBR rekent in 2026 ' . $eur(self::CBR_THEORIE, 2) . ' voor het theorie-examen motor. Daarbij komen de twee praktijkexamens, voertuigbeheersing (AVB) en verkeersdeelname (AVD), en vooral de rijlessen: die zijn het grootste deel van de kosten en verschillen per rijschool en per regio.' . (config('leads.enabled') ? ' Via RevRace laat je gratis een motorrijschool bij jou in de buurt contact opnemen.' : ''),
                     ],
                     [
                         'q' => 'Is een A2-rijbewijs goedkoper dan een A-rijbewijs?',
