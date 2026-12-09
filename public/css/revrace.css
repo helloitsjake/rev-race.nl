@@ -3123,3 +3123,76 @@ html.search-open, html.search-open body { overflow: hidden; }
 .compare-head--dark .compare-head__acts .btn--ghost:hover { border-color: var(--paper-60); }
 .shopinfo__extra { margin-top: 14px; color: var(--ink-60); max-width: 68ch; }
 .shopfacts__lead { margin: 10px 0 0; color: var(--paper-60); max-width: 70ch; }
+
+/* Gidsen: motorrijbewijs, motorbeurs, wegenbelasting (9-12-2026) */
+.guide-calc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+@media (max-width: 860px) { .guide-calc { grid-template-columns: 1fr; } }
+.guide-calc__fixed { display: grid; gap: 0; margin: 24px 0 0; border-top: 1px solid var(--stone-line); }
+.guide-calc__fixed div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--stone-line); }
+.guide-calc__fixed dt { color: var(--ink-60); }
+.guide-calc__fixed dd { font: 700 16px var(--font-display); font-variant-numeric: tabular-nums; margin: 0; }
+.guide-calc__box { display: grid; gap: 10px; padding: clamp(22px, 3vw, 32px); background: var(--asphalt); color: var(--paper); border-radius: var(--radius-lg); }
+.guide-calc__box label { display: flex; justify-content: space-between; font: 600 14px var(--font-display); }
+.guide-calc__box output { color: var(--redline); font-variant-numeric: tabular-nums; }
+.guide-calc__box input[type=range] { width: 100%; accent-color: var(--redline); }
+.guide-calc__money { display: flex; align-items: center; gap: 8px; border: 1px solid var(--asphalt-line); border-radius: var(--radius); padding: 0 12px; }
+.guide-calc__money input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--paper); font: 600 18px var(--font-display); padding: 10px 0; }
+.guide-calc__money input:focus { outline: none; }
+.guide-calc__money:focus-within { border-color: var(--paper-60); }
+.guide-calc__hint { font-size: 13px; color: var(--paper-60); margin: 0; }
+.guide-calc__total { display: grid; gap: 2px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--asphalt-line); }
+.guide-calc__total span { font-size: 13px; color: var(--paper-60); }
+.guide-calc__total b { font: 800 clamp(34px, 4vw, 44px)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.guide-calc__total small { color: var(--paper-60); font-size: 13px; }
+.guide-note { margin-top: 14px; font-size: 14px; color: var(--ink-60); max-width: 70ch; }
+.guide-steps { list-style: none; counter-reset: step; margin: 24px 0 0; padding: 0; display: grid; gap: 2px; }
+.guide-steps li { counter-increment: step; display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; padding: 18px 0; border-top: 1px solid var(--asphalt-line); }
+.guide-steps li::before { content: counter(step, decimal-leading-zero); grid-row: span 2; font: 800 28px/1 var(--font-display); color: var(--redline); }
+.guide-steps b { font: 700 18px var(--font-display); }
+.guide-steps span { color: var(--paper-60); max-width: 70ch; }
+.guide-steps a { color: var(--paper); }
+.guide-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.guide-cards--facts { margin-top: 0; }
+@media (max-width: 860px) { .guide-cards { grid-template-columns: 1fr; } }
+.guide-card { display: grid; gap: 8px; align-content: start; padding: clamp(20px, 2.5vw, 28px); border: 1px solid var(--stone-line); border-radius: var(--radius-lg); background: #fff; }
+.guide-card.is-hot { border-color: var(--redline); box-shadow: inset 0 3px 0 var(--redline); }
+.guide-card__k { font: 400 12px var(--font-mono); color: var(--ink-60); text-transform: uppercase; letter-spacing: .06em; }
+.guide-card h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.guide-card p { color: var(--ink-60); margin: 0; }
+.guide-card .btn { justify-self: start; margin-top: 6px; }
+.guide-table-wrap { overflow-x: auto; margin-top: 18px; border: 1px solid var(--stone-line); border-radius: var(--radius-lg); background: #fff; }
+.guide-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.guide-table th, .guide-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--stone-dim); }
+.guide-table th { font: 600 12px var(--font-display); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-60); }
+.guide-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.guide-table tr:last-child td { border-bottom: 0; }
+.guide-table tr.is-low td { font-weight: 700; }
+.guide-table tr.is-low td:first-child::after { content: "laagste"; margin-left: 8px; font: 600 11px var(--font-display); color: #1F7A4A; text-transform: uppercase; letter-spacing: .06em; }
+.guide-cta { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 26px; padding: 20px 24px; border-radius: var(--radius-lg); background: var(--stone-dim); }
+.guide-cta div { display: grid; gap: 2px; }
+.guide-cta span { color: var(--ink-60); font-size: 15px; }
+
+/* Motorpaspoort / kentekencheck (9-12-2026) */
+.kenteken-hero { margin-top: -68px; background: var(--asphalt); color: var(--paper); padding-block: clamp(150px, 15vw, 200px) clamp(48px, 7vw, 80px); }
+.kenteken-hero__inner { max-width: 820px; }
+.kenteken-hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); text-wrap: balance; margin-top: 6px; }
+.kenteken-hero .lede { color: var(--paper-60); margin-top: 14px; max-width: 62ch; }
+.kenteken-hero .crumb { margin-bottom: 18px; }
+.kenteken-hero__note { margin-top: 12px; font-size: 13px; color: var(--paper-60); }
+.plate-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; margin-top: 28px; }
+.plate { display: flex; align-items: stretch; border-radius: 8px; overflow: hidden; background: #F7C600; border: 3px solid #141518; box-shadow: 0 0 0 2px #F7C600; }
+.plate__nl { display: grid; place-items: center; padding: 0 10px; background: #1A3D9A; color: #fff; font: 700 14px var(--font-display); }
+.plate input { width: 230px; max-width: 60vw; border: 0; background: transparent; color: #141518; font: 800 30px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; padding: 10px 14px; }
+.plate input:focus { outline: none; }
+.plate:focus-within { box-shadow: 0 0 0 2px #F7C600, 0 0 0 5px rgba(228,67,30,.6); }
+.plate-form .btn { align-self: stretch; }
+.plate-form__error { flex-basis: 100%; color: #FFB4A3; font-size: 14px; margin: 0; }
+.kpass__flags { display: flex; flex-wrap: wrap; gap: 8px; }
+.kpass__flag { font: 600 13px var(--font-display); padding: 7px 12px; border-radius: 999px; background: var(--stone-dim); color: var(--ink-60); }
+.kpass__flag.is-good { background: #E2F2E8; color: #1F7A4A; }
+.kpass__flag.is-bad { background: #FBE3DD; color: #A12A16; }
+.kpass__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0; margin: 22px 0 0; border-top: 1px solid var(--stone-line); }
+.kpass__grid div { padding: 14px 0; border-bottom: 1px solid var(--stone-line); padding-right: 16px; }
+.kpass__grid dt { font-size: 13px; color: var(--ink-60); }
+.kpass__grid dd { margin: 2px 0 0; font: 700 17px var(--font-display); }
+.guide-calc__text .lede { margin-top: 14px; }

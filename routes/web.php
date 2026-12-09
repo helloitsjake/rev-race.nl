@@ -55,6 +55,7 @@ Route::post('/contact', [ContactController::class, 'store'])
     ->name('contact.store');
 Route::get('/embed', [PageController::class, 'embed'])->name('embed');
 Route::get('/s/{code}', [SimulationController::class, 'showShared'])->name('share.show');
+Route::get('/og/race/{code}.png', [SimulationController::class, 'sharedImage'])->where('code', '[a-z0-9]{7}')->name('og.race');
 // Uitgaande links naar aanbodsites, met klikteller. Niet cachen: elke klik moet de app raken.
 Route::get('/naar/{motor}/{destination}', [\App\Http\Controllers\OutboundController::class, 'go'])
     ->middleware('throttle:60,1')
@@ -130,6 +131,7 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
         Route::post('/claims/{id}/bijna-klaar', [$d, 'nudge'])->name('claims.nudge');
         Route::post('/claims/{id}/opnieuw', [$d, 'recheck'])->name('claims.recheck');
         Route::post('/claims/{id}/afwijzen', [$d, 'reject'])->name('claims.reject');
+        Route::post('/rapporten', [$d, 'reports'])->name('reports');
     });
 });
 Route::get('/zoeken.json', [\App\Http\Controllers\SearchController::class, 'index'])->middleware('throttle:60,1')->name('search');
@@ -148,6 +150,17 @@ Route::get('/segmenten', [SegmentController::class, 'index'])->middleware('cache
 Route::get('/segment/{categorie}', [SegmentController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('segments.show');
 Route::get('/a2-motoren', [PageController::class, 'a2Motoren'])->middleware('cache.public:3600,86400,604800')->name('a2-motoren');
 Route::get('/a2-motoren/{categorie}', [SegmentController::class, 'a2'])->middleware('cache.public:3600,86400,604800')->name('a2-motoren.segment');
+// Motorpaspoort: kentekencheck motor op RDW open data (9-12-2026).
+Route::get('/kenteken-check', [\App\Http\Controllers\KentekenController::class, 'index'])->middleware('cache.public:3600,86400,604800')->name('kenteken.index');
+Route::post('/kenteken-check', [\App\Http\Controllers\KentekenController::class, 'lookup'])->middleware('throttle:20,1')->name('kenteken.lookup');
+Route::get('/kenteken-check/{kenteken}', [\App\Http\Controllers\KentekenController::class, 'show'])->middleware('throttle:30,1')->where('kenteken', '[A-Za-z0-9\-]{6,10}')->name('kenteken.show');
+
+// Gidsen (9-12-2026): motorrijbewijs, MOTORbeurs Utrecht, wegenbelasting motor.
+Route::controller(\App\Http\Controllers\GuideController::class)->middleware('cache.public:3600,86400,604800')->group(function (): void {
+    Route::get('/motorrijbewijs', 'licence')->name('guides.licence');
+    Route::get('/motorbeurs-utrecht', 'fair')->name('guides.fair');
+    Route::get('/wegenbelasting-motor', 'roadTax')->name('guides.roadtax');
+});
 Route::controller(\App\Http\Controllers\PlatformController::class)->middleware('cache.public:3600,86400,604800')->group(function (): void {
     Route::get('/motorverzekering', 'insurance')->name('platform.insurance');
     Route::get('/kosten-motor-per-maand', 'costs')->name('platform.costs');

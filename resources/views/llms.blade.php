@@ -64,6 +64,9 @@ $out[] = '- [Motorzaken]('.route('platform.dealers').'): '.\App\Support\Platform
     .'motorzaken en werkplaatsen in Nederland op een kaart, per provincie en per plaats, uit de '
     .'dealerzoekers van de merken, RDW open data en OpenStreetMap. Zaken met het vinkje Geverifieerd '
     .'hebben hun vermelding geclaimd en zijn door RevRace gecontroleerd.';
+$out[] = '- [Wegenbelasting motor]('.route('guides.roadtax').'): het tarief per provincie per kwartaal, jaar en maand.';
+$out[] = '- [Motorrijbewijs halen]('.route('guides.licence').'): de CBR-examentarieven, de vijf stappen en het verschil tussen A1, A2 en A, met een rekenhulp voor de totale kosten.';
+$out[] = '- [Kenteken check motor]('.route('kenteken.index').'): voertuiggegevens bij een kenteken uit de open data van de RDW, aangevuld met A2-geschiktheid en wegenbelasting.';
 $out[] = '- [Trackdays]('.route('platform.trackdays').'): organisatoren van trackdays en circuittrainingen '
     .'voor Nederlandse rijders, per circuit (Assen, Zandvoort en circuits in het buitenland).';
 $out[] = '';

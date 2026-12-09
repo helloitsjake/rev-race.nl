@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\ShopClaimController;
 use App\Mail\ClaimAlmostDone;
 use App\Mail\ClaimApproved;
+use App\Mail\ShopMonthlyReport;
+use App\Support\JsonFile;
 use App\Models\MotorReport;
 use App\Models\PartnerApplication;
 use App\Services\AiSpendGuard;
@@ -53,6 +55,9 @@ class DashboardController extends Controller
             'reports' => MotorReport::query()->with('motor')->latest()->limit(50)->get(),
             'leadCount' => LeadStore::count(),
         ];
+        if ($tab === 'zaken') {
+            $data['report'] = self::reportStatus();
+        }
         if ($tab === 'cijfers') {
             $data['ai'] = app(AiUsageController::class)->payload($guard);
         }
@@ -134,5 +139,49 @@ class DashboardController extends Controller
         return redirect()->route('beheer.index', ['tab' => 'claims'])->with('status', $claim['status'] === 'approved'
             ? 'Het vinkje van ' . $claim['shop_name'] . ' is ingetrokken.'
             : 'De claim van ' . $claim['shop_name'] . ' is afgewezen. Er is geen mail verstuurd.');
+    }
+
+    /** Welke maand is aan de beurt, wie krijgt een rapport en wie heeft hem al (9-12-2026). */
+    public static function reportStatus(): array
+    {
+        $month = now()->subMonthNoOverflow()->format('Y-m');
+        $sent = JsonFile::read(storage_path('app/beheer/rapporten.json'))[$month] ?? [];
+        $targets = ClaimStore::all()->where('status', 'approved')->where('stats', true)->unique('shop')->values();
+
+        return [
+            'month' => $month,
+            'label' => \Illuminate\Support\Carbon::parse($month . '-01')->locale('nl')->translatedFormat('F Y'),
+            'targets' => $targets,
+            'sent' => $sent,
+            'todo' => $targets->reject(fn ($c) => isset($sent[$c['shop']]))->values(),
+        ];
+    }
+
+    /** Maandrapport versturen naar alle geverifieerde zaken die erom vroegen, één keer per maand per zaak. */
+    public function reports(): RedirectResponse
+    {
+        $r = self::reportStatus();
+        $prevMonth = \Illuminate\Support\Carbon::parse($r['month'] . '-01')->subMonth()->format('Y-m');
+        $ok = 0;
+        $fail = 0;
+        foreach ($r['todo'] as $claim) {
+            $stats = ShopStats::month($r['month'], $claim['shop']);
+            $prev = ShopStats::month($prevMonth, $claim['shop']);
+            try {
+                Mail::to($claim['email'])->send(new ShopMonthlyReport($claim, $r['label'], $stats, ['view' => $prev['view'] ?: null]));
+                JsonFile::update(storage_path('app/beheer/rapporten.json'), function (array $all) use ($r, $claim) {
+                    $all[$r['month']][$claim['shop']] = now()->toIso8601String();
+
+                    return $all;
+                });
+                ClaimStore::log($claim['id'], 'Maandrapport ' . $r['label'] . ' verstuurd');
+                $ok++;
+            } catch (Throwable $e) {
+                Log::error('Maandrapport mislukt', ['shop' => $claim['shop'], 'error' => $e->getMessage()]);
+                $fail++;
+            }
+        }
+
+        return redirect()->route('beheer.index', ['tab' => 'zaken'])->with('status', $ok . ' maandrapport' . ($ok === 1 ? '' : 'en') . ' over ' . $r['label'] . ' verstuurd' . ($fail ? ', ' . $fail . ' mislukt (zie log)' : '') . '.');
     }
 }

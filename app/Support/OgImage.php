@@ -23,7 +23,7 @@ class OgImage
         return storage_path('app/og/' . preg_replace('/[^a-z0-9\-]/', '', $key) . '.png');
     }
 
-    public static function compare(Motor $a, Motor $b, array $results, string $key): ?string
+    public static function compare(Motor $a, Motor $b, array $results, string $key, ?string $caption = null): ?string
     {
         $file = self::path($key);
         if (is_file($file)) {
@@ -113,7 +113,7 @@ class OgImage
 
         imageline($im, 64, 540, self::W - 64, 540, $line);
         $rain = $results['rain']['result']['winner'] === 'A' ? $a : $b;
-        $q = $rain->is($winner === 'a' ? $a : $b) ? 'Droog asfalt, 500 meter. En op nat asfalt?' : 'Droog asfalt, 500 meter. Op nat asfalt wint de ander.';
+        $q = $caption ?? ($rain->is($winner === 'a' ? $a : $b) ? 'Droog asfalt, 500 meter. En op nat asfalt?' : 'Droog asfalt, 500 meter. Op nat asfalt wint de ander.');
         imagettftext($im, 20, 0, 64, 586, $paper60, $mono, $q);
         $bb = imagettfbbox(20, 0, $semi, 'rev-race.nl');
         imagettftext($im, 20, 0, self::W - 64 - $bb[2], 586, $paper, $semi, 'rev-race.nl');
@@ -125,6 +125,24 @@ class OgImage
         imagedestroy($im);
 
         return is_file($file) ? $file : null;
+    }
+
+    /**
+     * Startbewijs (9-12-2026): deelafbeelding voor een gedeelde race (/s/{code}), zelfde stijl als de
+     * vergelijkingen, met de wegconditie en afstand van die race in de onderregel.
+     */
+    public static function race(\App\Models\SimulationResult $r): ?string
+    {
+        $res = ['time_a_s' => (float) $r->time_a_s, 'time_b_s' => (float) $r->time_b_s, 'winner' => $r->winner];
+        $cond = ['dry' => 'Droog', 'wet' => 'Vochtig', 'rain' => 'Nat'][$r->road_condition] ?? 'Droog';
+        $what = match ($r->road_type) {
+            'twisty' => 'bochtig, ' . (int) $r->distance_m . ' meter',
+            'topspeed' => 'topsnelheid',
+            'braking' => 'remweg',
+            default => (int) $r->distance_m . ' meter',
+        };
+
+        return self::compare($r->motorA, $r->motorB, ['dry' => ['result' => $res], 'rain' => ['result' => $res]], 'race-' . $r->share_code . '-v1', $cond . ' asfalt, ' . $what . '. Wie wint er bij jou?');
     }
 
     /** @return list<string> */
