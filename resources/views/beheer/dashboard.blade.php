@@ -158,6 +158,15 @@
             <p>Bezoek en kliks per zaakpagina, de laatste 30 dagen. Zelf geteld, zonder cookies. Dit zijn de cijfers voor je gesprek met een zaak.</p>
         </div>
         <section class="bh-section">
+            <h2>Maandrapport {{ $report['label'] }}</h2>
+            <div class="bh-scroll" style="padding:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+                <span>{{ $report['targets']->count() }} geverifieerde {{ $report['targets']->count() === 1 ? 'zaak wil' : 'zaken willen' }} maandcijfers. {{ count($report['sent']) }} al verstuurd, {{ $report['todo']->count() }} te gaan.</span>
+                @if($report['todo']->isNotEmpty())
+                    <form method="post" action="{{ route('beheer.reports') }}">@csrf<button class="bh-btn bh-btn--go" type="submit">Verstuur {{ $report['todo']->count() }} maandrapport{{ $report['todo']->count() === 1 ? '' : 'en' }}</button></form>
+                @endif
+            </div>
+        </section>
+        <section class="bh-section">
             <h2>Per zaak ({{ $shopStats->count() }} met bezoek)</h2>
             @if($shopStats->isEmpty())
                 <div class="bh-empty">Nog geen bezoek gemeten.</div>

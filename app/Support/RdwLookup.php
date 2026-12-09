@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Throwable;
+
+/**
+ * Motorpaspoort (9-12-2026): voertuiggegevens bij een kenteken uit de open data van de RDW (gratis,
+ * CC-0, zonder sleutel). Twee datasets: gekentekende voertuigen (m9d7-ebf2) en brandstof met het
+ * vermogen (8ys7-d773). We bewaren geen kentekens; alleen een cache van een dag voor de RDW-antwoorden.
+ */
+class RdwLookup
+{
+    public static function normalize(string $plate): string
+    {
+        return strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $plate));
+    }
+
+    public static function valid(string $plate): bool
+    {
+        return (bool) preg_match('/^[A-Z0-9]{6}$/', $plate);
+    }
+
+    /** null = niet gevonden; ['error' => true] = RDW niet bereikbaar. */
+    public static function vehicle(string $plate): ?array
+    {
+        $plate = self::normalize($plate);
+        if (! self::valid($plate)) {
+            return null;
+        }
+
+        return Cache::remember('rdw:' . $plate, now()->addDay(), function () use ($plate) {
+            try {
+                $v = Http::timeout(6)->acceptJson()->get('https://opendata.rdw.nl/resource/m9d7-ebf2.json', ['kenteken' => $plate])->json()[0] ?? null;
+                if (! $v) {
+                    return null;
+                }
+                $fuel = Http::timeout(6)->acceptJson()->get('https://opendata.rdw.nl/resource/8ys7-d773.json', ['kenteken' => $plate])->json()[0] ?? [];
+            } catch (Throwable) {
+                return ['error' => true];
+            }
+
+            return self::shape($v, $fuel);
+        });
+    }
+
+    public static function shape(array $v, array $fuel): array
+    {
+        $date = fn ($s) => $s && preg_match('/^(\d{4})(\d{2})(\d{2})$/', $s, $m) ? "$m[1]-$m[2]-$m[3]" : null;
+        $kw = isset($fuel['nettomaximumvermogen']) ? (float) $fuel['nettomaximumvermogen'] : null;
+        $mass = isset($v['massa_rijklaar']) ? (int) $v['massa_rijklaar'] : (isset($v['massa_ledig_voertuig']) ? (int) $v['massa_ledig_voertuig'] : null);
+        $first = $date($v['datum_eerste_toelating'] ?? null);
+        $kwPerKg = isset($v['vermogen_massarijklaar']) ? (float) $v['vermogen_massarijklaar'] : ($kw && $mass ? round($kw / $mass, 2) : null);
+
+        return [
+            'plate' => $v['kenteken'],
+            'motorcycle' => ($v['voertuigsoort'] ?? '') === 'Motorfiets',
+            'kind' => $v['voertuigsoort'] ?? null,
+            'brand' => self::title($v['merk'] ?? ''),
+            'model' => $v['handelsbenaming'] ?? null,
+            'first_admission' => $first,
+            'year' => $first ? (int) substr($first, 0, 4) : null,
+            'first_nl' => $date($v['datum_eerste_tenaamstelling_in_nederland'] ?? null),
+            'cc' => isset($v['cilinderinhoud']) ? (int) $v['cilinderinhoud'] : null,
+            'cylinders' => isset($v['aantal_cilinders']) ? (int) $v['aantal_cilinders'] : null,
+            'mass' => $mass,
+            'kw' => $kw,
+            'hp' => $kw ? (int) round($kw * 1.36) : null,
+            'kw_per_kg' => $kwPerKg,
+            'a2' => $kw !== null && $kwPerKg !== null ? ($kw <= 35 && $kwPerKg <= 0.2) : null,
+            'fuel' => $fuel['brandstof_omschrijving'] ?? null,
+            'top_speed' => isset($v['maximale_constructiesnelheid']) ? (int) $v['maximale_constructiesnelheid'] : null,
+            'insured' => ($v['wam_verzekerd'] ?? null) === 'Ja',
+            'recall' => ($v['openstaande_terugroepactie_indicator'] ?? null) === 'Ja',
+            'odometer' => $v['tellerstandoordeel'] ?? null,
+            'list_price' => isset($v['catalogusprijs']) ? (int) $v['catalogusprijs'] : null,
+            'exported' => ($v['export_indicator'] ?? null) === 'Ja',
+        ];
+    }
+
+    private static function title(string $s): string
+    {
+        $s = mb_strtolower($s);
+
+        return in_array($s, ['bmw', 'ktm', 'mv agusta', 'cfmoto'], true) ? mb_strtoupper($s) : ucwords($s, " -");
+    }
+}

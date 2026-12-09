@@ -118,6 +118,8 @@
                                     <a href="{{ route('brands.index') }}"><b>Merken</b><small>Alle merken en modellen</small></a>
                                     <a href="{{ route('segments.index') }}"><b>Segmenten</b><small>Naked, sport, tourer en meer</small></a>
                                     <a href="{{ route('a2-motoren') }}"><b>A2-motoren</b><small>Tot 35 kW, per segment</small></a>
+                                    <a href="{{ route('guides.licence') }}"><b>Motorrijbewijs halen</b><small>Kosten, stappen, A1, A2 of A</small></a>
+                                    <a href="{{ route('kenteken.index') }}"><b>Kenteken check</b><small>Bouwjaar, vermogen, A2, terugroepacties</small></a>
                                 </div>
                                 <div class="nav__col">
                                     <span class="nav__col-k">Populair</span>
@@ -158,6 +160,7 @@
                         <summary>Rijden &amp; kosten</summary>
                         <div class="nav__dropdown-menu nav__list">
                             <a href="{{ route('platform.costs') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><span><b>Kosten per maand</b><small>Wegenbelasting en brandstof per model</small></span></a>
+                            <a href="{{ route('guides.roadtax') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg><span><b>Wegenbelasting motor</b><small>Per provincie, per kwartaal</small></span></a>
                             <a href="{{ route('platform.insurance') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Motorverzekering</b><small>Aanbieders naast elkaar</small></span></a>
                             <a href="{{ route('platform.dealers') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span><b>Motorzaak zoeken</b><small>Dealers en motorzaken bij jou in de buurt</small></span></a>
                             <a href="{{ route('kennis.index') }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg><span><b>Kennisbank</b><small>Uitleg, tips en nieuws</small></span></a>
@@ -228,6 +231,10 @@
                 <div class="search__chips">
                     <a href="{{ route('brands.model', ['yamaha', 'yamaha-mt-07-2021']) }}">Yamaha MT-07</a>
                     <a href="{{ route('a2-motoren') }}">A2-motoren</a>
+                <a href="{{ route('guides.licence') }}">Motorrijbewijs halen</a>
+                <a href="{{ route('guides.roadtax') }}">Wegenbelasting motor</a>
+                <a href="{{ route('kenteken.index') }}">Kenteken check motor</a>
+                <a href="{{ route('guides.fair') }}">MOTORbeurs Utrecht</a>
                     <a href="{{ route('platform.trackdays.circuit', 'assen') }}">Trackday Assen</a>
                     <a href="{{ route('platform.dealers') }}">Motorzaak in de buurt</a>
                     <a href="{{ route('platform.costs') }}">Kosten per maand</a>

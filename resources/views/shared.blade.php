@@ -11,6 +11,7 @@
 
 @section('title', "{$result->motorA->label()} vs {$result->motorB->label()} - Gedeeld resultaat - RevRace")
 @section('description', $shareText)
+@section('ogImage', route('og.race', $result->share_code))
 
 @section('content')
     <header class="chapter chapter--tight">
@@ -41,6 +42,7 @@
                         <a class="btn btn--ghost" href="https://wa.me/?text={{ urlencode($shareText . ' ' . $shareUrl) }}" target="_blank" rel="noopener">WhatsApp</a>
                         <a class="btn btn--ghost" href="https://twitter.com/intent/tweet?text={{ urlencode($shareText) }}&url={{ urlencode($shareUrl) }}" target="_blank" rel="noopener">X</a>
                         <a class="btn btn--ghost" href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}" target="_blank" rel="noopener">Facebook</a>
+                        <a class="btn btn--ghost" href="{{ route('og.race', $result->share_code) }}" download="startbewijs-{{ $result->share_code }}.png" data-share-social="startbewijs">Startbewijs downloaden</a>
                     </div>
                 </div>
             </div>

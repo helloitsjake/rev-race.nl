@@ -83,6 +83,27 @@ class ShopStats
         })->sortByDesc(fn ($r) => [$r['view'] + $r['map'], $r['clicks']]);
     }
 
+    /**
+     * Totalen per actie voor één zaak in één kalendermaand (JJJJ-MM), voor het maandrapport (9-12-2026).
+     *
+     * @return array<string, int>
+     */
+    public static function month(string $month, string $shop): array
+    {
+        $out = array_fill_keys(self::ACTIONS, 0);
+        $file = self::file($month);
+        if (is_file($file)) {
+            foreach (json_decode(file_get_contents($file), true) ?: [] as $day => $shops) {
+                foreach ($shops[$shop] ?? [] as $a => $n) {
+                    $out[$a] = ($out[$a] ?? 0) + $n;
+                }
+            }
+        }
+        $out['clicks'] = $out['website'] + $out['route'] + $out['phone'];
+
+        return $out;
+    }
+
     /** Sleutel van een zaak zoals de teller hem gebruikt: provincie/plaats/zaak. */
     public static function key(array $shop): string
     {

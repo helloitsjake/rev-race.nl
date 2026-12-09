@@ -201,6 +201,17 @@ class SimulationController extends Controller
         return view('shared', ['result' => $result]);
     }
 
+    /** Startbewijs: de deelafbeelding van een gedeelde race (9-12-2026). */
+    public function sharedImage(string $code): \Symfony\Component\HttpFoundation\Response
+    {
+        $result = SimulationResult::query()->with(['motorA', 'motorB'])->where('share_code', $code)->firstOrFail();
+        $file = \App\Support\OgImage::race($result);
+
+        return $file
+            ? response()->file($file, ['Content-Type' => 'image/png', 'Cache-Control' => 'public, max-age=2592000'])
+            : redirect(asset('og-image.png'));
+    }
+
     private function shareCode(): string
     {
         do {

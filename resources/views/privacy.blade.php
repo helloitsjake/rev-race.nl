@@ -60,6 +60,7 @@
                 <li><strong>OpenAI</strong>: specificaties van een motor opzoeken en nieuws herschrijven. Alleen de zoekopdracht gaat mee, nooit je naam of e-mailadres.</li>
                 <li><strong>OpenFreeMap en Cloudflare (cdnjs)</strong>: de motorkaart. Je browser haalt de kaarttegels en de kaartsoftware bij hen op; zij zien daarbij je IP-adres.</li>
                 <li><strong>PDOK</strong> (overheid): een postcode omzetten naar een locatie. Dat loopt via onze server, dus je IP-adres gaat niet naar PDOK.</li>
+                <li><strong>RDW open data</strong> (overheid): bij de kentekencheck vraagt onze server de voertuiggegevens op bij de RDW. Je IP-adres gaat niet naar de RDW, en we bewaren het kenteken niet: alleen het antwoord van de RDW staat een dag in de cache.</li>
             </ul>
             <p>Een deel van deze diensten zit buiten de EU, in de Verenigde Staten. Daarvoor gelden het EU-US Data Privacy Framework of standaardcontractbepalingen van de Europese Commissie.</p>
 
