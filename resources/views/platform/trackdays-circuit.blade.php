@@ -52,6 +52,10 @@
         </section>
     @endif
 
+    @if(\App\Support\LapTimes::has($circuit['slug']))
+        @include('platform._laptimes', ['slug' => $circuit['slug'], 'name' => $name])
+    @endif
+
     <section class="chapter chapter--tight guide-teaser">
         <div class="wrap">
             <div class="guide-teaser__box">

@@ -70,8 +70,8 @@
         <div class="wrap">
             <h2>In 5 stappen naar je motorrijbewijs</h2>
             <ol class="guide-steps">
-                <li><b>Theorie-examen</b><span>Leer de verkeersregels en doe het theorie-examen motor bij het CBR ({{ $eur($f['theory']) }}). Het is anderhalf jaar geldig.</span></li>
-                <li><b>Rijschool kiezen en lessen</b><span>Je leert de motor beheersen op een oefenterrein en daarna rijden in het verkeer. Vraag naar de lesmotoren en of je ook op een A2-motor kunt lessen.</span></li>
+                <li><b>Theorie-examen</b><span>Leer de verkeersregels en doe het theorie-examen motor bij het CBR ({{ $eur($f['theory']) }}). Het is anderhalf jaar geldig. Snel klaar? <a href="{{ route('finders.theory') }}">Theorie in één dag</a>.</span></li>
+                <li><b>Rijschool kiezen en lessen</b><span>Je leert de motor beheersen op een oefenterrein en daarna rijden in het verkeer. Vraag naar de lesmotoren en of je ook op een A2-motor kunt lessen. <a href="{{ route('finders.schools') }}">Zoek een motorrijschool</a>.</span></li>
                 <li><b>Examen voertuigbeheersing (AVB)</b><span>Oefeningen op een afgesloten terrein: langzaam rijden, uitwijken en remmen ({{ $eur($f['avb']) }}).</span></li>
                 <li><b>Examen verkeersdeelneming (AVD)</b><span>Een rit door het verkeer met een examinator ({{ $eur($f['avd']) }}).</span></li>
                 <li><b>Rijbewijs aanvragen en je eerste motor</b><span>Vraag je rijbewijs aan bij je gemeente. Daarna begint het leukste deel: <a href="{{ route('wizard.index') }}">kijk welke motor bij je past</a>.</span></li>

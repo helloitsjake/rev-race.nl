@@ -162,6 +162,11 @@ Route::controller(\App\Http\Controllers\GuideController::class)->middleware('cac
     Route::get('/wegenbelasting-motor', 'roadTax')->name('guides.roadtax');
     Route::get('/motorkaart-van-nederland', 'map')->name('guides.map');
 });
+// Vinders naast de motorzaken (9-12-2026).
+Route::controller(\App\Http\Controllers\FinderController::class)->middleware('cache.public:3600,86400,604800')->group(function (): void {
+    Route::get('/motorrijschool', 'schools')->name('finders.schools');
+    Route::get('/theorie-dagcursus-motor', 'theory')->name('finders.theory');
+});
 Route::controller(\App\Http\Controllers\PlatformController::class)->middleware('cache.public:3600,86400,604800')->group(function (): void {
     Route::get('/motorverzekering', 'insurance')->name('platform.insurance');
     Route::get('/kosten-motor-per-maand', 'costs')->name('platform.costs');

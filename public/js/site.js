@@ -52,6 +52,16 @@ window.rrTrack = (event, params = {}) => {
       });
     });
 
+    // Zwevende knop "Direct simuleren" (9-12-2026): na 500 px scrollen, niet zolang de cookiebanner open is.
+    const fab = document.querySelector('[data-sim-fab]');
+    if (fab) {
+      const bannerEl = document.getElementById('consent-banner');
+      const syncFab = () => { fab.hidden = window.scrollY < 500 || (bannerEl && !bannerEl.hidden); };
+      window.addEventListener('scroll', syncFab, { passive: true });
+      syncFab();
+      fab.addEventListener('click', () => window.rrTrack('cta_click', { cta: 'fab' }));
+    }
+
     // Wizard gestart: de eerste keuze in het formulier (9-12-2026), tegenover wizard_complete.
     const wiz = document.querySelector('[data-wizard-form]');
     if (wiz) wiz.addEventListener('change', () => window.rrTrack('wizard_start', {}), { once: true });
