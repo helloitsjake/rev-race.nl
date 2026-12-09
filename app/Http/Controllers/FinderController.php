@@ -7,7 +7,7 @@ use Illuminate\Support\Collection;
 
 /**
  * Vinders naast de motorzaken (9-12-2026): motorrijscholen en theoriecursussen motor, op dezelfde kaart.
- * Data in resources/data/rijscholen.json (CBR-opleiderresultaten 2017/2018 plus OpenStreetMap) en
+ * Data in resources/data/rijscholen.json (CBR Rijschoolzoeker, actuele meetperiode, kwartaalupdate) en
  * theorie.json (eigen sites van aanbieders, CBR-examencentra), verzameld op 9-12-2026.
  */
 class FinderController extends Controller
@@ -18,12 +18,16 @@ class FinderController extends Controller
     public function schools(): View
     {
         $d = $this->load('rijscholen');
-        $items = collect($d['schools'])->map(function ($s) {
-            $cbr = $s['cbr_motor'] ?? null;
+        $pct = fn ($x) => round($x * 100) . '%';
+        $items = collect($d['schools'])->map(function ($s) use ($pct) {
+            $avd = $s['motor']['AVD'] ?? null;
+            $avb = $s['motor']['AVB'] ?? null;
+            $enough = $avd && $avd['exams'] >= self::MIN_EXAMS && $avd['pass'] !== null;
+            $above = $enough && $avd['loc_avg'] !== null && $avd['pass'] >= $avd['loc_avg'];
 
             return [
-                'kind' => $cbr ? 'official' : 'motorzaak',
-                'kind_label' => $cbr ? 'Motorrijschool · CBR-cijfers' : 'Motorrijschool',
+                'kind' => $above ? 'official' : 'motorzaak',
+                'kind_label' => $above ? 'Motorrijschool · boven gemiddeld' : 'Motorrijschool',
                 'name' => $s['name'],
                 'street' => $s['street'] ?? null,
                 'postcode' => $s['postcode'] ?? null,
@@ -31,18 +35,20 @@ class FinderController extends Controller
                 'province' => $s['province'] ?? null,
                 'lat' => $s['lat'],
                 'lon' => $s['lon'],
-                'url' => $s['website'] ?: 'https://www.google.com/maps/search/?api=1&query=' . urlencode($s['name'] . ' ' . $s['city']),
-                'extra' => $cbr && $cbr['exams'] >= self::MIN_EXAMS
-                    ? 'Motor: ' . round($cbr['pass_rate'] * 100) . '% geslaagd bij ' . $cbr['exams'] . ' examens (CBR 2017/18)'
+                'url' => $s['website'] ?: $s['cbr_url'],
+                'sort' => ($above ? 0 : 1) * 100000 - ($avd['exams'] ?? 0),
+                'extra' => $enough
+                    ? 'AVD ' . $pct($avd['pass']) . ' geslaagd (' . $avd['exams'] . ' examens, gemiddeld ' . $pct($avd['loc_avg']) . ')'
+                        . ($avb && $avb['exams'] >= self::MIN_EXAMS && $avb['pass'] !== null ? ' · AVB ' . $pct($avb['pass']) : '')
                     : null,
             ];
-        })->sortBy('city')->values();
+        })->sortBy('sort')->values();
 
         return view('finders.rijscholen', [
             'items' => $items,
-            'withCbr' => $items->where('kind', 'official')->count(),
-            'provinces' => $items->countBy('province')->sortDesc(),
-            'sources' => $d['sources'],
+            'above' => $items->where('kind', 'official')->count(),
+            'period' => $d['period'],
+            'exams' => collect($d['schools'])->sum(fn ($s) => $s['motor']['AVD']['exams'] ?? 0),
             'updated' => $d['updated'],
         ]);
     }

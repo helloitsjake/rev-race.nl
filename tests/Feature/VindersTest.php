@@ -15,7 +15,7 @@ class VindersTest extends TestCase
         $this->get('/motorrijschool')->assertOk()
             ->assertSee('data-mx-item', false)
             ->assertSee('data-noun-many="motorrijscholen"', false)
-            ->assertSee('CBR Opleiderresultaten 2017/2018', false)
+            ->assertSee('CBR Rijschoolzoeker', false)
             ->assertSee('FAQPage', false);
     }
 
