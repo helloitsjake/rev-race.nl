@@ -5,13 +5,8 @@
 
     RewriteEngine On
 
-    # Forceer HTTPS
-    RewriteCond %{HTTPS} off
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-    # Forceer www
-    RewriteCond %{HTTP_HOST} !^www\. [NC]
-    RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    # HTTPS en www regelt de server (Plesk en EnforceCanonicalHost), niet dit bestand: op productie
+    # stonden die regels er bewust niet in (9-12-2026 gelijkgetrokken).
 
     # /index.php nooit als eigen pagina (9-12-2026: gaf 200, dubbele content met de homepage)
     RewriteCond %{THE_REQUEST} \s/index\.php[\s?/] [NC]
