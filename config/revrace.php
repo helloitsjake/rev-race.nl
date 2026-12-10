@@ -6,6 +6,8 @@ return [
     'inbox' => env('REVRACE_INBOX', 'hello@rev-race.nl'),
     // Geheim token voor de TikTok-agent op de iMac (10-12-2026). Leeg = koppeling uit.
     'tiktok_agent_token' => env('TIKTOK_AGENT_TOKEN', ''),
+    // false: Jake plaatst zelf via 'Kopieer en open'. true: goedkeuren zet in de wachtrij en de agent plaatst.
+    'tiktok_autopost' => (bool) env('TIKTOK_AUTOPOST', false),
 
     // GA4 zonder toestemming vooraf (privacyvriendelijk ingesteld, afmelden via
     // cookie-instellingen). Alleen aanzetten als in het GA4-account de verwerkersovereenkomst is

@@ -14,7 +14,7 @@ class EnsureBeheer
     {
         $email = Beheer::check($request->cookie(Beheer::COOKIE));
         if (! $email) {
-            return redirect()->route('beheer.login');
+            return redirect()->guest(route('beheer.login'));
         }
         $request->attributes->set('beheer', $email);
         view()->share('beheerUser', Beheer::find($email) + ['email' => $email]);

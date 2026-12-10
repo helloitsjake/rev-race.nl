@@ -123,6 +123,7 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
     Route::post('/uitloggen', [$c, 'logout'])->name('logout');
     Route::get('/instellen', [$c, 'setupForm'])->middleware('throttle:10,1')->name('setup');
     Route::post('/instellen', [$c, 'setup'])->middleware('throttle:5,1')->name('setup.store');
+    Route::get('/app.webmanifest', [\App\Http\Controllers\Beheer\TikTokAppController::class, 'manifest'])->name('app.manifest');
 
     Route::middleware('beheer')->group(function (): void {
         $d = \App\Http\Controllers\Beheer\DashboardController::class;
@@ -137,6 +138,7 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
         Route::post('/rijscholen/{id}', [$d, 'partnerUpdate'])->name('partners.update');
         Route::post('/vinder/{nr}', [$d, 'schoolListing'])->name('schools.listing');
         Route::post('/claims/{id}/premium', [$d, 'shopPremium'])->name('claims.premium');
+        Route::get('/app', [\App\Http\Controllers\Beheer\TikTokAppController::class, 'show'])->name('app');
         Route::post('/tiktok/hervatten', [$d, 'tiktokResume'])->name('tiktok.resume');
         Route::post('/tiktok/{id}', [$d, 'tiktokDecide'])->name('tiktok.decide');
     });

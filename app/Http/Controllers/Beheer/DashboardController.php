@@ -289,21 +289,33 @@ class DashboardController extends Controller
         return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Lead doorgestuurd naar ' . $p['name'] . ($price ? ' voor € ' . $price . '.' : ', gratis als eerste lead.'));
     }
 
-    /** TikTok-voorstel goedkeuren (met eventueel aangepaste tekst), overslaan of terugzetten. */
-    public function tiktokDecide(Request $request, string $id): RedirectResponse
+    /**
+     * TikTok-voorstel afhandelen. approve: in de wachtrij voor de agent. manual: Jake plaatste hem zelf
+     * via "Kopieer en open". skip: afgekeurd. draft: terug naar voorstel (ongedaan maken).
+     */
+    public function tiktokDecide(Request $request, string $id): RedirectResponse|\Illuminate\Http\JsonResponse
     {
         $action = (string) $request->input('action');
-        abort_unless(TikTokQueue::find($id) && in_array($action, ['approve', 'skip', 'draft'], true), 404);
+        abort_unless(TikTokQueue::find($id) && in_array($action, ['approve', 'manual', 'skip', 'draft'], true), 404);
         $comment = trim((string) $request->input('comment'));
-        TikTokQueue::update($id, function ($i) use ($action, $comment) {
-            if ($action === 'approve' && $comment !== '') {
+        $item = TikTokQueue::update($id, function ($i) use ($action, $comment) {
+            if (in_array($action, ['approve', 'manual'], true) && $comment !== '') {
                 $i['comment'] = mb_substr($comment, 0, 300);
             }
-            $i['status'] = ['approve' => 'approved', 'skip' => 'skipped', 'draft' => 'draft'][$action];
+            $i['status'] = ['approve' => 'approved', 'manual' => 'posted', 'skip' => 'skipped', 'draft' => 'draft'][$action];
             $i['decided_at'] = now()->toIso8601String();
+            if ($action === 'manual') {
+                $i['posted_at'] = now()->toIso8601String();
+                $i['posted_by'] = 'jake';
+            } elseif ($action === 'draft') {
+                unset($i['posted_at'], $i['posted_by']);
+            }
 
             return $i;
         });
+        if ($request->wantsJson()) {
+            return response()->json(['ok' => true, 'status' => $item['status'], 'left' => TikTokQueue::all()->where('status', 'draft')->count()]);
+        }
 
         return redirect()->to(route('beheer.index', ['tab' => 'tiktok']) . '#voorstellen')->with('status', $action === 'approve' ? 'Goedgekeurd, de agent plaatst hem.' : 'Bijgewerkt.');
     }

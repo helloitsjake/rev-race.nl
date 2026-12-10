@@ -52,6 +52,7 @@ class TikTokAgentController extends Controller
             'items.*.comment' => ['required', 'string', 'max:300'],
             'items.*.reason' => ['nullable', 'string', 'max:300'],
             'items.*.views' => ['nullable', 'integer'],
+            'items.*.video_at' => ['nullable', 'date'],
         ]);
 
         return response()->json(['added' => TikTokQueue::addDrafts($data['items'])]);

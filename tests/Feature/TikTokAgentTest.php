@@ -97,4 +97,35 @@ class TikTokAgentTest extends TestCase
         $this->post('/beheer/tiktok/hervatten')->assertRedirect();
         $this->assertNull($this->getJson('/agent/tiktok/state', $this->h)->json('paused_until'));
     }
+
+    public function test_app_kopieer_en_open_markeert_geplaatst(): void
+    {
+        $this->get('/beheer/app')->assertRedirect('/beheer/inloggen');
+        $this->get('/beheer/app.webmanifest')->assertOk()->assertJson(['start_url' => '/beheer/app', 'display' => 'standalone']);
+
+        $this->postJson('/agent/tiktok/drafts', ['items' => [$this->draft()]], $this->h);
+        $id = TikTokQueue::all()->first()['id'];
+        $this->login();
+        $this->get('/beheer/app')->assertOk()->assertSee('Kopieer en open', false)->assertSee('Sterke eerste rit', false)->assertSee('apple-touch-icon', false);
+
+        $this->withCredentials();
+        $this->postJson("/beheer/tiktok/$id", ['action' => 'manual', 'comment' => 'Aangepast!'])->assertJson(['ok' => true, 'status' => 'posted', 'left' => 0]);
+        $this->assertSame('jake', TikTokQueue::find($id)['posted_by']);
+        $this->assertSame('Aangepast!', TikTokQueue::find($id)['comment']);
+        $this->get('/beheer/app')->assertSee('Alles gedaan', false);
+
+        $this->postJson("/beheer/tiktok/$id", ['action' => 'draft'])->assertJson(['status' => 'draft']);
+        $this->assertArrayNotHasKey('posted_at', TikTokQueue::find($id));
+
+        config(['revrace.tiktok_autopost' => true]);
+        $this->get('/beheer/app')->assertSee('Goedkeuren', false)->assertDontSee('Kopieer en open', false);
+    }
+
+    public function test_na_inloggen_terug_naar_app(): void
+    {
+        $this->get('/beheer/app')->assertRedirect('/beheer/inloggen');
+        $secret = Totp::newSecret();
+        Beheer::save('jake@example.nl', 'Jake', 'een-lang-wachtwoord', $secret);
+        $this->post('/beheer/inloggen', ['email' => 'jake@example.nl', 'password' => 'een-lang-wachtwoord', 'code' => Totp::at($secret, intdiv(time(), 30))])->assertRedirect('/beheer/app');
+    }
 }
