@@ -43,7 +43,7 @@ class LoginController extends Controller
         $request->session()->regenerate();
         $minutes = (int) ceil((Beheer::sessionEnd()->getTimestamp() - time()) / 60);
 
-        return redirect()->route('beheer.index')
+        return redirect()->intended(route('beheer.index'))
             ->withCookie(cookie(Beheer::COOKIE, $cookie, $minutes, '/beheer', null, app()->isProduction() || $request->secure(), true, false, 'strict'));
     }
 

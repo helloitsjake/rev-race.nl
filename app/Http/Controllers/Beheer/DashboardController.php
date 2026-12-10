@@ -10,6 +10,7 @@ use App\Mail\ClaimApproved;
 use App\Mail\ShopMonthlyReport;
 use App\Mail\LeadToSchool;
 use App\Support\LeadBook;
+use App\Support\TikTokQueue;
 use App\Support\SchoolPartners;
 use App\Support\JsonFile;
 use App\Models\MotorReport;
@@ -37,7 +38,7 @@ use Throwable;
  */
 class DashboardController extends Controller
 {
-    public const TABS = ['overzicht' => 'Overzicht', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
+    public const TABS = ['overzicht' => 'Overzicht', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'tiktok' => 'TikTok', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
 
     public function index(Request $request, AiSpendGuard $guard): View
     {
@@ -67,6 +68,12 @@ class DashboardController extends Controller
             ]);
             $data['revenue'] = LeadBook::all()->flatMap(fn ($l) => $l['assignments'] ?? [])
                 ->groupBy(fn ($a) => substr($a['at'], 0, 7))->map(fn ($g) => ['count' => $g->count(), 'paid' => $g->where('price', '>', 0)->count(), 'sum' => $g->sum('price')])->sortKeysDesc();
+        }
+        $data['tiktokDrafts'] = TikTokQueue::all()->where('status', 'draft')->count();
+        if ($tab === 'tiktok') {
+            $data['tiktok'] = TikTokQueue::all();
+            $data['tiktokPaused'] = TikTokQueue::pausedUntil();
+            $data['tiktokMeta'] = TikTokQueue::meta();
         }
         if ($tab === 'rijscholen') {
             $data['schoolPartners'] = SchoolPartners::all()->values();
@@ -280,6 +287,44 @@ class DashboardController extends Controller
         SchoolPartners::update($p['id'], fn ($x) => array_merge($x, ['leads_received' => ($x['leads_received'] ?? 0) + 1]));
 
         return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Lead doorgestuurd naar ' . $p['name'] . ($price ? ' voor € ' . $price . '.' : ', gratis als eerste lead.'));
+    }
+
+    /**
+     * TikTok-voorstel afhandelen. approve: in de wachtrij voor de agent. manual: Jake plaatste hem zelf
+     * via "Kopieer en open". skip: afgekeurd. draft: terug naar voorstel (ongedaan maken).
+     */
+    public function tiktokDecide(Request $request, string $id): RedirectResponse|\Illuminate\Http\JsonResponse
+    {
+        $action = (string) $request->input('action');
+        abort_unless(TikTokQueue::find($id) && in_array($action, ['approve', 'manual', 'skip', 'draft'], true), 404);
+        $comment = trim((string) $request->input('comment'));
+        $item = TikTokQueue::update($id, function ($i) use ($action, $comment) {
+            if (in_array($action, ['approve', 'manual'], true) && $comment !== '') {
+                $i['comment'] = mb_substr($comment, 0, 300);
+            }
+            $i['status'] = ['approve' => 'approved', 'manual' => 'posted', 'skip' => 'skipped', 'draft' => 'draft'][$action];
+            $i['decided_at'] = now()->toIso8601String();
+            if ($action === 'manual') {
+                $i['posted_at'] = now()->toIso8601String();
+                $i['posted_by'] = 'jake';
+            } elseif ($action === 'draft') {
+                unset($i['posted_at'], $i['posted_by']);
+            }
+
+            return $i;
+        });
+        if ($request->wantsJson()) {
+            return response()->json(['ok' => true, 'status' => $item['status'], 'left' => TikTokQueue::all()->where('status', 'draft')->count()]);
+        }
+
+        return redirect()->to(route('beheer.index', ['tab' => 'tiktok']) . '#voorstellen')->with('status', $action === 'approve' ? 'Goedgekeurd, de agent plaatst hem.' : 'Bijgewerkt.');
+    }
+
+    public function tiktokResume(): RedirectResponse
+    {
+        TikTokQueue::resume();
+
+        return redirect()->route('beheer.index', ['tab' => 'tiktok'])->with('status', 'Agent hervat.');
     }
 
     public function leadStatus(Request $request, string $id): RedirectResponse

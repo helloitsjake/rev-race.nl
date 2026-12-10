@@ -123,6 +123,7 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
     Route::post('/uitloggen', [$c, 'logout'])->name('logout');
     Route::get('/instellen', [$c, 'setupForm'])->middleware('throttle:10,1')->name('setup');
     Route::post('/instellen', [$c, 'setup'])->middleware('throttle:5,1')->name('setup.store');
+    Route::get('/app.webmanifest', [\App\Http\Controllers\Beheer\TikTokAppController::class, 'manifest'])->name('app.manifest');
 
     Route::middleware('beheer')->group(function (): void {
         $d = \App\Http\Controllers\Beheer\DashboardController::class;
@@ -137,7 +138,17 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
         Route::post('/rijscholen/{id}', [$d, 'partnerUpdate'])->name('partners.update');
         Route::post('/vinder/{nr}', [$d, 'schoolListing'])->name('schools.listing');
         Route::post('/claims/{id}/premium', [$d, 'shopPremium'])->name('claims.premium');
+        Route::get('/app', [\App\Http\Controllers\Beheer\TikTokAppController::class, 'show'])->name('app');
+        Route::post('/tiktok/hervatten', [$d, 'tiktokResume'])->name('tiktok.resume');
+        Route::post('/tiktok/{id}', [$d, 'tiktokDecide'])->name('tiktok.decide');
     });
+});
+// TikTok-agent (10-12-2026): koppeling met geheim token, geen sessie of CSRF.
+Route::prefix('agent/tiktok')->middleware('throttle:120,1')->controller(\App\Http\Controllers\Agent\TikTokAgentController::class)->group(function (): void {
+    Route::get('/state', 'state');
+    Route::post('/drafts', 'drafts');
+    Route::post('/alert', 'alert');
+    Route::post('/{id}/result', 'result');
 });
 Route::get('/zoeken.json', [\App\Http\Controllers\SearchController::class, 'index'])->middleware('throttle:60,1')->name('search');
 Route::get('/og/vergelijk/{slug}.png', [ComparisonController::class, 'og'])->where('slug', '[a-z0-9\-]+')->name('og.compare');

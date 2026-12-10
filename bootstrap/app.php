@@ -26,11 +26,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // sessie-CSRF-token kan daar dus nooit kloppen. De melding is zelf niet aan een sessie of
         // identiteit gebonden (iedereen mag melden, geen bevoegde actie), dus CSRF beschermt hier
         // niets; honeypot + rate limit (zie routes/web.php) blijven wel gewoon van kracht.
-        $middleware->validateCsrfTokens(except: ['motoren/*/melding', 'rijschool-aanvraag', 'klik', 'zaak-stat', 'kenteken-check']);
+        $middleware->validateCsrfTokens(except: ['motoren/*/melding', 'rijschool-aanvraag', 'klik', 'zaak-stat', 'kenteken-check', 'agent/*']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*'),
+            fn (Request $request) => $request->is('api/*', 'agent/*'),
         );
 
         // De AI-lookup zit achter 'auth'. Zonder deze render krijgt een gast daar

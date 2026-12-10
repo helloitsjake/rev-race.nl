@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers\Agent;
+
+use App\Http\Controllers\Controller;
+use App\Support\TikTokQueue;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
+
+/**
+ * Koppeling voor de TikTok-agent op Jakes iMac (10-12-2026). Alleen met het geheime token uit
+ * TIKTOK_AGENT_TOKEN; zonder token staat de koppeling uit. De agent haalt hier op wat hij al
+ * gezien heeft en wat goedgekeurd is, levert voorstellen aan en meldt wat hij plaatste.
+ */
+class TikTokAgentController extends Controller
+{
+    private function guard(Request $request): void
+    {
+        $token = (string) config('revrace.tiktok_agent_token');
+        abort_unless($token !== '' && hash_equals($token, (string) $request->header('X-Agent-Token')), 403);
+    }
+
+    public function state(Request $request): JsonResponse
+    {
+        $this->guard($request);
+        $all = TikTokQueue::all();
+        $week = now()->subDays(7);
+
+        return response()->json([
+            'paused_until' => TikTokQueue::pausedUntil()?->toIso8601String(),
+            'today' => ['drafted' => TikTokQueue::today('created_at'), 'posted' => TikTokQueue::today('posted_at')],
+            'seen' => $all->filter(fn ($i) => Carbon::parse($i['created_at'])->gte(now()->subDays(30)))->pluck('video_id')->values(),
+            'recent_authors' => $all->filter(fn ($i) => in_array($i['status'], ['draft', 'approved', 'posted'], true) && Carbon::parse($i['created_at'])->gte($week))->pluck('author')->unique()->values(),
+            'recent_comments' => $all->where('status', 'posted')->take(40)->pluck('comment')->values(),
+            'approved' => $all->where('status', 'approved')->sortBy('decided_at')->values()->map(fn ($i) => ['id' => $i['id'], 'url' => $i['url'], 'comment' => $i['comment']]),
+        ]);
+    }
+
+    public function drafts(Request $request): JsonResponse
+    {
+        $this->guard($request);
+        $data = $request->validate([
+            'items' => ['required', 'array', 'max:30'],
+            'items.*.video_id' => ['required', 'string', 'max:40'],
+            'items.*.url' => ['required', 'url', 'starts_with:https://www.tiktok.com/', 'max:300'],
+            'items.*.author' => ['required', 'string', 'max:60'],
+            'items.*.caption' => ['nullable', 'string', 'max:2200'],
+            'items.*.comment' => ['required', 'string', 'max:300'],
+            'items.*.reason' => ['nullable', 'string', 'max:300'],
+            'items.*.views' => ['nullable', 'integer'],
+            'items.*.video_at' => ['nullable', 'date'],
+        ]);
+
+        return response()->json(['added' => TikTokQueue::addDrafts($data['items'])]);
+    }
+
+    public function result(Request $request, string $id): JsonResponse
+    {
+        $this->guard($request);
+        $data = $request->validate(['status' => ['required', 'in:posted,failed'], 'error' => ['nullable', 'string', 'max:300']]);
+        $item = TikTokQueue::update($id, function ($i) use ($data) {
+            $i['status'] = $data['status'];
+            $i[$data['status'] === 'posted' ? 'posted_at' : 'failed_at'] = now()->toIso8601String();
+            $i['error'] = $data['error'] ?? null;
+
+            return $i;
+        });
+        abort_unless($item, 404);
+
+        return response()->json(['ok' => true]);
+    }
+
+    /** Captcha, uitgelogd of iets anders vreemds: agent stopt voor vandaag en Jake krijgt een mail. */
+    public function alert(Request $request): JsonResponse
+    {
+        $this->guard($request);
+        $reason = (string) $request->validate(['message' => ['required', 'string', 'max:500']])['message'];
+        $until = TikTokQueue::pause($reason);
+        try {
+            Mail::raw("De TikTok-agent is gestopt tot morgen.\n\nReden: {$reason}\n\nOpen TikTok op de iMac in het agentprofiel (npm run login in de map tiktok-agent) en kijk wat er aan de hand is. Hervatten kan in beheer, tabblad TikTok.",
+                fn ($m) => $m->to(config('revrace.inbox'))->subject('TikTok-agent gestopt: ' . mb_strimwidth($reason, 0, 60, '…')));
+        } catch (Throwable $e) {
+            Log::warning('TikTok-alert mail mislukt: ' . $e->getMessage());
+        }
+
+        return response()->json(['paused_until' => $until->toIso8601String()]);
+    }
+}
