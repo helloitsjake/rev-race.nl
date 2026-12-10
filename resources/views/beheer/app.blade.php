@@ -51,8 +51,25 @@
         .ap-done button { background: none; border: 0; font: 600 14px/1 var(--body); color: var(--red-deep); padding: 8px 4px; cursor: pointer; flex: none; }
         .ap-empty { text-align: center; padding: 48px 16px; color: var(--ink-60); }
         .ap-empty h2 { font-size: 20px; color: var(--ink); margin-bottom: 6px; }
+        .ap-agent { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 44px); z-index: 1; background: var(--asphalt-raise); color: var(--paper); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,.06); }
+        .ap-agent__st { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .ap-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--paper-60); flex: none; position: relative; }
+        .ap-dot[data-k="resting"] { background: #3DBE7A; }
+        .ap-dot[data-k="searching"], .ap-dot[data-k="writing"], .ap-dot[data-k="requested"] { background: var(--red); }
+        .ap-dot[data-k="searching"]::after, .ap-dot[data-k="writing"]::after, .ap-dot[data-k="requested"]::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--red); opacity: 0; animation: ap-pulse 1.4s ease-out infinite; }
+        .ap-dot[data-k="offline"], .ap-dot[data-k="error"], .ap-dot[data-k="paused"] { background: #E5735C; }
+        .ap-agent__txt { min-width: 0; line-height: 1.25; }
+        .ap-agent__txt b { display: block; font: 700 14.5px/1.2 var(--display); }
+        .ap-agent__txt span { display: block; font-size: 12.5px; color: var(--paper-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ap-run { flex: none; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(236,235,230,.35); background: var(--paper); color: var(--ink); font: 700 14px/1 var(--display); cursor: pointer; transition: background-color .15s ease, transform .1s ease, opacity .15s ease; -webkit-tap-highlight-color: transparent; }
+        .ap-run:hover { background: #fff; }
+        .ap-run:active { transform: scale(.97); }
+        .ap-run:disabled { opacity: .45; cursor: default; transform: none; }
+        .ap-fresh { display: block; width: 100%; padding: 12px 14px; border-radius: 12px; border: 0; background: var(--ink); color: var(--paper); font: 700 15px/1.2 var(--display); cursor: pointer; animation: ap-in .2s ease; }
+        .ap-fresh[hidden] { display: none; }
+        @keyframes ap-pulse { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
         @keyframes ap-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-        @media (prefers-reduced-motion: reduce) { .ap-card, .ap-done, .ap-go, .ap-text { transition: none; animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .ap-card, .ap-done, .ap-go, .ap-text, .ap-run, .ap-fresh { transition: none; animation: none; } .ap-dot::after { animation: none !important; opacity: 0 !important; } }
     </style>
 </head>
 <body>
@@ -60,7 +77,15 @@
     <a class="ap-brand" href="{{ route('beheer.index', ['tab' => 'tiktok']) }}"><svg viewBox="0 0 56 56" aria-hidden="true"><line x1="10" y1="42" x2="30" y2="14" stroke="#ECEBE6" stroke-width="5.5" stroke-linecap="round"/><line x1="22" y1="42" x2="42" y2="14" stroke="#E4431E" stroke-width="5.5" stroke-linecap="round"/></svg>TikTok</a>
     <div class="ap-stat"><b data-left>{{ $drafts->count() }}</b> te doen · <b data-posted>{{ $postedToday }}</b> geplaatst vandaag</div>
 </header>
+<div class="ap-agent" data-agent data-status-url="{{ route('beheer.app.status') }}" data-run-url="{{ route('beheer.app.run') }}">
+    <div class="ap-agent__st" role="status" aria-live="polite">
+        <span class="ap-dot" data-dot data-k="{{ $agent['requested'] && ! $agent['busy'] ? 'requested' : $agent['key'] }}" aria-hidden="true"></span>
+        <span class="ap-agent__txt"><b data-label>{{ $agent['label'] }}</b><span data-detail>{{ $agent['detail'] }}</span></span>
+    </div>
+    <button class="ap-run" type="button" data-run @disabled($agent['busy'] || $agent['requested'])>Doe een run</button>
+</div>
 <main class="ap-main">
+    <button class="ap-fresh" type="button" data-fresh hidden onclick="location.reload()"></button>
     @if($paused)
         <div class="ap-note" role="status">De agent is gestopt tot {{ $paused->timezone('Europe/Amsterdam')->format('H:i') }}. Hervatten kan in <a href="{{ route('beheer.index', ['tab' => 'tiktok']) }}">beheer</a>.</div>
     @endif
@@ -135,6 +160,33 @@
         });
         card.querySelector('[data-no]').addEventListener('click', () => { send(card.dataset.action, { action: 'skip' }); collapse(card, 'skip'); });
     });
+
+    // Status van de agent: elke 5 s als hij bezig is of een run is aangevraagd, anders elke 30 s.
+    const bar = document.querySelector('[data-agent]');
+    const dot = bar.querySelector('[data-dot]'), lab = bar.querySelector('[data-label]'), det = bar.querySelector('[data-detail]'), run = bar.querySelector('[data-run]');
+    const fresh = document.querySelector('[data-fresh]');
+    let timer = null;
+    const paint = (s) => {
+        dot.dataset.k = s.requested && !s.busy ? 'requested' : s.key;
+        lab.textContent = s.label; det.textContent = s.detail;
+        run.disabled = s.busy || s.requested;
+        const shown = +left.textContent;
+        if (typeof s.drafts === 'number' && s.drafts > shown) {
+            const n = s.drafts - shown;
+            if (!document.querySelector('[data-card]') && !document.querySelector('.ap-done')) { location.reload(); return; }
+            fresh.textContent = n === 1 ? '1 nieuw voorstel, tik om te laden' : n + ' nieuwe voorstellen, tik om te laden';
+            fresh.hidden = false;
+        }
+        clearTimeout(timer);
+        timer = setTimeout(poll, s.busy || s.requested ? 5000 : 30000);
+    };
+    const poll = () => fetch(bar.dataset.statusUrl, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+        .then((r) => r.ok ? r.json() : null).then((s) => s && paint(s)).catch(() => { timer = setTimeout(poll, 30000); });
+    run.addEventListener('click', () => {
+        run.disabled = true;
+        send(bar.dataset.runUrl, {}).then((s) => s && paint(s));
+    });
+    timer = setTimeout(poll, {{ $agent['busy'] || $agent['requested'] ? 5000 : 30000 }});
 
     // Terug in de app na een tijdje weg: vers ophalen als er niets open staat.
     let hiddenAt = 0;
