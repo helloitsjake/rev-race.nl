@@ -19,7 +19,20 @@ class TikTokAppController extends Controller
             'postedToday' => TikTokQueue::today('posted_at'),
             'paused' => TikTokQueue::pausedUntil(),
             'autopost' => (bool) config('revrace.tiktok_autopost'),
+            'agent' => TikTokQueue::agentStatus(),
         ]);
+    }
+
+    public function status(): JsonResponse
+    {
+        return response()->json(TikTokQueue::agentStatus() + ['drafts' => TikTokQueue::all()->where('status', 'draft')->count()]);
+    }
+
+    public function run(): JsonResponse
+    {
+        TikTokQueue::requestRun();
+
+        return response()->json(TikTokQueue::agentStatus());
     }
 
     /** Manifest zonder login: de browser haalt hem op zonder cookies. */

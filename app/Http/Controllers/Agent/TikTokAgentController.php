@@ -32,6 +32,7 @@ class TikTokAgentController extends Controller
 
         return response()->json([
             'paused_until' => TikTokQueue::pausedUntil()?->toIso8601String(),
+            'run_requested' => TikTokQueue::runRequested(),
             'today' => ['drafted' => TikTokQueue::today('created_at'), 'posted' => TikTokQueue::today('posted_at')],
             'seen' => $all->filter(fn ($i) => Carbon::parse($i['created_at'])->gte(now()->subDays(30)))->pluck('video_id')->values(),
             'recent_authors' => $all->filter(fn ($i) => in_array($i['status'], ['draft', 'approved', 'posted'], true) && Carbon::parse($i['created_at'])->gte($week))->pluck('author')->unique()->values(),
@@ -70,6 +71,20 @@ class TikTokAgentController extends Controller
             return $i;
         });
         abort_unless($item, 404);
+
+        return response()->json(['ok' => true]);
+    }
+
+    public function heartbeat(Request $request): JsonResponse
+    {
+        $this->guard($request);
+        $d = $request->validate([
+            'status' => ['required', 'in:searching,writing,resting,sleeping,paused,error'],
+            'message' => ['nullable', 'string', 'max:200'],
+            'next_at' => ['nullable', 'date'],
+            'clear_run' => ['nullable', 'boolean'],
+        ]);
+        TikTokQueue::heartbeat($d['status'], $d['message'] ?? null, $d['next_at'] ?? null, (bool) ($d['clear_run'] ?? false));
 
         return response()->json(['ok' => true]);
     }

@@ -102,4 +102,52 @@ class TikTokQueue
     {
         return JsonFile::read(self::metaPath());
     }
+
+    /** Agent meldt wat hij doet (elke minuut). status: searching, writing, resting, sleeping, paused, error. */
+    public static function heartbeat(string $status, ?string $message = null, ?string $nextAt = null, bool $clearRun = false): void
+    {
+        JsonFile::update(self::metaPath(), function ($m) use ($status, $message, $nextAt, $clearRun) {
+            $m['agent'] = ['status' => $status, 'message' => $message, 'next_at' => $nextAt, 'seen_at' => now()->toIso8601String()];
+            if ($clearRun) {
+                unset($m['run_requested_at']);
+            }
+
+            return $m;
+        });
+    }
+
+    public static function requestRun(): void
+    {
+        JsonFile::update(self::metaPath(), fn ($m) => ['run_requested_at' => now()->toIso8601String()] + $m);
+    }
+
+    public static function runRequested(): bool
+    {
+        return ! empty(self::meta()['run_requested_at']);
+    }
+
+    /** Status voor de app: wat de agent doet, in gewone woorden. Offline als hij 5 minuten niets meldde. */
+    public static function agentStatus(): array
+    {
+        $meta = self::meta();
+        $a = $meta['agent'] ?? null;
+        $requested = ! empty($meta['run_requested_at']);
+        if (! $a || Carbon::parse($a['seen_at'])->lt(now()->subMinutes(5))) {
+            return ['key' => 'offline', 'label' => 'Offline', 'detail' => $a ? 'Laatst gezien ' . Carbon::parse($a['seen_at'])->timezone('Europe/Amsterdam')->format('j-n H:i') . '. Staat de iMac aan?' : 'Nog niet gezien. Staat de iMac aan?', 'busy' => false, 'requested' => $requested];
+        }
+        $next = ! empty($a['next_at']) ? Carbon::parse($a['next_at'])->timezone('Europe/Amsterdam')->format('H:i') : null;
+        [$label, $detail] = match ($a['status']) {
+            'searching' => ["Zoekt video's", $a['message'] ?? 'Bezig met zoeken'],
+            'writing' => ['Schrijft reacties', $a['message'] ?? 'Claude schrijft voorstellen'],
+            'sleeping' => ['Slaapt', $next ? "Tot $next" : 'Buiten 9:00 tot 21:00'],
+            'paused' => ['Gepauzeerd', $a['message'] ?? 'Hervatten kan in beheer'],
+            'error' => ['Fout', $a['message'] ?? 'Zie het log op de iMac'],
+            default => ['Rust', $next ? "Volgende ronde om $next" : 'Wacht op de volgende ronde'],
+        };
+        if ($requested && ! in_array($a['status'], ['searching', 'writing'], true)) {
+            [$label, $detail] = ['Run aangevraagd', 'De agent begint binnen een minuut'];
+        }
+
+        return ['key' => $a['status'], 'label' => $label, 'detail' => $detail, 'busy' => in_array($a['status'], ['searching', 'writing'], true), 'requested' => $requested];
+    }
 }

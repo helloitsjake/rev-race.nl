@@ -128,4 +128,25 @@ class TikTokAgentTest extends TestCase
         Beheer::save('jake@example.nl', 'Jake', 'een-lang-wachtwoord', $secret);
         $this->post('/beheer/inloggen', ['email' => 'jake@example.nl', 'password' => 'een-lang-wachtwoord', 'code' => Totp::at($secret, intdiv(time(), 30))])->assertRedirect('/beheer/app');
     }
+
+    public function test_status_en_run_knop(): void
+    {
+        $this->login();
+        $this->withCredentials();
+        $this->get('/beheer/app')->assertSee('Offline', false)->assertSee('Doe een run', false);
+
+        $this->postJson('/beheer/app/run')->assertJson(['requested' => true]);
+        $this->assertTrue($this->getJson('/agent/tiktok/state', $this->h)->json('run_requested'));
+
+        $this->postJson('/agent/tiktok/heartbeat', ['status' => 'searching', 'message' => 'Apify', 'clear_run' => true], $this->h)->assertOk();
+        $this->getJson('/beheer/app/status')->assertJson(['key' => 'searching', 'busy' => true, 'requested' => false, 'drafts' => 0]);
+        $this->assertFalse($this->getJson('/agent/tiktok/state', $this->h)->json('run_requested'));
+
+        $this->postJson('/agent/tiktok/heartbeat', ['status' => 'resting', 'next_at' => now()->addHour()->toIso8601String()], $this->h);
+        $this->getJson('/beheer/app/status')->assertJson(['key' => 'resting', 'label' => 'Rust']);
+        $this->postJson('/agent/tiktok/heartbeat', ['status' => 'onzin'], $this->h)->assertStatus(422);
+
+        $this->travel(6)->minutes();
+        $this->getJson('/beheer/app/status')->assertJson(['key' => 'offline']);
+    }
 }

@@ -139,6 +139,8 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
         Route::post('/vinder/{nr}', [$d, 'schoolListing'])->name('schools.listing');
         Route::post('/claims/{id}/premium', [$d, 'shopPremium'])->name('claims.premium');
         Route::get('/app', [\App\Http\Controllers\Beheer\TikTokAppController::class, 'show'])->name('app');
+        Route::get('/app/status', [\App\Http\Controllers\Beheer\TikTokAppController::class, 'status'])->name('app.status');
+        Route::post('/app/run', [\App\Http\Controllers\Beheer\TikTokAppController::class, 'run'])->middleware('throttle:10,1')->name('app.run');
         Route::post('/tiktok/hervatten', [$d, 'tiktokResume'])->name('tiktok.resume');
         Route::post('/tiktok/{id}', [$d, 'tiktokDecide'])->name('tiktok.decide');
     });
@@ -148,6 +150,7 @@ Route::prefix('agent/tiktok')->middleware('throttle:120,1')->controller(\App\Htt
     Route::get('/state', 'state');
     Route::post('/drafts', 'drafts');
     Route::post('/alert', 'alert');
+    Route::post('/heartbeat', 'heartbeat');
     Route::post('/{id}/result', 'result');
 });
 Route::get('/zoeken.json', [\App\Http\Controllers\SearchController::class, 'index'])->middleware('throttle:60,1')->name('search');
