@@ -18,5 +18,17 @@
 </head>
 <body>
 @yield('body')
+<script>
+// Tabellen worden op de telefoon kaartjes (11-12-2026): elke cel krijgt het label van zijn kolom.
+document.querySelectorAll('.bh-main table').forEach((t) => {
+    let headRow = t.querySelector('thead tr');
+    const first = t.querySelector('tr');
+    if (!headRow && first && [...first.children].every((c) => c.tagName === 'TH')) { headRow = first; first.classList.add('bh-headrow'); }
+    if (!headRow) return;
+    const heads = [...headRow.children].map((th) => th.textContent.trim());
+    t.classList.add('bh-cards-sm');
+    t.querySelectorAll('tr').forEach((tr) => { if (tr === headRow) return; [...tr.children].forEach((td, i) => { if (heads[i]) td.dataset.label = heads[i]; }); });
+});
+</script>
 </body>
 </html>

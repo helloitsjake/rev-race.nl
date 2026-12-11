@@ -19,7 +19,9 @@
 <header class="bh-top">
     <div class="bh-top__in">
         <div class="bh-top__row">
+            @if(in_array($tab, ['rijscholen', 'claims', 'zaken', 'berichten'], true))<a class="bh-back" href="{{ route('beheer.index', ['tab' => 'meer']) }}" aria-label="Terug naar Meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>@endif
             <a class="bh-brand" href="{{ route('beheer.app') }}">@include('partials.brand-icon', ['dark' => true])Rev<span>Race</span><small>beheer</small></a>
+            @if($tab !== 'overzicht')<span class="bh-title">{{ $tab === 'meer' ? 'Meer' : ($tabs[$tab] ?? '') }}</span>@endif
             <div class="bh-user">
                 <span>{{ $beheerUser['name'] ?? $beheerUser['email'] }}</span>
                 <a href="{{ route('home') }}" style="color:var(--paper-60)">Naar de site</a>
@@ -49,7 +51,7 @@
     @endforeach
 </nav>
 
-<main class="bh-main">
+<main class="bh-main" data-tab="{{ $tab }}">
     @if(session('status'))<div class="bh-flash" role="status">{{ session('status') }}</div>@endif
 
     @if($tab === 'overzicht')
@@ -146,7 +148,7 @@
                             <dt>E-mail</dt><dd><a href="mailto:{{ $l['email'] }}">{{ $l['email'] }}</a></dd>
                             <dt>Telefoon</dt><dd>{{ $l['phone'] ?: '-' }}</dd>
                             @if(! empty($l['school_name']))
-                                <dt>Gekozen school</dt><dd><b>{{ $l['school_name'] }}</b> · {{ \App\Support\DrivingSchools::status($l['school'])['leads'] ?? 0 }}e aanvraag{{ \App\Support\DrivingSchools::partner($l['school']) ? ' · partner' : ' · geen partner' }}</dd>
+                                <dt>Gekozen school</dt><dd><b>{{ $l['school_name'] }}</b>@php($nLeads = \App\Support\DrivingSchools::status($l['school'])['leads'] ?? 0)@if($nLeads) · {{ $nLeads }}e aanvraag @endif{{ \App\Support\DrivingSchools::partner($l['school']) ? ' · partner' : ' · geen partner' }}</dd>
                                 <dt>Concept</dt><dd>@if(! empty($l['draft']['ok']))<span class="bh-tick">✓ klaar in Concepten</span> aan {{ $l['draft']['to'] ?: 'jezelf (geen mailadres, bellen)' }}@else<b style="color:var(--bad)">niet gelukt, mail zelf</b>@endif</dd>
                             @endif
                             @foreach($l['assignments'] ?? [] as $a)<dt>Doorgestuurd</dt><dd>{{ $a['name'] }}, {{ $date($a['at']) }}, {{ $a['price'] ? '€ ' . $a['price'] : 'gratis' }}</dd>@endforeach
@@ -193,8 +195,10 @@
             <a href="{{ route('beheer.index', ['tab' => 'claims']) }}">Claims <small>{{ $waiting ? $waiting . ' te beoordelen' : 'zaken claimen' }}</small></a>
             <a href="{{ route('beheer.index', ['tab' => 'zaken']) }}">Zaken <small>{{ count($verified) }} geverifieerd</small></a>
             <a href="{{ route('beheer.index', ['tab' => 'berichten']) }}">Berichten <small>{{ $messageCount }}</small></a>
-            <a href="{{ route('home') }}">Naar de site <small>rev-race.nl</small></a>
-            <form method="post" action="{{ route('beheer.logout') }}" style="margin:0">@csrf<button type="submit">Uitloggen <small>{{ $beheerUser['email'] ?? '' }}</small></button></form>
+            <div class="bh-more__group">
+                <a href="{{ route('home') }}">Naar de site <small>rev-race.nl</small></a>
+                <form method="post" action="{{ route('beheer.logout') }}" style="margin:0">@csrf<button type="submit" class="is-out">Uitloggen <small>{{ $beheerUser['email'] ?? '' }}</small></button></form>
+            </div>
         </div>
     @endif
 
@@ -211,7 +215,7 @@
             @forelse($schoolPartners as $p)
                 <article class="bh-claim {{ ['active' => 'is-ok', 'pending' => 'is-check', 'paused' => ''][$p['status']] ?? '' }}">
                     <div class="bh-claim__top">
-                        <div><h3>{{ $p['name'] }}</h3><div class="bh-claim__meta">{{ $p['city'] ?? '' }} · werkgebied {{ $p['radius_km'] ?? config('leads.default_radius_km') }} km · aangemeld {{ $date($p['created_at']) }}</div></div>
+                        <div><h3>{{ $p['name'] }}</h3><div class="bh-claim__meta">{{ ! empty($p['city']) ? $p['city'] . ' · ' : '' }}werkgebied {{ $p['radius_km'] ?? config('leads.default_radius_km') }} km · aangemeld {{ $date($p['created_at']) }}</div></div>
                         <span class="bh-pill is-{{ ['active' => 'ok', 'pending' => 'check', 'paused' => 'rejected'][$p['status']] ?? 'email' }}">{{ ['active' => 'Actief', 'pending' => 'Aangemeld', 'paused' => 'Gepauzeerd'][$p['status']] ?? $p['status'] }}{{ ! empty($p['premium']) ? ' · premium' : '' }}</span>
                     </div>
                     <dl class="bh-dl">

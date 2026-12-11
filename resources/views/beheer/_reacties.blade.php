@@ -3,7 +3,7 @@
     Interactielaag en signature-moment zoals in de oude app: kaart klapt in na een keuze.
 --}}
 <div class="bh-head">
-    <h1>Reacties</h1>
+    <h1>Socials</h1>
     <p><b data-left>{{ $drafts->count() }}</b> te doen · <b data-posted>{{ $postedToday }}</b> geplaatst vandaag. TikTok: kopieer en plak zelf. YouTube: de agent plaatst na jouw klik.</p>
 </div>
         @if($paused)
