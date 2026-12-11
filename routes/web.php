@@ -138,7 +138,7 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
         Route::post('/rijscholen/{id}', [$d, 'partnerUpdate'])->name('partners.update');
         Route::post('/vinder/{nr}', [$d, 'schoolListing'])->name('schools.listing');
         Route::post('/claims/{id}/premium', [$d, 'shopPremium'])->name('claims.premium');
-        Route::get('/app', [\App\Http\Controllers\Beheer\TikTokAppController::class, 'show'])->name('app');
+        Route::get('/app', [$d, 'index'])->name('app'); // beginscherm van de app (icoon op het beginscherm)
         Route::get('/app/status', [\App\Http\Controllers\Beheer\TikTokAppController::class, 'status'])->name('app.status');
         Route::post('/app/run', [\App\Http\Controllers\Beheer\TikTokAppController::class, 'run'])->middleware('throttle:10,1')->name('app.run');
         Route::post('/tiktok/hervatten', [$d, 'tiktokResume'])->name('tiktok.resume');

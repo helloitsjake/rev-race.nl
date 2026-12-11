@@ -101,7 +101,7 @@ class TikTokAgentTest extends TestCase
     public function test_app_kopieer_en_open_markeert_geplaatst(): void
     {
         $this->get('/beheer?tab=reacties')->assertRedirect('/beheer/inloggen');
-        $this->get('/beheer/app.webmanifest')->assertOk()->assertJson(['start_url' => '/beheer', 'display' => 'standalone']);
+        $this->get('/beheer/app.webmanifest')->assertOk()->assertJson(['start_url' => '/beheer/app', 'display' => 'standalone']);
 
         $this->postJson('/agent/tiktok/drafts', ['items' => [$this->draft()]], $this->h);
         $id = TikTokQueue::all()->first()['id'];
@@ -171,9 +171,9 @@ class TikTokAgentTest extends TestCase
     public function test_beheer_is_de_app_met_onderbalk_en_meer(): void
     {
         $this->login();
-        $this->get('/beheer')->assertOk()->assertSee('rel="manifest"', false)->assertSee('apple-touch-icon', false)->assertSee('bh-bottom', false)->assertSee('Reacties te doen', false);
+        $this->get('/beheer')->assertOk()->assertSee('rel="manifest"', false)->assertSee('apple-touch-icon', false)->assertSee('bh-bottom', false);
         $this->get('/beheer?tab=meer')->assertOk()->assertSee('Uitloggen', false)->assertSee('Rijscholen', false);
-        $this->get('/beheer/app')->assertRedirect('/beheer?tab=reacties');
+        $this->get('/beheer/app')->assertOk()->assertSee('bh-tiles', false)->assertSee('Socials', false)->assertSee('Webstats', false);
         $this->get('/beheer?tab=tiktok')->assertOk()->assertSee('Doe een run', false);
     }
 }

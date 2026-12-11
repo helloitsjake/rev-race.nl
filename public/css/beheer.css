@@ -224,3 +224,17 @@ a.bh-stat:hover { border-color: var(--ink-60); }
   .bh-bottom a:active { transform: scale(.96); }
   .bh-bottom .bh-count { position: absolute; top: 0; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 5px; font-size: 10.5px; }
 }
+
+/* Home-tegels (11-12-2026): de vier hoofdcijfers bovenaan het beginscherm van de app */
+.bh-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.bh-tile { display: grid; gap: 4px; align-content: start; padding: 18px; border-radius: 14px; background: var(--asphalt); color: var(--paper); text-decoration: none; position: relative; overflow: hidden; transition: transform .15s ease, background-color .15s ease; }
+.bh-tile:hover { background: var(--asphalt-raise); }
+.bh-tile:active { transform: scale(.98); }
+.bh-tile.is-hot::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--red); }
+.bh-tile__k { font: 700 12px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--paper-60); }
+.bh-tile b { font: 800 36px/1.05 var(--display); font-variant-numeric: tabular-nums; margin-top: 6px; }
+.bh-tile > span:not(.bh-tile__k):not(.bh-tile__st) { font-size: 13.5px; color: var(--paper); }
+.bh-tile__st { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--paper-60); }
+.bh-tile__st .ap-dot { width: 8px; height: 8px; }
+@media (max-width: 760px) { .bh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .bh-tile { padding: 14px; } .bh-tile b { font-size: 30px; } .bh-tile__st { font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .bh-tile { transition: none; } }

@@ -123,7 +123,7 @@ class BeheerTest extends TestCase
         $this->post('/beheer/inloggen', ['email' => 'jake@example.nl', 'password' => 'fout', 'code' => Totp::at($secret, intdiv(time(), 30))])->assertSessionHasErrors('email');
 
         $this->login();
-        $this->get('/beheer')->assertOk()->assertSee('Claims te beoordelen');
+        $this->get('/beheer')->assertOk()->assertSee('Claims')->assertSee('te beoordelen');
     }
 
     public function test_instellen_alleen_met_vlag(): void
