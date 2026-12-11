@@ -149,4 +149,22 @@ class TikTokAgentTest extends TestCase
         $this->travel(6)->minutes();
         $this->getJson('/beheer/app/status')->assertJson(['key' => 'offline']);
     }
+
+    public function test_youtube_voorstel_plaatsen_via_agent(): void
+    {
+        $yt = ['platform' => 'youtube', 'video_id' => 'dQw4w9WgXcQ', 'url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'author' => 'Motorvlog NL', 'caption' => 'Eerste rit A2', 'comment' => 'Mooie rit! Alle A2-motoren op rev-race.nl/a2-motoren'];
+        $this->postJson('/agent/tiktok/drafts', ['items' => [$yt, $this->draft()]], $this->h)->assertJson(['added' => 2]);
+        $id = TikTokQueue::all()->firstWhere('platform', 'youtube')['id'];
+        $this->login();
+        $this->withCredentials();
+        $this->get('/beheer/app')->assertSee('YouTube', false)->assertSee('>Plaatsen<', false)->assertSee('Kopieer en open', false);
+        $this->postJson("/beheer/tiktok/$id", ['action' => 'approve', 'comment' => $yt['comment']])->assertJson(['status' => 'approved']);
+        $state = $this->getJson('/agent/tiktok/state', $this->h)->json();
+        $this->assertSame('youtube', $state['approved'][0]['platform']);
+        $this->assertSame('dQw4w9WgXcQ', $state['approved'][0]['video_id']);
+        $this->assertSame(1, $state['drafted_by_platform']['youtube']);
+        $this->postJson("/agent/tiktok/$id/result", ['status' => 'posted'], $this->h);
+        $this->assertSame(1, $this->getJson('/agent/tiktok/state', $this->h)->json('today_by_platform.youtube'));
+        $this->postJson('/agent/tiktok/drafts', ['items' => [['url' => 'https://evil.example/x'] + $yt]], $this->h)->assertStatus(422);
+    }
 }

@@ -18,7 +18,7 @@
     <meta name="apple-mobile-web-app-title" content="RevRace">
     <link rel="manifest" href="{{ route('beheer.app.manifest') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/brand/app-180.png') }}">
-    <title>TikTok · RevRace</title>
+    <title>Reacties · RevRace</title>
     <link rel="stylesheet" href="{{ asset('css/beheer.css') }}?v={{ filemtime(public_path('css/beheer.css')) }}">
     <style>
         body { background: var(--stone); min-height: 100dvh; }
@@ -32,6 +32,9 @@
         .ap-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; transition: opacity .2s ease, transform .2s ease; }
         .ap-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
         .ap-card__who { font: 700 16px/1.25 var(--display); color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+        .ap-plat { display: inline-flex; align-items: center; gap: 5px; font: 700 11px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; border-radius: 6px; background: var(--stone-dim); color: var(--ink-60); flex: none; }
+        .ap-plat[data-p="youtube"] { background: #FDE7E4; color: #B3261E; }
+        .ap-plat[data-p="instagram"] { background: #F6E6F3; color: #8E2C7A; }
         .ap-card__meta { flex: none; font-size: 12.5px; color: var(--ink-60); font-variant-numeric: tabular-nums; }
         .ap-card__cap { margin: 0; font-size: 14px; color: var(--ink-60); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
         .ap-card__why { margin: 0; font-size: 12.5px; color: var(--ink-60); }
@@ -74,7 +77,7 @@
 </head>
 <body>
 <header class="ap-top">
-    <a class="ap-brand" href="{{ route('beheer.index', ['tab' => 'tiktok']) }}"><svg viewBox="0 0 56 56" aria-hidden="true"><line x1="10" y1="42" x2="30" y2="14" stroke="#ECEBE6" stroke-width="5.5" stroke-linecap="round"/><line x1="22" y1="42" x2="42" y2="14" stroke="#E4431E" stroke-width="5.5" stroke-linecap="round"/></svg>TikTok</a>
+    <a class="ap-brand" href="{{ route('beheer.index', ['tab' => 'tiktok']) }}"><svg viewBox="0 0 56 56" aria-hidden="true"><line x1="10" y1="42" x2="30" y2="14" stroke="#ECEBE6" stroke-width="5.5" stroke-linecap="round"/><line x1="22" y1="42" x2="42" y2="14" stroke="#E4431E" stroke-width="5.5" stroke-linecap="round"/></svg>Reacties</a>
     <div class="ap-stat"><b data-left>{{ $drafts->count() }}</b> te doen · <b data-posted>{{ $postedToday }}</b> geplaatst vandaag</div>
 </header>
 <div class="ap-agent" data-agent data-status-url="{{ route('beheer.app.status') }}" data-run-url="{{ route('beheer.app.run') }}">
@@ -91,8 +94,10 @@
     @endif
     @forelse($drafts as $t)
         <article class="ap-card" data-card data-id="{{ $t['id'] }}" data-author="{{ $t['author'] }}" data-action="{{ route('beheer.tiktok.decide', $t['id']) }}">
+ @php($plat = $t['platform'] ?? 'tiktok')
             <div class="ap-card__head">
-                <a class="ap-card__who" href="{{ $t['url'] }}" target="_blank" rel="noopener">{{ '@' . $t['author'] }}</a>
+                <span class="ap-plat" data-p="{{ $plat }}">{{ ['tiktok' => 'TikTok', 'youtube' => 'YouTube', 'instagram' => 'Instagram'][$plat] ?? $plat }}</span>
+                <a class="ap-card__who" style="margin-right:auto" href="{{ $t['url'] }}" target="_blank" rel="noopener">{{ '@' . $t['author'] }}</a>
                 <span class="ap-card__meta">{{ \Illuminate\Support\Carbon::parse($t['video_at'] ?? $t['created_at'])->locale('nl')->diffForHumans(short: true) }}@if(! empty($t['views'])) · {{ $t['views'] >= 1000 ? number_format($t['views'] / 1000, $t['views'] >= 10000 ? 0 : 1, ',', '.') . 'k' : $t['views'] }} views @endif</span>
             </div>
             @if(! empty($t['caption']))<p class="ap-card__cap">{{ $t['caption'] }}</p>@endif
@@ -100,7 +105,9 @@
             <textarea class="ap-text" id="c-{{ $t['id'] }}" maxlength="300" rows="3" data-text>{{ $t['comment'] }}</textarea>
             <span class="ap-count" data-count aria-live="polite"></span>
             @if(! empty($t['reason']))<p class="ap-card__why">Waarom: {{ $t['reason'] }}</p>@endif
-            @if($autopost)
+            @if($plat === 'youtube')
+                <button class="ap-go" type="button" data-go="approve">Plaatsen</button>
+            @elseif($autopost)
                 <button class="ap-go" type="button" data-go="approve">Goedkeuren</button>
             @else
                 <a class="ap-go" href="{{ $t['url'] }}" target="_blank" rel="noopener" data-go="manual" data-cta="tiktok-open">Kopieer en open <span aria-hidden="true">↗</span></a>
@@ -108,7 +115,7 @@
             <button class="ap-no" type="button" data-no>Afkeuren</button>
         </article>
     @empty
-        <div class="ap-empty"><h2>Alles gedaan</h2><p>Nieuwe voorstellen komen tussen 9:00 en 21:00 ongeveer elk uur binnen.</p></div>
+        <div class="ap-empty"><h2>Alles gedaan</h2><p>Nieuwe voorstellen voor TikTok en YouTube komen tussen 9:00 en 21:00 ongeveer elk uur binnen.</p></div>
     @endforelse
 </main>
 <script>
@@ -130,7 +137,7 @@
         const author = card.dataset.author;
         const done = document.createElement('div');
         done.className = 'ap-done' + (kind === 'skip' ? '' : ' is-posted');
-        done.innerHTML = `<span>${kind === 'skip' ? 'Afgekeurd' : kind === 'approve' ? 'Goedgekeurd' : 'Gekopieerd'}: <b></b></span><button type="button">Ongedaan maken</button>`;
+        done.innerHTML = `<span>${kind === 'skip' ? 'Afgekeurd' : kind === 'approve' ? 'Wordt geplaatst' : 'Gekopieerd'}: <b></b></span><button type="button">Ongedaan maken</button>`;
         done.querySelector('b').textContent = '@' + author;
         done.querySelector('button').addEventListener('click', async () => {
             await send(card.dataset.action, { action: 'draft' });

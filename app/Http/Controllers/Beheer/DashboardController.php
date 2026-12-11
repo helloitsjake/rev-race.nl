@@ -38,7 +38,7 @@ use Throwable;
  */
 class DashboardController extends Controller
 {
-    public const TABS = ['overzicht' => 'Overzicht', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'tiktok' => 'TikTok', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
+    public const TABS = ['overzicht' => 'Overzicht', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'tiktok' => 'Social', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
 
     public function index(Request $request, AiSpendGuard $guard): View
     {
