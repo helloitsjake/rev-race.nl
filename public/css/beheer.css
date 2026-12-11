@@ -224,9 +224,9 @@ a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-co
 
 @media (max-width: 760px) {
   html, body { height: 100%; }
-  /* Vast aan alle randen in plaats van 100dvh: iOS rekent in een beginscherm-app de hoogte zonder
+  /* Hoogte uit --app-h (script in de layout): iOS rekent in een beginscherm-app de hoogte zonder
      statusbalk, waardoor er onderin een lege strook ontstond (gezien op iPhone, 11-12-2026). */
-  body { position: fixed; inset: 0; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "top" "main" "nav"; overscroll-behavior: none; background: var(--asphalt); }
+  body { position: fixed; top: 0; left: 0; right: 0; height: var(--app-h, 100%); overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "top" "main" "nav"; overscroll-behavior: none; background: var(--asphalt); }
   .bh-top { grid-area: top; }
   .bh-main { grid-area: main; width: 100%; max-width: none; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--stone); padding-top: 20px; padding-bottom: 32px; gap: 24px; align-content: start; }
   .bh-tabs, .bh-user { display: none; }
