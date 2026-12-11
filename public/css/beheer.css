@@ -40,6 +40,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -.01em; margin: 0; tex
 .bh-count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--red); color: #fff; font: 700 12px/20px var(--display); text-align: center; }
 
 /* inhoud */
+.bh-main > * { min-width: 0; }
 .bh-main { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
 .bh-head h1 { font-size: 26px; font-weight: 800; }
 .bh-head p { margin: 4px 0 0; color: var(--ink-60); max-width: 70ch; }
@@ -181,7 +182,7 @@ a.bh-stat:hover { border-color: var(--ink-60); }
 .ap-done button { background: none; border: 0; font: 600 14px/1 var(--body); color: var(--red-deep); padding: 8px 4px; cursor: pointer; flex: none; }
 .ap-empty { text-align: center; padding: 48px 16px; color: var(--ink-60); }
 .ap-empty h2 { font-size: 20px; color: var(--ink); margin-bottom: 6px; }
-.ap-agent { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 3; border-radius: 14px; background: var(--asphalt-raise); color: var(--paper); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,.06); }
+.ap-agent { max-width: 640px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 3; border-radius: 14px; background: var(--asphalt-raise); color: var(--paper); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,.06); }
 .ap-agent__st { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .ap-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--paper-60); flex: none; position: relative; }
 .ap-dot[data-k="resting"] { background: #3DBE7A; }
@@ -201,29 +202,68 @@ a.bh-stat:hover { border-color: var(--ink-60); }
 @keyframes ap-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ap-card, .ap-done, .ap-go, .ap-text, .ap-run, .ap-fresh { transition: none; animation: none; } .ap-dot::after { animation: none !important; opacity: 0 !important; } }
 
-/* App-modus (11-12-2026): beheer als icoon op het beginscherm. Op de telefoon een vaste balk
-   onderin met de vijf hoofdonderdelen; de tabs bovenin verdwijnen daar. */
+/* App-modus (11-12-2026, herzien): op de telefoon een app-opbouw. Bovenbalk en onderbalk staan
+   vast in een grid van precies het scherm hoog; alleen de inhoud ertussen scrolt. Zo zweeft de
+   onderbalk nooit (geen position: fixed, geen meebewegen bij overscroll of Safari-balken). */
 .bh-bottom { display: none; }
 .bh-more { display: grid; gap: 8px; }
-.bh-more a, .bh-more button { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font: 600 16px/1.2 var(--display); width: 100%; cursor: pointer; transition: background-color .15s ease; }
+.bh-more a, .bh-more button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font: 600 16px/1.2 var(--display); width: 100%; cursor: pointer; text-align: left; transition: background-color .15s ease; }
+.bh-more a::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ink-60); border-top: 2px solid var(--ink-60); transform: rotate(45deg); margin-left: 4px; flex: none; }
 .bh-more a:hover, .bh-more button:hover { background: var(--stone-dim); }
-.bh-more small { font: 500 13px/1.2 var(--body); color: var(--ink-60); }
+.bh-more small { font: 500 13px/1.2 var(--body); color: var(--ink-60); margin-left: auto; }
+.bh-more__group { display: grid; gap: 8px; margin-top: 16px; }
+.bh-more .is-out { color: var(--bad); }
+a, button, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* Zachte overgang tussen schermen; balken blijven staan. */
+@view-transition { navigation: auto; }
+.bh-top { view-transition-name: bh-top; }
+.bh-bottom { view-transition-name: bh-bottom; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
 @media (max-width: 760px) {
+  html, body { height: 100%; }
+  body { height: 100dvh; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "top" "main" "nav"; overscroll-behavior: none; background: var(--asphalt); }
+  .bh-top { grid-area: top; }
+  .bh-main { grid-area: main; width: 100%; max-width: none; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; background: var(--stone); padding-top: 20px; padding-bottom: 32px; gap: 24px; align-content: start; }
   .bh-tabs, .bh-user { display: none; }
+  .bh-top__in { padding-top: calc(env(safe-area-inset-top, 0px) + 10px); padding-bottom: 10px; }
+  .bh-top__row { flex-wrap: nowrap; min-height: 36px; }
+  .bh-brand small { display: none; }
+  .bh-top__row:has(.bh-title) { justify-content: flex-start; gap: 12px; }
+  .bh-top__row:has(.bh-title) .bh-brand, .bh-top__row:has(.bh-title) .bh-brand span { font-size: 0; }
+  .bh-top__row:has(.bh-title) .bh-brand svg { margin-right: 0; }
+  .bh-title { font: 700 17px/1 var(--display); color: var(--paper); }
+  .bh-head h1 { font-size: 28px; letter-spacing: -.02em; }
+  .bh-head p { font-size: 15px; }
+  .bh-btn { min-height: 44px; }
+
+  .bh-bottom { grid-area: nav; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--asphalt); border-top: 1px solid rgba(255,255,255,.08); padding: 8px max(4px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 6px) max(4px, env(safe-area-inset-left, 0px)); }
+  .bh-bottom a { position: relative; display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 48px; padding: 4px 2px; color: var(--paper-60); text-decoration: none; font: 600 11px/1 var(--display); letter-spacing: .01em; border-radius: 12px; transition: color .15s ease, background-color .15s ease; }
+  .bh-bottom a svg { width: 24px; height: 24px; transition: transform .15s ease; }
+  .bh-bottom a[aria-current="page"] { color: var(--paper); }
+  .bh-bottom a[aria-current="page"] svg { color: var(--red); }
+  .bh-bottom a[aria-current="page"]::before { content: ""; position: absolute; top: -8px; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--red); }
+  .bh-bottom a:active svg { transform: scale(.9); }
+  .bh-bottom .bh-count { position: absolute; top: 0; left: calc(50% + 5px); min-width: 18px; height: 18px; padding: 0 5px; font: 700 11px/18px var(--display); box-shadow: 0 0 0 2px var(--asphalt); }
+  .bh-flash { position: sticky; top: 0; z-index: 4; box-shadow: 0 6px 20px rgba(20,21,24,.12); }
+  /* Eén titel per scherm: in de bovenbalk. Alleen Home houdt de grote begroeting. */
+  .bh-main:not([data-tab="overzicht"]) .bh-head h1 { display: none; }
+  .bh-head p { font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .bh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .bh-stats .bh-stat { padding: 14px; }
   .bh-stats .bh-stat b { font-size: 26px; }
-  .bh-stats .bh-stat span:last-child { font-size: 12px; }
-  .bh-top__in { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); padding-bottom: 12px; }
-  .bh-main { padding-top: 18px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); gap: 20px; }
-  .bh-bottom { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0 0; z-index: 20; background: var(--asphalt); padding: 6px 4px calc(env(safe-area-inset-bottom, 0px) + 6px); border-top: 1px solid rgba(255,255,255,.06); }
-  .bh-bottom a { position: relative; display: grid; justify-items: center; gap: 4px; padding: 6px 2px; color: var(--paper-60); text-decoration: none; font: 600 11px/1 var(--display); border-radius: 10px; -webkit-tap-highlight-color: transparent; transition: color .15s ease; }
-  .bh-bottom a svg { width: 22px; height: 22px; }
-  .bh-bottom a[aria-current="page"] { color: var(--paper); }
-  .bh-bottom a[aria-current="page"] svg { color: var(--red); }
-  .bh-bottom a:active { transform: scale(.96); }
-  .bh-bottom .bh-count { position: absolute; top: 0; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 5px; font-size: 10.5px; }
+  .bh-legacy .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bh-legacy .card b { font-size: 20px; overflow-wrap: anywhere; }
+  .ap-agent { top: 8px; }
+  .bh-back { display: inline-grid; place-items: center; width: 36px; height: 36px; margin-left: -8px; color: var(--paper); border-radius: 10px; }
+  .bh-back svg { width: 22px; height: 22px; }
+  .bh-back:active { background: var(--asphalt-raise); }
+  .bh-top__row:has(.bh-back) .bh-brand { display: none; }
 }
+@media (min-width: 761px) { .bh-back { display: none; } }
+@media (min-width: 761px) { .bh-title { display: none; } }
 
 /* Home-tegels (11-12-2026): de vier hoofdcijfers bovenaan het beginscherm van de app */
 .bh-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
