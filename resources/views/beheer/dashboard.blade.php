@@ -1,5 +1,5 @@
 @extends('beheer.layout')
-@section('title', $tabs[$tab])
+@section('title', $tabs[$tab] ?? 'Meer')
 
 @php
     $verdictLabel = ['ok' => 'Klopt', 'check' => 'Handmatig checken', 'incomplete' => 'Niet compleet'];
@@ -28,11 +28,26 @@
         </div>
         <nav class="bh-tabs" aria-label="Onderdelen">
             @foreach($tabs as $key => $label)
-                <a class="bh-tab" href="{{ route('beheer.index', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif>{{ $label }}@if($key === 'claims' && $waiting)<span class="bh-count" aria-label="{{ $waiting }} te beoordelen">{{ $waiting }}</span>@endif @if($key === 'leads' && $leadsNew)<span class="bh-count" aria-label="{{ $leadsNew }} nieuwe leads">{{ $leadsNew }}</span>@endif @if($key === 'tiktok' && $tiktokDrafts)<span class="bh-count" aria-label="{{ $tiktokDrafts }} voorstellen">{{ $tiktokDrafts }}</span>@endif @if($key === 'rijscholen' && $partnersPending)<span class="bh-count" aria-label="{{ $partnersPending }} aanmeldingen">{{ $partnersPending }}</span>@endif</a>
+                <a class="bh-tab" href="{{ route('beheer.index', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif>{{ $label }}@if($key === 'claims' && $waiting)<span class="bh-count" aria-label="{{ $waiting }} te beoordelen">{{ $waiting }}</span>@endif @if($key === 'leads' && $leadsNew)<span class="bh-count" aria-label="{{ $leadsNew }} nieuwe leads">{{ $leadsNew }}</span>@endif @if($key === 'reacties' && $tiktokDrafts)<span class="bh-count" aria-label="{{ $tiktokDrafts }} te doen">{{ $tiktokDrafts }}</span>@endif @if($key === 'rijscholen' && $partnersPending)<span class="bh-count" aria-label="{{ $partnersPending }} aanmeldingen">{{ $partnersPending }}</span>@endif</a>
             @endforeach
         </nav>
     </div>
 </header>
+
+@php($moreCount = $waiting + $partnersPending)
+<nav class="bh-bottom" aria-label="Hoofdonderdelen">
+    @php($ic = ['overzicht' => '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>', 'reacties' => '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/>', 'leads' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11h5M19.5 8.5v5"/>', 'cijfers' => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 'meer' => '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',])
+    @foreach(['overzicht' => 'Overzicht', 'reacties' => 'Reacties', 'leads' => 'Leads', 'cijfers' => 'Cijfers', 'meer' => 'Meer'] as $key => $label)
+        @php($active = $tab === $key || ($key === 'meer' && in_array($tab, ['rijscholen', 'claims', 'zaken', 'berichten'], true)))
+        <a href="{{ route('beheer.index', ['tab' => $key]) }}" @if($active) aria-current="page" @endif>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $ic[$key] !!}</svg>
+            {{ $label }}
+            @if($key === 'reacties' && $tiktokDrafts)<span class="bh-count" aria-label="{{ $tiktokDrafts }} te doen">{{ $tiktokDrafts }}</span>@endif
+            @if($key === 'leads' && $leadsNew)<span class="bh-count" aria-label="{{ $leadsNew }} nieuw">{{ $leadsNew }}</span>@endif
+            @if($key === 'meer' && $moreCount)<span class="bh-count" aria-label="{{ $moreCount }} wachten">{{ $moreCount }}</span>@endif
+        </a>
+    @endforeach
+</nav>
 
 <main class="bh-main">
     @if(session('status'))<div class="bh-flash" role="status">{{ session('status') }}</div>@endif
@@ -44,6 +59,7 @@
             <p>Wat er binnenkwam en wat op je wacht.</p>
         </div>
         <div class="bh-stats">
+            <a class="bh-stat {{ $tiktokDrafts ? 'is-hot' : '' }}" href="{{ route('beheer.index', ['tab' => 'reacties']) }}"><span>Reacties te doen</span><b>{{ $tiktokDrafts }}</b><span>Agent: {{ mb_strtolower($agent['label']) }}{{ $agent['key'] === 'resting' || $agent['key'] === 'sleeping' ? ', ' . mb_strtolower($agent['detail']) : '' }}</span></a>
             <a class="bh-stat {{ $leadsNew ? 'is-hot' : '' }}" href="{{ route('beheer.index', ['tab' => 'leads']) }}"><span>Nieuwe rijschoolleads</span><b>{{ $leadsNew }}</b><span>{{ $partnersPending }} rijschool{{ $partnersPending === 1 ? '' : 'en' }} aangemeld als partner</span></a>
             <a class="bh-stat {{ $waiting ? 'is-hot' : '' }}" href="{{ route('beheer.index', ['tab' => 'claims']) }}"><span>Claims te beoordelen</span><b>{{ $waiting }}</b><span>{{ $claims->where('status', 'email')->count() }} wachten op e-mailbevestiging</span></a>
             <a class="bh-stat" href="{{ route('beheer.index', ['tab' => 'zaken']) }}"><span>Geverifieerde zaken</span><b>{{ count($verified) }}</b><span>van {{ $shopNames->count() }} op de kaart</span></a>
@@ -149,77 +165,20 @@
         </section>
     @endif
 
-    @if($tab === 'tiktok')
-        @php([$tkDrafts, $tkQueue, $tkPosted, $tkFailed] = [$tiktok->where('status', 'draft'), $tiktok->where('status', 'approved'), $tiktok->where('status', 'posted'), $tiktok->where('status', 'failed')])
-        <div class="bh-head">
-            <h1>TikTok</h1>
-            <p>De agent op de iMac zoekt tussen 9:00 en 21:00 Nederlandse motorvideo's en stelt per video een reactie voor. Keur goed (pas de tekst aan als dat beter kan) of sla over. Goedgekeurde reacties plaatst de agent verspreid over de dag.</p>
+    @if($tab === 'meer')
+        <div class="bh-head"><h1>Meer</h1></div>
+        <div class="bh-more">
+            <a href="{{ route('beheer.index', ['tab' => 'rijscholen']) }}">Rijscholen <small>{{ $partnersPending ? $partnersPending . ' aanmelding' . ($partnersPending === 1 ? '' : 'en') : 'partners en vinder' }}</small></a>
+            <a href="{{ route('beheer.index', ['tab' => 'claims']) }}">Claims <small>{{ $waiting ? $waiting . ' te beoordelen' : 'zaken claimen' }}</small></a>
+            <a href="{{ route('beheer.index', ['tab' => 'zaken']) }}">Zaken <small>{{ count($verified) }} geverifieerd</small></a>
+            <a href="{{ route('beheer.index', ['tab' => 'berichten']) }}">Berichten <small>{{ $messageCount }}</small></a>
+            <a href="{{ route('home') }}">Naar de site <small>rev-race.nl</small></a>
+            <form method="post" action="{{ route('beheer.logout') }}" style="margin:0">@csrf<button type="submit">Uitloggen <small>{{ $beheerUser['email'] ?? '' }}</small></button></form>
         </div>
-        @if($tiktokPaused)
-            <section class="bh-section">
-                <div class="bh-claim is-incomplete">
-                    <div class="bh-claim__top"><div><h3>Agent gestopt tot {{ $tiktokPaused->timezone('Europe/Amsterdam')->format('H:i') }}</h3><div class="bh-claim__meta">{{ $tiktokMeta['reason'] ?? '' }}</div></div></div>
-                    <div class="bh-actions"><form method="post" action="{{ route('beheer.tiktok.resume') }}">@csrf<button class="bh-btn bh-btn--go" type="submit">Opgelost, hervat de agent</button></form></div>
-                </div>
-            </section>
-        @endif
-        <section class="bh-section">
-            <h2>Vandaag</h2>
-            <div class="bh-scroll"><table class="bh-table"><tbody>
-                <tr><td>Voorstellen gemaakt</td><td class="num"><b>{{ \App\Support\TikTokQueue::today('created_at') }}</b></td></tr>
-                <tr><td>Geplaatst</td><td class="num"><b>{{ \App\Support\TikTokQueue::today('posted_at') }}</b></td></tr>
-                <tr><td>Wacht op plaatsen</td><td class="num">{{ $tkQueue->count() }}</td></tr>
-            </tbody></table></div>
-        </section>
-        <section class="bh-section" id="voorstellen">
-            <h2>Voorstellen ({{ $tkDrafts->count() }})</h2>
-            @forelse($tkDrafts as $t)
-                <article class="bh-claim is-check">
-                    <div class="bh-claim__top">
-                        <div>
-                            <h3><a href="{{ $t['url'] }}" target="_blank" rel="noopener">{{ '@' . $t['author'] }} <span aria-hidden="true">↗</span></a></h3>
-                            <div class="bh-claim__meta">{{ $date($t['created_at']) }}@if(! empty($t['views'])) · {{ number_format($t['views'], 0, ',', '.') }} weergaven @endif</div>
-                        </div>
-                    </div>
-                    @if(! empty($t['caption']))<p style="margin:0;color:var(--ink-60);font-size:14px;overflow-wrap:anywhere">{{ mb_strimwidth($t['caption'], 0, 220, '…') }}</p>@endif
-                    <form method="post" action="{{ route('beheer.tiktok.decide', $t['id']) }}" style="display:grid;gap:10px;margin:0">
-                        @csrf
-                        <label for="tk-{{ $t['id'] }}" style="font:700 13.5px var(--font-display)">Reactie</label>
-                        <textarea id="tk-{{ $t['id'] }}" name="comment" rows="3" maxlength="300" style="width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;resize:vertical">{{ $t['comment'] }}</textarea>
-                        @if(! empty($t['reason']))<small style="color:var(--ink-60)">Waarom: {{ $t['reason'] }}</small>@endif
-                        <div class="bh-actions" style="margin:0">
-                            <button class="bh-btn bh-btn--go" type="submit" name="action" value="approve">Plaatsen</button>
-                            <button class="bh-btn bh-btn--quiet" type="submit" name="action" value="skip">Overslaan</button>
-                        </div>
-                    </form>
-                </article>
-            @empty
-                <div class="bh-empty">Geen voorstellen. De agent zoekt tussen 9:00 en 21:00 ongeveer elk uur.</div>
-            @endforelse
-        </section>
-        @if($tkQueue->isNotEmpty() || $tkFailed->isNotEmpty())
-            <section class="bh-section">
-                <h2>Wachtrij en mislukt</h2>
-                <ul class="bh-checks">
-                    @foreach($tkQueue->merge($tkFailed) as $t)
-                        <li style="grid-template-columns:minmax(0,1fr) auto"><span><a href="{{ $t['url'] }}" target="_blank" rel="noopener">{{ '@' . $t['author'] }}</a>: {{ $t['comment'] }}@if($t['status'] === 'failed')<br><small style="color:var(--bad)">Mislukt: {{ $t['error'] ?? 'onbekend' }}</small>@endif</span>
-                            <form method="post" action="{{ route('beheer.tiktok.decide', $t['id']) }}">@csrf<input type="hidden" name="comment" value="{{ $t['comment'] }}"><button class="bh-btn bh-btn--quiet" type="submit" name="action" value="{{ $t['status'] === 'failed' ? 'approve' : 'skip' }}">{{ $t['status'] === 'failed' ? 'Opnieuw' : 'Toch niet' }}</button></form></li>
-                    @endforeach
-                </ul>
-            </section>
-        @endif
-        <section class="bh-section">
-            <h2>Geplaatst ({{ $tkPosted->count() }})</h2>
-            @if($tkPosted->isEmpty())
-                <div class="bh-empty">Nog niets geplaatst.</div>
-            @else
-                <ul class="bh-checks">
-                    @foreach($tkPosted->sortByDesc('posted_at')->take(60) as $t)
-                        <li style="grid-template-columns:minmax(0,1fr) auto"><span><a href="{{ $t['url'] }}" target="_blank" rel="noopener">{{ '@' . $t['author'] }}</a>: {{ $t['comment'] }}</span><span>{{ $date($t['posted_at']) }}</span></li>
-                    @endforeach
-                </ul>
-            @endif
-        </section>
+    @endif
+
+    @if($tab === 'reacties')
+        @include('beheer._reacties')
     @endif
 
     @if($tab === 'rijscholen')

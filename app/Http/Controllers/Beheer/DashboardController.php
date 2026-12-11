@@ -38,11 +38,12 @@ use Throwable;
  */
 class DashboardController extends Controller
 {
-    public const TABS = ['overzicht' => 'Overzicht', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'tiktok' => 'Social', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
+    public const TABS = ['overzicht' => 'Overzicht', 'reacties' => 'Reacties', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
 
     public function index(Request $request, AiSpendGuard $guard): View
     {
-        $tab = array_key_exists($request->query('tab'), self::TABS) ? $request->query('tab') : 'overzicht';
+        $q = $request->query('tab') === 'tiktok' ? 'reacties' : $request->query('tab');
+        $tab = array_key_exists($q, self::TABS) || $q === 'meer' ? $q : 'overzicht';
         $claims = ClaimStore::all();
         $shopStats = ShopStats::summary(30);
 
@@ -70,10 +71,19 @@ class DashboardController extends Controller
                 ->groupBy(fn ($a) => substr($a['at'], 0, 7))->map(fn ($g) => ['count' => $g->count(), 'paid' => $g->where('price', '>', 0)->count(), 'sum' => $g->sum('price')])->sortKeysDesc();
         }
         $data['tiktokDrafts'] = TikTokQueue::all()->where('status', 'draft')->count();
-        if ($tab === 'tiktok') {
-            $data['tiktok'] = TikTokQueue::all();
-            $data['tiktokPaused'] = TikTokQueue::pausedUntil();
-            $data['tiktokMeta'] = TikTokQueue::meta();
+        $data['agent'] = TikTokQueue::agentStatus();
+        if ($tab === 'reacties') {
+            $all = TikTokQueue::all();
+            $data += [
+                'drafts' => $all->where('status', 'draft')->sortBy('created_at')->values(),
+                'tkQueue' => $all->where('status', 'approved'),
+                'tkFailed' => $all->where('status', 'failed'),
+                'tkPosted' => $all->where('status', 'posted'),
+                'postedToday' => TikTokQueue::today('posted_at'),
+                'paused' => TikTokQueue::pausedUntil(),
+                'tiktokMeta' => TikTokQueue::meta(),
+                'autopost' => (bool) config('revrace.tiktok_autopost'),
+            ];
         }
         if ($tab === 'rijscholen') {
             $data['schoolPartners'] = SchoolPartners::all()->values();
@@ -317,14 +327,14 @@ class DashboardController extends Controller
             return response()->json(['ok' => true, 'status' => $item['status'], 'left' => TikTokQueue::all()->where('status', 'draft')->count()]);
         }
 
-        return redirect()->to(route('beheer.index', ['tab' => 'tiktok']) . '#voorstellen')->with('status', $action === 'approve' ? 'Goedgekeurd, de agent plaatst hem.' : 'Bijgewerkt.');
+        return redirect()->to(route('beheer.index', ['tab' => 'reacties']))->with('status', $action === 'approve' ? 'Goedgekeurd, de agent plaatst hem.' : 'Bijgewerkt.');
     }
 
     public function tiktokResume(): RedirectResponse
     {
         TikTokQueue::resume();
 
-        return redirect()->route('beheer.index', ['tab' => 'tiktok'])->with('status', 'Agent hervat.');
+        return redirect()->route('beheer.index', ['tab' => 'reacties'])->with('status', 'Agent hervat.');
     }
 
     public function leadStatus(Request $request, string $id): RedirectResponse
