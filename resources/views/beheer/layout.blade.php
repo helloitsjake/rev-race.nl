@@ -14,11 +14,39 @@
     <meta name="apple-mobile-web-app-title" content="RevRace">
     <link rel="manifest" href="{{ route('beheer.app.manifest') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/brand/app-180.png') }}">
+    <script>
+    // Hoogte van de app (11-12-2026). iOS geeft een beginscherm-app een venster zonder de
+    // statusbalk, waardoor onderin een lege strook bleef. Een beginscherm-app vult altijd het
+    // hele scherm, dus daar nemen we de schermhoogte.
+    (function () {
+        function setH() {
+            var h = window.innerHeight;
+            if (window.navigator.standalone || matchMedia('(display-mode: standalone)').matches) {
+                var portrait = window.innerHeight >= window.innerWidth;
+                var sh = portrait ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
+                if (sh > h) h = sh;
+            }
+            document.documentElement.style.setProperty('--app-h', h + 'px');
+        }
+        setH();
+        addEventListener('resize', setH);
+        addEventListener('orientationchange', function () { setTimeout(setH, 250); });
+    })();
+    </script>
     <link rel="stylesheet" href="{{ asset('css/beheer.css') }}?v={{ filemtime(public_path('css/beheer.css')) }}">
 </head>
 <body>
 @yield('body')
 <script>
+// ?meten=1 toont wat iOS doorgeeft (voor het oplossen van weergaveproblemen).
+if (location.search.includes('meten=1')) {
+    const d = document.createElement('div');
+    const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden'; document.body.appendChild(probe);
+    const cs = getComputedStyle(probe);
+    d.style.cssText = 'position:fixed;left:8px;right:8px;top:40%;z-index:99;background:#000;color:#0f0;font:12px/1.5 ui-monospace,monospace;padding:10px;border-radius:8px;white-space:pre';
+    d.textContent = ['innerHeight ' + innerHeight, 'screen ' + screen.width + 'x' + screen.height, 'visualViewport ' + (window.visualViewport ? Math.round(visualViewport.height) : '-'), 'standalone ' + (navigator.standalone || matchMedia('(display-mode: standalone)').matches), 'safe top ' + cs.paddingTop + ' bottom ' + cs.paddingBottom, '--app-h ' + getComputedStyle(document.documentElement).getPropertyValue('--app-h'), 'body ' + Math.round(document.body.getBoundingClientRect().height)].join('\n');
+    document.body.appendChild(d);
+}
 // Tabellen worden op de telefoon kaartjes (11-12-2026): elke cel krijgt het label van zijn kolom.
 document.querySelectorAll('.bh-main table').forEach((t) => {
     let headRow = t.querySelector('thead tr');
