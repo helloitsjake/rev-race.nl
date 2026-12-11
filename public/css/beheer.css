@@ -151,3 +151,90 @@ a.bh-stat:hover { border-color: var(--ink-60); }
 .bh-legacy .empty { color: var(--ink-60); font-style: italic; padding: 12px 0; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+
+/* Reacties-tab (11-12-2026), overgenomen uit de losse app */
+.ap-main { max-width: 640px; width: 100%; display: grid; gap: 14px; }
+.ap-note { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.ap-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; transition: opacity .2s ease, transform .2s ease; }
+.ap-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
+.ap-card__who { font: 700 16px/1.25 var(--display); color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ap-plat { display: inline-flex; align-items: center; gap: 5px; font: 700 11px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; border-radius: 6px; background: var(--stone-dim); color: var(--ink-60); flex: none; }
+.ap-plat[data-p="youtube"] { background: #FDE7E4; color: #B3261E; }
+.ap-plat[data-p="instagram"] { background: #F6E6F3; color: #8E2C7A; }
+.ap-card__meta { flex: none; font-size: 12.5px; color: var(--ink-60); font-variant-numeric: tabular-nums; }
+.ap-card__cap { margin: 0; font-size: 14px; color: var(--ink-60); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.ap-card__why { margin: 0; font-size: 12.5px; color: var(--ink-60); }
+.ap-label { font: 700 12px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-60); }
+.ap-text { width: 100%; font: 400 16px/1.45 var(--body); color: var(--ink); background: var(--stone); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; resize: none; field-sizing: content; min-height: 4.5em; transition: border-color .15s ease, background-color .15s ease; }
+.ap-text:focus { outline: none; border-color: var(--ink); background: #fff; }
+.ap-count { justify-self: end; font-size: 12px; color: var(--ink-60); font-variant-numeric: tabular-nums; margin-top: -6px; }
+.ap-count.is-over { color: var(--bad); }
+.ap-go { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 12px; background: var(--red-deep); color: #fff; font: 700 16px/1 var(--display); text-decoration: none; border: 0; cursor: pointer; transition: background-color .15s ease, transform .1s ease; -webkit-tap-highlight-color: transparent; }
+.ap-go:hover { background: var(--red-press); }
+.ap-go:active { transform: scale(.98); background: var(--red-press); }
+.ap-no { justify-self: center; background: none; border: 0; padding: 10px 16px; font: 500 15px/1 var(--body); color: var(--ink-60); cursor: pointer; border-radius: 8px; transition: color .15s ease, background-color .15s ease; }
+.ap-no:hover, .ap-no:active { color: var(--ink); background: var(--stone-dim); }
+.ap-done { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 14px; color: var(--ink-60); animation: ap-in .2s ease; }
+.ap-done b { color: var(--ink); font-weight: 600; }
+.ap-done.is-posted { border-left: 4px solid var(--ok); }
+.ap-done button { background: none; border: 0; font: 600 14px/1 var(--body); color: var(--red-deep); padding: 8px 4px; cursor: pointer; flex: none; }
+.ap-empty { text-align: center; padding: 48px 16px; color: var(--ink-60); }
+.ap-empty h2 { font-size: 20px; color: var(--ink); margin-bottom: 6px; }
+.ap-agent { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 3; border-radius: 14px; background: var(--asphalt-raise); color: var(--paper); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,.06); }
+.ap-agent__st { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ap-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--paper-60); flex: none; position: relative; }
+.ap-dot[data-k="resting"] { background: #3DBE7A; }
+.ap-dot[data-k="searching"], .ap-dot[data-k="writing"], .ap-dot[data-k="requested"] { background: var(--red); }
+.ap-dot[data-k="searching"]::after, .ap-dot[data-k="writing"]::after, .ap-dot[data-k="requested"]::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--red); opacity: 0; animation: ap-pulse 1.4s ease-out infinite; }
+.ap-dot[data-k="offline"], .ap-dot[data-k="error"], .ap-dot[data-k="paused"] { background: #E5735C; }
+.ap-agent__txt { min-width: 0; line-height: 1.25; }
+.ap-agent__txt b { display: block; font: 700 14.5px/1.2 var(--display); }
+.ap-agent__txt span { display: block; font-size: 12.5px; color: var(--paper-60); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-run { flex: none; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(236,235,230,.35); background: var(--paper); color: var(--ink); font: 700 14px/1 var(--display); cursor: pointer; transition: background-color .15s ease, transform .1s ease, opacity .15s ease; -webkit-tap-highlight-color: transparent; }
+.ap-run:hover { background: #fff; }
+.ap-run:active { transform: scale(.97); }
+.ap-run:disabled { opacity: .45; cursor: default; transform: none; }
+.ap-fresh { display: block; width: 100%; padding: 12px 14px; border-radius: 12px; border: 0; background: var(--ink); color: var(--paper); font: 700 15px/1.2 var(--display); cursor: pointer; animation: ap-in .2s ease; }
+.ap-fresh[hidden] { display: none; }
+@keyframes ap-pulse { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes ap-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ap-card, .ap-done, .ap-go, .ap-text, .ap-run, .ap-fresh { transition: none; animation: none; } .ap-dot::after { animation: none !important; opacity: 0 !important; } }
+
+/* App-modus (11-12-2026): beheer als icoon op het beginscherm. Op de telefoon een vaste balk
+   onderin met de vijf hoofdonderdelen; de tabs bovenin verdwijnen daar. */
+.bh-bottom { display: none; }
+.bh-more { display: grid; gap: 8px; }
+.bh-more a, .bh-more button { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font: 600 16px/1.2 var(--display); width: 100%; cursor: pointer; transition: background-color .15s ease; }
+.bh-more a:hover, .bh-more button:hover { background: var(--stone-dim); }
+.bh-more small { font: 500 13px/1.2 var(--body); color: var(--ink-60); }
+@media (max-width: 760px) {
+  .bh-tabs, .bh-user { display: none; }
+  .bh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bh-stats .bh-stat { padding: 14px; }
+  .bh-stats .bh-stat b { font-size: 26px; }
+  .bh-stats .bh-stat span:last-child { font-size: 12px; }
+  .bh-top__in { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); padding-bottom: 12px; }
+  .bh-main { padding-top: 18px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); gap: 20px; }
+  .bh-bottom { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0 0; z-index: 20; background: var(--asphalt); padding: 6px 4px calc(env(safe-area-inset-bottom, 0px) + 6px); border-top: 1px solid rgba(255,255,255,.06); }
+  .bh-bottom a { position: relative; display: grid; justify-items: center; gap: 4px; padding: 6px 2px; color: var(--paper-60); text-decoration: none; font: 600 11px/1 var(--display); border-radius: 10px; -webkit-tap-highlight-color: transparent; transition: color .15s ease; }
+  .bh-bottom a svg { width: 22px; height: 22px; }
+  .bh-bottom a[aria-current="page"] { color: var(--paper); }
+  .bh-bottom a[aria-current="page"] svg { color: var(--red); }
+  .bh-bottom a:active { transform: scale(.96); }
+  .bh-bottom .bh-count { position: absolute; top: 0; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 5px; font-size: 10.5px; }
+}
+
+/* Home-tegels (11-12-2026): de vier hoofdcijfers bovenaan het beginscherm van de app */
+.bh-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.bh-tile { display: grid; gap: 4px; align-content: start; padding: 18px; border-radius: 14px; background: var(--asphalt); color: var(--paper); text-decoration: none; position: relative; overflow: hidden; transition: transform .15s ease, background-color .15s ease; }
+.bh-tile:hover { background: var(--asphalt-raise); }
+.bh-tile:active { transform: scale(.98); }
+.bh-tile.is-hot::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--red); }
+.bh-tile__k { font: 700 12px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--paper-60); }
+.bh-tile b { font: 800 36px/1.05 var(--display); font-variant-numeric: tabular-nums; margin-top: 6px; }
+.bh-tile > span:not(.bh-tile__k):not(.bh-tile__st) { font-size: 13.5px; color: var(--paper); }
+.bh-tile__st { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--paper-60); }
+.bh-tile__st .ap-dot { width: 8px; height: 8px; }
+@media (max-width: 760px) { .bh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .bh-tile { padding: 14px; } .bh-tile b { font-size: 30px; } .bh-tile__st { font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .bh-tile { transition: none; } }

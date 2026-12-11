@@ -4,25 +4,11 @@ namespace App\Http\Controllers\Beheer;
 
 use App\Http\Controllers\Controller;
 use App\Support\TikTokQueue;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 
-/** Mobiele app voor TikTok-voorstellen (10-12-2026): icoon op het beginscherm, één knop per reactie. */
+/** Beheer als app (11-12-2026): manifest, status van de agent en run-knop voor de tab Reacties. */
 class TikTokAppController extends Controller
 {
-    public function show(): View
-    {
-        $all = TikTokQueue::all();
-
-        return view('beheer.app', [
-            'drafts' => $all->where('status', 'draft')->sortBy('created_at')->values(),
-            'postedToday' => TikTokQueue::today('posted_at'),
-            'paused' => TikTokQueue::pausedUntil(),
-            'autopost' => (bool) config('revrace.tiktok_autopost'),
-            'agent' => TikTokQueue::agentStatus(),
-        ]);
-    }
-
     public function status(): JsonResponse
     {
         return response()->json(TikTokQueue::agentStatus() + ['drafts' => TikTokQueue::all()->where('status', 'draft')->count()]);
@@ -39,7 +25,7 @@ class TikTokAppController extends Controller
     public function manifest(): JsonResponse
     {
         return response()->json([
-            'name' => 'RevRace TikTok',
+            'name' => 'RevRace beheer',
             'short_name' => 'RevRace',
             'start_url' => '/beheer/app',
             'scope' => '/beheer/',

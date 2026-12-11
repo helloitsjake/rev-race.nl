@@ -37,7 +37,9 @@ class TikTokAgentController extends Controller
             'seen' => $all->filter(fn ($i) => Carbon::parse($i['created_at'])->gte(now()->subDays(30)))->pluck('video_id')->values(),
             'recent_authors' => $all->filter(fn ($i) => in_array($i['status'], ['draft', 'approved', 'posted'], true) && Carbon::parse($i['created_at'])->gte($week))->pluck('author')->unique()->values(),
             'recent_comments' => $all->where('status', 'posted')->take(40)->pluck('comment')->values(),
-            'approved' => $all->where('status', 'approved')->sortBy('decided_at')->values()->map(fn ($i) => ['id' => $i['id'], 'url' => $i['url'], 'comment' => $i['comment']]),
+            'approved' => $all->where('status', 'approved')->sortBy('decided_at')->values()->map(fn ($i) => ['id' => $i['id'], 'platform' => $i['platform'] ?? 'tiktok', 'video_id' => $i['video_id'], 'url' => $i['url'], 'comment' => $i['comment']]),
+            'today_by_platform' => $all->filter(fn ($i) => ! empty($i['posted_at']) && Carbon::parse($i['posted_at'])->gte(now('Europe/Amsterdam')->startOfDay()))->countBy(fn ($i) => $i['platform'] ?? 'tiktok'),
+            'drafted_by_platform' => $all->filter(fn ($i) => Carbon::parse($i['created_at'])->gte(now('Europe/Amsterdam')->startOfDay()))->countBy(fn ($i) => $i['platform'] ?? 'tiktok'),
         ]);
     }
 
@@ -47,7 +49,8 @@ class TikTokAgentController extends Controller
         $data = $request->validate([
             'items' => ['required', 'array', 'max:30'],
             'items.*.video_id' => ['required', 'string', 'max:40'],
-            'items.*.url' => ['required', 'url', 'starts_with:https://www.tiktok.com/', 'max:300'],
+            'items.*.platform' => ['nullable', 'in:tiktok,youtube,instagram'],
+            'items.*.url' => ['required', 'url', 'starts_with:https://www.tiktok.com/,https://www.youtube.com/,https://www.instagram.com/', 'max:300'],
             'items.*.author' => ['required', 'string', 'max:60'],
             'items.*.caption' => ['nullable', 'string', 'max:2200'],
             'items.*.comment' => ['required', 'string', 'max:300'],
@@ -56,7 +59,9 @@ class TikTokAgentController extends Controller
             'items.*.video_at' => ['nullable', 'date'],
         ]);
 
-        return response()->json(['added' => TikTokQueue::addDrafts($data['items'])]);
+        $items = array_map(fn ($i) => $i + ['platform' => 'tiktok'], $data['items']);
+
+        return response()->json(['added' => TikTokQueue::addDrafts($items)]);
     }
 
     public function result(Request $request, string $id): JsonResponse

@@ -69,7 +69,7 @@ class TikTokAgentTest extends TestCase
 
         $id = TikTokQueue::all()->first()['id'];
         $this->login();
-        $this->get('/beheer?tab=tiktok')->assertOk()->assertSee('Sterke eerste rit', false)->assertSee('Plaatsen', false);
+        $this->get('/beheer?tab=tiktok')->assertOk()->assertSee('Sterke eerste rit', false)->assertSee('Kopieer en open', false);
         $this->post("/beheer/tiktok/$id", ['action' => 'approve', 'comment' => 'Mooie eerste rit! Bij A2 telt vooral het gewicht.'])->assertRedirect();
 
         $state = $this->getJson('/agent/tiktok/state', $this->h)->json();
@@ -100,40 +100,40 @@ class TikTokAgentTest extends TestCase
 
     public function test_app_kopieer_en_open_markeert_geplaatst(): void
     {
-        $this->get('/beheer/app')->assertRedirect('/beheer/inloggen');
+        $this->get('/beheer?tab=reacties')->assertRedirect('/beheer/inloggen');
         $this->get('/beheer/app.webmanifest')->assertOk()->assertJson(['start_url' => '/beheer/app', 'display' => 'standalone']);
 
         $this->postJson('/agent/tiktok/drafts', ['items' => [$this->draft()]], $this->h);
         $id = TikTokQueue::all()->first()['id'];
         $this->login();
-        $this->get('/beheer/app')->assertOk()->assertSee('Kopieer en open', false)->assertSee('Sterke eerste rit', false)->assertSee('apple-touch-icon', false);
+        $this->get('/beheer?tab=reacties')->assertOk()->assertSee('Kopieer en open', false)->assertSee('Sterke eerste rit', false)->assertSee('apple-touch-icon', false);
 
         $this->withCredentials();
         $this->postJson("/beheer/tiktok/$id", ['action' => 'manual', 'comment' => 'Aangepast!'])->assertJson(['ok' => true, 'status' => 'posted', 'left' => 0]);
         $this->assertSame('jake', TikTokQueue::find($id)['posted_by']);
         $this->assertSame('Aangepast!', TikTokQueue::find($id)['comment']);
-        $this->get('/beheer/app')->assertSee('Alles gedaan', false);
+        $this->get('/beheer?tab=reacties')->assertSee('Alles gedaan', false);
 
         $this->postJson("/beheer/tiktok/$id", ['action' => 'draft'])->assertJson(['status' => 'draft']);
         $this->assertArrayNotHasKey('posted_at', TikTokQueue::find($id));
 
         config(['revrace.tiktok_autopost' => true]);
-        $this->get('/beheer/app')->assertSee('Goedkeuren', false)->assertDontSee('Kopieer en open', false);
+        $this->get('/beheer?tab=reacties')->assertSee('Goedkeuren', false)->assertDontSee('Kopieer en open', false);
     }
 
     public function test_na_inloggen_terug_naar_app(): void
     {
-        $this->get('/beheer/app')->assertRedirect('/beheer/inloggen');
+        $this->get('/beheer?tab=reacties')->assertRedirect('/beheer/inloggen');
         $secret = Totp::newSecret();
         Beheer::save('jake@example.nl', 'Jake', 'een-lang-wachtwoord', $secret);
-        $this->post('/beheer/inloggen', ['email' => 'jake@example.nl', 'password' => 'een-lang-wachtwoord', 'code' => Totp::at($secret, intdiv(time(), 30))])->assertRedirect('/beheer/app');
+        $this->post('/beheer/inloggen', ['email' => 'jake@example.nl', 'password' => 'een-lang-wachtwoord', 'code' => Totp::at($secret, intdiv(time(), 30))])->assertRedirect('/beheer?tab=reacties');
     }
 
     public function test_status_en_run_knop(): void
     {
         $this->login();
         $this->withCredentials();
-        $this->get('/beheer/app')->assertSee('Offline', false)->assertSee('Doe een run', false);
+        $this->get('/beheer?tab=reacties')->assertSee('Offline', false)->assertSee('Doe een run', false);
 
         $this->postJson('/beheer/app/run')->assertJson(['requested' => true]);
         $this->assertTrue($this->getJson('/agent/tiktok/state', $this->h)->json('run_requested'));
@@ -148,5 +148,32 @@ class TikTokAgentTest extends TestCase
 
         $this->travel(6)->minutes();
         $this->getJson('/beheer/app/status')->assertJson(['key' => 'offline']);
+    }
+
+    public function test_youtube_voorstel_plaatsen_via_agent(): void
+    {
+        $yt = ['platform' => 'youtube', 'video_id' => 'dQw4w9WgXcQ', 'url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'author' => 'Motorvlog NL', 'caption' => 'Eerste rit A2', 'comment' => 'Mooie rit! Alle A2-motoren op rev-race.nl/a2-motoren'];
+        $this->postJson('/agent/tiktok/drafts', ['items' => [$yt, $this->draft()]], $this->h)->assertJson(['added' => 2]);
+        $id = TikTokQueue::all()->firstWhere('platform', 'youtube')['id'];
+        $this->login();
+        $this->withCredentials();
+        $this->get('/beheer?tab=reacties')->assertSee('YouTube', false)->assertSee('>Plaatsen<', false)->assertSee('Kopieer en open', false);
+        $this->postJson("/beheer/tiktok/$id", ['action' => 'approve', 'comment' => $yt['comment']])->assertJson(['status' => 'approved']);
+        $state = $this->getJson('/agent/tiktok/state', $this->h)->json();
+        $this->assertSame('youtube', $state['approved'][0]['platform']);
+        $this->assertSame('dQw4w9WgXcQ', $state['approved'][0]['video_id']);
+        $this->assertSame(1, $state['drafted_by_platform']['youtube']);
+        $this->postJson("/agent/tiktok/$id/result", ['status' => 'posted'], $this->h);
+        $this->assertSame(1, $this->getJson('/agent/tiktok/state', $this->h)->json('today_by_platform.youtube'));
+        $this->postJson('/agent/tiktok/drafts', ['items' => [['url' => 'https://evil.example/x'] + $yt]], $this->h)->assertStatus(422);
+    }
+
+    public function test_beheer_is_de_app_met_onderbalk_en_meer(): void
+    {
+        $this->login();
+        $this->get('/beheer')->assertOk()->assertSee('rel="manifest"', false)->assertSee('apple-touch-icon', false)->assertSee('bh-bottom', false);
+        $this->get('/beheer?tab=meer')->assertOk()->assertSee('Uitloggen', false)->assertSee('Rijscholen', false);
+        $this->get('/beheer/app')->assertOk()->assertSee('bh-tiles', false)->assertSee('Socials', false)->assertSee('Webstats', false);
+        $this->get('/beheer?tab=tiktok')->assertOk()->assertSee('Doe een run', false);
     }
 }
