@@ -175,4 +175,41 @@ class BeheerTest extends TestCase
             ->assertSee('images/badge/licht.png', false);
         $this->get('/badge')->assertOk();
     }
+
+    public function test_doorkliks_per_motor_platform_en_periode(): void
+    {
+        $this->travelTo('2026-12-17 12:00:00');
+        $motor = \App\Models\Motor::query()->first() ?? \App\Models\Motor::factory()->create();
+        $klik = fn ($to, $from, $at) => \App\Models\OutboundClick::query()->forceCreate(['motor_id' => $motor->id, 'destination' => $to, 'source' => $from, 'created_at' => $at]);
+        $klik('marktplaats', 'vergelijk', '2026-12-16 10:00:00');
+        $klik('marktplaats', 'vergelijk', '2026-12-16 23:30:00'); // in Nederland al 17 december
+        $klik('motoroccasion', 'model', '2026-12-01 10:00:00');
+        $klik('google', null, '2026-10-20 10:00:00');
+        mkdir($this->storage . '/app/clicks', 0777, true);
+        file_put_contents($this->storage . '/app/clicks/2026-10.json', json_encode(['2026-10-25' => ['trackdays4all.nl' => ['trackdays' => 5]]]));
+        file_put_contents($this->storage . '/app/clicks/2026-12.json', json_encode(['2026-12-15' => ['trackdays4all.nl' => ['trackdays' => 3]]]));
+        ShopStats::add('utrecht/utrecht/moto-utrecht', 'route');
+        ShopStats::add('utrecht/utrecht/moto-utrecht', 'view');
+
+        $r = \App\Support\ClickReport::make(7);
+        $this->assertSame([2, 3, 1, 6], [$r['offers'], $r['partners'], $r['shops'], $r['total']]);
+        $this->assertSame(['2026-12-17', 2], end($r['daily']));
+        $this->assertSame(6, array_sum(array_column($r['daily'], 1)));
+        $this->assertSame(0, $r['offersPrev']);
+        $this->assertSame(3, \App\Support\ClickReport::make(28)['offers']);
+        $this->assertSame(0, \App\Support\ClickReport::make(28)['offersPrev']);
+        $r = \App\Support\ClickReport::make(90);
+        $this->assertSame([4, 8, null], [$r['offers'], $r['partners'], $r['offersPrev']]);
+
+        $this->login();
+        $this->get('/beheer?tab=doorkliks&deel=motoren&periode=7')->assertOk()->assertSee($motor->label())->assertSee('Marktplaats 2')->assertDontSee('Motoroccasion 1');
+        // De gekozen periode blijft staan op een ander cijferscherm.
+        $this->get('/beheer?tab=doorkliks&deel=motoren')->assertDontSee('Motoroccasion 1');
+        $this->get('/beheer?tab=doorkliks&deel=partners')->assertSee('trackdays4all.nl')->assertSee('Moto Utrecht');
+        $this->get('/beheer?tab=doorkliks')->assertSee('Waarheen');
+        $this->get('/beheer/app')->assertSee('Doorkliks')->assertSee('Te doen')->assertSee('Niets te doen');
+        foreach (['cijfers', 'zaken', 'berichten', 'leads', 'rijscholen'] as $tab) {
+            $this->get("/beheer?tab=$tab")->assertOk();
+        }
+    }
 }

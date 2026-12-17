@@ -5,6 +5,11 @@
 @php
     $u = fn ($t, $d = null) => route('beheer.index', array_filter(['tab' => $t, 'deel' => $d]));
     $menu = [
+        'doorkliks' => ['Doorkliks', 'Naar Marktplaats, partners en zaken', [
+            [$u('doorkliks', 'overzicht'), 'Overzicht', 'Waarheen en vanaf welke plek', 'doorkliks.overzicht'],
+            [$u('doorkliks', 'motoren'), 'Per motor', 'Welke motor, naar welk platform', 'doorkliks.motoren'],
+            [$u('doorkliks', 'partners'), 'Partners en motorzaken', 'Wat je ze oplevert', 'doorkliks.partners'],
+        ], 0],
         'website' => ['Website', 'Bezoekers uit Analytics', [
             [$u('bezoekers', 'overzicht'), 'Bezoekers', 'Per dag en per apparaat', 'bezoekers.overzicht'],
             [$u('bezoekers', 'paginas'), "Bekeken pagina's", 'Wat mensen bekijken', 'bezoekers.paginas'],
@@ -25,9 +30,9 @@
         ], $tiktokDrafts],
         'partners' => ['Leads en partners', 'Alles wat binnenkomt', [
             [$u('leads'), 'Leads', $leadsNew . ' nieuw', 'leads.'],
-            [$u('rijscholen'), 'Rijscholen', $partnersPending . ' aanmeldingen', 'rijscholen.'],
+            [$u('rijscholen'), 'Rijscholen', $partnersPending . ($partnersPending === 1 ? ' aanmelding' : ' aanmeldingen'), 'rijscholen.'],
             [$u('claims'), 'Claims', $waiting . ' te beoordelen', 'claims.'],
-            [$u('zaken'), 'Motorzaken', count($verified) . ' geverifieerd', 'zaken.'],
+            [$u('zaken'), 'Motorzaken', 'Bezoek per zaak en maandrapporten', 'zaken.'],
             [$u('berichten'), 'Berichten', $messageCount . ' ontvangen', 'berichten.'],
         ], $leadsNew + $partnersPending + $waiting],
     ];
@@ -43,7 +48,7 @@
                 @if($count)<span class="bh-count">{{ $count }}</span>@endif{!! $chev !!}
             </button>
         @endforeach
-        <a class="bm__row" href="{{ $u('cijfers') }}" @if($tab === 'cijfers') aria-current="page" @endif><span><b>Kliks en AI-kosten</b><small>Partners, motorzaken en verbruik</small></span></a>
+        <a class="bm__row" href="{{ $u('cijfers') }}" @if($tab === 'cijfers') aria-current="page" @endif><span><b>AI-kosten</b><small>Verbruik van de AI op de site</small></span></a>
         <div class="bm__foot">
             <a href="{{ route('home') }}">Naar de site</a>
             <form method="post" action="{{ route('beheer.logout') }}">@csrf<button type="submit">Uitloggen</button></form>

@@ -202,7 +202,7 @@ class TikTokAgentTest extends TestCase
         $this->get('/beheer?tab=bezoekers&deel=herkomst')->assertSee('tiktok.com', false);
         $this->get('/beheer?tab=bezoekers&deel=acties')->assertSee('Race afgerond', false)->assertDontSee('page_view', false);
         $this->get('/beheer?tab=bezoekers&periode=90')->assertSee('Nog geen cijfers', false);
-        $this->get('/beheer?tab=zoekverkeer')->assertSee('30.108', false);
+        $this->get('/beheer?tab=zoekverkeer&periode=28')->assertSee('30.108', false); // de keuze 90 bleef staan
         $this->get('/beheer?tab=zoekverkeer&deel=zoekwoorden')->assertSee('a2 motoren', false);
         $this->get('/beheer?tab=zoekverkeer&deel=kansen')->assertSee('trackday assen', false);
         $this->get('/beheer?tab=reacties&deel=resultaten')->assertSee('tiktok.com', false);

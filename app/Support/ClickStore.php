@@ -45,7 +45,7 @@ class ClickStore
     {
         $from = now()->subDays($days - 1)->toDateString();
         $rows = [];
-        foreach ([now()->format('Y-m'), now()->subMonthNoOverflow()->format('Y-m')] as $month) {
+        foreach (self::months($days) as $month) {
             $file = self::file($month);
             if (! is_file($file)) {
                 continue;
@@ -64,6 +64,30 @@ class ClickStore
         }
 
         return collect($rows)->sortByDesc('total');
+    }
+
+    /** Totaal per dag over de laatste $days dagen: [JJJJ-MM-DD => n]. */
+    public static function perDay(int $days): array
+    {
+        $out = [];
+        foreach (self::months($days) as $month) {
+            foreach (is_file(self::file($month)) ? (json_decode(file_get_contents(self::file($month)), true) ?: []) : [] as $day => $partners) {
+                $out[$day] = array_sum(array_map('array_sum', $partners));
+            }
+        }
+
+        return $out;
+    }
+
+    /** Alle maanden (JJJJ-MM) die de laatste $days dagen raken. */
+    private static function months(int $days): array
+    {
+        $out = [];
+        for ($m = now()->subDays($days - 1)->startOfMonth(); $m->lte(now()); $m->addMonth()) {
+            $out[] = $m->format('Y-m');
+        }
+
+        return $out;
     }
 
     private static function file(string $month): string

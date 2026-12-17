@@ -4,7 +4,7 @@
 --}}
 <div class="bh-head">
     <h1>Socials</h1>
-    <p><b data-left>{{ $drafts->count() }}</b> te doen · <b data-posted>{{ $postedToday }}</b> geplaatst vandaag. TikTok: kopieer en plak zelf. YouTube: de agent plaatst na jouw klik.</p>
+    <p><b data-left>{{ $drafts->count() }}</b> te doen, <b data-posted>{{ $postedToday }}</b> geplaatst vandaag. TikTok plak je zelf, YouTube plaatst de agent.</p>
 </div>
 @include('beheer._delen', ['periode' => false])
         @if($paused)
@@ -68,7 +68,7 @@
     @else
         <ul class="bh-checks">
             @foreach($tkPosted->sortByDesc('posted_at')->take(60) as $t)
-                <li style="grid-template-columns:minmax(0,1fr) auto"><span><span class="ap-plat" data-p="{{ $t['platform'] ?? 'tiktok' }}">{{ ['tiktok' => 'TikTok', 'youtube' => 'YouTube', 'instagram' => 'Instagram'][$t['platform'] ?? 'tiktok'] ?? '' }}</span> <a href="{{ $t['url'] }}" target="_blank" rel="noopener">{{ '@' . $t['author'] }}</a>: {{ $t['comment'] }}</span><span>{{ $date($t['posted_at']) }}</span></li>
+                <li style="grid-template-columns:minmax(0,1fr) auto"><span><span class="ap-plat" data-p="{{ $t['platform'] ?? 'tiktok' }}">{{ ['tiktok' => 'TikTok', 'youtube' => 'YouTube', 'instagram' => 'Instagram'][$t['platform'] ?? 'tiktok'] ?? '' }}</span> <a href="{{ $t['url'] }}" target="_blank" rel="noopener">{{ '@' . $t['author'] }}</a>: {{ $t['comment'] }}</span><span>{{ $when($t['posted_at']) }}</span></li>
             @endforeach
         </ul>
     @endif

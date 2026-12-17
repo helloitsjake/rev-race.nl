@@ -83,6 +83,20 @@ class ShopStats
         })->sortByDesc(fn ($r) => [$r['view'] + $r['map'], $r['clicks']]);
     }
 
+    /** Kliks (website, route, bellen) van alle zaken samen per dag: [JJJJ-MM-DD => n]. */
+    public static function clicksPerDay(int $days): array
+    {
+        $out = [];
+        for ($m = now()->subDays($days - 1)->startOfMonth(); $m->lte(now()); $m->addMonth()) {
+            $file = self::file($m->format('Y-m'));
+            foreach (is_file($file) ? (json_decode(file_get_contents($file), true) ?: []) : [] as $day => $shops) {
+                $out[$day] = array_sum(array_map(fn ($a) => ($a['website'] ?? 0) + ($a['route'] ?? 0) + ($a['phone'] ?? 0), $shops));
+            }
+        }
+
+        return $out;
+    }
+
     /**
      * Totalen per actie voor één zaak in één kalendermaand (JJJJ-MM), voor het maandrapport (9-12-2026).
      *

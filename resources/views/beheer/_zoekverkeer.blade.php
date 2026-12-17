@@ -35,5 +35,5 @@
             @include('beheer._rang', ['items' => array_map(fn ($r) => [$r[0], $r[2], $nf($r[1]) . ' kliks, positie ' . $nf($r[4], 1)], $stats['chances'] ?? [])])
         </section>
     @endif
-    <p class="bh-src {{ $stats['stale'] ? 'is-stale' : '' }}">Search Console, bijgewerkt {{ $stats['at']->format('j-n H:i') }}. Google loopt zelf twee dagen achter en laat zeldzame zoekwoorden weg.@if($stats['stale']) De Mac die de cijfers doorstuurt stond de laatste tijd uit.@endif</p>
+    <p class="bh-src {{ $stats['stale'] ? 'is-stale' : '' }}">Search Console, bijgewerkt {{ $when($stats['at']) }}. Google loopt zelf twee dagen achter en laat zeldzame zoekwoorden weg.@if($stats['stale']) De Mac die de cijfers doorstuurt stond de laatste tijd uit.@endif</p>
 @endif

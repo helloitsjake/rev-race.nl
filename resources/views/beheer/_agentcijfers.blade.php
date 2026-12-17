@@ -40,10 +40,12 @@
         @endif
     </div>
     <section class="bh-section"><h2>Laatste zoekrondes</h2>
+        @if($rounds->isNotEmpty())<div class="bh-list">@endif
         @forelse($rounds->take(20) as $r)
-            <div class="bh-round {{ ! empty($r['error']) ? 'is-bad' : '' }}"><span>{{ \Illuminate\Support\Carbon::parse($r['at'])->timezone('Europe/Amsterdam')->format('j-n H:i') }}</span><b>{{ ! empty($r['error']) ? 'Mislukt: ' . \Illuminate\Support\Str::limit(str_contains($r['error'], '402') ? 'tegoed op' : $r['error'], 90) : ($r['found'] ?? 0) . ' gevonden, ' . ($r['judged'] ?? 0) . ' beoordeeld, ' . ($r['proposed'] ?? 0) . ' voorgesteld' }}</b></div>
+            <div class="bh-item"><span class="bh-item__t">@if(! empty($r['error']))<b class="is-bad">Mislukt: {{ \Illuminate\Support\Str::limit(str_contains($r['error'], '402') ? 'tegoed op' : $r['error'], 90) }}</b>@else<b>{{ $r['proposed'] ?? 0 }} voorgesteld</b><small>{{ $r['found'] ?? 0 }} gevonden, {{ $r['judged'] ?? 0 }} beoordeeld</small>@endif</span><small class="bh-item__at">{{ $when($r['at']) }}</small></div>
         @empty
             <div class="bh-empty">Nog geen zoekrondes vastgelegd.</div>
         @endforelse
+        @if($rounds->isNotEmpty())</div>@endif
     </section>
 @endif

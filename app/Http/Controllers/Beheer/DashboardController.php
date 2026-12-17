@@ -19,7 +19,7 @@ use App\Services\AiSpendGuard;
 use App\Support\Badge;
 use App\Support\ClaimChecks;
 use App\Support\ClaimStore;
-use App\Support\ClickStore;
+use App\Support\ClickReport;
 use App\Support\Inbox;
 use App\Support\LeadStore;
 use App\Support\PlatformData;
@@ -40,10 +40,11 @@ use Throwable;
  */
 class DashboardController extends Controller
 {
-    public const TABS = ['overzicht' => 'Home', 'bezoekers' => 'Bezoekers', 'zoekverkeer' => 'Google', 'reacties' => 'Socials', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Kliks en AI'];
+    public const TABS = ['overzicht' => 'Home', 'doorkliks' => 'Doorkliks', 'bezoekers' => 'Bezoekers', 'zoekverkeer' => 'Google', 'reacties' => 'Socials', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Motorzaken', 'berichten' => 'Berichten', 'cijfers' => 'AI-kosten'];
 
     /** Onderdelen binnen een tab: zelfde indeling in het menu en bovenaan het scherm (17-12-2026). */
     public const PARTS = [
+        'doorkliks' => ['overzicht' => 'Overzicht', 'motoren' => 'Per motor', 'partners' => 'Partners'],
         'bezoekers' => ['overzicht' => 'Overzicht', 'paginas' => "Pagina's", 'herkomst' => 'Herkomst', 'acties' => 'Acties'],
         'zoekverkeer' => ['overzicht' => 'Overzicht', 'zoekwoorden' => 'Zoekwoorden', 'paginas' => "Pagina's", 'kansen' => 'Kansen'],
         'reacties' => ['voorstellen' => 'Voorstellen', 'resultaten' => 'Resultaten', 'afgekeurd' => 'Afgekeurd', 'status' => 'Status'],
@@ -76,16 +77,27 @@ class DashboardController extends Controller
                 'partners' => SchoolPartners::forPoint(isset($l['lat']) ? $l : null),
                 'nearby' => self::nearbySchools($l),
             ]);
+            // Aanvragen van voor de leadmachine (9-12-2026) staan alleen in het oude logboek.
+            $known = $data['leads']->pluck('email')->all();
+            $data['oldLeads'] = LeadStore::recent(50)->reject(fn ($l) => in_array($l['email'] ?? '', $known, true))->values();
             $data['revenue'] = LeadBook::all()->flatMap(fn ($l) => $l['assignments'] ?? [])
                 ->groupBy(fn ($a) => substr($a['at'], 0, 7))->map(fn ($g) => ['count' => $g->count(), 'paid' => $g->where('price', '>', 0)->count(), 'sum' => $g->sum('price')])->sortKeysDesc();
         }
         $parts = self::PARTS[$tab] ?? [];
-        $days = (int) $request->query('periode');
+        // De gekozen periode geldt voor alle cijferschermen, tot je een andere kiest.
+        $days = (int) $request->query('periode', $request->session()->get('beheer_periode', 28));
+        if (isset(WebStats::PERIODS[$days])) {
+            $request->session()->put('beheer_periode', $days);
+        }
         $data += [
             'parts' => $parts,
             'part' => isset($parts[(string) $request->query('deel')]) ? (string) $request->query('deel') : array_key_first($parts),
             'days' => isset(WebStats::PERIODS[$days]) ? $days : 28,
         ];
+        if ($tab === 'doorkliks') {
+            $data['doorkliks'] = ClickReport::make($data['days']);
+            $data['shopClicks'] = ShopStats::summary($data['days'])->filter(fn ($r) => $r['clicks'] > 0)->sortByDesc('clicks');
+        }
         if ($tab === 'bezoekers' || $tab === 'zoekverkeer') {
             $data['stats'] = WebStats::period($tab === 'bezoekers' ? 'ga' : 'gsc', $data['days']);
             if ($data['part'] === 'kansen' && $data['stats']) {
@@ -125,7 +137,7 @@ class DashboardController extends Controller
         if ($tab === 'overzicht') {
             $data['spentToday'] = $guard->spentToday();
             $data['budget'] = $guard->dailyBudget();
-            $data['clicks'] = ClickStore::summary(30);
+            $data['doorkliks'] = ClickReport::make(28);
             $data['ga'] = WebStats::period('ga', 28);
             $data['gsc'] = WebStats::period('gsc', 28);
             $data['socialError'] = SocialRounds::currentError();
