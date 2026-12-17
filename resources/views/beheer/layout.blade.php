@@ -57,6 +57,22 @@ document.querySelectorAll('.bh-main table').forEach((t) => {
     t.classList.add('bh-cards-sm');
     t.querySelectorAll('tr').forEach((tr) => { if (tr === headRow) return; [...tr.children].forEach((td, i) => { if (heads[i]) td.dataset.label = heads[i]; }); });
 });
+// Grafiek: tik op of ga over een dag om het cijfer te lezen (17-12-2026).
+document.querySelectorAll('[data-chart]').forEach((c) => {
+    const out = c.querySelector('[data-read]'), plot = c.querySelector('.bh-chart__plot'), rest = out.textContent;
+    const bars = [...plot.children];
+    const show = (e) => {
+        const r = plot.getBoundingClientRect();
+        const b = bars[Math.max(0, Math.min(bars.length - 1, Math.floor((e.clientX - r.left) / r.width * bars.length)))];
+        bars.forEach((x) => x.classList.toggle('is-on', x === b));
+        out.textContent = b.dataset.label;
+    };
+    plot.addEventListener('pointerdown', show);
+    plot.addEventListener('pointermove', show);
+    plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { bars.forEach((x) => x.classList.remove('is-on')); out.textContent = rest; } });
+});
+// Het gekozen onderdeel in beeld schuiven.
+document.querySelectorAll('.bh-parts [aria-current]').forEach((a) => { a.parentNode.scrollLeft = a.offsetLeft - 16; });
 </script>
 </body>
 </html>

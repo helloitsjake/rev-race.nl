@@ -133,7 +133,7 @@ class TikTokQueue
         $a = $meta['agent'] ?? null;
         $requested = ! empty($meta['run_requested_at']);
         if (! $a || Carbon::parse($a['seen_at'])->lt(now()->subMinutes(5))) {
-            return ['key' => 'offline', 'label' => 'Offline', 'detail' => $a ? 'Laatst gezien ' . Carbon::parse($a['seen_at'])->timezone('Europe/Amsterdam')->format('j-n H:i') . '. Staat de iMac aan?' : 'Nog niet gezien. Staat de iMac aan?', 'busy' => false, 'requested' => $requested];
+            return ['key' => 'offline', 'label' => 'Offline', 'detail' => $a ? 'Laatst gezien ' . Carbon::parse($a['seen_at'])->timezone('Europe/Amsterdam')->format('j-n H:i') . '. Staat de Mac aan?' : 'Nog niet gezien. Staat de Mac aan?', 'busy' => false, 'requested' => $requested];
         }
         $next = ! empty($a['next_at']) ? Carbon::parse($a['next_at'])->timezone('Europe/Amsterdam')->format('H:i') : null;
         [$label, $detail] = match ($a['status']) {
@@ -141,7 +141,7 @@ class TikTokQueue
             'writing' => ['Schrijft reacties', $a['message'] ?? 'Claude schrijft voorstellen'],
             'sleeping' => ['Slaapt', $next ? "Tot $next" : 'Buiten 9:00 tot 21:00'],
             'paused' => ['Gepauzeerd', $a['message'] ?? 'Hervatten kan in beheer'],
-            'error' => ['Fout', $a['message'] ?? 'Zie het log op de iMac'],
+            'error' => ['Fout', $a['message'] ?? 'Zie Socials, Status'],
             default => ['Rust', $next ? "Volgende ronde om $next" : 'Wacht op de volgende ronde'],
         };
         if ($requested && ! in_array($a['status'], ['searching', 'writing'], true)) {

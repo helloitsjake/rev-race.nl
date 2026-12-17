@@ -6,6 +6,7 @@
     <h1>Socials</h1>
     <p><b data-left>{{ $drafts->count() }}</b> te doen · <b data-posted>{{ $postedToday }}</b> geplaatst vandaag. TikTok: kopieer en plak zelf. YouTube: de agent plaatst na jouw klik.</p>
 </div>
+@include('beheer._delen', ['periode' => false])
         @if($paused)
             <section class="bh-section">
                 <div class="bh-claim is-incomplete">

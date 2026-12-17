@@ -24,6 +24,8 @@ use App\Support\Inbox;
 use App\Support\LeadStore;
 use App\Support\PlatformData;
 use App\Support\ShopStats;
+use App\Support\SocialRounds;
+use App\Support\WebStats;
 use App\Support\VerifiedShops;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -38,7 +40,14 @@ use Throwable;
  */
 class DashboardController extends Controller
 {
-    public const TABS = ['overzicht' => 'Home', 'reacties' => 'Socials', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
+    public const TABS = ['overzicht' => 'Home', 'bezoekers' => 'Bezoekers', 'zoekverkeer' => 'Google', 'reacties' => 'Socials', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Kliks en AI'];
+
+    /** Onderdelen binnen een tab: zelfde indeling in het menu en bovenaan het scherm (17-12-2026). */
+    public const PARTS = [
+        'bezoekers' => ['overzicht' => 'Overzicht', 'paginas' => "Pagina's", 'herkomst' => 'Herkomst', 'acties' => 'Acties'],
+        'zoekverkeer' => ['overzicht' => 'Overzicht', 'zoekwoorden' => 'Zoekwoorden', 'paginas' => "Pagina's", 'kansen' => 'Kansen'],
+        'reacties' => ['voorstellen' => 'Voorstellen', 'resultaten' => 'Resultaten', 'afgekeurd' => 'Afgekeurd', 'status' => 'Status'],
+    ];
 
     public function index(Request $request, AiSpendGuard $guard): View
     {
@@ -70,6 +79,19 @@ class DashboardController extends Controller
             $data['revenue'] = LeadBook::all()->flatMap(fn ($l) => $l['assignments'] ?? [])
                 ->groupBy(fn ($a) => substr($a['at'], 0, 7))->map(fn ($g) => ['count' => $g->count(), 'paid' => $g->where('price', '>', 0)->count(), 'sum' => $g->sum('price')])->sortKeysDesc();
         }
+        $parts = self::PARTS[$tab] ?? [];
+        $days = (int) $request->query('periode');
+        $data += [
+            'parts' => $parts,
+            'part' => isset($parts[(string) $request->query('deel')]) ? (string) $request->query('deel') : array_key_first($parts),
+            'days' => isset(WebStats::PERIODS[$days]) ? $days : 28,
+        ];
+        if ($tab === 'bezoekers' || $tab === 'zoekverkeer') {
+            $data['stats'] = WebStats::period($tab === 'bezoekers' ? 'ga' : 'gsc', $data['days']);
+            if ($data['part'] === 'kansen' && $data['stats']) {
+                $data['stats']['chances'] = array_slice(WebStats::withoutShopNames($data['stats']['chances'] ?? [], $data['shopNames']), 0, 50);
+            }
+        }
         $data['tiktokDrafts'] = TikTokQueue::all()->where('status', 'draft')->count();
         $data['agent'] = TikTokQueue::agentStatus();
         if ($tab === 'reacties') {
@@ -83,6 +105,11 @@ class DashboardController extends Controller
                 'paused' => TikTokQueue::pausedUntil(),
                 'tiktokMeta' => TikTokQueue::meta(),
                 'autopost' => (bool) config('revrace.tiktok_autopost'),
+                'rounds' => SocialRounds::rounds($data['days']),
+                'rejected' => SocialRounds::rejected(),
+                'socialError' => SocialRounds::currentError(),
+                'apify' => WebStats::all()['apify'] ?? null,
+                'socialVisits' => collect(WebStats::period('ga', $data['days'])['sources'] ?? [])->filter(fn ($r) => preg_match('/tiktok|youtube|instagram/i', $r[0])),
             ];
         }
         if ($tab === 'rijscholen') {
@@ -99,6 +126,9 @@ class DashboardController extends Controller
             $data['spentToday'] = $guard->spentToday();
             $data['budget'] = $guard->dailyBudget();
             $data['clicks'] = ClickStore::summary(30);
+            $data['ga'] = WebStats::period('ga', 28);
+            $data['gsc'] = WebStats::period('gsc', 28);
+            $data['socialError'] = SocialRounds::currentError();
         }
 
         return view('beheer.dashboard', $data);

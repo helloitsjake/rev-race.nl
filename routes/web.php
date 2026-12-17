@@ -147,6 +147,8 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
 });
 // TikTok-agent (10-12-2026): koppeling met geheim token, geen sessie of CSRF.
 Route::prefix('agent/tiktok')->middleware('throttle:120,1')->controller(\App\Http\Controllers\Agent\TikTokAgentController::class)->group(function (): void {
+    Route::post('/round', 'round');
+    Route::post('/stats', 'stats');
     Route::get('/state', 'state');
     Route::post('/drafts', 'drafts');
     Route::post('/alert', 'alert');

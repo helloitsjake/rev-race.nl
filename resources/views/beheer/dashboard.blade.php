@@ -19,9 +19,9 @@
 <header class="bh-top">
     <div class="bh-top__in">
         <div class="bh-top__row">
-            @if(in_array($tab, ['rijscholen', 'claims', 'zaken', 'berichten'], true))<a class="bh-back" href="{{ route('beheer.index', ['tab' => 'meer']) }}" aria-label="Terug naar Meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>@endif
             <a class="bh-brand" href="{{ route('beheer.app') }}">@include('partials.brand-icon', ['dark' => true])Rev<span>Race</span><small>beheer</small></a>
             @if($tab !== 'overzicht')<span class="bh-title">{{ $tab === 'meer' ? 'Meer' : ($tabs[$tab] ?? '') }}</span>@endif
+            <a class="bh-burger" href="{{ route('beheer.index', ['tab' => 'meer']) }}" role="button" data-menu-btn aria-label="Menu openen" aria-expanded="false" aria-controls="bh-menu"><span></span><span></span><span></span>@if($waiting + $partnersPending)<i class="bh-count">{{ $waiting + $partnersPending }}</i>@endif</a>
             <div class="bh-user">
                 <span>{{ $beheerUser['name'] ?? $beheerUser['email'] }}</span>
                 <a href="{{ route('home') }}" style="color:var(--paper-60)">Naar de site</a>
@@ -36,17 +36,15 @@
     </div>
 </header>
 
-@php($moreCount = $waiting + $partnersPending)
-<nav class="bh-bottom" aria-label="Hoofdonderdelen">
-    @php($ic = ['overzicht' => '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>', 'reacties' => '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/>', 'leads' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11h5M19.5 8.5v5"/>', 'cijfers' => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 'meer' => '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',])
-    @foreach(['overzicht' => 'Home', 'reacties' => 'Socials', 'leads' => 'Leads', 'cijfers' => 'Cijfers', 'meer' => 'Meer'] as $key => $label)
-        @php($active = $tab === $key || ($key === 'meer' && in_array($tab, ['rijscholen', 'claims', 'zaken', 'berichten'], true)))
-        <a href="{{ $key === 'overzicht' ? route('beheer.app') : route('beheer.index', ['tab' => $key]) }}" @if($active) aria-current="page" @endif>
+@include('beheer._menu')
+<nav class="bh-bottom" aria-label="Snel naar">
+    @php($ic = ['overzicht' => '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/>', 'bezoekers' => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 'zoekverkeer' => '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 'reacties' => '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/>', 'leads' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11h5M19.5 8.5v5"/>'])
+    @foreach(['overzicht' => 'Home', 'bezoekers' => 'Bezoekers', 'zoekverkeer' => 'Google', 'reacties' => 'Socials', 'leads' => 'Leads'] as $key => $label)
+        <a href="{{ $key === 'overzicht' ? route('beheer.app') : route('beheer.index', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $ic[$key] !!}</svg>
             {{ $label }}
             @if($key === 'reacties' && $tiktokDrafts)<span class="bh-count" aria-label="{{ $tiktokDrafts }} te doen">{{ $tiktokDrafts }}</span>@endif
             @if($key === 'leads' && $leadsNew)<span class="bh-count" aria-label="{{ $leadsNew }} nieuw">{{ $leadsNew }}</span>@endif
-            @if($key === 'meer' && $moreCount)<span class="bh-count" aria-label="{{ $moreCount }} wachten">{{ $moreCount }}</span>@endif
         </a>
     @endforeach
 </nav>
@@ -60,6 +58,7 @@
             <h1>{{ $h < 12 ? 'Goedemorgen' : ($h < 18 ? 'Goedemiddag' : 'Goedenavond') }}{{ ! empty($beheerUser['name']) ? ', ' . explode(' ', $beheerUser['name'])[0] : '' }}</h1>
             <p>Wat er binnenkwam en wat op je wacht.</p>
         </div>
+        @if($socialError)<a class="bh-flash bh-flash--warn" href="{{ route('beheer.index', ['tab' => 'reacties', 'deel' => 'status']) }}">De social-agent staat stil. Bekijk waarom</a>@endif
         <div class="bh-tiles">
             <a class="bh-tile {{ $tiktokDrafts ? 'is-hot' : '' }}" href="{{ route('beheer.index', ['tab' => 'reacties']) }}">
                 <span class="bh-tile__k">Socials</span>
@@ -67,11 +66,17 @@
                 <span>te doen · {{ \App\Support\TikTokQueue::today('posted_at') }} geplaatst vandaag</span>
                 <span class="bh-tile__st"><i class="ap-dot" data-k="{{ $agent['requested'] && ! $agent['busy'] ? 'requested' : $agent['key'] }}" aria-hidden="true"></i>Agent: {{ mb_strtolower($agent['label']) }}</span>
             </a>
-            <a class="bh-tile" href="{{ route('beheer.index', ['tab' => 'cijfers']) }}">
-                <span class="bh-tile__k">Webstats</span>
-                <b>{{ number_format($shopStats->sum('view'), 0, ',', '.') }}</b>
-                <span>zaakpagina's bekeken, 30 dagen</span>
-                <span class="bh-tile__st">Bezoekers en zoekverkeer: nog koppelen</span>
+            <a class="bh-tile" href="{{ route('beheer.index', ['tab' => 'bezoekers']) }}">
+                <span class="bh-tile__k">Bezoekers</span>
+                <b>{{ $ga ? number_format($ga['tot']['users'], 0, ',', '.') : '-' }}</b>
+                <span>{{ $ga ? 'in 28 dagen' : 'nog geen cijfers' }}</span>
+                @if($ga)<span class="bh-tile__st">{{ number_format($ga['tot']['views'], 0, ',', '.') }} pagina's bekeken</span>@endif
+            </a>
+            <a class="bh-tile" href="{{ route('beheer.index', ['tab' => 'zoekverkeer']) }}">
+                <span class="bh-tile__k">Google</span>
+                <b>{{ $gsc ? number_format($gsc['tot']['clicks'], 0, ',', '.') : '-' }}</b>
+                <span>{{ $gsc ? 'kliks in 28 dagen' : 'nog geen cijfers' }}</span>
+                @if($gsc)<span class="bh-tile__st">{{ number_format($gsc['tot']['impressions'], 0, ',', '.') }} keer gezien</span>@endif
             </a>
             <a class="bh-tile {{ $leadsNew ? 'is-hot' : '' }}" href="{{ route('beheer.index', ['tab' => 'leads']) }}">
                 <span class="bh-tile__k">Leads</span>
@@ -79,14 +84,9 @@
                 <span>nieuwe rijschoolleads</span>
                 <span class="bh-tile__st">{{ $partnersPending }} partneraanmelding{{ $partnersPending === 1 ? '' : 'en' }}</span>
             </a>
-            <a class="bh-tile {{ $waiting ? 'is-hot' : '' }}" href="{{ route('beheer.index', ['tab' => 'claims']) }}">
-                <span class="bh-tile__k">Claims</span>
-                <b>{{ $waiting }}</b>
-                <span>te beoordelen</span>
-                <span class="bh-tile__st">{{ count($verified) }} zaken geverifieerd</span>
-            </a>
         </div>
         <div class="bh-stats">
+            <a class="bh-stat {{ $waiting ? 'is-hot' : '' }}" href="{{ route('beheer.index', ['tab' => 'claims']) }}"><span>Claims</span><b>{{ $waiting }}</b><span>te beoordelen</span></a>
             <a class="bh-stat" href="{{ route('beheer.index', ['tab' => 'berichten']) }}"><span>Berichten</span><b>{{ $messageCount }}</b><span>contact, partners en meldingen</span></a>
             <a class="bh-stat" href="{{ route('beheer.index', ['tab' => 'cijfers']) }}"><span>AI vandaag</span><b>${{ number_format($spentToday, 2) }}</b><span>van ${{ number_format($budget, 2) }} dagbudget</span></a>
         </div>
@@ -202,8 +202,20 @@
         </div>
     @endif
 
+    @if($tab === 'bezoekers')
+        @include('beheer._bezoekers')
+    @endif
+
+    @if($tab === 'zoekverkeer')
+        @include('beheer._zoekverkeer')
+    @endif
+
     @if($tab === 'reacties')
-        @include('beheer._reacties')
+        @if($part === 'voorstellen')
+            @include('beheer._reacties')
+        @else
+            @include('beheer._agentcijfers')
+        @endif
     @endif
 
     @if($tab === 'rijscholen')
