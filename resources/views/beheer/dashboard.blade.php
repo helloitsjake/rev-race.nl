@@ -22,9 +22,7 @@
 
         return $c->isSameDay($now) ? 'vandaag ' . $c->format('H:i') : ($c->isSameDay($now->copy()->subDay()) ? 'gisteren ' . $c->format('H:i') : $c->translatedFormat($c->year === $now->year ? 'j M' : 'j M Y'));
     };
-    $msgLabel = ['contact' => 'Contact', 'partner' => 'Partner', 'zaakclaim' => 'Claim', 'melding' => 'Melding over een motor'];
     $tel = fn ($nr) => preg_replace('/[^0-9+]/', '', (string) $nr);
-    $messageCount = $messages->count() + $partners->count() + $reports->count();
 @endphp
 
 @section('body')
@@ -33,7 +31,7 @@
         <div class="bh-top__row">
             <a class="bh-brand" href="{{ route('beheer.app') }}">@include('partials.brand-icon', ['dark' => true])Rev<span>Race</span><small>beheer</small></a>
             @if($tab !== 'overzicht')<span class="bh-title">{{ $tab === 'meer' ? 'Meer' : ($tabs[$tab] ?? '') }}</span>@endif
-            <a class="bh-burger" href="{{ route('beheer.index', ['tab' => 'meer']) }}" role="button" data-menu-btn aria-label="Menu openen{{ $waiting + $partnersPending ? ', er staat iets te doen' : '' }}" aria-expanded="false" aria-controls="bh-menu"><span></span><span></span><span></span>@if($waiting + $partnersPending)<i class="bh-burger__dot"></i>@endif</a>
+            <a class="bh-burger" href="{{ route('beheer.index', ['tab' => 'meer']) }}" role="button" data-menu-btn aria-label="Menu openen{{ $waiting + $partnersPending + $messagesOpen ? ', er staat iets te doen' : '' }}" aria-expanded="false" aria-controls="bh-menu"><span></span><span></span><span></span>@if($waiting + $partnersPending + $messagesOpen)<i class="bh-burger__dot"></i>@endif</a>
             <div class="bh-user">
                 <span>{{ $beheerUser['name'] ?? $beheerUser['email'] }}</span>
                 <a href="{{ route('home') }}" style="color:var(--paper-60)">Naar de site</a>
@@ -42,7 +40,7 @@
         </div>
         <nav class="bh-tabs" aria-label="Onderdelen">
             @foreach($tabs as $key => $label)
-                <a class="bh-tab" href="{{ route('beheer.index', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif>{{ $label }}@if($key === 'claims' && $waiting)<span class="bh-count" aria-label="{{ $waiting }} te beoordelen">{{ $waiting }}</span>@endif @if($key === 'leads' && $leadsNew)<span class="bh-count" aria-label="{{ $leadsNew }} nieuwe leads">{{ $leadsNew }}</span>@endif @if($key === 'reacties' && $tiktokDrafts)<span class="bh-count" aria-label="{{ $tiktokDrafts }} te doen">{{ $tiktokDrafts }}</span>@endif @if($key === 'rijscholen' && $partnersPending)<span class="bh-count" aria-label="{{ $partnersPending }} aanmeldingen">{{ $partnersPending }}</span>@endif</a>
+                <a class="bh-tab" href="{{ route('beheer.index', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif>{{ $label }}@if($key === 'claims' && $waiting)<span class="bh-count" aria-label="{{ $waiting }} te beoordelen">{{ $waiting }}</span>@endif @if($key === 'leads' && $leadsNew)<span class="bh-count" aria-label="{{ $leadsNew }} nieuwe leads">{{ $leadsNew }}</span>@endif @if($key === 'reacties' && $tiktokDrafts)<span class="bh-count" aria-label="{{ $tiktokDrafts }} te doen">{{ $tiktokDrafts }}</span>@endif @if($key === 'rijscholen' && $partnersPending)<span class="bh-count" aria-label="{{ $partnersPending }} aanmeldingen">{{ $partnersPending }}</span>@endif @if($key === 'berichten' && $messagesOpen)<span class="bh-count" aria-label="{{ $messagesOpen }} open">{{ $messagesOpen }}</span>@endif</a>
             @endforeach
         </nav>
     </div>
@@ -158,8 +156,8 @@
             <a href="{{ route('beheer.index', ['tab' => 'cijfers']) }}">AI-kosten <small>verbruik op de site</small></a>
             <a href="{{ route('beheer.index', ['tab' => 'rijscholen']) }}">Rijscholen <small>{{ $partnersPending ? $partnersPending . ' aanmelding' . ($partnersPending === 1 ? '' : 'en') : 'partners en vinder' }}</small></a>
             <a href="{{ route('beheer.index', ['tab' => 'claims']) }}">Claims <small>{{ $waiting ? $waiting . ' te beoordelen' : 'zaken claimen' }}</small></a>
-            <a href="{{ route('beheer.index', ['tab' => 'zaken']) }}">Zaken <small>{{ count($verified) }} geverifieerd</small></a>
-            <a href="{{ route('beheer.index', ['tab' => 'berichten']) }}">Berichten <small>{{ $messageCount }}</small></a>
+            <a href="{{ route('beheer.index', ['tab' => 'zaken']) }}">Motorzaken <small>{{ count($verified) }} geverifieerd</small></a>
+            <a href="{{ route('beheer.index', ['tab' => 'berichten']) }}">Berichten <small>{{ $messagesOpen }} open</small></a>
             <div class="bh-more__group">
                 <a href="{{ route('home') }}">Naar de site <small>rev-race.nl</small></a>
                 <form method="post" action="{{ route('beheer.logout') }}" style="margin:0">@csrf<button type="submit" class="is-out">Uitloggen <small>{{ $beheerUser['email'] ?? '' }}</small></button></form>
@@ -194,6 +192,7 @@
             <details class="bh-how"><summary>Hoe werkt dit?</summary><p>Aanmelden kan via <a href="{{ route('schools.join') }}" target="_blank" rel="noopener">/voor-rijscholen</a>. Premium geeft een uitgelichte plek in de rijschoolvinder. Dat maandbedrag factureer je zelf.</p></details>
         </div>
         <section class="bh-section">
+            <h2>Aangemeld ({{ count($schoolPartners) }})</h2>
             @forelse($schoolPartners as $p)
                 <article class="bh-claim {{ ['active' => 'is-ok', 'pending' => 'is-check', 'paused' => ''][$p['status']] ?? '' }}">
                     <div class="bh-claim__top">

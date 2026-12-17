@@ -13,18 +13,18 @@ use App\Support\LeadBook;
 use App\Support\TikTokQueue;
 use App\Support\SchoolPartners;
 use App\Support\JsonFile;
-use App\Models\MotorReport;
-use App\Models\PartnerApplication;
 use App\Services\AiSpendGuard;
 use App\Support\Badge;
+use App\Support\Beheer;
 use App\Support\ClaimChecks;
 use App\Support\ClaimStore;
 use App\Support\ClickReport;
-use App\Support\Inbox;
 use App\Support\LeadStore;
+use App\Support\Messages;
 use App\Support\PlatformData;
 use App\Support\ShopStats;
 use App\Support\SocialRounds;
+use App\Support\UsageReport;
 use App\Support\WebStats;
 use App\Support\VerifiedShops;
 use Illuminate\Contracts\View\View;
@@ -45,7 +45,7 @@ class DashboardController extends Controller
     /** Onderdelen binnen een tab: zelfde indeling in het menu en bovenaan het scherm (17-12-2026). */
     public const PARTS = [
         'doorkliks' => ['overzicht' => 'Overzicht', 'motoren' => 'Per motor', 'partners' => 'Partners'],
-        'bezoekers' => ['overzicht' => 'Overzicht', 'paginas' => "Pagina's", 'herkomst' => 'Herkomst', 'acties' => 'Acties'],
+        'bezoekers' => ['overzicht' => 'Overzicht', 'paginas' => "Pagina's", 'herkomst' => 'Herkomst', 'acties' => 'Acties', 'races' => 'Races'],
         'zoekverkeer' => ['overzicht' => 'Overzicht', 'zoekwoorden' => 'Zoekwoorden', 'paginas' => "Pagina's", 'kansen' => 'Kansen'],
         'reacties' => ['voorstellen' => 'Voorstellen', 'resultaten' => 'Resultaten', 'afgekeurd' => 'Afgekeurd', 'status' => 'Status'],
     ];
@@ -65,9 +65,8 @@ class DashboardController extends Controller
             'verified' => VerifiedShops::all(),
             'shopStats' => $shopStats,
             'shopNames' => PlatformData::allShops()->keyBy(fn ($d) => ShopStats::key($d)),
-            'messages' => Inbox::recent(200),
-            'partners' => PartnerApplication::query()->latest()->limit(50)->get(),
-            'reports' => MotorReport::query()->with('motor')->latest()->limit(50)->get(),
+            'messages' => $messages = Messages::all(),
+            'messagesOpen' => $messages->where('done', false)->count(),
             'leadCount' => LeadStore::count(),
         ];
         $data['leadsNew'] = LeadBook::all()->where('status', 'new')->count();
@@ -97,6 +96,9 @@ class DashboardController extends Controller
         if ($tab === 'doorkliks') {
             $data['doorkliks'] = ClickReport::make($data['days']);
             $data['shopClicks'] = ShopStats::summary($data['days'])->filter(fn ($r) => $r['clicks'] > 0)->sortByDesc('clicks');
+        }
+        if ($tab === 'bezoekers' && $data['part'] === 'races') {
+            $data['usage'] = UsageReport::make($data['days']);
         }
         if ($tab === 'bezoekers' || $tab === 'zoekverkeer') {
             $data['stats'] = WebStats::period($tab === 'bezoekers' ? 'ga' : 'gsc', $data['days']);
@@ -135,6 +137,7 @@ class DashboardController extends Controller
             $data['ai'] = app(AiUsageController::class)->payload($guard);
         }
         if ($tab === 'overzicht') {
+            $data['report'] = self::reportStatus();
             $data['spentToday'] = $guard->spentToday();
             $data['budget'] = $guard->dailyBudget();
             $data['doorkliks'] = ClickReport::make(28);
@@ -377,6 +380,16 @@ class DashboardController extends Controller
         TikTokQueue::resume();
 
         return redirect()->route('beheer.index', ['tab' => 'reacties'])->with('status', 'Agent hervat.');
+    }
+
+    /** Bericht afvinken of heropenen; verdwijnt dan uit Te doen. */
+    public function messageDone(Request $request, string $key): RedirectResponse
+    {
+        abort_unless(Messages::all()->contains('key', $key), 404);
+        $done = $request->boolean('done');
+        Messages::setDone($key, $done, (string) Beheer::check($request->cookie(Beheer::COOKIE)));
+
+        return redirect()->route('beheer.index', ['tab' => 'berichten'])->with('status', $done ? 'Bericht afgehandeld.' : 'Bericht staat weer open.');
     }
 
     public function leadStatus(Request $request, string $id): RedirectResponse

@@ -179,7 +179,7 @@ class BeheerTest extends TestCase
     public function test_doorkliks_per_motor_platform_en_periode(): void
     {
         $this->travelTo('2026-12-17 12:00:00');
-        $motor = \App\Models\Motor::query()->first() ?? \App\Models\Motor::factory()->create();
+        $motor = \App\Models\Motor::query()->first();
         $klik = fn ($to, $from, $at) => \App\Models\OutboundClick::query()->forceCreate(['motor_id' => $motor->id, 'destination' => $to, 'source' => $from, 'created_at' => $at]);
         $klik('marktplaats', 'vergelijk', '2026-12-16 10:00:00');
         $klik('marktplaats', 'vergelijk', '2026-12-16 23:30:00'); // in Nederland al 17 december
@@ -211,5 +211,53 @@ class BeheerTest extends TestCase
         foreach (['cijfers', 'zaken', 'berichten', 'leads', 'rijscholen'] as $tab) {
             $this->get("/beheer?tab=$tab")->assertOk();
         }
+    }
+
+    public function test_berichten_een_lijst_en_afhandelen(): void
+    {
+        $this->travelTo('2026-12-17 12:00:00');
+        $motor = \App\Models\Motor::query()->first();
+        $report = \App\Models\MotorReport::query()->create(['motor_id' => $motor->id, 'message' => 'Vermogen klopt niet']);
+        $oud = \App\Models\MotorReport::query()->forceCreate(['motor_id' => $motor->id, 'message' => 'Oude melding', 'created_at' => '2026-11-01 10:00:00']);
+        mkdir($this->storage . '/app/leads', 0777, true);
+        file_put_contents($this->storage . '/app/leads/berichten.jsonl', implode("\n", array_map('json_encode', [
+            ['type' => 'contact', 'name' => 'Daan', 'email' => 'daan@example.nl', 'message' => 'Hoi daar', 'mailed' => true, 'created_at' => '2026-12-16T10:00:00+00:00'],
+            ['type' => 'melding', 'id' => $report->id, 'mailed' => false, 'created_at' => '2026-12-17T10:00:00+00:00'],
+            ['type' => 'zaakclaim', 'id' => 'x', 'shop' => 'a/b/c', 'mailed' => true, 'created_at' => '2026-12-17T10:00:00+00:00'],
+        ])) . "\n");
+
+        $all = \App\Support\Messages::all();
+        $this->assertSame(['melding-' . $report->id => false, $all[1]['key'] => false, 'melding-' . $oud->id => true], $all->pluck('done', 'key')->all());
+        $this->assertFalse($all[0]['mailed']);
+
+        $this->post('/beheer/berichten/melding-' . $report->id, ['done' => 1])->assertRedirect('/beheer/inloggen');
+        $this->flushSession();
+        $this->login();
+        $this->get('/beheer/app')->assertSee('Berichten beantwoorden')->assertSee('1 niet in je mailbox');
+        $this->get('/beheer?tab=berichten')->assertSee('Open (2)')->assertSee('mailen mislukte');
+        $this->post('/beheer/berichten/melding-' . $report->id, ['done' => 1])->assertRedirect('/beheer?tab=berichten');
+        $this->post('/beheer/berichten/contact-bestaatniet', ['done' => 1])->assertNotFound();
+        $this->get('/beheer/app')->assertSee('Bericht beantwoorden')->assertDontSee('niet in je mailbox');
+        $this->post('/beheer/berichten/melding-' . $report->id, ['done' => 0]);
+        $this->assertSame(2, \App\Support\Messages::all()->where('done', false)->count());
+    }
+
+    public function test_races_en_accounts(): void
+    {
+        $this->travelTo('2026-12-17 12:00:00');
+        [$a, $b] = \App\Models\Motor::query()->limit(2)->get()->all();
+        foreach ([[$a, $b, 'A', '2026-12-16 23:30:00'], [$b, $a, 'A', '2026-12-15 10:00:00'], [$a, $b, 'B', '2026-10-01 10:00:00']] as $i => [$x, $y, $w, $at]) {
+            \App\Models\SimulationResult::query()->forceCreate(['share_code' => 'code' . $i, 'motor_a_id' => $x->id, 'motor_b_id' => $y->id, 'road_type' => 'straight', 'road_condition' => 'dry', 'distance_m' => 400, 'time_a_s' => 10, 'time_b_s' => 11, 'winner' => $w, 'samples' => [], 'created_at' => $at]);
+        }
+        \App\Models\User::factory()->create(['referral_source' => 'motorforum', 'email' => 'geheim@example.nl']);
+
+        $r = \App\Support\UsageReport::make(7);
+        $this->assertSame([2, 1, 1], [$r['races'], $r['usersNew'], count($r['pairs'])]);
+        $this->assertSame(2, $r['pairs'][0][1]); // A tegen B en B tegen A zijn hetzelfde duel
+        $this->assertSame(['2026-12-17', 1], end($r['daily']));
+        $this->assertSame(3, \App\Support\UsageReport::make(90)['races']);
+
+        $this->login();
+        $this->get('/beheer?tab=bezoekers&deel=races&periode=7')->assertOk()->assertSee($a->label())->assertSee('Motorforum')->assertDontSee('geheim@example.nl');
     }
 }

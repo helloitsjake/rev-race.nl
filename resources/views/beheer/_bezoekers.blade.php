@@ -4,7 +4,9 @@
 @endphp
 <div class="bh-head"><h1>Bezoekers</h1></div>
 @include('beheer._delen')
-@if(! $stats)
+@if($part === 'races')
+    @include('beheer._races')
+@elseif(! $stats)
     <div class="bh-empty">Nog geen cijfers uit Analytics. De Mac van Jake stuurt ze elk uur door zolang hij aanstaat.</div>
 @else
     @php

@@ -400,7 +400,8 @@ a.bh-item:active { background: var(--stone-dim); }
 .bh-msg small { font-size: 13.5px; color: var(--ink-60); overflow-wrap: anywhere; }
 .bh-msg__top small { flex: none; }
 .bh-msg p { margin: 0; max-width: 70ch; white-space: pre-wrap; overflow-wrap: anywhere; }
-.bh-msg form, .bh-msg .bh-quick { margin: 0; width: 100%; }
+.bh-msg .bh-quick { margin: 0; width: 100%; flex-wrap: wrap; }
+.bh-msg .bh-quick form { flex: 1; display: flex; margin: 0; }
 .bh-msg .bh-btn { margin-top: 4px; min-height: 44px; }
 .bh-chart__note { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-60); }
 .bh-chart__note i { flex: none; width: 10px; height: 10px; border-radius: 2px; background: #B9B6AC; }

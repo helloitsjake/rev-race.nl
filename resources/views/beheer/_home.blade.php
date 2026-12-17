@@ -8,6 +8,8 @@
         [$waiting, $waiting === 1 ? 'Claim beoordelen' : 'Claims beoordelen', 'Motorzaken die hun vermelding claimen', $t('claims')],
         [$partnersPending, $partnersPending === 1 ? 'Rijschool controleren' : 'Rijscholen controleren', 'Aangemeld als partner', $t('rijscholen')],
         [$tiktokDrafts, $tiktokDrafts === 1 ? 'Reactie plaatsen' : 'Reacties plaatsen', 'Voorstellen voor TikTok en YouTube', $t('reacties')],
+        [$messagesOpen, $messagesOpen === 1 ? 'Bericht beantwoorden' : 'Berichten beantwoorden', ($lost = $messages->where('done', false)->where('mailed', false)->count()) ? $lost . ' niet in je mailbox, mailen mislukte' : 'Contact, partners en meldingen', $t('berichten')],
+        [$report['todo']->count(), $report['todo']->count() === 1 ? 'Maandrapport versturen' : 'Maandrapporten versturen', 'Cijfers over ' . $report['label'] . ' voor motorzaken', $t('zaken')],
     ], fn ($r) => $r[0] > 0);
     $max = max(1, ...array_column($doorkliks['daily'], 1));
     $up = fn ($now, $prev) => \App\Support\WebStats::change($now, $prev);
@@ -69,7 +71,7 @@
     @else
         <div class="bh-list">
             @foreach($messages->take(3) as $m)
-                <a class="bh-item" href="{{ $t('berichten') }}"><span class="bh-item__t"><b>{{ ! empty($m['name']) ? $m['name'] : ($msgLabel[$m['type'] ?? ''] ?? 'Bericht') }}</b><small class="bh-clamp">{{ $m['message'] ?? '' }}</small></span><small class="bh-item__at">{{ $when($m['created_at'] ?? null) }}</small></a>
+                <a class="bh-item" href="{{ $t('berichten') }}"><span class="bh-item__t"><b>{{ $m['title'] ?: $m['kind'] }}</b><small class="bh-clamp">{{ $m['text'] ?: $m['kind'] }}</small></span><small class="bh-item__at">{{ $when($m['at']) }}</small></a>
             @endforeach
         </div>
     @endif

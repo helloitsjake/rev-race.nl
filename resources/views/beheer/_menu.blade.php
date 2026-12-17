@@ -10,11 +10,12 @@
             [$u('doorkliks', 'motoren'), 'Per motor', 'Welke motor, naar welk platform', 'doorkliks.motoren'],
             [$u('doorkliks', 'partners'), 'Partners en motorzaken', 'Wat je ze oplevert', 'doorkliks.partners'],
         ], 0],
-        'website' => ['Website', 'Bezoekers uit Analytics', [
+        'website' => ['Website', 'Bezoekers, races en accounts', [
             [$u('bezoekers', 'overzicht'), 'Bezoekers', 'Per dag en per apparaat', 'bezoekers.overzicht'],
             [$u('bezoekers', 'paginas'), "Bekeken pagina's", 'Wat mensen bekijken', 'bezoekers.paginas'],
             [$u('bezoekers', 'herkomst'), 'Herkomst', 'Waar bezoekers vandaan komen', 'bezoekers.herkomst'],
             [$u('bezoekers', 'acties'), 'Acties', 'Races, motortest, kliks en leads', 'bezoekers.acties'],
+            [$u('bezoekers', 'races'), 'Races en accounts', 'Welke motoren tegen elkaar rijden', 'bezoekers.races'],
         ], 0],
         'google' => ['Google', 'Zoekverkeer uit Search Console', [
             [$u('zoekverkeer', 'overzicht'), 'Kliks en vertoningen', 'Per dag, met positie', 'zoekverkeer.overzicht'],
@@ -33,8 +34,8 @@
             [$u('rijscholen'), 'Rijscholen', $partnersPending . ($partnersPending === 1 ? ' aanmelding' : ' aanmeldingen'), 'rijscholen.'],
             [$u('claims'), 'Claims', $waiting . ' te beoordelen', 'claims.'],
             [$u('zaken'), 'Motorzaken', 'Bezoek per zaak en maandrapporten', 'zaken.'],
-            [$u('berichten'), 'Berichten', $messageCount . ' ontvangen', 'berichten.'],
-        ], $leadsNew + $partnersPending + $waiting],
+            [$u('berichten'), 'Berichten', $messagesOpen . ' open', 'berichten.'],
+        ], $leadsNew + $partnersPending + $waiting + $messagesOpen],
     ];
     $here = $tab . '.' . ($part ?? '');
     $chev = '<svg class="bm-chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg>';
