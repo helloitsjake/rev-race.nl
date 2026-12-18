@@ -13,17 +13,19 @@ use App\Support\LeadBook;
 use App\Support\TikTokQueue;
 use App\Support\SchoolPartners;
 use App\Support\JsonFile;
-use App\Models\MotorReport;
-use App\Models\PartnerApplication;
 use App\Services\AiSpendGuard;
 use App\Support\Badge;
+use App\Support\Beheer;
 use App\Support\ClaimChecks;
 use App\Support\ClaimStore;
-use App\Support\ClickStore;
-use App\Support\Inbox;
+use App\Support\ClickReport;
 use App\Support\LeadStore;
+use App\Support\Messages;
 use App\Support\PlatformData;
 use App\Support\ShopStats;
+use App\Support\SocialRounds;
+use App\Support\UsageReport;
+use App\Support\WebStats;
 use App\Support\VerifiedShops;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -38,7 +40,15 @@ use Throwable;
  */
 class DashboardController extends Controller
 {
-    public const TABS = ['overzicht' => 'Home', 'reacties' => 'Socials', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Zaken', 'berichten' => 'Berichten', 'cijfers' => 'Cijfers en AI'];
+    public const TABS = ['overzicht' => 'Home', 'doorkliks' => 'Doorkliks', 'bezoekers' => 'Bezoekers', 'zoekverkeer' => 'Google', 'reacties' => 'Socials', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Motorzaken', 'berichten' => 'Berichten', 'cijfers' => 'AI-kosten'];
+
+    /** Onderdelen binnen een tab: zelfde indeling in het menu en bovenaan het scherm (17-12-2026). */
+    public const PARTS = [
+        'doorkliks' => ['overzicht' => 'Overzicht', 'motoren' => 'Per motor', 'partners' => 'Partners'],
+        'bezoekers' => ['overzicht' => 'Overzicht', 'paginas' => "Pagina's", 'herkomst' => 'Herkomst', 'acties' => 'Acties', 'races' => 'Races'],
+        'zoekverkeer' => ['overzicht' => 'Overzicht', 'zoekwoorden' => 'Zoekwoorden', 'paginas' => "Pagina's", 'kansen' => 'Kansen'],
+        'reacties' => ['voorstellen' => 'Voorstellen', 'resultaten' => 'Resultaten', 'afgekeurd' => 'Afgekeurd', 'status' => 'Status'],
+    ];
 
     public function index(Request $request, AiSpendGuard $guard): View
     {
@@ -55,9 +65,8 @@ class DashboardController extends Controller
             'verified' => VerifiedShops::all(),
             'shopStats' => $shopStats,
             'shopNames' => PlatformData::allShops()->keyBy(fn ($d) => ShopStats::key($d)),
-            'messages' => Inbox::recent(200),
-            'partners' => PartnerApplication::query()->latest()->limit(50)->get(),
-            'reports' => MotorReport::query()->with('motor')->latest()->limit(50)->get(),
+            'messages' => $messages = Messages::all(),
+            'messagesOpen' => $messages->where('done', false)->count(),
             'leadCount' => LeadStore::count(),
         ];
         $data['leadsNew'] = LeadBook::all()->where('status', 'new')->count();
@@ -67,8 +76,35 @@ class DashboardController extends Controller
                 'partners' => SchoolPartners::forPoint(isset($l['lat']) ? $l : null),
                 'nearby' => self::nearbySchools($l),
             ]);
+            // Aanvragen van voor de leadmachine (9-12-2026) staan alleen in het oude logboek.
+            $known = $data['leads']->pluck('email')->all();
+            $data['oldLeads'] = LeadStore::recent(50)->reject(fn ($l) => in_array($l['email'] ?? '', $known, true))->values();
             $data['revenue'] = LeadBook::all()->flatMap(fn ($l) => $l['assignments'] ?? [])
                 ->groupBy(fn ($a) => substr($a['at'], 0, 7))->map(fn ($g) => ['count' => $g->count(), 'paid' => $g->where('price', '>', 0)->count(), 'sum' => $g->sum('price')])->sortKeysDesc();
+        }
+        $parts = self::PARTS[$tab] ?? [];
+        // De gekozen periode geldt voor alle cijferschermen, tot je een andere kiest.
+        $days = (int) $request->query('periode', $request->session()->get('beheer_periode', 28));
+        if (isset(WebStats::PERIODS[$days])) {
+            $request->session()->put('beheer_periode', $days);
+        }
+        $data += [
+            'parts' => $parts,
+            'part' => isset($parts[(string) $request->query('deel')]) ? (string) $request->query('deel') : array_key_first($parts),
+            'days' => isset(WebStats::PERIODS[$days]) ? $days : 28,
+        ];
+        if ($tab === 'doorkliks') {
+            $data['doorkliks'] = ClickReport::make($data['days']);
+            $data['shopClicks'] = ShopStats::summary($data['days'])->filter(fn ($r) => $r['clicks'] > 0)->sortByDesc('clicks');
+        }
+        if ($tab === 'bezoekers' && $data['part'] === 'races') {
+            $data['usage'] = UsageReport::make($data['days']);
+        }
+        if ($tab === 'bezoekers' || $tab === 'zoekverkeer') {
+            $data['stats'] = WebStats::period($tab === 'bezoekers' ? 'ga' : 'gsc', $data['days']);
+            if ($data['part'] === 'kansen' && $data['stats']) {
+                $data['stats']['chances'] = array_slice(WebStats::withoutShopNames($data['stats']['chances'] ?? [], $data['shopNames']), 0, 50);
+            }
         }
         $data['tiktokDrafts'] = TikTokQueue::all()->where('status', 'draft')->count();
         $data['agent'] = TikTokQueue::agentStatus();
@@ -83,6 +119,11 @@ class DashboardController extends Controller
                 'paused' => TikTokQueue::pausedUntil(),
                 'tiktokMeta' => TikTokQueue::meta(),
                 'autopost' => (bool) config('revrace.tiktok_autopost'),
+                'rounds' => SocialRounds::rounds($data['days']),
+                'rejected' => SocialRounds::rejected(),
+                'socialError' => SocialRounds::currentError(),
+                'apify' => WebStats::all()['apify'] ?? null,
+                'socialVisits' => collect(WebStats::period('ga', $data['days'])['sources'] ?? [])->filter(fn ($r) => preg_match('/tiktok|youtube|instagram/i', $r[0])),
             ];
         }
         if ($tab === 'rijscholen') {
@@ -96,9 +137,13 @@ class DashboardController extends Controller
             $data['ai'] = app(AiUsageController::class)->payload($guard);
         }
         if ($tab === 'overzicht') {
+            $data['report'] = self::reportStatus();
             $data['spentToday'] = $guard->spentToday();
             $data['budget'] = $guard->dailyBudget();
-            $data['clicks'] = ClickStore::summary(30);
+            $data['doorkliks'] = ClickReport::make(28);
+            $data['ga'] = WebStats::period('ga', 28);
+            $data['gsc'] = WebStats::period('gsc', 28);
+            $data['socialError'] = SocialRounds::currentError();
         }
 
         return view('beheer.dashboard', $data);
@@ -335,6 +380,16 @@ class DashboardController extends Controller
         TikTokQueue::resume();
 
         return redirect()->route('beheer.index', ['tab' => 'reacties'])->with('status', 'Agent hervat.');
+    }
+
+    /** Bericht afvinken of heropenen; verdwijnt dan uit Te doen. */
+    public function messageDone(Request $request, string $key): RedirectResponse
+    {
+        abort_unless(Messages::all()->contains('key', $key), 404);
+        $done = $request->boolean('done');
+        Messages::setDone($key, $done, (string) Beheer::check($request->cookie(Beheer::COOKIE)));
+
+        return redirect()->route('beheer.index', ['tab' => 'berichten'])->with('status', $done ? 'Bericht afgehandeld.' : 'Bericht staat weer open.');
     }
 
     public function leadStatus(Request $request, string $id): RedirectResponse

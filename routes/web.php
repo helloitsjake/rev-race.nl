@@ -132,6 +132,7 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
         Route::post('/claims/{id}/bijna-klaar', [$d, 'nudge'])->name('claims.nudge');
         Route::post('/claims/{id}/opnieuw', [$d, 'recheck'])->name('claims.recheck');
         Route::post('/claims/{id}/afwijzen', [$d, 'reject'])->name('claims.reject');
+        Route::post('/berichten/{key}', [$d, 'messageDone'])->where('key', '[a-z]+-[a-z0-9]+')->name('messages.done');
         Route::post('/rapporten', [$d, 'reports'])->name('reports');
         Route::post('/leads/{id}/naar/{partner}', [$d, 'sendLead'])->name('leads.send');
         Route::post('/leads/{id}/status', [$d, 'leadStatus'])->name('leads.status');
@@ -147,6 +148,8 @@ Route::prefix('beheer')->name('beheer.')->group(function (): void {
 });
 // TikTok-agent (10-12-2026): koppeling met geheim token, geen sessie of CSRF.
 Route::prefix('agent/tiktok')->middleware('throttle:120,1')->controller(\App\Http\Controllers\Agent\TikTokAgentController::class)->group(function (): void {
+    Route::post('/round', 'round');
+    Route::post('/stats', 'stats');
     Route::get('/state', 'state');
     Route::post('/drafts', 'drafts');
     Route::post('/alert', 'alert');

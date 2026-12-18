@@ -57,6 +57,56 @@ document.querySelectorAll('.bh-main table').forEach((t) => {
     t.classList.add('bh-cards-sm');
     t.querySelectorAll('tr').forEach((tr) => { if (tr === headRow) return; [...tr.children].forEach((td, i) => { if (heads[i]) td.dataset.label = heads[i]; }); });
 });
+// Grafiek: tik op of ga over een dag om het cijfer te lezen (17-12-2026).
+document.querySelectorAll('[data-chart]').forEach((c) => {
+    const out = c.querySelector('[data-read]'), plot = c.querySelector('.bh-chart__plot'), rest = out.textContent;
+    const bars = [...plot.children];
+    const show = (e) => {
+        const r = plot.getBoundingClientRect();
+        const b = bars[Math.max(0, Math.min(bars.length - 1, Math.floor((e.clientX - r.left) / r.width * bars.length)))];
+        bars.forEach((x) => x.classList.toggle('is-on', x === b));
+        out.textContent = b.dataset.label;
+    };
+    plot.addEventListener('pointerdown', show);
+    plot.addEventListener('pointermove', show);
+    plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { bars.forEach((x) => x.classList.remove('is-on')); out.textContent = rest; } });
+});
+// Knoppen die iets versturen of weghalen vragen om een tweede tik; daarna is de knop bezet, zodat
+// een dubbele tik nooit twee mails geeft (17-12-2026).
+document.addEventListener('submit', (e) => {
+    const f = e.target, b = e.submitter || f.querySelector('button');
+    if (e.defaultPrevented || !b) return;
+    if (f.dataset.confirm && f.dataset.ok !== '1') {
+        e.preventDefault();
+        const html = b.innerHTML;
+        f.dataset.ok = '1'; b.textContent = f.dataset.confirm; b.classList.add('is-sure');
+        setTimeout(() => { if (b.disabled) return; delete f.dataset.ok; b.innerHTML = html; b.classList.remove('is-sure'); }, 4000);
+        return;
+    }
+    setTimeout(() => { b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = 'Bezig…'; });
+});
+// Meteen reactie bij het wisselen van scherm.
+document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || a.target || e.metaKey || e.ctrlKey || a.origin !== location.origin) return;
+    document.documentElement.classList.add('is-going');
+});
+addEventListener('pageshow', (e) => {
+    document.documentElement.classList.remove('is-going');
+    if (e.persisted) document.querySelectorAll('button[aria-busy]').forEach(() => location.reload());
+});
+// Terug in de app na tien minuten: vers ophalen. Socials regelt dit zelf, want daar kan tekst openstaan.
+(() => {
+    let away = 0;
+    const main = document.querySelector('.bh-main');
+    if (!main || main.dataset.tab === 'reacties') return;
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) away = Date.now();
+        else if (away && Date.now() - away > 600000) location.reload();
+    });
+})();
+// Het gekozen onderdeel in beeld schuiven.
+document.querySelectorAll('.bh-parts [aria-current]').forEach((a) => { const n = a.parentNode; if (a.offsetLeft + a.offsetWidth > n.clientWidth - 8) n.scrollLeft = a.offsetLeft + a.offsetWidth - n.clientWidth + 16; });
 </script>
 </body>
 </html>
