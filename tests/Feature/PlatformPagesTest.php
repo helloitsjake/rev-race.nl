@@ -115,6 +115,22 @@ class PlatformPagesTest extends TestCase
         }
     }
 
+    public function test_geen_product_schema_op_model_en_vergelijking(): void
+    {
+        // Motorcycle/Vehicle/Product zonder offers/review/aggregateRating = fout in Search Console.
+        [$a, $b] = Motor::query()->where('brand', 'Honda')->limit(2)->get()->all();
+        foreach (['/merken/honda/' . $a->slug(), '/vergelijk/' . $a->slug() . '-vs-' . $b->slug()] as $url) {
+            $res = $this->get($url);
+            $html = $res->isRedirect() ? $this->get($res->headers->get('Location'))->assertOk()->getContent() : $res->assertOk()->getContent();
+            preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+            $this->assertNotEmpty($m[1], $url);
+            foreach ($m[1] as $json) {
+                $this->assertNotNull(json_decode($json, true), $url);
+                $this->assertDoesNotMatchRegularExpression('/"@type":"(Product|Vehicle|Motorcycle|ProductModel)"/', $json, $url);
+            }
+        }
+    }
+
     public function test_modelpagina_heeft_het_blok_rijden_met(): void
     {
         $motor = Motor::query()->where('brand', 'Honda')->first();

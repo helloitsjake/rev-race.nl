@@ -72,24 +72,13 @@
     ]);
 
     /*
-     * Motorcycle-schema voor beide motoren, hetzelfde subtype als op de modelpagina's. Bewust
-     * geen 'Product': dat vraagt om offers/review/aggregateRating die RevRace niet heeft, en
-     * levert dan een rich-results-validatiefout op.
+     * 20-12-2026: de lijst noemt de twee motoren alleen met naam en link. Een 'Motorcycle' is voor
+     * Google een Product-subtype en leverde daardoor de fout "Productfragmenten: offers, review of
+     * aggregateRating ontbreekt" op elke vergelijkingspagina.
      */
     $motorcycleSchema = fn (\App\Models\Motor $motor) => [
-        '@type' => 'Motorcycle',
         'name' => $motor->label(),
-        'brand' => ['@type' => 'Brand', 'name' => $motor->brand],
-        'category' => $motor->categoryLabel(),
         'url' => route('brands.model', [\Illuminate\Support\Str::slug($motor->brand), $motor->slug()]),
-        'additionalProperty' => array_values(array_filter([
-            ['@type' => 'PropertyValue', 'name' => 'Vermogen', 'value' => $motor->power_hp, 'unitText' => 'pk'],
-            ['@type' => 'PropertyValue', 'name' => 'Koppel', 'value' => $motor->torque_nm, 'unitText' => 'Nm'],
-            ['@type' => 'PropertyValue', 'name' => 'Gewicht', 'value' => $motor->weight_kg, 'unitText' => 'kg'],
-            ['@type' => 'PropertyValue', 'name' => 'Cilinderinhoud', 'value' => $motor->displacement_cc, 'unitText' => 'cc'],
-            $motor->top_speed_kmh ? ['@type' => 'PropertyValue', 'name' => 'Topsnelheid', 'value' => $motor->top_speed_kmh, 'unitText' => 'km/u'] : null,
-            ['@type' => 'PropertyValue', 'name' => 'Vermogen/gewicht', 'value' => number_format($motor->powerToWeight(), 2), 'unitText' => 'pk/kg'],
-        ])),
     ];
 @endphp
 
@@ -147,8 +136,8 @@
     '@type' => 'ItemList',
     'name' => $motorA->label().' vs '.$motorB->label(),
     'itemListElement' => [
-        ['@type' => 'ListItem', 'position' => 1, 'item' => $motorcycleSchema($motorA)],
-        ['@type' => 'ListItem', 'position' => 2, 'item' => $motorcycleSchema($motorB)],
+        ['@type' => 'ListItem', 'position' => 1] + $motorcycleSchema($motorA),
+        ['@type' => 'ListItem', 'position' => 2] + $motorcycleSchema($motorB),
     ],
 ]) !!}
 </script>
