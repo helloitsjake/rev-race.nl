@@ -192,6 +192,17 @@ class PlatformPagesTest extends TestCase
         $this->assertSame('1 zaak', \App\Support\SeoText::count(1, 'zaak', 'zaken'));
     }
 
+    public function test_sitemap_motorzaken_lastmod_niet_ouder_dan_template(): void
+    {
+        $xml = $this->get('/sitemaps/motorzaken.xml')->assertOk()->getContent();
+        preg_match_all('#<lastmod>([^<]+)</lastmod>#', $xml, $m);
+        $this->assertNotEmpty($m[1]);
+        $min = strtotime(\App\Http\Controllers\SitemapController::SHOPS_TEMPLATE_CHANGED);
+        foreach ($m[1] as $d) {
+            $this->assertGreaterThanOrEqual($min, strtotime($d), $d);
+        }
+    }
+
     public function test_modelpagina_heeft_het_blok_rijden_met(): void
     {
         $motor = Motor::query()->where('brand', 'Honda')->first();

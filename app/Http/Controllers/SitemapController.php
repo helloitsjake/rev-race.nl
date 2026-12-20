@@ -124,7 +124,7 @@ class SitemapController extends Controller
         $verified = \App\Support\VerifiedShops::all();
         foreach (PlatformData::allShops() as $d) {
             $key = \App\Support\ShopStats::key($d);
-            $urls->push([PlatformData::shopUrl($d), $verified[$key]['at'] ?? $at]);
+            $urls->push([PlatformData::shopUrl($d), self::latest($verified[$key]['at'] ?? null, $at)]);
         }
         foreach (PlatformData::dealerBrands()->keys() as $brand) {
             $urls->push([route('platform.dealers.brand', Str::slug($brand)), $at]);
@@ -141,12 +141,28 @@ class SitemapController extends Controller
         return $times ? date(DATE_ATOM, max($times)) : null;
     }
 
+    /**
+     * Laatste echte wijziging aan de motorzaakpagina's zelf (template), los van de data. Ophogen
+     * als de zichtbare inhoud van al die pagina's verandert, niet bij code die bezoekers niet zien:
+     * Google vertrouwt lastmod alleen zolang die klopt.
+     * 20-12-2026: FAQ per zaak, nieuwe titles en descriptions, openingstijden-fix.
+     */
+    public const SHOPS_TEMPLATE_CHANGED = '2026-12-20T08:40:00+01:00';
+
     private function shopsLastmod(): ?string
     {
         $data = $this->dataLastmod(['dealers', 'motorzaken-rdw', 'motorzaken-osm']);
         $verified = @filemtime(\App\Support\VerifiedShops::path()) ?: null;
 
-        return $verified && (! $data || $verified > strtotime($data)) ? date(DATE_ATOM, $verified) : $data;
+        return self::latest($data, $verified ? date(DATE_ATOM, $verified) : null, self::SHOPS_TEMPLATE_CHANGED);
+    }
+
+    /** De laatste van een paar datums (ISO-tekst of null). */
+    private static function latest(?string ...$dates): ?string
+    {
+        $dates = array_filter($dates);
+
+        return $dates ? collect($dates)->sortBy(fn ($d) => strtotime($d))->last() : null;
     }
 
     public function models(): Response
