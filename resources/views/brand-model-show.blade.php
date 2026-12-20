@@ -68,25 +68,15 @@
 </script>
 <script type="application/ld+json">
 {!! json_encode([
-    // 'Vehicle'-subtype i.p.v. 'Product': dit is een specificatiepagina zonder prijs/aanbieding,
-    // en Product zonder offers/review/aggregateRating triggert Google's rich-results-validatie-
-    // fout (347 stuks in Ahrefs). Motorcycle vraagt niet om die commerciële velden.
+    // 20-12-2026: geen 'Motorcycle' meer. Dat is voor Google een Product-subtype (Vehicle valt onder
+    // Product), dus bleef Search Console om offers/review/aggregateRating vragen ("Productfragmenten",
+    // fout op elke modelpagina). RevRace verkoopt niets, dus een WebPage over het merk; de specs
+    // staan als gewone tekst op de pagina.
     '@'.'context' => 'https://schema.org',
-    '@type' => 'Motorcycle',
+    '@type' => 'WebPage',
     'name' => $motor->label(),
-    'brand' => ['@type' => 'Brand', 'name' => $motor->brand],
-    'category' => $motor->categoryLabel(),
-    'additionalProperty' => [
-        ['@type' => 'PropertyValue', 'name' => 'Vermogen', 'value' => $motor->power_hp, 'unitText' => 'pk'],
-        ['@type' => 'PropertyValue', 'name' => 'Koppel', 'value' => $motor->torque_nm, 'unitText' => 'Nm'],
-        ['@type' => 'PropertyValue', 'name' => 'Gewicht', 'value' => $motor->weight_kg, 'unitText' => 'kg'],
-        ['@type' => 'PropertyValue', 'name' => 'Cilinderinhoud', 'value' => $motor->displacement_cc, 'unitText' => 'cc'],
-        // Alleen meegeven als de waarde er is: een PropertyValue met een lege value is voor
-        // Google een ongeldige property, geen neutrale.
-        ...($motor->top_speed_kmh ? [['@type' => 'PropertyValue', 'name' => 'Topsnelheid', 'value' => $motor->top_speed_kmh, 'unitText' => 'km/u']] : []),
-        ...($motor->zero_to_hundred_s ? [['@type' => 'PropertyValue', 'name' => 'Acceleratie 0-100 km/u', 'value' => $motor->zero_to_hundred_s, 'unitText' => 's']] : []),
-        ['@type' => 'PropertyValue', 'name' => 'Vermogen/gewicht', 'value' => number_format($motor->powerToWeight(), 2), 'unitText' => 'pk/kg'],
-    ],
+    'url' => url()->current(),
+    'about' => ['@type' => 'Brand', 'name' => $motor->brand],
 ]) !!}
 </script>
 <script type="application/ld+json">
