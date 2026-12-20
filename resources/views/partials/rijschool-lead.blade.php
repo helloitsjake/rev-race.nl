@@ -13,7 +13,8 @@
         <div class="lead-card">
             <div class="lead-card__intro">
                 <p class="eyebrow">Gratis en vrijblijvend</p>
-                <h2>{{ $title ?? 'Motorrijbewijs halen? Wij zoeken een rijschool bij jou in de buurt.' }}</h2>
+                {{-- heading: 'h1' op de losse proeflespagina, die verder geen h1 heeft (Ahrefs, 20-12-2026). --}}
+                <{{ $heading ?? 'h2' }}>{{ $title ?? 'Motorrijbewijs halen? Wij zoeken een rijschool bij jou in de buurt.' }}</{{ $heading ?? 'h2' }}>
                 <p class="lede">{{ $text ?? 'Laat je postcode en wensen achter. Wij zoeken een motorrijschool in jouw regio en geven je aanvraag door aan één rijschool, die daarna zelf contact opneemt.' }}</p>
                 <ul class="lead-card__points">
                     @if(! empty($school))

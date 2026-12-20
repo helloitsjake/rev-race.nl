@@ -94,7 +94,7 @@ class ComparisonController extends Controller
             ->take(6)
             ->map(fn (Motor $motor) => [
                 'motor' => $motor,
-                'slug' => "{$motorA->slug()}-vs-{$motor->slug()}",
+                'slug' => self::canonicalSlug($motorA, $motor),
             ])
             ->values();
     }
@@ -116,7 +116,7 @@ class ComparisonController extends Controller
      */
     public static function pairs(): Collection
     {
-        $motors = Motor::query()->whereNotNull('category')->orderBy('category')->orderBy('brand')->orderBy('model')->get();
+        $motors = Motor::query()->whereNotNull('category')->orderBy('category')->orderBy('brand')->orderBy('model')->orderBy('year')->orderBy('id')->get();
         $pairs = collect();
 
         foreach ($motors as $i => $motorA) {
@@ -149,11 +149,13 @@ class ComparisonController extends Controller
      * Zelfde sorteervolgorde als pairs() (category, brand, model): bepaalt welke van de twee
      * richtingen canoniek is.
      *
-     * @return array{0: ?string, 1: string, 2: string}
+     * @return array{0: ?string, 1: string, 2: string, 3: ?int, 4: int}
      */
     private static function sortKey(Motor $motor): array
     {
-        return [$motor->category, $motor->brand, $motor->model];
+        // Jaar als beslisser (20-12-2026): bij hetzelfde model in twee bouwjaren was er geen
+        // canonieke richting, dus waren A-vs-B en B-vs-A allebei indexeerbaar (dubbele content).
+        return [$motor->category, $motor->brand, $motor->model, $motor->year, $motor->id];
     }
 
     /**

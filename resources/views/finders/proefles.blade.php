@@ -24,6 +24,7 @@
         'school' => $school,
         'source' => 'proefles/' . $school['rijschoolnummer'],
         'title' => 'Proefles aanvragen bij ' . $school['name'],
+        'heading' => 'h1',
         'text' => 'Laat je gegevens achter. Wij sturen je aanvraag door naar ' . $school['name'] . ', die daarna zelf contact met je opneemt.',
     ])
     <section class="chapter chapter--tight" style="padding-top:0">

@@ -119,7 +119,7 @@ class BrandController extends Controller
                 <=> [$b->brand === $motor->brand ? 0 : 1, $b->brand, $b->model])
             ->map(fn (Motor $other) => [
                 'motor' => $other,
-                'slug' => "{$motor->slug()}-vs-{$other->slug()}",
+                'slug' => ComparisonController::canonicalSlug($motor, $other),
             ])
             ->values();
     }
@@ -149,7 +149,7 @@ class BrandController extends Controller
                 $comparisons->push([
                     'motorA' => $motorA,
                     'motorB' => $motorB,
-                    'slug' => "{$motorA->slug()}-vs-{$motorB->slug()}",
+                    'slug' => ComparisonController::canonicalSlug($motorA, $motorB),
                 ]);
             }
         }

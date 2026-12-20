@@ -138,7 +138,7 @@ class LeadmachineTest extends TestCase
         // Geen enkele link naar de site van een rijschool: de bezoeker blijft bij ons.
         $this->assertStringNotContainsString('rel="noopener nofollow"', $finder->getContent());
         $this->assertStringNotContainsString('data-stat-ext', $finder->getContent());
-        $this->get('/motorrijschool/6231A1/proefles')->assertOk()->assertSee('Proefles aanvragen bij Andre Wierenga', false)->assertSee('name="school" value="6231A1"', false)->assertSee('Praktijkexamen (AVD)', false);
+        $this->get('/motorrijschool/6231A1/proefles')->assertOk()->assertSee('<h1>Proefles aanvragen bij Andre Wierenga', false)->assertSee('name="school" value="6231A1"', false)->assertSee('Praktijkexamen (AVD)', false);
         $this->get('/motorrijschool/XXXX/proefles')->assertNotFound();
 
         $l = $this->trial();
