@@ -211,6 +211,73 @@ class DealerFaq
         ];
     }
 
+    /**
+     * Vragen per motorzaak (20-12-2026), voor zoekopdrachten als "{zaak} adres" en voor AI-assistenten
+     * die korte, letterlijke antwoorden overnemen. Alleen vragen waarop de data een antwoord heeft:
+     * geen openingstijden-vraag als die onbekend zijn. De laatste vraag wijst naar claimen, zodat een
+     * zaak een fout kan laten herstellen.
+     *
+     * @param  array<string, mixed>  $d  de zaak (PlatformData::allShops()-vorm)
+     * @param  list<array{0: ?string, 1: string}>  $hoursRows  leesbare openingstijden
+     * @param  array<string, mixed>|null  $sameBrand  dichtstbijzijnde andere dealer van hetzelfde merk (met km)
+     */
+    public static function shop(array $d, string $province, Collection $nearby, array $hoursRows, ?array $sameBrand, ?array $circuit, bool $verified, string $claimUrl): Collection
+    {
+        $n = $d['name'];
+        $brands = array_values(array_filter($d['brands'] ?? []));
+        $km = fn ($x) => $x < 10 ? number_format($x, 1, ',', '') : (string) round($x);
+        $items = [];
+
+        $items[] = ['q' => "Wat is het adres van {$n}?", 'a' => $n . ' zit ' . (! empty($d['street']) ? 'aan de ' . $d['street'] . ', ' . trim(($d['postcode'] ?? '') . ' ' . $d['city']) : 'in ' . $d['city']) . ", in de provincie {$province}. Via de knop Route plannen bovenaan deze pagina open je de route in Google Maps."];
+
+        $source = $d['source'] ?? '';
+        if ($d['official'] && $brands) {
+            $items[] = ['q' => "Is {$n} een officiële dealer?", 'a' => "Ja. {$n} is officieel " . self::list($brands) . '-dealer: de zaak staat in de dealerzoeker van ' . (count($brands) > 1 ? 'die merken' : $brands[0]) . '.'];
+        } elseif ($source === 'rdw') {
+            $items[] = ['q' => "Is {$n} een erkend bedrijf?", 'a' => "{$n} staat bij de RDW geregistreerd als erkend bedrijf in de handel in voertuigen. In de dealerzoekers van de merken die wij bijhouden staat de zaak niet als officiële dealer."];
+        } else {
+            $items[] = ['q' => "Wat voor zaak is {$n}?", 'a' => "{$n} staat op OpenStreetMap als " . mb_strtolower($d['kind_label'] ?? 'motorzaak') . " in {$d['city']}. In de dealerzoekers van de merken die wij bijhouden staat de zaak niet als officiële dealer."];
+        }
+
+        if ($hoursRows) {
+            $rows = array_map(fn ($r) => trim(($r[0] ? $r[0] . ' ' : '') . $r[1]), $hoursRows);
+            $items[] = ['q' => "Wat zijn de openingstijden van {$n}?", 'a' => 'Volgens OpenStreetMap: ' . implode('; ', $rows) . '. Rond feestdagen en in de winter kan het afwijken, dus check bij twijfel even de website of bel.'];
+        }
+
+        $site = ! empty($d['website']) ? preg_replace('#^https?://(www\.)?#', '', rtrim($d['website'], '/')) : null;
+        if ($site || ! empty($d['phone'])) {
+            $items[] = ['q' => "Hoe neem ik contact op met {$n}?", 'a' => implode(' ', array_filter([
+                ! empty($d['phone']) ? "Bel {$d['phone']}." : null,
+                $site ? "De website is {$site}." : null,
+            ]))];
+        }
+
+        $close = $nearby->sortBy('km')->take(3)->values();
+        if ($close->isNotEmpty()) {
+            $within10 = $nearby->where('km', '<=', 10)->count();
+            $items[] = ['q' => "Welke motorzaken zitten in de buurt van {$n}?", 'a' => ($within10 ? 'Binnen 10 kilometer zitten nog ' . $within10 . ' andere motorzaken. ' : '') . 'De dichtstbijzijnde zijn ' . self::list($close->map(fn ($o) => $o['name'] . ' in ' . $o['city'] . ' (' . $km($o['km']) . ' km)')->all()) . '.'];
+        }
+
+        if ($sameBrand && $brands) {
+            $items[] = ['q' => "Waar is de dichtstbijzijnde andere {$brands[0]}-dealer?", 'a' => "{$sameBrand['name']} in {$sameBrand['city']}, op ongeveer " . $km($sameBrand['km']) . ' kilometer hemelsbreed van ' . $n . '.'];
+        }
+
+        if ($circuit) {
+            $items[] = ['q' => "Welk circuit ligt het dichtst bij {$n}?", 'a' => "{$circuit['name']}, op ongeveer " . (round($circuit['km'] / 5) * 5) . ' kilometer hemelsbreed.'];
+        }
+
+        $from = match ($source) {
+            'merk' => 'de dealerzoeker van ' . ($brands ? self::list($brands) : 'het merk'),
+            'rdw' => 'de open data van de RDW',
+            default => 'OpenStreetMap',
+        };
+        $items[] = $verified
+            ? ['q' => "Klopt de informatie over {$n}?", 'a' => "{$n} heeft deze vermelding geclaimd en de gegevens zelf gecontroleerd. Zie je toch iets wat niet klopt, laat het ons weten via hello@rev-race.nl."]
+            : ['q' => "Klopt de informatie over {$n} niet?", 'a' => "De gegevens komen uit {$from}. Werk je bij {$n}? Claim de vermelding gratis via de knop Zaak claimen op deze pagina, dan pas je zelf je gegevens aan en krijgt de zaak het vinkje Geverifieerd."];
+
+        return collect([['title' => $n, 'items' => $items]]);
+    }
+
     private static function list(array $items): string
     {
         $items = array_values($items);

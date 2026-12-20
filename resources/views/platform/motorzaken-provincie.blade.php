@@ -13,8 +13,16 @@
     $faqGroups = \App\Support\DealerFaq::province($province, $shops);
 @endphp
 
-@section('title', 'Motorzaak ' . $province . ': ' . $shops->count() . ' motordealers in ' . $cities->take(3)->implode(', ') . ' en meer - RevRace')
-@section('description', 'Alle ' . $shops->count() . ' motorzaken in ' . $province . ', waarvan ' . $shops->where('official', true)->count() . ' officiële dealers, in ' . $cities->take(5)->implode(', ') . ' en meer. Dealers van ' . $brandCounts->keys()->take(6)->implode(', ') . ', met adres, website en route.')
+@section('title', \App\Support\SeoText::title([
+    'Motorzaak ' . $province . ': ' . $shops->count() . ' motordealers in ' . $cities->take(3)->implode(', ') . ' en meer',
+    'Motorzaak ' . $province . ': ' . $shops->count() . ' motordealers in ' . $cities->take(2)->implode(', ') . ' en meer',
+    'Motorzaak ' . $province . ': ' . $shops->count() . ' motordealers en zaken',
+], ' - '))
+@section('description', \App\Support\SeoText::description([
+    'Alle ' . $shops->count() . ' motorzaken in ' . $province . ', waarvan ' . $shops->where('official', true)->count() . ' officiële dealers, in ' . $cities->take(4)->implode(', ') . ' en meer. Met adres, website en route.',
+    'Alle ' . $shops->count() . ' motorzaken in ' . $province . ', waarvan ' . $shops->where('official', true)->count() . ' officiële dealers, in ' . $cities->take(2)->implode(', ') . ' en meer. Met adres, website en route.',
+    'Alle ' . $shops->count() . ' motorzaken in ' . $province . ', waarvan ' . $shops->where('official', true)->count() . ' officiële dealers. Met adres, website en route.',
+]))
 @section('bodyClass', 'home-photo')
 
 @push('scripts')

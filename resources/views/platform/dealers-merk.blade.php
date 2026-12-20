@@ -11,8 +11,15 @@
     $faqGroups = \App\Support\DealerFaq::brand($brand, $dealers, $motors);
 @endphp
 
-@section('title', $brand . ' dealer in de buurt: alle ' . $dealers->count() . ' ' . $brand . '-dealers in Nederland - RevRace')
-@section('description', 'Vind een ' . $brand . '-dealer bij jou in de buurt: alle ' . $dealers->count() . ' officiële ' . $brand . '-motordealers in Nederland per provincie, met adres, website, telefoon en route. Plus alle ' . $motors->count() . ' ' . $brand . '-modellen vergeleken.')
+@section('title', \App\Support\SeoText::title([
+    $brand . ' dealer in de buurt: alle ' . $dealers->count() . ' ' . $brand . '-dealers in Nederland',
+    $brand . ' dealer in de buurt: alle ' . $dealers->count() . ' dealers in Nederland',
+    $brand . ' dealer in de buurt: alle ' . $dealers->count() . ' dealers',
+], ' - '))
+@section('description', \App\Support\SeoText::description([
+    'Vind een ' . $brand . '-dealer bij jou in de buurt: alle ' . $dealers->count() . ' officiële ' . $brand . '-dealers in Nederland per provincie, met adres, telefoon en route.',
+    'Alle ' . $dealers->count() . ' officiële ' . $brand . '-dealers in Nederland per provincie, met adres, telefoon en route.',
+]))
 @section('bodyClass', 'home-photo')
 
 @push('scripts')

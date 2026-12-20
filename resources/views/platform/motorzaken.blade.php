@@ -15,8 +15,11 @@
     $maxBrand = $brands->max();
 @endphp
 
-@section('title', 'Motorzaak in de buurt: ' . $shops . ' motorzaken en dealers op de kaart | RevRace')
-@section('description', 'Zoek een motorzaak op de kaart: ' . $shops . ' motorzaken, occasionhandelaren en werkplaatsen, waarvan ' . $officialCount . ' officiële dealers van ' . $brands->count() . ' merken. Typ je postcode en zie wat het dichtstbij zit.')
+@section('title', \App\Support\SeoText::title(['Motorzaak in de buurt: ' . $shops . ' motorzaken en dealers op de kaart', 'Motorzaak in de buurt: ' . $shops . ' zaken op de kaart']))
+@section('description', \App\Support\SeoText::description([
+    'Zoek een motorzaak op de kaart: ' . $shops . ' motorzaken, occasionhandelaren en werkplaatsen, waarvan ' . $officialCount . ' officiële dealers. Typ je postcode en zie wat het dichtst bij zit.',
+    'Zoek een motorzaak op de kaart: ' . $shops . ' motorzaken, waarvan ' . $officialCount . ' officiële dealers. Typ je postcode en zie wat het dichtst bij zit.',
+]))
 
 @section('bodyClass', 'home-photo')
 
