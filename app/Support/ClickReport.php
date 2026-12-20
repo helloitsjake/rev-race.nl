@@ -16,6 +16,12 @@ class ClickReport
 
     public const SHOPS_FROM = '2026-12-07';
 
+    /**
+     * Aanbodkliks tellen pas mee vanaf de dag dat de browser ze zelf meldt (20-12-2026). Daarvoor
+     * telde elke opvraag van een /naar/-link, en dat waren vooral bots: die rijen laten we liggen.
+     */
+    public const OFFERS_FROM = '2026-12-20';
+
     public const PLATFORMS = ['marktplaats' => 'Marktplaats', 'motoroccasion' => 'Motoroccasion', 'google' => 'Google'];
 
     public const PLACES = ['vergelijk' => 'Vergelijking', 'vergelijk-balk' => 'Vergelijking, vaste balk', 'simulatie' => 'Uitslag van een race', 'wizard' => 'Motortest', 'model' => 'Modelpagina'];
@@ -28,9 +34,9 @@ class ClickReport
         $prevFrom = $from->copy()->subDays($days);
         $utc = fn (Carbon $d) => $d->copy()->utc();
 
-        $clicks = OutboundClick::query()->where('created_at', '>=', $utc($from))->get(['motor_id', 'destination', 'source', 'created_at']);
-        $first = OutboundClick::query()->min('created_at');
-        $comparable = $first && Carbon::parse($first)->lte($utc($prevFrom)->addDay());
+        $clean = Carbon::parse(self::OFFERS_FROM, 'Europe/Amsterdam')->startOfDay();
+        $clicks = OutboundClick::query()->where('created_at', '>=', $utc($from->copy()->max($clean)))->get(['motor_id', 'destination', 'source', 'created_at']);
+        $comparable = $prevFrom->gte($clean);
 
         $daily = [];
         for ($d = $from->copy(); $d->lte($today); $d->addDay()) {
@@ -74,6 +80,7 @@ class ClickReport
             'motors' => $motors->all(),
             'partnerRows' => $partners->map(fn ($r, $k) => [$k, $r['total'], 'Vanaf: ' . collect($r['campaigns'])->sortDesc()->map(fn ($n, $c) => "$c $n")->implode(', ')])->values()->all(),
             'partial' => $from->toDateString() < self::SHOPS_FROM,
+            'offersPartial' => $from->lt($clean),
         ];
     }
 }

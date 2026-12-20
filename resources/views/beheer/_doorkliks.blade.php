@@ -6,7 +6,8 @@
 @if($part === 'overzicht')
     <div class="bh-stats">
         @include('beheer._cijfer', ['label' => 'Totaal', 'waarde' => $nf($d['total']), 'extra' => 'naar andere sites'])
-        @include('beheer._cijfer', ['label' => 'Aanbod van motoren', 'waarde' => $nf($d['offers']), 'verschil' => \App\Support\WebStats::change($d['offers'], $d['offersPrev']), 'extra' => 'Marktplaats en meer'])
+        @include('beheer._cijfer', ['label' => 'Aanbod van motoren', 'waarde' => $nf($d['offers']), 'verschil' => \App\Support\WebStats::change($d['offers'], $d['offersPrev']), 'extra' => $d['offersPartial'] ? 'echte kliks, sinds 20 december' : 'Marktplaats en meer'])
+        @if($gaOffers)@include('beheer._cijfer', ['label' => 'Aanbod volgens Analytics', 'waarde' => $nf($gaOffers[1]), 'extra' => 'door ' . $nf($gaOffers[2]) . ($gaOffers[2] == 1 ? ' persoon' : ' mensen')])@endif
         @include('beheer._cijfer', ['label' => 'Partners', 'waarde' => $nf($d['partners']), 'extra' => 'sinds 6 december geteld'])
         @include('beheer._cijfer', ['label' => 'Motorzaken', 'waarde' => $nf($d['shops']), 'extra' => 'website, route of bellen'])
     </div>
@@ -30,4 +31,4 @@
         @include('beheer._rang', ['items' => $shopClicks->take(50)->map(fn ($r, $k) => [isset($shopNames[$k]) ? $shopNames[$k]['name'] . ', ' . $shopNames[$k]['city'] : $k, $r['clicks'], "Website {$r['website']}, route {$r['route']}, bellen {$r['phone']}"])->values()->all(), 'leeg' => 'Nog geen kliks bij motorzaken in deze periode.'])
     </section>
 @endif
-<p class="bh-src">Zelf geteld, zonder cookies, tot en met vandaag.@if($d['partial']) Partners tellen mee vanaf 6 december en motorzaken vanaf 7 december. Daarvoor zie je alleen kliks naar aanbod.@endif</p>
+<p class="bh-src">Zelf geteld, zonder cookies, tot en met vandaag.@if($d['offersPartial']) Kliks op aanbod tellen sinds 20 december alleen nog als de browser ze zelf meldt; de oude teller telde ook bots en crawlers mee.@endif @if($d['partial']) Partners tellen mee vanaf 6 december en motorzaken vanaf 7 december.@endif</p>

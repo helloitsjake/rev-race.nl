@@ -126,6 +126,11 @@ window.rrTrack = (event, params = {}) => {
         const naar = url.host === location.host && url.pathname.match(/^\/naar\/([^/]+)\/([^/]+)/);
         if (naar) {
           window.rrTrack('offer_click', { motor: naar[1], destination: naar[2], source: url.searchParams.get('van') || 'onbekend' });
+          // Zelf tellen vanuit de browser (20-12-2026): de /naar/-link alleen werd vooral door bots gevolgd.
+          try {
+            const body = new URLSearchParams({ m: naar[1], d: naar[2], s: url.searchParams.get('van') || '' });
+            if (!(navigator.sendBeacon && navigator.sendBeacon('/naar-klik', body))) fetch('/naar-klik', { method: 'POST', body, keepalive: true });
+          } catch (e) { /* niet erg */ }
         } else if (url.searchParams.get('utm_source') === 'rev-race.nl') {
           window.rrTrack('partner_click', { partner: url.hostname.replace(/^www\./, ''), link_url: url.origin + url.pathname });
           // Ook zelf tellen, zonder cookies: alleen domein en campagne (App\Support\ClickStore).
