@@ -40,6 +40,9 @@ class SitemapController extends Controller
             ['loc' => route('sitemaps.models'), 'lastmod' => $lastmod],
             ['loc' => route('sitemaps.motorzaken'), 'lastmod' => $this->shopsLastmod()],
         ];
+        if (config('leads.enabled')) {
+            $files[] = ['loc' => route('sitemaps.rijscholen'), 'lastmod' => $this->schoolsLastmod()];
+        }
         for ($n = 1; $n <= $this->comparisonFileCount(); $n++) {
             $files[] = ['loc' => route('sitemaps.comparisons', $n), 'lastmod' => $lastmod];
         }
@@ -131,6 +134,32 @@ class SitemapController extends Controller
         }
 
         return $this->urlset($urls->all());
+    }
+
+    /** Rijscholen (20-12-2026): plaatspagina's en een pagina per school; van de site gehaald = eruit. */
+    public function rijscholen(): Response
+    {
+        abort_unless(config('leads.enabled'), 404);
+        $at = $this->schoolsLastmod();
+        $urls = [];
+        foreach (\App\Support\DrivingSchools::cities() as $c) {
+            $urls[] = [route('schools.city', $c['slug']), $at];
+            foreach ($c['schools'] as $s) {
+                $urls[] = [\App\Support\DrivingSchools::url($s), $at];
+            }
+        }
+
+        return $this->urlset($urls);
+    }
+
+    /** Pagina's zelf (20-12-2026) of de CBR-data, of een school die van de site ging: de laatste telt. */
+    public const SCHOOLS_TEMPLATE_CHANGED = '2026-12-20T12:00:00+01:00';
+
+    private function schoolsLastmod(): ?string
+    {
+        $status = @filemtime(\App\Support\DrivingSchools::statusPath()) ?: null;
+
+        return self::latest($this->dataLastmod(['rijscholen']), $status ? date(DATE_ATOM, $status) : null, self::SCHOOLS_TEMPLATE_CHANGED);
     }
 
     /** Laatste wijziging van de genoemde databestanden in resources/data, als ISO-datum. */

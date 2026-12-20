@@ -75,5 +75,18 @@
         </div>
     </section>
 
+    {{-- 20-12-2026: elke plaats met een motorrijschool heeft een eigen pagina. --}}
+    <section class="chapter chapter--tight" id="plaatsen">
+        <div class="wrap">
+            <h2>Motorrijschool per plaats</h2>
+            <p class="lede">{{ $cities->count() }} plaatsen met een rijschool die motorexamens afneemt.</p>
+            <ul class="city-index">
+                @foreach($cities as $c)
+                    <li><a href="{{ route('schools.city', $c['slug']) }}">{{ $c['city'] }}</a> <span>{{ $c['schools']->count() }}</span></li>
+                @endforeach
+            </ul>
+        </div>
+    </section>
+
     @include('platform._faq-groups', ['groups' => $groups, 'heading' => 'Motorrijschool kiezen', 'lead' => 'Waar je op let, en waar de cijfers vandaan komen.'])
 @endsection

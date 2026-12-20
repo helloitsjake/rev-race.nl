@@ -60,6 +60,8 @@ Route::get('/og/race/{code}.png', [SimulationController::class, 'sharedImage'])-
 Route::get('/naar/{motor}/{destination}', [\App\Http\Controllers\OutboundController::class, 'go'])
     ->middleware('throttle:60,1')
     ->name('outbound');
+// Echte klik op aanbod, door de browser gemeld (20-12-2026). De /naar/-link zelf telt niet meer.
+Route::post('/naar-klik', [\App\Http\Controllers\OutboundController::class, 'click'])->middleware('throttle:60,1')->name('outbound.click');
 // Postcode naar coördinaten voor "dichtstbijzijnde motorzaak" (6-12-2026), via PDOK Locatieserver
 // (open overheidsdata). Via onze server zodat het IP van de bezoeker niet naar derden gaat; gecachet.
 Route::get('/postcode/{pc}', function (string $pc) {
@@ -189,7 +191,12 @@ Route::get('/voor-rijscholen', [\App\Http\Controllers\SchoolPartnerController::c
 Route::post('/voor-rijscholen', [\App\Http\Controllers\SchoolPartnerController::class, 'store'])->middleware('throttle:5,1')->name('schools.join.store');
 
 // Proefles aanvragen bij één rijschool (9-12-2026). Formulier zonder CSRF (rijschool-aanvraag is uitgezonderd), dus cachebaar.
-Route::get('/motorrijschool/{nummer}/proefles', [\App\Http\Controllers\DrivingSchoolLeadController::class, 'trial'])->middleware('cache.public:1800,3600,86400')->name('finders.trial');
+Route::get('/motorrijschool/{nummer}/proefles', [\App\Http\Controllers\DrivingSchoolLeadController::class, 'trial'])->where('nummer', '[0-9]{4}[A-Za-z][0-9]')->middleware('cache.public:1800,3600,86400')->name('finders.trial');
+// Pagina per plaats en per rijschool (20-12-2026). Na de proefles-route: die heeft een rijschoolnummer met hoofdletter.
+Route::controller(\App\Http\Controllers\SchoolPageController::class)->middleware('cache.public:1800,3600,86400')->group(function (): void {
+    Route::get('/motorrijschool/{plaats}', 'city')->where('plaats', '[a-z0-9-]+')->name('schools.city');
+    Route::get('/motorrijschool/{plaats}/{school}', 'show')->where(['plaats' => '[a-z0-9-]+', 'school' => '[a-z0-9-]+'])->name('schools.show');
+});
 
 // Vinders naast de motorzaken (9-12-2026).
 Route::controller(\App\Http\Controllers\FinderController::class)->middleware('cache.public:3600,86400,604800')->group(function (): void {
@@ -278,5 +285,6 @@ Route::middleware('cache.public:3600,86400,604800')->group(function (): void {
     Route::get('/sitemaps/paginas.xml', [\App\Http\Controllers\SitemapController::class, 'pages'])->name('sitemaps.pages');
     Route::get('/sitemaps/modellen.xml', [\App\Http\Controllers\SitemapController::class, 'models'])->name('sitemaps.models');
     Route::get('/sitemaps/motorzaken.xml', [\App\Http\Controllers\SitemapController::class, 'motorzaken'])->name('sitemaps.motorzaken');
+    Route::get('/sitemaps/rijscholen.xml', [\App\Http\Controllers\SitemapController::class, 'rijscholen'])->name('sitemaps.rijscholen');
     Route::get('/sitemaps/vergelijkingen-{n}.xml', [\App\Http\Controllers\SitemapController::class, 'comparisons'])->whereNumber('n')->name('sitemaps.comparisons');
 });

@@ -136,13 +136,14 @@ class DrivingSchoolLeadController extends Controller
     }
 
     /** Formulier voor een proefles bij één rijschool. */
-    public function trial(string $nummer): View
+    /** Oude proeflespagina (9-12-2026): sinds 20-12-2026 staat het formulier op de pagina van de school. */
+    public function trial(string $nummer): RedirectResponse
     {
         abort_unless(config('leads.enabled'), 404);
         $school = DrivingSchools::find(strtoupper($nummer));
         abort_unless($school && ! DrivingSchools::isRemoved($school['rijschoolnummer']), 404);
 
-        return view('finders.proefles', ['school' => $school]);
+        return redirect()->to(DrivingSchools::url($school) . '#rijschool', 301);
     }
 
     /**

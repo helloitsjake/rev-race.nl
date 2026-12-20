@@ -38,6 +38,9 @@ class ConversionTest extends TestCase
 
         $this->get(route('outbound', [$motor, 'marktplaats']).'?van=vergelijk')
             ->assertRedirect('https://www.marktplaats.nl/l/motoren/q/yamaha+yzf-r3/');
+        // Sinds 20-12-2026 telt de browser de klik zelf (site.js), niet de doorstuurlink.
+        $this->assertSame(0, OutboundClick::query()->count());
+        $this->post(route('outbound.click'), ['m' => $motor->id, 'd' => 'marktplaats', 's' => 'vergelijk'])->assertNoContent();
 
         $this->assertDatabaseHas('outbound_clicks', ['motor_id' => $motor->id, 'destination' => 'marktplaats', 'source' => 'vergelijk']);
     }
@@ -51,6 +54,7 @@ class ConversionTest extends TestCase
             ->assertRedirect('https://www.motoroccasion.nl/motoren/honda-cb-1300-x4?filters=bouwjaar-vanaf-2006');
         $this->get(route('outbound', [$onbekend, 'motoroccasion']))
             ->assertRedirect('https://www.motoroccasion.nl/motoren/moto-guzzi?filters=bouwjaar-vanaf-2019');
+        $this->post(route('outbound.click'), ['m' => $bekend->id, 'd' => 'motoroccasion', 's' => 'simulatie']);
 
         $this->assertDatabaseHas('outbound_clicks', ['motor_id' => $bekend->id, 'destination' => 'motoroccasion', 'source' => 'simulatie']);
     }
@@ -62,6 +66,9 @@ class ConversionTest extends TestCase
         $this->withHeader('User-Agent', 'Mozilla/5.0 (compatible; Googlebot/2.1)')
             ->get(route('outbound', [$motor, 'google']))->assertRedirect();
         $this->get('/naar/'.$motor->id.'/ebay')->assertNotFound();
+        $this->withHeader('User-Agent', 'Mozilla/5.0 (compatible; Googlebot/2.1)')
+            ->post(route('outbound.click'), ['m' => $motor->id, 'd' => 'google'])->assertNoContent();
+        $this->post(route('outbound.click'), ['m' => $motor->id, 'd' => 'ebay'])->assertNoContent();
 
         $this->assertSame(0, OutboundClick::query()->count());
     }

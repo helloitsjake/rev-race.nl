@@ -95,6 +95,9 @@ class DashboardController extends Controller
         ];
         if ($tab === 'doorkliks') {
             $data['doorkliks'] = ClickReport::make($data['days']);
+            // Ter vergelijking (20-12-2026): wat Google Analytics telt als klik op aanbod (alleen echte browsers).
+            $ga = WebStats::period('ga', $data['days']);
+            $data['gaOffers'] = $ga ? collect($ga['events'] ?? [])->firstWhere(0, 'offer_click') ?? ['offer_click', 0, 0] : null;
             $data['shopClicks'] = ShopStats::summary($data['days'])->filter(fn ($r) => $r['clicks'] > 0)->sortByDesc('clicks');
         }
         if ($tab === 'bezoekers' && $data['part'] === 'races') {

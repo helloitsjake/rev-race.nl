@@ -6,6 +6,7 @@ use App\Models\Motor;
 use App\Models\OutboundClick;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 
 /**
@@ -36,13 +37,25 @@ class OutboundController extends Controller
 
     public const SOURCES = ['vergelijk', 'vergelijk-balk', 'wizard', 'simulatie', 'model'];
 
+    /**
+     * Doorsturen, zonder te tellen (20-12-2026). Deze link werd vooral door bots en crawlers gevolgd
+     * (duizenden "kliks" van o.a. Meta-servers), dus telt nu alleen click() hieronder: die roept de
+     * browser zelf aan via JavaScript (site.js), wat crawlers niet doen.
+     */
     public function go(Request $request, Motor $motor, string $destination): RedirectResponse
     {
         abort_unless(in_array($destination, self::DESTINATIONS, true), 404);
 
-        $source = $request->query('van');
+        return redirect()->away(self::targetUrl($motor, $destination));
+    }
 
-        if (! $this->looksLikeBot($request)) {
+    /** Een echte klik op aanbod, gemeld door de browser (sendBeacon). Geen cookies, geen IP. */
+    public function click(Request $request): Response
+    {
+        $motor = Motor::query()->find((int) $request->input('m'));
+        $destination = (string) $request->input('d');
+        $source = (string) $request->input('s');
+        if ($motor && in_array($destination, self::DESTINATIONS, true) && ! $this->looksLikeBot($request)) {
             OutboundClick::query()->create([
                 'motor_id' => $motor->id,
                 'destination' => $destination,
@@ -50,7 +63,7 @@ class OutboundController extends Controller
             ]);
         }
 
-        return redirect()->away(self::targetUrl($motor, $destination));
+        return response()->noContent();
     }
 
     public static function targetUrl(Motor $motor, string $destination): string
@@ -98,6 +111,6 @@ class OutboundController extends Controller
 
     private function looksLikeBot(Request $request): bool
     {
-        return (bool) preg_match('/bot|crawl|spider|slurp|preview|monitor/i', (string) $request->userAgent());
+        return (bool) preg_match('/bot|crawl|spider|slurp|preview|monitor|headless|externalagent|facebookexternal|python|curl|wget|httpclient|axios|go-http/i', (string) $request->userAgent());
     }
 }
