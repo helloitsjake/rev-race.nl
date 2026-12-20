@@ -105,7 +105,7 @@ class PlatformPagesTest extends TestCase
 
     public function test_faq_schema_gelijk_aan_zichtbare_vragen(): void
     {
-        foreach (['/trackdays', '/trackdays/assen', '/motorverzekering', '/kosten-motor-per-maand', '/motorzaken', '/motorzaken/utrecht', '/merken/honda/dealers'] as $url) {
+        foreach (['/trackdays', '/trackdays/assen', '/motorverzekering', '/kosten-motor-per-maand', '/motorzaken', '/motorzaken/utrecht', '/merken/honda/dealers', '/motorzaken/utrecht/utrecht/kruiswijk-motoren'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
             preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
             $faq = collect($m[1])->map(fn ($j) => json_decode($j, true))->firstWhere('@type', 'FAQPage');
@@ -166,6 +166,30 @@ class PlatformPagesTest extends TestCase
         $this->assertSame($a->slug() . '-vs-' . $b->slug(), $canon);
         $this->get('/vergelijk/' . $canon)->assertOk();
         $this->get('/vergelijk/' . $b->slug() . '-vs-' . $a->slug())->assertRedirect('/vergelijk/' . $canon);
+    }
+
+    public function test_motorzaakpagina_faq_en_passende_title(): void
+    {
+        $html = $this->get('/motorzaken/utrecht/utrecht/kruiswijk-motoren')->assertOk()
+            ->assertSee('Wat is het adres van', false)
+            ->assertSee('Klopt de informatie over', false)
+            ->getContent();
+        foreach (['/motorzaken', '/motorzaken/utrecht', '/motorzaken/utrecht/utrecht', '/merken/honda/dealers', '/motorzaken/utrecht/utrecht/kruiswijk-motoren'] as $url) {
+            $page = $url === '/motorzaken/utrecht/utrecht/kruiswijk-motoren' ? $html : $this->get($url)->assertOk()->getContent();
+            preg_match('#<title>(.*?)</title>#s', $page, $t);
+            preg_match('#<meta name="description" content="(.*?)"#s', $page, $d);
+            $this->assertLessThanOrEqual(60, mb_strlen(html_entity_decode(trim($t[1]), ENT_QUOTES)), $url . ': ' . $t[1]);
+            $this->assertLessThanOrEqual(155, mb_strlen(html_entity_decode($d[1], ENT_QUOTES)), $url . ': ' . $d[1]);
+            $this->assertStringNotContainsString(' 1 zaken', $t[1], $url);
+        }
+    }
+
+    public function test_seotext_kiest_de_rijkste_die_past(): void
+    {
+        $this->assertSame('Kort | RevRace', \App\Support\SeoText::title(['Kort']));
+        $this->assertSame(str_repeat('a', 58), \App\Support\SeoText::title([str_repeat('a', 70), str_repeat('a', 58)]));
+        $this->assertLessThanOrEqual(155, mb_strlen(\App\Support\SeoText::description([str_repeat('woord ', 60)])));
+        $this->assertSame('1 zaak', \App\Support\SeoText::count(1, 'zaak', 'zaken'));
     }
 
     public function test_modelpagina_heeft_het_blok_rijden_met(): void

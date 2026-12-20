@@ -19,7 +19,8 @@
     $kindWord = $d['official'] ? 'officiële ' . (count($brands) ? implode('- en ', $brands) . '-dealer' : 'dealer') : (($d['type'] ?? '') === 'werkplaats' ? 'motorwerkplaats' : 'motorzaak');
     $hours = ! empty($d['opening_hours']) ? $d['opening_hours'] : null;
     $dayNames = ['Mo' => 'maandag', 'Tu' => 'dinsdag', 'We' => 'woensdag', 'Th' => 'donderdag', 'Fr' => 'vrijdag', 'Sa' => 'zaterdag', 'Su' => 'zondag', 'PH' => 'feestdagen'];
-    $hoursRows = $hours ? collect(explode(';', $hours))->map(fn ($r) => trim($r))->filter()->map(function ($r) use ($dayNames) {
+    // Ook "Tu-Fr 08:30-17:30, Sa 08:30-17:00" (komma tussen dagregels) splitsen, anders bleef "Sa" onvertaald.
+    $hoursRows = $hours ? collect(preg_split('/;|,\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/', $hours))->map(fn ($r) => trim($r))->filter()->map(function ($r) use ($dayNames) {
         if (! preg_match('/^([A-Za-z,\- ]+?)\s+(.+)$/', $r, $m)) {
             return [null, $r];
         }
@@ -32,7 +33,7 @@
     // Eigen feiten per zaak (9-12-2026): de pagina's leken voor de helft op elkaar. Alles uit de data die er
     // al is: openingsdagen, aantal zaken in de plaats, de dichtstbijzijnde andere dealer van hetzelfde merk.
     $openDays = [];
-    foreach ($hours ? explode(';', $hours) : [] as $rule) {
+    foreach ($hours ? preg_split('/;|,\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su|PH)\b)/', $hours) : [] as $rule) {
         if (! preg_match('/^\s*([A-Za-z,\- ]+?)\s+(\S.*)$/', trim($rule), $m) || str_contains($m[2], 'off')) {
             continue;
         }
@@ -82,8 +83,29 @@
     ]);
 @endphp
 
-@section('title', $d['name'] . ' ' . $d['city'] . ': ' . ($hours ? 'openingstijden, adres en route' : 'adres, route en motorzaken in de buurt') . ' | RevRace')
-@section('description', $d['name'] . ' is een ' . $kindWord . ' in ' . $d['city'] . (! empty($d['street']) ? ', ' . $d['street'] : '') . '. ' . ($hours ? 'Openingstijden, ' : '') . 'Adres, route en ' . $within10 . ' andere motorzaken binnen 10 km op de kaart.')
+@php
+    // 20-12-2026: titles waren 69-84 tekens (afgekapt) en eindigden altijd op "adres, route en motorzaken
+    // in de buurt". Nu: wat de zaak is (dealer van welk merk) of wat we weten (openingstijden), passend.
+    $place = mb_stripos($d['name'], $d['city']) !== false ? $d['name'] : $d['name'] . ' ' . $d['city'];
+    $seoTitle = \App\Support\SeoText::title(array_filter([
+        $d['official'] && $brands ? $place . ': ' . $brands[0] . '-dealer, adres en route' : null,
+        $d['official'] && $brands ? $place . ': ' . $brands[0] . '-dealer' : null,
+        $hours ? $place . ': openingstijden, adres en route' : null,
+        $hours ? $place . ': openingstijden en adres' : null,
+        $place . ': adres, route en zaken in de buurt',
+        $place . ': adres en route',
+        $place,
+    ]));
+    $near = $within10 ? $within10 . ' andere motorzaken binnen 10 km' : 'motorzaken in de buurt';
+    $seoDescription = \App\Support\SeoText::description([
+        $d['name'] . ' is een ' . $kindWord . ' in ' . $d['city'] . (! empty($d['street']) ? ', ' . $d['street'] : '') . '. ' . ($hours ? 'Openingstijden, adres' : 'Adres') . ', route en ' . $near . ' op de kaart.',
+        $d['name'] . ' is een ' . $kindWord . ' in ' . $d['city'] . '. ' . ($hours ? 'Openingstijden, adres' : 'Adres') . ', route en ' . $near . ' op de kaart.',
+        $d['name'] . ' in ' . $d['city'] . ': ' . ($hours ? 'openingstijden, adres' : 'adres') . ', route en ' . $near . '.',
+    ]);
+    $faqGroups = \App\Support\DealerFaq::shop($d, $province, $nearby, $hoursRows->all(), $sameBrand, $circuit, $verified, route('platform.dealers.claim', [$d['province_slug'], $d['city_slug'], $d['slug']]));
+@endphp
+@section('title', $seoTitle)
+@section('description', $seoDescription)
 
 @push('head')
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
@@ -248,4 +270,6 @@
             </div>
         </div>
     </section>
+
+    @include('platform._faq-groups', ['groups' => $faqGroups, 'heading' => 'Vragen over ' . $d['name'], 'lead' => 'Kort antwoord op wat je wilt weten voor je langsgaat.'])
 @endsection

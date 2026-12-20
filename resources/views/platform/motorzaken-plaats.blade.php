@@ -28,8 +28,22 @@
     ]));
 @endphp
 
-@section('title', 'Motorzaak ' . $c . ': ' . $shops->count() . ' zaken' . ($nearby->count() ? ' + ' . $nearby->count() . ' in de buurt' : '') . ' op de kaart | RevRace')
-@section('description', 'Motorzaak in ' . $c . ' zoeken? ' . $shops->count() . ' motorzaken in ' . $c . ($official->count() ? ', waarvan ' . $official->count() . ' officiële dealer' . ($official->count() > 1 ? 's' : '') : '') . ', en ' . $nearby->count() . ' binnen 20 km. Met adres, route en openingstijden' . ($brands->count() ? ', dealers van ' . $brands->keys()->take(4)->implode(', ') : '') . '.')
+@php
+    // 20-12-2026: passend gemaakt (description was tot 200 tekens) en "1 zaken" gerepareerd.
+    $nZaken = \App\Support\SeoText::count($shops->count(), 'zaak', 'zaken');
+    $nOfficial = $official->count() ? ', waarvan ' . \App\Support\SeoText::count($official->count(), 'officiële dealer', 'officiële dealers') : '';
+    $nNear = $nearby->count() ? ' en ' . $nearby->count() . ' binnen 20 km' : '';
+@endphp
+@section('title', \App\Support\SeoText::title([
+    'Motorzaak ' . $c . ': ' . $nZaken . ($nearby->count() ? ' + ' . $nearby->count() . ' in de buurt' : '') . ' op de kaart',
+    'Motorzaak ' . $c . ': ' . $nZaken . ($nearby->count() ? ' + ' . $nearby->count() . ' in de buurt' : ''),
+    'Motorzaak ' . $c . ': ' . $nZaken,
+]))
+@section('description', \App\Support\SeoText::description([
+    'Motorzaak in ' . $c . ' zoeken? ' . \App\Support\SeoText::count($shops->count(), 'motorzaak', 'motorzaken') . ' in ' . $c . $nOfficial . $nNear . '. Met adres, route en openingstijden' . ($brands->count() ? ', dealers van ' . $brands->keys()->take(3)->implode(', ') : '') . '.',
+    'Motorzaak in ' . $c . ' zoeken? ' . \App\Support\SeoText::count($shops->count(), 'motorzaak', 'motorzaken') . ' in ' . $c . $nOfficial . $nNear . '. Met adres, route en openingstijden.',
+    \App\Support\SeoText::count($shops->count(), 'motorzaak', 'motorzaken') . ' in ' . $c . $nNear . ', met adres, route en openingstijden.',
+]))
 @section('bodyClass', 'home-photo')
 
 @push('head')
