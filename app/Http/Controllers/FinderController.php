@@ -18,42 +18,12 @@ class FinderController extends Controller
     public function schools(): View
     {
         $d = $this->load('rijscholen');
-        $pct = fn ($x) => round($x * 100) . '%';
         $premium = \App\Support\SchoolPartners::premiumNumbers();
-        $removed = \App\Support\DrivingSchools::removedNumbers();
-        $items = collect($d['schools'])->reject(fn ($s) => in_array($s['rijschoolnummer'] ?? null, $removed, true))->map(function ($s) use ($pct, $premium) {
-            $avd = $s['motor']['AVD'] ?? null;
-            $avb = $s['motor']['AVB'] ?? null;
-            $enough = $avd && $avd['exams'] >= self::MIN_EXAMS && $avd['pass'] !== null;
-            $above = $enough && $avd['loc_avg'] !== null && $avd['pass'] >= $avd['loc_avg'];
-            // Premium leadpartner (9-12-2026): uitgelicht en bovenaan, met het label Partner.
-            $isPremium = in_array($s['rijschoolnummer'] ?? null, $premium, true);
-
-            return [
-                'kind' => $above ? 'official' : 'motorzaak',
-                'kind_label' => ($isPremium ? 'RevRace-partner · ' : '') . ($above ? 'Motorrijschool · boven gemiddeld' : 'Motorrijschool'),
-                'partner' => $isPremium,
-                'name' => $s['name'],
-                'street' => $s['street'] ?? null,
-                'postcode' => $s['postcode'] ?? null,
-                'city' => $s['city'],
-                'province' => $s['province'] ?? null,
-                'lat' => $s['lat'],
-                'lon' => $s['lon'],
-                // Leadmachine (9-12-2026, Jake): nooit naar de site van de rijschool, de hele kaart en de
-                // kaartstip gaan naar onze proeflespagina. Zo houden we de bezoeker en de lead.
-                'url' => config('leads.enabled') && ! empty($s['rijschoolnummer']) ? route('finders.trial', $s['rijschoolnummer']) : null,
-                'action' => config('leads.enabled') && ! empty($s['rijschoolnummer']) ? [route('finders.trial', $s['rijschoolnummer']), 'Vraag een proefles aan'] : null,
-                'sort' => ($isPremium ? -1000000 : 0) + ($above ? 0 : 1) * 100000 - ($avd['exams'] ?? 0),
-                'extra' => $enough
-                    ? 'AVD ' . $pct($avd['pass']) . ' geslaagd (' . $avd['exams'] . ' examens, gemiddeld ' . $pct($avd['loc_avg']) . ')'
-                        . ($avb && $avb['exams'] >= self::MIN_EXAMS && $avb['pass'] !== null ? ' · AVB ' . $pct($avb['pass']) : '')
-                    : null,
-            ];
-        })->sortBy('sort')->values();
+        $items = \App\Support\DrivingSchools::active()->map(fn ($s) => \App\Support\DrivingSchools::mapItem($s, $premium))->sortBy('sort')->values();
 
         return view('finders.rijscholen', [
             'items' => $items,
+            'cities' => \App\Support\DrivingSchools::cities(),
             'above' => $items->where('kind', 'official')->count(),
             'period' => $d['period'],
             'exams' => collect($d['schools'])->sum(fn ($s) => $s['motor']['AVD']['exams'] ?? 0),

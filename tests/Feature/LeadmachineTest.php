@@ -134,11 +134,16 @@ class LeadmachineTest extends TestCase
 
     public function test_proefles_bij_gekozen_school_zet_concept_klaar(): void
     {
-        $finder = $this->get('/motorrijschool')->assertSee('Vraag een proefles aan', false)->assertSee('/motorrijschool/6231A1/proefles', false);
+        $finder = $this->get('/motorrijschool')->assertSee('Vraag een proefles aan', false)->assertSee('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool', false);
         // Geen enkele link naar de site van een rijschool: de bezoeker blijft bij ons.
         $this->assertStringNotContainsString('rel="noopener nofollow"', $finder->getContent());
         $this->assertStringNotContainsString('data-stat-ext', $finder->getContent());
-        $this->get('/motorrijschool/6231A1/proefles')->assertOk()->assertSee('<h1>Proefles aanvragen bij Andre Wierenga', false)->assertSee('name="school" value="6231A1"', false)->assertSee('Praktijkexamen (AVD)', false);
+        // Sinds 20-12-2026: de oude proefles-URL gaat naar de pagina van de school, met het formulier erop.
+        $this->get('/motorrijschool/6231A1/proefles')->assertRedirect('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool#rijschool');
+        $page = $this->get('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool')->assertOk()->assertSee('<h1>Andre Wierenga', false)->assertSee('Proefles aanvragen bij Andre Wierenga', false)->assertSee('name="school" value="6231A1"', false)->assertSee('Praktijkexamen (AVD)', false);
+        $this->assertStringNotContainsString('data-stat-ext', $page->getContent());
+        $this->assertStringNotContainsString('rel="noopener nofollow"', $page->getContent());
+        $this->get('/motorrijschool/utrecht')->assertOk()->assertSee('Motorrijschool Utrecht', false)->assertSee('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool', false);
         $this->get('/motorrijschool/XXXX/proefles')->assertNotFound();
 
         $l = $this->trial();
@@ -163,8 +168,12 @@ class LeadmachineTest extends TestCase
         $this->get('/beheer?tab=leads')->assertSee('Niet betaald: van de site halen', false)->assertSee('klaar in Concepten', false);
         $this->post('/beheer/vinder/6231A1', ['action' => 'remove'])->assertRedirect();
         $this->assertTrue(DrivingSchools::isRemoved('6231A1'));
-        $this->get('/motorrijschool')->assertDontSee('/motorrijschool/6231A1/proefles', false);
+        $this->get('/motorrijschool')->assertDontSee('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool', false);
         $this->get('/motorrijschool/6231A1/proefles')->assertNotFound();
+        // Van de site gehaald: de schoolpagina gaat naar de plaats, en staat niet meer in de plaats of de sitemap.
+        $this->get('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool')->assertRedirect('/motorrijschool/utrecht');
+        $this->get('/motorrijschool/utrecht')->assertDontSee('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool', false);
+        $this->get('/sitemaps/rijscholen.xml')->assertOk()->assertDontSee('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool', false)->assertSee('/motorrijschool/utrecht<', false);
         $this->get('/beheer?tab=rijscholen')->assertSee('Van de site gehaald', false);
         $this->post('/beheer/vinder/6231A1', ['action' => 'restore']);
         $this->assertFalse(DrivingSchools::isRemoved('6231A1'));
