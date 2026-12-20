@@ -203,7 +203,7 @@ class SitemapController extends Controller
         if ($this->groups === null) {
             $groups = [];
             $rows = Motor::query()->whereNotNull('category')
-                ->orderBy('category')->orderBy('brand')->orderBy('model')
+                ->orderBy('category')->orderBy('brand')->orderBy('model')->orderBy('year')->orderBy('id')
                 ->toBase()->get(['category', 'brand', 'model', 'year', 'updated_at']);
             foreach ($rows as $row) {
                 $groups[$row->category][] = [Str::slug("{$row->brand} {$row->model} {$row->year}"), $row->updated_at];

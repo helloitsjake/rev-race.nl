@@ -131,6 +131,43 @@ class PlatformPagesTest extends TestCase
         }
     }
 
+    public function test_interne_vergelijkingslinks_zijn_canoniek(): void
+    {
+        // Ahrefs (20-12-2026): 307 pagina's linkten naar de niet-canonieke richting (301).
+        $honda = Motor::query()->where('brand', 'Honda')->whereNotNull('category')->get();
+        $pages = ['/merken/honda', '/merken/honda/' . $honda->first()->slug(), '/merken/honda/' . $honda->last()->slug()];
+        $first = $honda->first();
+        $other = $honda->first(fn ($m) => $m->category === $first->category && $m->isNot($first));
+        $pages[] = '/vergelijk/' . \App\Http\Controllers\ComparisonController::canonicalSlug($first, $other);
+        $checked = 0;
+        foreach ($pages as $page) {
+            $html = $this->get($page)->assertOk()->getContent();
+            preg_match_all('#href="' . preg_quote(url('/vergelijk'), '#') . '/([^"?]+)"#', $html, $m);
+            foreach (array_unique($m[1]) as $slug) {
+                // Alleen de richting controleren, zonder de zware racepagina te renderen.
+                [$sa, $sb] = explode('-vs-', $slug, 2);
+                $ma = Motor::all()->first(fn ($x) => $x->slug() === $sa);
+                $mb = Motor::all()->first(fn ($x) => $x->slug() === $sb);
+                $this->assertNotNull($ma, $slug);
+                $this->assertSame(\App\Http\Controllers\ComparisonController::canonicalSlug($ma, $mb), $slug, $page);
+                $checked++;
+            }
+        }
+        $this->assertGreaterThan(5, $checked);
+    }
+
+    public function test_zelfde_model_ander_jaar_heeft_een_canonieke_richting(): void
+    {
+        $a = Motor::query()->first();
+        $b = $a->replicate();
+        $b->year = $a->year + 3;
+        $b->save();
+        $canon = \App\Http\Controllers\ComparisonController::canonicalSlug($a, $b);
+        $this->assertSame($a->slug() . '-vs-' . $b->slug(), $canon);
+        $this->get('/vergelijk/' . $canon)->assertOk();
+        $this->get('/vergelijk/' . $b->slug() . '-vs-' . $a->slug())->assertRedirect('/vergelijk/' . $canon);
+    }
+
     public function test_modelpagina_heeft_het_blok_rijden_met(): void
     {
         $motor = Motor::query()->where('brand', 'Honda')->first();
