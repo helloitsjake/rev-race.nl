@@ -3,8 +3,9 @@
 namespace App\Support;
 
 /**
- * Abonnementen voor partners (plan 2027, Jake 26-12-2026): Rijschool Partner en Dealer Pro, zie
- * config/leads.php. De eerste partners (intro_slots) krijgen de introductieprijs, vast voor een jaar.
+ * Abonnementen voor partners (plan 2027, Jake 26-12-2026): Topper in je regio en Dealer Pro, zie
+ * config/leads.php. Een abonnement is alleen een prominente plek, nooit inbegrepen aanvragen. Met
+ * intro_slots > 0 krijgen de eerste partners een introductieprijs (staat uit).
  * Bij het aanzetten in /beheer leggen we prijs en startdatum vast, zodat het factuuroverzicht klopt
  * ook als de prijzen later veranderen.
  */
@@ -18,6 +19,9 @@ class Plans
     /** Hoeveel introductieplekken zijn al vergeven. */
     public static function introTaken(string $kind): int
     {
+        if (self::get($kind)['intro_slots'] < 1) {
+            return 0;
+        }
         $intro = self::get($kind)['intro_price'];
         $rows = $kind === 'school' ? SchoolPartners::all()->all() : VerifiedShops::all();
 

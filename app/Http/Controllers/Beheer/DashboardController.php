@@ -185,8 +185,8 @@ class DashboardController extends Controller
             '',
             'Welkom als geverifieerde locatie op RevRace. ' . $claim['shop_name'] . ' staat nu met een vinkje op de Motorkaart en in onze dealer- en motorzaakvinder, en je ontvangt elke maand een rapport met hoe vaak bezoekers je zaak bekeken.',
             '',
-            'Wil je meer uit RevRace halen? Met ' . $plan['name'] . ' sta je bovenaan in jouw regio en op de merkpagina\'s, met het label RevRace-partner. Je krijgt ' . $plan['included'] . ' proefritaanvragen per maand inbegrepen en een eigen overzicht met je bezoek en kliks.',
-            'Prijs: ' . \App\Support\Plans::eur($now) . ' per maand (excl. btw)' . ($now < $plan['price'] ? ', vast voor het eerste jaar, voor de eerste ' . $plan['intro_slots'] . ' zaken. Daarna ' . \App\Support\Plans::eur($plan['price']) . '.' : '.') . ' Maandelijks opzegbaar.',
+            'Op je pagina kunnen bezoekers nu ook een proefrit aanvragen. De eerste aanvraag is gratis, daarna € ' . $plan['lead_price'] . ' per aanvraag (excl. btw).',
+            'Wil je meer opvallen? Met ' . $plan['name'] . ' sta je bovenaan in jouw regio en op de merkpagina\'s, met het label RevRace-partner en een eigen overzicht met je bezoek en kliks. Prijs: ' . \App\Support\Plans::eur($now) . ' per maand (excl. btw), maandelijks opzegbaar. Dat is een plek op de site, geen garantie op aanvragen.',
             '',
             'Alles op een rij: ' . route('shops.join'),
             '',
@@ -353,13 +353,13 @@ class DashboardController extends Controller
         LeadBook::update($id, function ($l) use ($p, $price) {
             $l['status'] = 'sent';
             $l['assignments'][] = ['partner' => $p['id'], 'name' => $p['name'], 'price' => $price, 'at' => now()->toIso8601String()];
-            $l['log'][] = ['at' => now()->toIso8601String(), 'what' => 'Doorgestuurd naar ' . $p['name'] . ($price ? ' (€ ' . $price . ')' : (! empty($p['premium']) ? ' (inbegrepen in abonnement)' : ' (gratis eerste lead)'))];
+            $l['log'][] = ['at' => now()->toIso8601String(), 'what' => 'Doorgestuurd naar ' . $p['name'] . ($price ? ' (€ ' . $price . ')' : ' (gratis eerste lead)')];
 
             return $l;
         });
         SchoolPartners::countLead($p['id'], $price);
 
-        return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Lead doorgestuurd naar ' . $p['name'] . ($price ? ' voor € ' . $price . '.' : (! empty($p['premium']) ? ', inbegrepen in het abonnement.' : ', gratis als eerste lead.')));
+        return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Lead doorgestuurd naar ' . $p['name'] . ($price ? ' voor € ' . $price . '.' : ', gratis als eerste lead.'));
     }
 
     /**
@@ -424,7 +424,7 @@ class DashboardController extends Controller
         return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Status bijgewerkt.');
     }
 
-    /** Rijschoolpartner: activeren, pauzeren, Rijschool Partner (abonnement) aan of uit. */
+    /** Rijschoolpartner: activeren, pauzeren, Topper in je regio (abonnement) aan of uit. */
     public function partnerUpdate(Request $request, string $id): RedirectResponse
     {
         $current = SchoolPartners::find($id);

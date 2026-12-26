@@ -61,7 +61,7 @@
     <section class="chapter chapter--tight" id="pakketten">
         <div class="wrap">
             <h2>{{ $isPartner ? 'Jullie doen al mee' : 'Nieuwe motorleerlingen via RevRace' }}</h2>
-            <p class="lede">Jullie pagina blijft altijd gratis. Wil je aanvragen van motorleerlingen uit jullie regio, kies dan per aanvraag of een vast pakket. Bedragen exclusief btw.</p>
+            <p class="lede">Jullie pagina blijft altijd gratis. Wil je aanvragen van motorleerlingen uit jullie regio, dan betaal je per aanvraag, de eerste is gratis. Bovenaan staan in jullie regio is een losse keuze. Bedragen exclusief btw.</p>
             @include('partials.school-plans', ['join' => $join])
         </div>
     </section>

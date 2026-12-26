@@ -17,7 +17,7 @@
     @else
         <div class="bh-list">
             @foreach($testRides as $r)
-                <div class="bh-item"><span class="bh-item__t"><b>{{ $r['shop_name'] }}</b><small>{{ $r['model'] ?: 'geen model' }} · {{ config('leads.testride.when')[$r['when']] ?? $r['when'] }} · {{ $r['price'] ? '€ ' . $r['price'] : ($r['plan'] === 'pro' ? 'inbegrepen' : 'gratis') }}{{ empty($r['draft']['to']) ? ' · zaak bellen' : '' }}</small></span><small class="bh-item__at">{{ $when($r['created_at']) }}</small></div>
+                <div class="bh-item"><span class="bh-item__t"><b>{{ $r['shop_name'] }}</b><small>{{ $r['model'] ?: 'geen model' }} · {{ config('leads.testride.when')[$r['when']] ?? $r['when'] }} · {{ $r['price'] ? '€ ' . $r['price'] : 'gratis' }}{{ empty($r['draft']['to']) ? ' · zaak bellen' : '' }}</small></span><small class="bh-item__at">{{ $when($r['created_at']) }}</small></div>
             @endforeach
         </div>
     @endif

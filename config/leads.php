@@ -22,16 +22,18 @@ return [
     // de eerste lead per rijschool is gratis, geen vaste lasten. Een premium partnerplek in de vinder is
     // een apart maandbedrag (op aanvraag). Reageert een school niet binnen reassign_hours, dan mag de lead
     // naar de volgende school.
-    // Plan 2027 (Jake 26-12-2026): losse aanvraag € 40 (eerste gratis), of een abonnement met een
-    // aantal aanvragen per maand inbegrepen. De eerste partners krijgen een vaste introductieprijs
-    // voor een jaar. Bedragen excl. btw; Jake factureert zelf (overzicht in /beheer).
-    'price' => 40,
+    // Plan 2027 (Jake 26-12-2026, bijgesteld dezelfde dag): aanvragen altijd per stuk, de eerste
+    // gratis: rijschool € 50, proefrit bij een zaak € 35. Los daarvan een abonnement voor een
+    // prominente plek (advertentie op rev-race.nl), zonder garantie op aanvragen en zonder
+    // inbegrepen aanvragen. Bedragen excl. btw; Jake factureert zelf (overzicht in /beheer).
+    // intro_slots > 0 zet een introductieprijs aan voor de eerste partners (nu uit).
+    'price' => 50,
     'free_first' => 1,
     'reassign_hours' => 48,
     'default_radius_km' => 25,
     'plans' => [
-        'school' => ['name' => 'Rijschool Partner', 'price' => 99, 'intro_price' => 49, 'intro_slots' => 40, 'included' => 3],
-        'dealer' => ['name' => 'Dealer Pro', 'price' => 199, 'intro_price' => 99, 'intro_slots' => 25, 'included' => 5, 'lead_price' => 25],
+        'school' => ['name' => 'Topper in je regio', 'price' => 99, 'intro_price' => 99, 'intro_slots' => 0],
+        'dealer' => ['name' => 'Dealer Pro', 'price' => 199, 'intro_price' => 199, 'intro_slots' => 0, 'lead_price' => 35],
     ],
 
     // Conceptmails in hello@rev-race.nl (IMAP, map Concepten). Zelfde account als de verzendende mail.

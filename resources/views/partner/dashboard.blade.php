@@ -26,7 +26,7 @@
             <div class="pdash__tiles">
                 <div class="pdash__tile"><span>Weergaven van je pagina</span><b>{{ number_format($views($cur), 0, ',', '.') }}</b></div>
                 <div class="pdash__tile"><span>{{ $clickLabel }}</span><b>{{ number_format($clicks($cur), 0, ',', '.') }}</b></div>
-                <div class="pdash__tile is-hot"><span>{{ $kind === 'school' ? 'Proeflesaanvragen' : 'Proefritaanvragen' }}</span><b>{{ $cur['leads'] }}@if($included)<small> van {{ $included }} inbegrepen</small>@endif</b></div>
+                <div class="pdash__tile is-hot"><span>{{ $kind === 'school' ? 'Proeflesaanvragen' : 'Proefritaanvragen' }}</span><b>{{ $cur['leads'] }}</b></div>
             </div>
 
             <div class="guide-table-wrap">

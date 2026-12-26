@@ -88,15 +88,16 @@ class TestRideController extends Controller
         $when = config('leads.testride.when')[$ride['when']] ?? $ride['when'];
 
         $deal = $pro
-            ? ($price ? 'Kosten: € ' . $price . ' (excl. btw), boven de ' . $plan['included'] . ' aanvragen die in Dealer Pro zitten.' : 'Kosten: inbegrepen in jullie Dealer Pro.')
+            ? ($price ? 'Kosten: € ' . $price . ' (excl. btw), op de maandfactuur.' : 'Kosten: gratis, dit is jullie eerste proefritaanvraag via RevRace.')
             : ($first
                 ? implode("\n", [
                     'Deze eerste aanvraag is gratis, zonder verplichtingen.',
                     '',
-                    'Wil je vaker proefritaanvragen via RevRace? Per aanvraag kost het € ' . $plan['lead_price'] . ' (excl. btw). Met Dealer Pro (' . Plans::eur(Plans::currentPrice('dealer')) . ' per maand) zitten er ' . $plan['included'] . ' per maand in, sta je bovenaan in jouw regio en op de merkpagina\'s, en krijg je een eigen overzicht met je bezoek en kliks.',
+                    'Wil je vaker proefritaanvragen via RevRace? Dan kost een aanvraag € ' . $plan['lead_price'] . ' (excl. btw), alleen als er een binnenkomt.',
+                    'Wil je daarnaast opvallen, dan kan dat met Dealer Pro (' . Plans::eur(Plans::currentPrice('dealer')) . ' per maand): bovenaan in jouw regio en op de merkpagina\'s, met een eigen overzicht van je bezoek en kliks. Dat is een plek op de site, geen garantie op aanvragen.',
                     'Alles op een rij: ' . route('shops.join'),
                 ])
-                : 'Kosten: € ' . $price . ' (excl. btw), op de maandfactuur. Liever een vast pakket? Met Dealer Pro zitten er ' . $plan['included'] . ' per maand in: ' . route('shops.join'));
+                : 'Kosten: € ' . $price . ' (excl. btw), op de maandfactuur. Meer over aanvragen en Dealer Pro: ' . route('shops.join'));
 
         $body = implode("\n", array_filter([
             $email ? null : '[LET OP: geen mailadres bekend (zaak niet geclaimd). Bel ' . ($shop['phone'] ?? 'de zaak') . ($shop['website'] ?? null ? ' of zoek het adres op ' . $shop['website'] : '') . ']' . "\n",

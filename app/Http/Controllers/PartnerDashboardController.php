@@ -39,7 +39,6 @@ class PartnerDashboardController extends Controller
                 'url' => DrivingSchools::url($s),
                 'partner' => ! empty($p['premium']),
                 'rows' => $rows,
-                'included' => ! empty($p['premium']) ? config('leads.plans.school.included') : null,
                 'avd' => DrivingSchools::exam($s, 'AVD'),
                 'rank' => DrivingSchools::provinceRank($s),
                 'province' => $s['province'] ?? null,
@@ -60,7 +59,6 @@ class PartnerDashboardController extends Controller
                 'url' => PlatformData::shopUrl($shop),
                 'partner' => VerifiedShops::isPremium($access['ref']),
                 'rows' => $rows,
-                'included' => VerifiedShops::isPremium($access['ref']) ? config('leads.plans.dealer.included') : null,
                 'status' => 'active',
             ];
         }

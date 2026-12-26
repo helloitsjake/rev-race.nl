@@ -2,8 +2,9 @@
 
 @php
     /*
-     * Voor dealers en motorzaken (plan 2027, 26-12-2026). Drie pakketten: gratis vermelding (claimen),
-     * proefritaanvragen per stuk (eerste gratis) en Dealer Pro. Prijzen uit config/leads.php.
+     * Voor dealers en motorzaken (plan 2027, 26-12-2026). Gratis vermelding (claimen), proefritaanvragen
+     * altijd per stuk (eerste gratis), en los daarvan Dealer Pro: een prominente plek, geen garantie op
+     * aanvragen. Prijzen uit config/leads.php.
      * Data en rangorde zijn nooit te koop: partners staan hoger, altijd met label.
      */
     $plan = \App\Support\Plans::get('dealer');
@@ -18,14 +19,14 @@
         ]],
         ['title' => 'Proefritten en Dealer Pro', 'items' => [
             ['q' => 'Hoe werkt een proefritaanvraag?', 'a' => 'Op de pagina van je zaak kan een bezoeker een proefrit aanvragen, met naam, telefoon, het model en het rijbewijs. Wij sturen de aanvraag alleen naar jouw zaak. De eerste is gratis, daarna ' . $eur($plan['lead_price']) . ' per aanvraag, exclusief btw.'],
-            ['q' => 'Wat krijg ik met Dealer Pro?', 'a' => 'De bovenste plek in jouw plaats en regio en op de merkpagina\'s van je merken, het label RevRace-partner, ' . $plan['included'] . ' proefritaanvragen per maand inbegrepen en een eigen overzicht met bezoek, kliks en aanvragen. Het kost ' . $eur($plan['price']) . ' per maand' . ($isIntro ? '; de eerste ' . $plan['intro_slots'] . ' zaken betalen ' . $eur($plan['intro_price']) . ', vast voor het eerste jaar' : '') . '. Maandelijks opzegbaar.'],
+            ['q' => 'Wat krijg ik met Dealer Pro?', 'a' => 'De bovenste plek in jouw plaats en regio en op de merkpagina\'s van je merken, een opvallende kaart met het label RevRace-partner en een eigen overzicht met bezoek, kliks en aanvragen. Het kost ' . $eur($now) . ' per maand, maandelijks opzegbaar. Het is een advertentieplek: we garanderen geen aanvragen, en proefritaanvragen betaal je los, ' . $eur($plan['lead_price']) . ' per stuk.'],
             ['q' => 'Kan ik een andere zaak lager laten zetten?', 'a' => 'Nee. Partners staan hoger en hebben een label, maar we halen geen andere zaken weg en passen geen gegevens van anderen aan. Bezoekers moeten op RevRace kunnen vertrouwen.'],
         ]],
     ]);
     $plans = [
         ['k' => 'Voor elke zaak', 'name' => 'Gratis vermelding', 'price' => 0, 'unit' => 'altijd', 'points' => ['Eigen pagina met adres, merken en openingstijden', 'Vinkje Geverifieerd na claimen', 'Elke maand je bezoek en kliks'], 'cta' => [route('platform.dealers'), 'Zoek je zaak en claim']],
-        ['k' => 'Zonder vaste kosten', 'name' => 'Proefritaanvragen', 'price' => $plan['lead_price'], 'unit' => 'per aanvraag', 'note' => 'De eerste aanvraag is gratis.', 'points' => ['Aanvragen van bezoekers die jouw zaak kozen', 'Met model, rijbewijs en telefoonnummer', 'Klopt een aanvraag niet, dan vervalt hij'], 'cta' => [route('platform.dealers'), 'Zoek je zaak']],
-        ['k' => 'Meeste klanten', 'name' => $plan['name'], 'price' => $now, 'was' => $isIntro ? $plan['price'] : null, 'unit' => 'per maand', 'note' => $isIntro ? 'Introductieprijs, vast voor het eerste jaar.' : 'Maandelijks opzegbaar.', 'hot' => true, 'flag' => $isIntro ? 'Introductie' : null, 'points' => [$plan['included'] . ' proefritaanvragen per maand inbegrepen', 'Bovenaan in je regio en op je merkpagina\'s', 'Label RevRace-partner', 'Je eigen overzicht: bezoek, kliks, aanvragen'], 'cta' => ['mailto:hello@rev-race.nl?subject=' . rawurlencode('Dealer Pro'), 'Mail ons over Dealer Pro'], 'slots' => $isIntro ? [\App\Support\Plans::introTaken('dealer'), $plan['intro_slots']] : null],
+        ['k' => 'Alleen betalen voor resultaat', 'name' => 'Proefritaanvragen', 'price' => $plan['lead_price'], 'unit' => 'per aanvraag', 'note' => 'De eerste aanvraag is gratis.', 'points' => ['Aanvragen van bezoekers die jouw zaak kozen', 'Met model, rijbewijs en telefoonnummer', 'Klopt een aanvraag niet, dan vervalt hij'], 'cta' => [route('platform.dealers'), 'Zoek je zaak']],
+        ['k' => 'Opvallen in je regio', 'name' => $plan['name'], 'price' => $now, 'was' => $isIntro ? $plan['price'] : null, 'unit' => 'per maand', 'note' => 'Een plek op de site, geen garantie op aanvragen. Maandelijks opzegbaar.', 'hot' => true, 'flag' => $isIntro ? 'Introductie' : null, 'points' => ['Bovenaan in je plaats, je regio en op je merkpagina\'s', 'Opvallende kaart met het label RevRace-partner', 'Je eigen overzicht: bezoek, kliks, aanvragen', 'Los van aanvragen: die blijven ' . $eur($plan['lead_price']) . ' per stuk'], 'cta' => ['mailto:hello@rev-race.nl?subject=' . rawurlencode('Dealer Pro'), 'Mail ons over Dealer Pro'], 'slots' => $isIntro ? [\App\Support\Plans::introTaken('dealer'), $plan['intro_slots']] : null],
     ];
 @endphp
 
@@ -50,7 +51,7 @@
     <section class="chapter chapter--tight" id="pakketten">
         <div class="wrap">
             <h2>Kies hoe je meedoet</h2>
-            <p class="lede">Elke zaak staat gratis op RevRace. Wil je aanvragen ontvangen of opvallen, kies dan per aanvraag of Dealer Pro. Bedragen exclusief btw.</p>
+            <p class="lede">Elke zaak staat gratis op RevRace. Proefritaanvragen betaal je per stuk; bovenaan staan met Dealer Pro is een losse keuze. Bedragen exclusief btw.</p>
             @include('partials.plan-cards', ['plans' => $plans])
         </div>
     </section>

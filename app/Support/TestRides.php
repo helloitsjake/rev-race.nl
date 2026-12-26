@@ -7,8 +7,8 @@ use Illuminate\Support\Collection;
 /**
  * Proefritaanvragen bij motorzaken (plan 2027, 26-12-2026). storage/app/beheer/proefritten.json,
  * sleutel = id. Zelfde opzet als LeadBook: eerst opslaan, dan een concept in hello@ voor de zaak.
- * Prijs: Dealer Pro heeft er 'included' per maand inbegrepen, daarboven lead_price; zonder Dealer
- * Pro is de eerste per zaak gratis en daarna lead_price. Jake factureert zelf (overzicht in /beheer).
+ * Prijs: de eerste per zaak gratis, daarna lead_price, ook met Dealer Pro (dat is een plek, geen
+ * aanvragen). Jake factureert zelf (overzicht in /beheer).
  */
 class TestRides
 {
@@ -64,12 +64,7 @@ class TestRides
     /** Prijs van de volgende aanvraag voor deze zaak (vóór het opslaan van de nieuwe). */
     public static function nextPrice(string $key): int
     {
-        $plan = Plans::get('dealer');
-        if (VerifiedShops::isPremium($key)) {
-            return self::forShop($key, now()->format('Y-m'))->count() < $plan['included'] ? 0 : (int) $plan['lead_price'];
-        }
-
-        return self::forShop($key)->isEmpty() ? 0 : (int) $plan['lead_price'];
+        return self::forShop($key)->isEmpty() ? 0 : (int) Plans::get('dealer')['lead_price'];
     }
 
     /** Mailadres van de zaak: alleen bekend als hij geclaimd en goedgekeurd is. */

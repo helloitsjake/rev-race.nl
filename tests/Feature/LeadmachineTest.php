@@ -74,8 +74,8 @@ class LeadmachineTest extends TestCase
 
     public function test_rijschool_meldt_zich_aan_en_wordt_tegen_cbr_gecontroleerd(): void
     {
-        $this->get('/voor-rijscholen')->assertOk()->assertSee('de eerste aanvraag is gratis', false)->assertSee('€ 40', false)
-            ->assertSee('Rijschool Partner', false)->assertSee('€ 49', false)->assertSee('Nog 40 van de 40 introductieplekken', false);
+        $this->get('/voor-rijscholen')->assertOk()->assertSee('de eerste aanvraag is gratis', false)->assertSee('€ 50', false)
+            ->assertSee('Topper in je regio', false)->assertSee('€ 99', false)->assertSee('geen garantie op aanvragen', false)->assertDontSee('introductieplekken', false);
         $p = $this->join();
         $this->assertSame('pending', $p['status']);
         $this->assertSame('6231A1', $p['rijschoolnummer']);
@@ -84,7 +84,7 @@ class LeadmachineTest extends TestCase
         $this->assertFalse($p['premium']);
     }
 
-    public function test_lead_exclusief_doorsturen_eerste_gratis_daarna_40(): void
+    public function test_lead_exclusief_doorsturen_eerste_gratis_daarna_50(): void
     {
         $p = $this->join();
         $this->login();
@@ -103,29 +103,28 @@ class LeadmachineTest extends TestCase
 
         $l2 = $this->lead('tim@example.nl');
         $this->post('/beheer/leads/' . $l2['id'] . '/naar/' . $p['id']);
-        Mail::assertSent(LeadToSchool::class, fn ($m) => $m->price === 40);
+        Mail::assertSent(LeadToSchool::class, fn ($m) => $m->price === 50);
         $this->assertSame(2, SchoolPartners::find($p['id'])['leads_received']);
-        $this->assertSame(40, SchoolPartners::find($p['id'])['billable_by_month'][now()->format('Y-m')]);
-        $this->get('/beheer?tab=leads')->assertSee('€ 40', false);
+        $this->assertSame(50, SchoolPartners::find($p['id'])['billable_by_month'][now()->format('Y-m')]);
+        $this->get('/beheer?tab=leads')->assertSee('€ 50', false);
     }
 
-    public function test_rijschool_partner_heeft_drie_aanvragen_per_maand_inbegrepen(): void
+    public function test_topper_is_een_plek_en_geen_aanvragen(): void
     {
         $p = $this->join();
         $this->login();
         $this->post('/beheer/rijscholen/' . $p['id'], ['action' => 'activate']);
         $this->post('/beheer/rijscholen/' . $p['id'], ['action' => 'premium']);
         $p = SchoolPartners::find($p['id']);
-        $this->assertSame(49, $p['plan_price']);
-        config(['leads.plans.school.included' => 2]); // minder aanvragen nodig dan de rem (5 per minuut)
-        foreach (['a', 'b', 'c'] as $who) {
+        $this->assertSame(99, $p['plan_price']);
+        foreach (['a', 'b'] as $who) {
             $l = $this->lead($who . '@example.nl');
             $this->post('/beheer/leads/' . $l['id'] . '/naar/' . $p['id']);
         }
         $p = SchoolPartners::find($p['id']);
-        $this->assertSame(3, $p['leads_by_month'][now()->format('Y-m')]);
-        $this->assertSame(40, $p['billable_by_month'][now()->format('Y-m')]);
-        $this->assertSame(39, \App\Support\Plans::introLeft('school'));
+        // Eerste gratis, de tweede gewoon € 50: het abonnement bevat geen aanvragen.
+        $this->assertSame(50, $p['billable_by_month'][now()->format('Y-m')]);
+        $this->assertSame(0, \App\Support\Plans::introLeft('school'));
     }
 
     public function test_premium_partner_bovenaan_in_vinder(): void
@@ -173,8 +172,8 @@ class LeadmachineTest extends TestCase
         $d = MailDrafts::$fake[0];
         $this->assertStringContainsString('Proefles-aanvraag via RevRace: Sanne', $d['subject']);
         $this->assertStringContainsString('Deze eerste aanvraag is gratis', $d['body']);
-        $this->assertStringContainsString('€ 49 per maand', $d['body']);
-        $this->assertStringContainsString('€ 40 (excl. btw)', $d['body']);
+        $this->assertStringContainsString('€ 50 per aanvraag', $d['body']);
+        $this->assertStringContainsString('geen garantie op aanvragen', $d['body']);
         $this->assertStringContainsString('sanne@example.nl', $d['body']);
 
         $this->trial('tim@example.nl');
@@ -224,7 +223,7 @@ class LeadmachineTest extends TestCase
         $this->assertStringContainsString('gratis, dit is jullie eerste lead', MailDrafts::$fake[0]['body']);
         $this->assertSame('andre@example.nl', MailDrafts::$fake[0]['to']);
         $this->trial('tim@example.nl');
-        $this->assertStringContainsString('Kosten: € 40', MailDrafts::$fake[1]['body']);
+        $this->assertStringContainsString('Kosten: € 50', MailDrafts::$fake[1]['body']);
     }
 
     public function test_concept_bevat_imap_bericht(): void

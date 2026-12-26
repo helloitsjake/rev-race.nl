@@ -71,7 +71,7 @@
         <div class="bh-head">
             <h1>Leads</h1>
             <p>Aanvragen voor een motorrijschool. Elke lead gaat naar één rijschool.</p>
-            <details class="bh-how"><summary>Hoe werkt dit?</summary><p>Een losse aanvraag kost € {{ config('leads.price') }}, de eerste per rijschool is gratis. Een Rijschool Partner heeft {{ config('leads.plans.school.included') }} aanvragen per maand inbegrepen. Reageert een school niet binnen {{ config('leads.reassign_hours') }} uur, dan mag de lead naar de volgende.</p></details>
+            <details class="bh-how"><summary>Hoe werkt dit?</summary><p>Een aanvraag kost € {{ config('leads.price') }}, de eerste per rijschool is gratis. Ook met een abonnement: dat is alleen een plek. Reageert een school niet binnen {{ config('leads.reassign_hours') }} uur, dan mag de lead naar de volgende.</p></details>
         </div>
         <section class="bh-section">
             <h2>Alle leads ({{ $leads->count() }})</h2>
@@ -190,7 +190,7 @@
         <div class="bh-head">
             <h1>Rijscholen</h1>
             <p>Rijscholen die leads willen afnemen. Controleer de gegevens voor je een school activeert.</p>
-            <details class="bh-how"><summary>Hoe werkt dit?</summary><p>Aanmelden kan via <a href="{{ route('schools.join') }}" target="_blank" rel="noopener">/voor-rijscholen</a>. Rijschool Partner geeft de bovenste plek, de badge en {{ config('leads.plans.school.included') }} aanvragen per maand. De eerste {{ config('leads.plans.school.intro_slots') }} scholen betalen {{ \App\Support\Plans::eur(config('leads.plans.school.intro_price')) }} per maand (nog {{ \App\Support\Plans::introLeft('school') }} plekken), daarna {{ \App\Support\Plans::eur(config('leads.plans.school.price')) }}. Je factureert zelf; het overzicht staat onder Facturen.</p></details>
+            <details class="bh-how"><summary>Hoe werkt dit?</summary><p>Aanmelden kan via <a href="{{ route('schools.join') }}" target="_blank" rel="noopener">/voor-rijscholen</a>. Aanvragen zijn altijd € {{ config('leads.price') }} per stuk (eerste gratis). {{ config('leads.plans.school.name') }} ({{ \App\Support\Plans::eur(config('leads.plans.school.price')) }} per maand) geeft alleen de bovenste plek en het label, geen aanvragen. Je factureert zelf; het overzicht staat onder Facturen.</p></details>
         </div>
         <section class="bh-section">
             <h2>Aangemeld ({{ count($schoolPartners) }})</h2>
@@ -198,7 +198,7 @@
                 <article class="bh-claim {{ ['active' => 'is-ok', 'pending' => 'is-check', 'paused' => ''][$p['status']] ?? '' }}">
                     <div class="bh-claim__top">
                         <div><h3>{{ $p['name'] }}</h3><div class="bh-claim__meta">{{ ! empty($p['city']) ? $p['city'] . ', ' : '' }}werkgebied {{ $p['radius_km'] ?? config('leads.default_radius_km') }} km, aangemeld {{ $when($p['created_at']) }}</div></div>
-                        <span class="bh-pill is-{{ ['active' => 'ok', 'pending' => 'check', 'paused' => 'rejected'][$p['status']] ?? 'email' }}">{{ ['active' => 'Actief', 'pending' => 'Aangemeld', 'paused' => 'Gepauzeerd'][$p['status']] ?? $p['status'] }}{{ ! empty($p['premium']) ? ' · Partner ' . \App\Support\Plans::eur((int) ($p['plan_price'] ?? 0)) : ' · per aanvraag' }}</span>
+                        <span class="bh-pill is-{{ ['active' => 'ok', 'pending' => 'check', 'paused' => 'rejected'][$p['status']] ?? 'email' }}">{{ ['active' => 'Actief', 'pending' => 'Aangemeld', 'paused' => 'Gepauzeerd'][$p['status']] ?? $p['status'] }}{{ ! empty($p['premium']) ? ' · Topper ' . \App\Support\Plans::eur((int) ($p['plan_price'] ?? 0)) : ' · per aanvraag' }}</span>
                     </div>
                     <div class="bh-quick">
                         @if(! empty($p['phone']))<a class="bh-btn" href="tel:{{ $tel($p['phone']) }}">Bellen</a>@endif
@@ -210,12 +210,12 @@
                         <dt>Telefoon</dt><dd>{{ $p['phone'] ?? '-' }}</dd>
                         <dt>CBR-nummer</dt><dd>{{ $p['rijschoolnummer'] ?? '-' }} {!! ! empty($p['cbr_match']) ? '<span class="bh-tick">✓ gevonden bij CBR</span>' : '<b style="color:var(--bad)">niet gevonden bij CBR</b>' !!}</dd>
                         <dt>KvK</dt><dd>{{ $p['kvk'] ?? '-' }}</dd>
-                        <dt>Leads</dt><dd>{{ $p['leads_received'] ?? 0 }} ontvangen, deze maand {{ \App\Support\SchoolPartners::leadsThisMonth($p) }}, volgende {{ \App\Support\SchoolPartners::nextPrice($p) ? '€ ' . \App\Support\SchoolPartners::nextPrice($p) : (! empty($p['premium']) ? 'inbegrepen' : 'gratis') }}</dd>
+                        <dt>Leads</dt><dd>{{ $p['leads_received'] ?? 0 }} ontvangen, deze maand {{ \App\Support\SchoolPartners::leadsThisMonth($p) }}, volgende {{ \App\Support\SchoolPartners::nextPrice($p) ? '€ ' . \App\Support\SchoolPartners::nextPrice($p) : 'gratis' }}</dd>
                         @if($p['status'] === 'active')<dt>Overzicht</dt><dd><a href="{{ \App\Support\PartnerAccess::url('school', $p['id']) }}" target="_blank" rel="noopener">privélink voor de school</a> <small style="color:var(--ink-60)">(stuur mee in je mail)</small></dd>@endif
                     </dl>
                     <div class="bh-actions">
                         @if($p['status'] !== 'active')<form method="post" action="{{ route('beheer.partners.update', $p['id']) }}">@csrf<input type="hidden" name="action" value="activate"><button class="bh-btn bh-btn--go" type="submit">Activeren</button></form>@endif
-                        <form method="post" action="{{ route('beheer.partners.update', $p['id']) }}">@csrf<input type="hidden" name="action" value="premium"><button class="bh-btn" type="submit">{{ ! empty($p['premium']) ? 'Partner uitzetten' : 'Partner aanzetten (' . \App\Support\Plans::eur(\App\Support\Plans::currentPrice('school')) . '/mnd)' }}</button></form>
+                        <form method="post" action="{{ route('beheer.partners.update', $p['id']) }}">@csrf<input type="hidden" name="action" value="premium"><button class="bh-btn" type="submit">{{ ! empty($p['premium']) ? 'Topper uitzetten' : 'Topper aanzetten (' . \App\Support\Plans::eur(\App\Support\Plans::currentPrice('school')) . '/mnd)' }}</button></form>
                         @if($p['status'] === 'active')<form method="post" action="{{ route('beheer.partners.update', $p['id']) }}">@csrf<input type="hidden" name="action" value="pause"><button class="bh-btn bh-btn--quiet" type="submit">Pauzeren</button></form>@endif
                     </div>
                 </article>

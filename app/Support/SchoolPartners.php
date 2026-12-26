@@ -74,16 +74,11 @@ class SchoolPartners
     }
 
     /**
-     * Prijs van de volgende lead voor deze partner. Rijschool Partner (premium): de eerste 'included'
-     * aanvragen per kalendermaand zitten in het abonnement, daarna de losse prijs. Zonder abonnement:
-     * de eerste aanvraag ooit is gratis, daarna de losse prijs (plan 2027, 26-12-2026).
+     * Prijs van de volgende lead voor deze partner: de eerste aanvraag ooit is gratis, daarna de losse
+     * prijs. Ook voor een school met abonnement: dat is een plek, geen aanvragen (Jake 26-12-2026).
      */
     public static function nextPrice(array $p): int
     {
-        if (! empty($p['premium'])) {
-            return self::leadsThisMonth($p) < Plans::get('school')['included'] ? 0 : (int) config('leads.price');
-        }
-
         return ($p['leads_received'] ?? 0) < config('leads.free_first') ? 0 : (int) config('leads.price');
     }
 

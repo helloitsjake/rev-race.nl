@@ -101,14 +101,14 @@ class SchoolPartnerController extends Controller
                 'Rijschool: ' . $partner['name'] . ($cbr ? ' (gevonden bij CBR als ' . $cbr['name'] . ')' : ' (rijschoolnummer NIET gevonden bij CBR)'),
                 'Contact: ' . $partner['contact'] . ', ' . $partner['email'] . ', ' . $partner['phone'],
                 'Werkgebied: ' . $partner['radius_km'] . ' km rond ' . $partner['postcode'],
-                'Pakket: ' . ($partner['premium_interest'] ? 'Rijschool Partner (abonnement)' : 'per aanvraag'), '',
+                'Pakket: ' . ($partner['premium_interest'] ? 'per aanvraag + Topper in je regio' : 'per aanvraag'), '',
                 'Controleren en activeren: ' . route('beheer.index', ['tab' => 'rijscholen']),
             ]), fn ($m) => $m->to(config('revrace.inbox'))->subject('Rijschool aangemeld: ' . $partner['name']));
             Mail::raw(implode("\n", [
                 'Hallo ' . $partner['contact'] . ',', '',
                 'Bedankt voor je aanmelding als leadpartner van RevRace. We controleren je gegevens en activeren je account binnen twee werkdagen. Daarna sturen we je aanvragen van motorleerlingen in jouw werkgebied (' . $partner['radius_km'] . ' km rond ' . $partner['postcode'] . ').', '',
                 $partner['premium_interest']
-                    ? 'Je koos voor ' . \App\Support\Plans::get('school')['name'] . ': ' . \App\Support\Plans::eur(\App\Support\Plans::currentPrice('school')) . ' per maand (excl. btw), met ' . \App\Support\Plans::get('school')['included'] . ' aanvragen per maand inbegrepen. Daarboven € ' . config('leads.price') . ' per aanvraag. Maandelijks opzegbaar.'
+                    ? 'Zo werkt het: elke aanvraag krijg je exclusief. De eerste is gratis, daarna € ' . config('leads.price') . ' per aanvraag (excl. btw). Je koos ook voor ' . \App\Support\Plans::get('school')['name'] . ': ' . \App\Support\Plans::eur(\App\Support\Plans::currentPrice('school')) . ' per maand (excl. btw) voor de bovenste plek in jullie regio. Dat is een plek op de site, geen garantie op aanvragen. Maandelijks opzegbaar.'
                     : 'Zo werkt het: elke aanvraag krijg je exclusief. De eerste is gratis, daarna € ' . config('leads.price') . ' per aanvraag (excl. btw), op een maandfactuur. Geen abonnement en geen vaste kosten.', '',
                 'Vragen? Beantwoord gewoon deze mail.', '',
                 'Groet,', 'Jake van RevRace', 'https://www.rev-race.nl',

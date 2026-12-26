@@ -64,7 +64,7 @@ class PartnerPlansTest extends TestCase
     {
         $this->get('/motorzaken/' . self::SHOP)->assertOk()->assertSee('Proefrit aanvragen bij Adventure Shield', false)->assertSee('/motorzaken/' . self::SHOP . '/proefrit', false)
             ->assertDontSee('partner-badge', false);
-        $this->get('/voor-dealers')->assertOk()->assertSee('Dealer Pro', false)->assertSee('€ 99', false)->assertSee('€ 25', false)->assertSee('Nog 25 van de 25 introductieplekken', false);
+        $this->get('/voor-dealers')->assertOk()->assertSee('Dealer Pro', false)->assertSee('€ 199', false)->assertSee('€ 35', false)->assertSee('geen garantie op aanvragen', false)->assertDontSee('introductieplekken', false);
     }
 
     public function test_proefrit_zonder_claim_gaat_als_concept_naar_hello_en_eerste_is_gratis(): void
@@ -79,18 +79,20 @@ class PartnerPlansTest extends TestCase
         $this->assertStringContainsString('Deze eerste aanvraag is gratis', $d['body']);
         $this->assertStringContainsString('CFMoto 450MT', $d['body']);
         $this->ride('lisa@example.nl');
-        $this->assertSame(25, TestRides::all()->firstWhere('email', 'lisa@example.nl')['price']);
+        $this->assertSame(35, TestRides::all()->firstWhere('email', 'lisa@example.nl')['price']);
         $this->get(route('testride.thanks'))->assertOk();
     }
 
-    public function test_dealer_pro_heeft_vijf_proefritten_inbegrepen_en_staat_bovenaan(): void
+    public function test_dealer_pro_is_een_plek_en_staat_bovenaan(): void
     {
         $this->verify(pro: true);
-        $this->assertSame(99, VerifiedShops::all()[self::SHOP]['plan_price']);
+        $this->assertSame(199, VerifiedShops::all()[self::SHOP]['plan_price']);
         $this->ride();
+        $this->ride('lisa@example.nl');
         $d = MailDrafts::$fake[0];
         $this->assertSame('eigenaar@example.nl', $d['to']);
-        $this->assertStringContainsString('inbegrepen in jullie Dealer Pro', $d['body']);
+        $this->assertStringContainsString('eerste proefritaanvraag', $d['body']);
+        $this->assertSame(35, TestRides::all()->firstWhere('email', 'lisa@example.nl')['price']);
         $this->get('/motorzaken/' . self::SHOP)->assertSee('partner-badge', false);
         $this->get('/merken/cfmoto/dealers')->assertOk()->assertSee('RevRace-partner · Officiële dealer', false);
     }
@@ -109,7 +111,7 @@ class PartnerPlansTest extends TestCase
         $this->ride();
         $url = PartnerAccess::url('dealer', self::SHOP);
         $this->assertSame($url, PartnerAccess::url('dealer', self::SHOP));
-        $res = $this->get($url)->assertOk()->assertSee('Adventure Shield', false)->assertSee('van 5 inbegrepen', false)->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $res = $this->get($url)->assertOk()->assertSee('Adventure Shield', false)->assertSee('Proefritaanvragen', false)->assertHeader('X-Robots-Tag', 'noindex, nofollow');
         $this->assertStringNotContainsString('kees@example.nl', $res->getContent());
         $this->get('/partner/' . str_repeat('a', 32))->assertNotFound();
         // Vervangen maakt de oude link ongeldig.
@@ -134,7 +136,7 @@ class PartnerPlansTest extends TestCase
         $p = SchoolPartners::create(['name' => 'Wierenga', 'email' => 'a@example.nl', 'rijschoolnummer' => '6231A1', 'status' => 'active']);
         SchoolPartners::countLead($p['id'], 40);
         $rows = \App\Support\Billing::month(now()->format('Y-m'));
-        $this->assertSame(99, $rows->firstWhere('name', 'Adventure Shield')['total']);
+        $this->assertSame(199, $rows->firstWhere('name', 'Adventure Shield')['total']);
         $this->assertSame(40, $rows->firstWhere('name', 'Wierenga')['total']);
     }
 

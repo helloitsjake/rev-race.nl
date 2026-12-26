@@ -2,9 +2,9 @@
 
 @php
     /*
-     * Voor rijscholen. 9-12-2026: leadmachine (exclusief, per lead). 26-12-2026 (plan 2027): drie
-     * pakketten. Gratis vermelding voor elke school, per aanvraag (eerste gratis), of Rijschool Partner
-     * met aanvragen inbegrepen. Prijzen uit config/leads.php, introductieplekken uit Plans.
+     * Voor rijscholen. 9-12-2026: leadmachine (exclusief, per lead). 26-12-2026 (plan 2027): gratis
+     * vermelding voor elke school, aanvragen altijd per stuk (eerste gratis), en los daarvan een
+     * abonnement voor de bovenste plek, zonder garantie op aanvragen. Prijzen uit config/leads.php.
      */
     $price = config('leads.price');
     $plan = \App\Support\Plans::get('school');
@@ -21,14 +21,14 @@
         ['title' => 'Kosten', 'items' => [
             ['q' => 'Staat mijn rijschool ook gratis op RevRace?', 'a' => 'Ja. Elke motorrijschool met examens bij het CBR staat op RevRace met een eigen pagina en de slagingspercentages. Dat blijft zo, ook als je niets afneemt. Alleen aanvragen sturen we door naar scholen die meedoen.'],
             ['q' => 'Wat kost een losse aanvraag?', 'a' => 'De eerste is gratis. Daarna ' . $eur($price) . ' per aanvraag, exclusief btw, op één factuur per maand. Geen abonnement en geen opstartkosten.'],
-            ['q' => 'Wat krijg ik met ' . $plan['name'] . '?', 'a' => 'De bovenste plek in de rijschoolvinder en op de plaatspagina\'s in jouw regio, het label RevRace-partner, ' . $plan['included'] . ' aanvragen per maand inbegrepen en een eigen overzicht met weergaven en aanvragen. Daarboven betaal je ' . $eur($price) . ' per aanvraag. Het kost ' . $eur($plan['price']) . ' per maand' . ($isIntro ? '; de eerste ' . $plan['intro_slots'] . ' scholen betalen ' . $eur($plan['intro_price']) . ', vast voor het eerste jaar' : '') . '. Maandelijks opzegbaar.'],
+            ['q' => 'Wat krijg ik met ' . $plan['name'] . '?', 'a' => 'De bovenste plek in de rijschoolvinder en op de plaatspagina\'s in jouw regio, een opvallende kaart met het label RevRace-partner en een eigen overzicht met weergaven en aanvragen. Het kost ' . $eur($now) . ' per maand, maandelijks opzegbaar. Het is een advertentieplek: we garanderen geen aanvragen, en aanvragen betaal je los, ' . $eur($price) . ' per stuk.'],
             ['q' => 'Kan ik mijn slagingspercentage laten aanpassen of weghalen?', 'a' => 'Nee. De cijfers komen van het CBR en zijn voor iedereen hetzelfde. Partners staan hoger en hebben een label, maar de cijfers en de volgorde op slagingspercentage zijn nooit te koop.'],
         ]],
     ]);
 @endphp
 
 @section('title', 'Nieuwe motorleerlingen voor je rijschool | RevRace')
-@section('description', 'Exclusieve proeflesaanvragen uit jouw regio. Eerste gratis, daarna € ' . $price . ' per aanvraag, of Rijschool Partner met ' . $plan['included'] . ' aanvragen per maand.')
+@section('description', 'Exclusieve proeflesaanvragen uit jouw regio: de eerste gratis, daarna € ' . $price . ' per aanvraag. Geen vaste kosten. Bovenaan staan kan los.')
 @section('robots', 'index, follow')
 @section('bodyClass', 'home-photo')
 
@@ -36,7 +36,7 @@
     @include('platform._hero', [
         'crumbs' => [['Motorrijschool vinden', route('finders.schools')], ['Voor rijscholen', null]],
         'title' => 'Nieuwe motorleerlingen voor je rijschool',
-        'lead' => 'Mensen die hun motorrijbewijs willen halen, uit jouw regio, exclusief voor jou. Per aanvraag of met een vast pakket.',
+        'lead' => 'Mensen die hun motorrijbewijs willen halen, uit jouw regio, exclusief voor jou. Je betaalt alleen per aanvraag.',
         'photo' => ['base' => 'images/pagina/a2', 'widths' => [800, 1200], 'pos' => '50% 45%'],
         'stats' => [
             ['label' => 'Motorrijscholen op RevRace', 'value' => $tot['schools']],
@@ -50,7 +50,7 @@
     <section class="chapter chapter--tight" id="pakketten">
         <div class="wrap">
             <h2>Kies hoe je meedoet</h2>
-            <p class="lede">Elke school staat gratis op RevRace. Wil je ook nieuwe leerlingen ontvangen, dan kies je per aanvraag of een vast pakket. Bedragen exclusief btw.</p>
+            <p class="lede">Elke school staat gratis op RevRace. Nieuwe leerlingen betaal je per aanvraag; bovenaan staan is een losse keuze. Bedragen exclusief btw.</p>
             @include('partials.school-plans', ['join' => route('schools.join')])
         </div>
     </section>
@@ -61,7 +61,7 @@
             <div class="guide-cards">
                 <article class="guide-card"><span class="guide-card__k">1 · Aanvraag</span><h3>Iemand wil motorrijden</h3><p>Op RevRace kiezen bezoekers hun eerste motor, rekenen ze kosten uit en zoeken ze een rijschool. Wie een rijschool zoekt, laat postcode, rijbewijs en startmoment achter.</p></article>
                 <article class="guide-card is-hot"><span class="guide-card__k">2 · Exclusief</span><h3>Alleen jij krijgt hem</h3><p>De aanvraag gaat naar één rijschool in de buurt. Jij belt de leerling, zonder dat tien andere scholen dat ook doen.</p></article>
-                <article class="guide-card"><span class="guide-card__k">3 · Betalen</span><h3>Per aanvraag of pakket</h3><p>De eerste is gratis. Daarna {{ $eur($price) }} per aanvraag, of {{ $plan['included'] }} per maand inbegrepen als partner. Klopt een aanvraag niet, dan vervalt hij.</p></article>
+                <article class="guide-card"><span class="guide-card__k">3 · Betalen</span><h3>Alleen per aanvraag</h3><p>De eerste is gratis. Daarna {{ $eur($price) }} per aanvraag op een maandfactuur. Klopt een aanvraag niet, dan vervalt hij.</p></article>
             </div>
             <div class="guide-cta" style="margin-top:22px">
                 <div><b>Rekensom</b><span>Een motorleerling neemt gemiddeld zo'n {{ config('guides.cbr.lessons') }} lessen. Bij € {{ config('guides.cbr.lesson_price') }} per les is dat ruim € {{ number_format(config('guides.cbr.lessons') * config('guides.cbr.lesson_price'), 0, ',', '.') }} omzet, voor een aanvraag van {{ $eur($price) }}.</span></div>
@@ -101,9 +101,9 @@
                         </div>
                         <div class="claim__checks">
                             <fieldset class="plan-choice">
-                                <legend>Pakket</legend>
-                                <label><input type="radio" name="premium" value="0" @checked(! old('premium', request('pakket') === 'partner'))><b>Per aanvraag</b><span>Eerste gratis, daarna {{ $eur($price) }}</span></label>
-                                <label><input type="radio" name="premium" value="1" @checked(old('premium', request('pakket') === 'partner'))><b>{{ $plan['name'] }}</b><span>{{ $eur($now) }} per maand, {{ $plan['included'] }} aanvragen inbegrepen</span></label>
+                                <legend>Wat wil je?</legend>
+                                <label><input type="radio" name="premium" value="0" @checked(! old('premium', request('pakket') === 'partner'))><b>Alleen aanvragen</b><span>Eerste gratis, daarna {{ $eur($price) }} per stuk</span></label>
+                                <label><input type="radio" name="premium" value="1" @checked(old('premium', request('pakket') === 'partner'))><b>Aanvragen + {{ $plan['name'] }}</b><span>Plus {{ $eur($now) }} per maand voor de bovenste plek</span></label>
                             </fieldset>
                             <label class="claim__check"><input type="checkbox" name="terms" value="1" required @checked(old('terms'))> <span>Ik ga akkoord met het gekozen pakket (bedragen excl. btw); ik neem binnen {{ config('leads.reassign_hours') }} uur contact op met een aanvrager, gebruik de gegevens alleen voor contact over lessen en verwijder ze als het niets wordt.</span></label>
                         </div>
