@@ -156,7 +156,7 @@ class SitemapController extends Controller
     }
 
     /** Pagina's zelf (20-12-2026) of de CBR-data, of een school die van de site ging: de laatste telt. */
-    public const SCHOOLS_TEMPLATE_CHANGED = '2026-12-20T12:00:00+01:00';
+    public const SCHOOLS_TEMPLATE_CHANGED = '2026-12-26T14:56:00+01:00';
 
     private function schoolsLastmod(): ?string
     {
@@ -179,7 +179,7 @@ class SitemapController extends Controller
      * Google vertrouwt lastmod alleen zolang die klopt.
      * 20-12-2026: FAQ per zaak, nieuwe titles en descriptions, openingstijden-fix.
      */
-    public const SHOPS_TEMPLATE_CHANGED = '2026-12-20T08:40:00+01:00';
+    public const SHOPS_TEMPLATE_CHANGED = '2026-12-26T14:56:00+01:00';
 
     private function shopsLastmod(): ?string
     {
