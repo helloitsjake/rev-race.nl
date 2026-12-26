@@ -42,7 +42,7 @@ class VerifiedShops
         self::$cache = null;
     }
 
-    /** Premium (9-12-2026): uitgelicht en hoger in de vinder, € 50 per maand (zelf factureren). */
+    /** Dealer Pro (plan 2027; was premium van 9-12-2026): uitgelicht en bovenaan, zie Plans. */
     public static function isPremium(array|string $shop): bool
     {
         $key = is_array($shop) ? ShopStats::key($shop) : $shop;
@@ -52,9 +52,11 @@ class VerifiedShops
 
     public static function togglePremium(string $key): void
     {
-        JsonFile::update(self::path(), function (array $all) use ($key) {
+        // Buiten het schrijfslot berekenen: Plans leest dit bestand ook (flock zou op zichzelf wachten).
+        $change = self::isPremium($key) ? Plans::stop() : Plans::start('dealer');
+        JsonFile::update(self::path(), function (array $all) use ($key, $change) {
             if (isset($all[$key])) {
-                $all[$key]['premium'] = empty($all[$key]['premium']);
+                $all[$key] = array_merge($all[$key], $change);
             }
 
             return $all;

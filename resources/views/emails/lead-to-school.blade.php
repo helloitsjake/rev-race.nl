@@ -9,7 +9,7 @@ Postcode: {!! $lead['postcode'] !!}{!! ! empty($lead['city']) ? ' (' . $lead['ci
 Rijbewijs: {!! config('leads.licence')[$lead['licence']] ?? $lead['licence'] !!}
 Wil beginnen: {!! config('leads.start')[$lead['start']] ?? $lead['start'] !!}
 
-Kosten: {!! $price === 0 ? 'gratis, dit is jullie eerste lead via RevRace.' : '€ ' . $price . ' (excl. btw), op de maandfactuur.' !!}
+Kosten: {!! $price === 0 ? (! empty($partner['premium']) ? 'inbegrepen in jullie abonnement Rijschool Partner.' : 'gratis, dit is jullie eerste lead via RevRace.') : '€ ' . $price . ' (excl. btw), op de maandfactuur.' !!}
 
 Spelregels
 - Neem binnen {!! config('leads.reassign_hours') !!} uur contact op met de aanvrager.

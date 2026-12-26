@@ -19,7 +19,41 @@ class SchoolPartnerController extends Controller
 {
     public function show(): View
     {
-        return view('finders.voor-rijscholen', ['schoolCount' => count($this->schools())]);
+        // ?nr=1234A5 (vanaf de verkooppagina per school): formulier alvast invullen.
+        $s = \App\Support\DrivingSchools::find(strtoupper((string) request('nr')));
+
+        return view('finders.voor-rijscholen', [
+            'schoolCount' => count($this->schools()),
+            'prefill' => $s ? ['rijschoolnummer' => $s['rijschoolnummer'], 'name' => $s['name'], 'postcode' => $s['postcode'] ?? ''] : [],
+        ]);
+    }
+
+    /**
+     * Verkooppagina per school (plan 2027, 26-12-2026): hun eigen CBR-cijfers naast het gemiddelde,
+     * hun plek in de provincie, en de pakketten. Voor in de mail of het belgesprek; noindex en niet in
+     * de sitemap. Alleen openbare CBR-cijfers, niets wat de school niet zelf ook kan zien.
+     */
+    public function pitch(string $nr): View
+    {
+        abort_unless(config('leads.enabled'), 404);
+        $s = \App\Support\DrivingSchools::find(strtoupper($nr));
+        abort_unless($s, 404);
+        $key = \App\Support\ShopStats::SCHOOL_PREFIX . \App\Support\DrivingSchools::citySlug($s) . '/' . \App\Support\DrivingSchools::slug($s);
+        $nearby = \App\Support\DrivingSchools::all()
+            ->reject(fn ($o) => $o['rijschoolnummer'] === $s['rijschoolnummer'])
+            ->filter(fn ($o) => ! empty($o['lat']) && ! empty($s['lat']) && \App\Support\PlatformData::km($s, $o) <= config('leads.default_radius_km'))
+            ->count();
+
+        return view('finders.voor-rijschool', [
+            'school' => $s,
+            'avd' => \App\Support\DrivingSchools::exam($s, 'AVD'),
+            'avb' => \App\Support\DrivingSchools::exam($s, 'AVB'),
+            'rank' => \App\Support\DrivingSchools::provinceRank($s),
+            'totals' => \App\Support\DrivingSchools::totals(),
+            'views' => \App\Support\ShopStats::month(now()->format('Y-m'), $key)['view'],
+            'nearby' => $nearby,
+            'isPartner' => \App\Support\DrivingSchools::partner($s['rijschoolnummer']) !== null,
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -67,13 +101,15 @@ class SchoolPartnerController extends Controller
                 'Rijschool: ' . $partner['name'] . ($cbr ? ' (gevonden bij CBR als ' . $cbr['name'] . ')' : ' (rijschoolnummer NIET gevonden bij CBR)'),
                 'Contact: ' . $partner['contact'] . ', ' . $partner['email'] . ', ' . $partner['phone'],
                 'Werkgebied: ' . $partner['radius_km'] . ' km rond ' . $partner['postcode'],
-                'Interesse premium: ' . ($partner['premium_interest'] ? 'JA' : 'nee'), '',
+                'Pakket: ' . ($partner['premium_interest'] ? 'Rijschool Partner (abonnement)' : 'per aanvraag'), '',
                 'Controleren en activeren: ' . route('beheer.index', ['tab' => 'rijscholen']),
             ]), fn ($m) => $m->to(config('revrace.inbox'))->subject('Rijschool aangemeld: ' . $partner['name']));
             Mail::raw(implode("\n", [
                 'Hallo ' . $partner['contact'] . ',', '',
                 'Bedankt voor je aanmelding als leadpartner van RevRace. We controleren je gegevens en activeren je account binnen twee werkdagen. Daarna sturen we je aanvragen van motorleerlingen in jouw werkgebied (' . $partner['radius_km'] . ' km rond ' . $partner['postcode'] . ').', '',
-                'Zo werkt het: elke aanvraag krijg je exclusief. De eerste is gratis, daarna € ' . config('leads.price') . ' per aanvraag (excl. btw), op een maandfactuur. Geen abonnement en geen vaste kosten.', '',
+                $partner['premium_interest']
+                    ? 'Je koos voor ' . \App\Support\Plans::get('school')['name'] . ': ' . \App\Support\Plans::eur(\App\Support\Plans::currentPrice('school')) . ' per maand (excl. btw), met ' . \App\Support\Plans::get('school')['included'] . ' aanvragen per maand inbegrepen. Daarboven € ' . config('leads.price') . ' per aanvraag. Maandelijks opzegbaar.'
+                    : 'Zo werkt het: elke aanvraag krijg je exclusief. De eerste is gratis, daarna € ' . config('leads.price') . ' per aanvraag (excl. btw), op een maandfactuur. Geen abonnement en geen vaste kosten.', '',
                 'Vragen? Beantwoord gewoon deze mail.', '',
                 'Groet,', 'Jake van RevRace', 'https://www.rev-race.nl',
             ]), fn ($m) => $m->to($partner['email'])->replyTo(config('revrace.inbox'))->subject('Je aanmelding als leadpartner van RevRace'));

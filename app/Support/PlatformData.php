@@ -144,9 +144,21 @@ class PlatformData
             ->values();
     }
 
+    /**
+     * Dealers van een merk, met de sleutel van hun zaakpagina erbij (26-12-2026), zodat een Dealer Pro
+     * ook op de merkpagina bovenaan staat met het partnerlabel.
+     */
     public static function dealersForBrand(string $brand): Collection
     {
-        return self::dealers()->where('brand', $brand)->sortBy([['province', 'asc'], ['city', 'asc']])->values();
+        $shops = self::allShops()->where('official', true)->keyBy(fn ($d) => self::shopKey($d));
+
+        return self::dealers()->where('brand', $brand)
+            ->map(function ($d) use ($shops) {
+                $shop = $shops->get(self::shopKey($d));
+
+                return $shop ? $d + ['city_slug' => $shop['city_slug'], 'slug' => $shop['slug']] : $d;
+            })
+            ->sortBy([['province', 'asc'], ['city', 'asc']])->values();
     }
 
     public static function dealerSource(string $brand): ?string

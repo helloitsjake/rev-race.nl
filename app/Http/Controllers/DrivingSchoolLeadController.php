@@ -58,7 +58,8 @@ class DrivingSchoolLeadController extends Controller
         ];
         // Proefles bij een gekozen rijschool (9-12-2026): de aanvraag gaat altijd naar die school.
         $school = DrivingSchools::find($data['school'] ?? null);
-        if ($school && DrivingSchools::isRemoved($school['rijschoolnummer'])) {
+        if ($school && ! DrivingSchools::acceptsLeads($school['rijschoolnummer'])) {
+            // Geen aanvragen (26-12-2026): de aanvraag komt bij RevRace, wij zoeken een school in de buurt.
             $school = null;
         }
         if ($school) {
@@ -141,15 +142,16 @@ class DrivingSchoolLeadController extends Controller
     {
         abort_unless(config('leads.enabled'), 404);
         $school = DrivingSchools::find(strtoupper($nummer));
-        abort_unless($school && ! DrivingSchools::isRemoved($school['rijschoolnummer']), 404);
+        abort_unless($school, 404);
 
         return redirect()->to(DrivingSchools::url($school) . '#rijschool', 301);
     }
 
     /**
      * Concept in hello@ aan de gekozen school (9-12-2026). Tekst hangt af van de situatie:
-     * partner (eerste gratis, daarna prijs per lead), eerste aanvraag van een niet-partner (gratis plus
-     * aanbod), of een volgende aanvraag van een niet-partner (aanmelden of van de site).
+     * partner (abonnement of per aanvraag), eerste aanvraag van een niet-partner (gratis plus aanbod), of
+     * een volgende aanvraag van een niet-partner (aanmelden, anders geen aanvragen meer; de school blijft
+     * zichtbaar met haar cijfers, plan 2027 van 26-12-2026).
      */
     private function draftForSchool(array $lead, array $school): void
     {
@@ -158,6 +160,8 @@ class DrivingSchoolLeadController extends Controller
         $partner = DrivingSchools::partner($nr);
         $email = $partner['email'] ?? ($school['email'] ?? null);
         $price = config('leads.price');
+        $plan = \App\Support\Plans::get('school');
+        $planNow = \App\Support\Plans::currentPrice('school');
         $licence = config('leads.licence')[$lead['licence']] ?? $lead['licence'];
         $start = config('leads.start')[$lead['start']] ?? $lead['start'];
 
@@ -165,26 +169,27 @@ class DrivingSchoolLeadController extends Controller
             $p = SchoolPartners::nextPrice($partner);
             $situation = 'partner';
             $intro = 'Er is een nieuwe aanvraag voor een proefles bij ' . $school['name'] . ' binnengekomen via RevRace. De aanvrager koos zelf voor jullie.';
-            $deal = $p ? 'Kosten: € ' . $price . ' (excl. btw), op de maandfactuur.' : 'Kosten: gratis, dit is jullie eerste lead via RevRace.';
-            SchoolPartners::update($partner['id'], fn ($x) => array_merge($x, ['leads_received' => ($x['leads_received'] ?? 0) + 1]));
+            $deal = $p ? 'Kosten: € ' . $price . ' (excl. btw), op de maandfactuur.' : (! empty($partner['premium']) ? 'Kosten: inbegrepen in jullie abonnement Rijschool Partner.' : 'Kosten: gratis, dit is jullie eerste lead via RevRace.');
+            SchoolPartners::countLead($partner['id'], $p);
         } elseif ($n === 1) {
             $situation = 'eerste';
             $intro = 'Via RevRace, het motorplatform waar je ' . $school['name'] . ' vindt in onze rijschoolvinder, heeft iemand een proefles bij jullie aangevraagd. De aanvrager koos zelf voor jullie.';
             $deal = implode("\n", [
                 'Deze eerste aanvraag is gratis, zonder verplichtingen.',
                 '',
-                'Wil je vaker nieuwe motorleerlingen via RevRace? Meld je dan aan als leadpartner: je betaalt € ' . $price . ' per aanvraag, alleen als er een binnenkomt. Geen abonnement, geen vaste kosten.',
-                'Wil je hoger en uitgelicht in de rijschoolvinder staan, dan kan dat voor € ' . config('leads.premium_price') . ' per maand.',
+                'Wil je vaker nieuwe motorleerlingen via RevRace? Dat kan op twee manieren:',
+                '- Per aanvraag: € ' . $price . ' (excl. btw), alleen als er een binnenkomt. Geen vaste kosten.',
+                '- ' . $plan['name'] . ': ' . \App\Support\Plans::eur($planNow) . ' per maand' . ($planNow < $plan['price'] ? ' (introductieprijs voor de eerste ' . $plan['intro_slots'] . ' scholen, vast voor een jaar)' : '') . ', met ' . $plan['included'] . ' aanvragen per maand inbegrepen, de bovenste plek in jullie regio en het label RevRace-partner.',
                 '',
-                'Aanmelden: ' . route('schools.join'),
+                'Alles op een rij: ' . route('schools.join'),
             ]);
         } else {
             $situation = 'volgende';
             $intro = 'Er is opnieuw een aanvraag voor een proefles bij ' . $school['name'] . ' binnengekomen via RevRace (aanvraag ' . $n . '). We sturen hem door, want de aanvrager koos zelf voor jullie.';
             $deal = implode("\n", [
-                'De eerste aanvraag was gratis. Vanaf nu kost een aanvraag € ' . $price . ' (excl. btw), en daarvoor meld je je aan als leadpartner: ' . route('schools.join'),
+                'De eerste aanvraag was gratis. Vanaf nu kost een aanvraag € ' . $price . ' (excl. btw), of je kiest voor ' . $plan['name'] . ' (' . \App\Support\Plans::eur($planNow) . ' per maand, ' . $plan['included'] . ' aanvragen inbegrepen). Aanmelden: ' . route('schools.join'),
                 '',
-                'Meld je je niet aan, dan halen we ' . $school['name'] . ' uit de rijschoolvinder van RevRace en sturen we geen aanvragen meer door.',
+                'Meld je je niet aan, dan blijft ' . $school['name'] . ' gewoon met de CBR-cijfers op RevRace staan, maar sturen we geen aanvragen meer door. Die gaan dan naar een andere school in de buurt.',
             ]);
         }
 
@@ -205,7 +210,7 @@ class DrivingSchoolLeadController extends Controller
             '',
             'De aanvrager heeft toestemming gegeven om deze gegevens met jullie te delen. Gebruik ze alleen om contact op te nemen over lessen, en verwijder ze als het niets wordt.',
             '',
-            'Liever geen aanvragen via RevRace? Laat het weten, dan halen we jullie uit de rijschoolvinder.',
+            'Liever geen aanvragen via RevRace? Laat het weten, dan sturen we er geen meer door.',
             '',
             'Groet,',
             'Jake van RevRace',
@@ -214,11 +219,12 @@ class DrivingSchoolLeadController extends Controller
 
         $subject = ($situation === 'volgende' ? 'Weer een proefles-aanvraag' : 'Proefles-aanvraag') . ' via RevRace: ' . $lead['name'] . ' (' . $lead['postcode'] . ')';
         $ok = MailDrafts::put($email ?: config('revrace.inbox'), $subject, $body, config('revrace.inbox'));
-        LeadBook::update($lead['id'], function ($l) use ($ok, $situation, $email, $partner, $price) {
+        $leadPrice = $p ?? 0;
+        LeadBook::update($lead['id'], function ($l) use ($ok, $situation, $email, $partner, $leadPrice) {
             $l['status'] = 'sent';
             $l['draft'] = ['ok' => $ok, 'situation' => $situation, 'to' => $email, 'at' => now()->toIso8601String()];
             if ($partner) {
-                $l['assignments'][] = ['partner' => $partner['id'], 'name' => $partner['name'], 'price' => SchoolPartners::nextPrice($partner) ? $price : 0, 'at' => now()->toIso8601String()];
+                $l['assignments'][] = ['partner' => $partner['id'], 'name' => $partner['name'], 'price' => $leadPrice, 'at' => now()->toIso8601String()];
             }
             $l['log'][] = ['at' => now()->toIso8601String(), 'what' => ($ok ? 'Concept klaargezet' : 'Concept MISLUKT') . ' voor ' . $l['school_name'] . ' (' . $situation . ')'];
 

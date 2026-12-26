@@ -2,6 +2,8 @@
 
 @php
     $verified = \App\Support\VerifiedShops::has($shop);
+    $isPartner = \App\Support\VerifiedShops::isPremium($shop);
+    $testRide = \App\Http\Controllers\TestRideController::offers($shop);
     /*
      * Pagina per motorzaak (7-12-2026). Doel: gevonden worden op de naam van de zaak ("{naam}
      * openingstijden", "{naam} {plaats}") en de bezoeker verder helpen: route, website, zaken in de
@@ -130,14 +132,16 @@
                 ]))])
                 <span class="shophero__kind is-{{ $d['official'] ? 'official' : ($d['type'] ?? 'motorzaak') }}">{{ $d['kind_label'] }}@if($brands) · {{ implode(', ', $brands) }}@endif</span>
                 <h1>{{ $d['name'] }}</h1>
+                @if($isPartner)<span class="partner-badge" title="Deze zaak werkt samen met RevRace">@include('platform._verified-icon')RevRace-partner</span>@endif
                 @if($verified)<span class="shop-verified" title="Deze zaak heeft zijn vermelding geclaimd en is door RevRace gecontroleerd">@include('platform._verified-icon')Geverifieerd</span>@endif
                 <address class="shophero__addr">{{ $d['street'] ?? '' }}@if(! empty($d['street']))<br>@endif{{ $d['postcode'] ?? '' }} {{ $d['city'] }}</address>
                 <div class="shophero__actions">
+                    @if($testRide)<a class="btn btn--red" href="#proefrit" data-cta="proefrit" data-stat="proefrit">Proefrit aanvragen</a>@endif
                     @if($siteOut)
-                        <a class="btn btn--primary" href="{{ $siteOut }}" target="_blank" rel="noopener" data-stat="website">Naar de website <svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7"/></svg></a>
+                        <a class="btn {{ $testRide ? 'btn--ghost' : 'btn--primary' }}" href="{{ $siteOut }}" target="_blank" rel="noopener" data-stat="website">Naar de website <svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7"/></svg></a>
                         <a class="btn btn--ghost" href="{{ $route }}" target="_blank" rel="noopener" data-stat="route">Route plannen</a>
                     @else
-                        <a class="btn btn--primary" href="{{ $route }}" target="_blank" rel="noopener" data-stat="route">Route plannen</a>
+                        <a class="btn {{ $testRide ? 'btn--ghost' : 'btn--primary' }}" href="{{ $route }}" target="_blank" rel="noopener" data-stat="route">Route plannen</a>
                     @endif
                     @if(! empty($d['phone']))<a class="btn btn--ghost" href="tel:{{ preg_replace('/[^0-9+]/', '', $d['phone']) }}" data-stat="phone">Bellen</a>@endif
                 </div>
@@ -186,11 +190,16 @@
                         <h3>Is dit jouw zaak?</h3>
                         <p>Claim gratis je vermelding: pas je gegevens aan, krijg het vinkje Geverifieerd en ontvang elke maand hoe vaak je pagina bekeken is.</p>
                         <a class="btn btn--ghost" href="{{ route('platform.dealers.claim', [$d['province_slug'], $d['city_slug'], $d['slug']]) }}">Zaak claimen</a>
+                        <a class="accent" href="{{ route('shops.join') }}" style="display:inline-block;margin-top:10px">Bovenaan staan met Dealer Pro</a>
                     </div>
                 @endif
             </aside>
         </div>
     </section>
+
+    @if($testRide)
+        @include('partials.proefrit', ['shop' => $d, 'brands' => $brands])
+    @endif
 
     @if($nearby->isNotEmpty())
         <section class="chapter chapter--tight shopnear">

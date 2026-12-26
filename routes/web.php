@@ -42,6 +42,11 @@ Route::post('/rijschool-aanvraag', [\App\Http\Controllers\DrivingSchoolLeadContr
     ->middleware('throttle:5,1')
     ->name('leads.store');
 Route::get('/rijschool-aanvraag/bedankt', [\App\Http\Controllers\DrivingSchoolLeadController::class, 'thanks'])->name('leads.thanks');
+// Proefritaanvraag bij een motorzaak (plan 2027, 26-12-2026). Formulier staat op gecachte pagina's: geen CSRF (zie bootstrap/app.php).
+Route::post('/motorzaken/{provincie}/{plaats}/{zaak}/proefrit', [\App\Http\Controllers\TestRideController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('testride.store');
+Route::get('/proefrit/bedankt', [\App\Http\Controllers\TestRideController::class, 'thanks'])->name('testride.thanks');
 Route::get('/kennis', [PageController::class, 'kennis'])->middleware('cache.public:1800,3600,86400')->name('kennis.index');
 Route::get('/kennis/{article}', [PageController::class, 'kennisShow'])->middleware('cache.public:1800,3600,86400')->name('kennis.show');
 Route::get('/over-ons', [PageController::class, 'about'])->middleware('cache.public:3600,86400,604800')->name('about');
@@ -182,12 +187,18 @@ Route::get('/kenteken-check/{kenteken}', [\App\Http\Controllers\KentekenControll
 // Gidsen (9-12-2026): motorrijbewijs, MOTORbeurs Utrecht, wegenbelasting motor.
 Route::controller(\App\Http\Controllers\GuideController::class)->middleware('cache.public:3600,86400,604800')->group(function (): void {
     Route::get('/motorrijbewijs', 'licence')->name('guides.licence');
+    Route::get('/motorrijbewijs/{page}', 'licencePage')->where('page', 'kosten|examen|lessen')->name('guides.licence.page');
+    Route::get('/slagingspercentage-motorrijschool', 'passRates')->name('guides.passrates');
     Route::get('/motorbeurs-utrecht', 'fair')->name('guides.fair');
     Route::get('/wegenbelasting-motor', 'roadTax')->name('guides.roadtax');
     Route::get('/motorkaart-van-nederland', 'map')->name('guides.map');
 });
 // Leadmachine (9-12-2026): rijscholen melden zich aan als leadpartner. Niet publiek gecachet (formulier met CSRF).
 Route::get('/voor-rijscholen', [\App\Http\Controllers\SchoolPartnerController::class, 'show'])->name('schools.join');
+// Partneroverzicht via privélink (26-12-2026). Niet gecachet, niet geïndexeerd.
+Route::get('/partner/{token}', [\App\Http\Controllers\PartnerDashboardController::class, 'show'])->where('token', '[a-f0-9]{32}')->middleware('throttle:30,1')->name('partner.dashboard');
+Route::view('/voor-dealers', 'platform.voor-dealers')->middleware('cache.public:3600,86400,604800')->name('shops.join');
+Route::get('/voor-rijscholen/{nummer}', [\App\Http\Controllers\SchoolPartnerController::class, 'pitch'])->where('nummer', '[0-9]{4}[A-Za-z][0-9]')->middleware('cache.public:1800,3600,86400')->name('schools.pitch');
 Route::post('/voor-rijscholen', [\App\Http\Controllers\SchoolPartnerController::class, 'store'])->middleware('throttle:5,1')->name('schools.join.store');
 
 // Proefles aanvragen bij één rijschool (9-12-2026). Formulier zonder CSRF (rijschool-aanvraag is uitgezonderd), dus cachebaar.

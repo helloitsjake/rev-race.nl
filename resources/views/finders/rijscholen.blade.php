@@ -70,7 +70,7 @@
 
     <section class="chapter chapter--tight">
         <div class="wrap guide-cta">
-            <div><b>Heb je een motorrijschool?</b><span>Ontvang exclusieve aanvragen van motorleerlingen uit jouw regio. De eerste is gratis, daarna € {{ config('leads.price') }} per lead.</span></div>
+            <div><b>Heb je een motorrijschool?</b><span>Ontvang exclusieve aanvragen van motorleerlingen uit jouw regio. De eerste is gratis, daarna € {{ config('leads.price') }} per aanvraag, of een vast pakket.</span></div>
             <a class="btn btn--ghost" href="{{ route('schools.join') }}">Voor rijscholen</a>
         </div>
     </section>

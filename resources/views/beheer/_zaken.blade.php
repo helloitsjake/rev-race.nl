@@ -11,6 +11,18 @@
     </div>
 </section>
 <section class="bh-section">
+    <h2>Proefritaanvragen ({{ $testRides->count() }})</h2>
+    @if($testRides->isEmpty())
+        <div class="bh-empty">Nog geen proefritaanvragen. Ze komen binnen via het formulier op de pagina van een zaak; het concept staat dan in je mailbox.</div>
+    @else
+        <div class="bh-list">
+            @foreach($testRides as $r)
+                <div class="bh-item"><span class="bh-item__t"><b>{{ $r['shop_name'] }}</b><small>{{ $r['model'] ?: 'geen model' }} · {{ config('leads.testride.when')[$r['when']] ?? $r['when'] }} · {{ $r['price'] ? '€ ' . $r['price'] : ($r['plan'] === 'pro' ? 'inbegrepen' : 'gratis') }}{{ empty($r['draft']['to']) ? ' · zaak bellen' : '' }}</small></span><small class="bh-item__at">{{ $when($r['created_at']) }}</small></div>
+            @endforeach
+        </div>
+    @endif
+</section>
+<section class="bh-section">
     <h2>Keer bekeken ({{ $shopStats->count() }} zaken)</h2>
     @include('beheer._rang', ['items' => $shopStats->sortByDesc('view')->take(100)->map(function ($r, $key) use ($shopNames, $verified) {
         $s = $shopNames[$key] ?? null;
@@ -26,7 +38,7 @@
     @else
         <div class="bh-list">
             @foreach($verified as $key => $v)
-                <div class="bh-item"><span class="bh-item__t"><b>{{ $shopNames[$key]['name'] ?? $key }}</b><small>{{ $v['name'] }}{{ ! empty($v['premium']) ? ', premium' : '' }}</small></span><small class="bh-item__at">sinds {{ $when($v['at']) }}</small></div>
+                <div class="bh-item"><span class="bh-item__t"><b>{{ $shopNames[$key]['name'] ?? $key }}</b><small>{{ $v['name'] }}{{ ! empty($v['premium']) ? ', Dealer Pro' : '' }}</small></span><small class="bh-item__at">sinds {{ $when($v['at']) }}</small></div>
             @endforeach
         </div>
     @endif

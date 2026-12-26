@@ -40,7 +40,7 @@ use Throwable;
  */
 class DashboardController extends Controller
 {
-    public const TABS = ['overzicht' => 'Home', 'doorkliks' => 'Doorkliks', 'bezoekers' => 'Bezoekers', 'zoekverkeer' => 'Google', 'reacties' => 'Socials', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Motorzaken', 'berichten' => 'Berichten', 'cijfers' => 'AI-kosten'];
+    public const TABS = ['overzicht' => 'Home', 'doorkliks' => 'Doorkliks', 'bezoekers' => 'Bezoekers', 'zoekverkeer' => 'Google', 'reacties' => 'Socials', 'leads' => 'Leads', 'rijscholen' => 'Rijscholen', 'claims' => 'Claims', 'zaken' => 'Motorzaken', 'facturen' => 'Facturen', 'berichten' => 'Berichten', 'cijfers' => 'AI-kosten'];
 
     /** Onderdelen binnen een tab: zelfde indeling in het menu en bovenaan het scherm (17-12-2026). */
     public const PARTS = [
@@ -131,10 +131,16 @@ class DashboardController extends Controller
         }
         if ($tab === 'rijscholen') {
             $data['schoolPartners'] = SchoolPartners::all()->values();
-            $data['removedSchools'] = collect(\App\Support\DrivingSchools::removedNumbers())->map(fn ($nr) => \App\Support\DrivingSchools::find($nr))->filter()->values();
+            $data['removedSchools'] = collect(\App\Support\DrivingSchools::noLeadNumbers())->map(fn ($nr) => \App\Support\DrivingSchools::find($nr))->filter()->values();
         }
         if ($tab === 'zaken') {
             $data['report'] = self::reportStatus();
+            $data['testRides'] = \App\Support\TestRides::all()->take(30);
+        }
+        if ($tab === 'facturen') {
+            // Deze en vorige maand: vorige maand is wat je nu factureert.
+            $data['billing'] = collect([now()->subMonthNoOverflow()->format('Y-m'), now()->format('Y-m')])
+                ->mapWithKeys(fn ($m) => [$m => \App\Support\Billing::month($m)]);
         }
         if ($tab === 'cijfers') {
             $data['ai'] = app(AiUsageController::class)->payload($guard);
@@ -171,13 +177,18 @@ class DashboardController extends Controller
             $msg = $claim['shop_name'] . ' is geverifieerd, maar de welkomstmail kon niet verstuurd worden. Probeer het later opnieuw of mail zelf.';
         }
 
-        // Leadmachine (9-12-2026): premiumaanbod als concept in hello@, Jake verstuurt zelf.
-        $ok = \App\Support\MailDrafts::put($claim['email'], 'Uitgelicht op RevRace: ' . $claim['shop_name'], implode("\n", [
+        // Dealer Pro-aanbod (plan 2027) als concept in hello@, Jake verstuurt zelf.
+        $plan = \App\Support\Plans::get('dealer');
+        $now = \App\Support\Plans::currentPrice('dealer');
+        $ok = \App\Support\MailDrafts::put($claim['email'], 'Dealer Pro op RevRace: ' . $claim['shop_name'], implode("\n", [
             'Hallo ' . ($claim['first_name'] ?? '') . ',',
             '',
             'Welkom als geverifieerde locatie op RevRace. ' . $claim['shop_name'] . ' staat nu met een vinkje op de Motorkaart en in onze dealer- en motorzaakvinder, en je ontvangt elke maand een rapport met hoe vaak bezoekers je zaak bekeken.',
             '',
-            'Wil je meer opvallen? Als premium partner sta je uitgelicht en hoger in de vinder in jouw regio, met het label Partner. Dat kost € ' . config('leads.premium_price') . ' per maand, maandelijks opzegbaar.',
+            'Wil je meer uit RevRace halen? Met ' . $plan['name'] . ' sta je bovenaan in jouw regio en op de merkpagina\'s, met het label RevRace-partner. Je krijgt ' . $plan['included'] . ' proefritaanvragen per maand inbegrepen en een eigen overzicht met je bezoek en kliks.',
+            'Prijs: ' . \App\Support\Plans::eur($now) . ' per maand (excl. btw)' . ($now < $plan['price'] ? ', vast voor het eerste jaar, voor de eerste ' . $plan['intro_slots'] . ' zaken. Daarna ' . \App\Support\Plans::eur($plan['price']) . '.' : '.') . ' Maandelijks opzegbaar.',
+            '',
+            'Alles op een rij: ' . route('shops.join'),
             '',
             'Interesse? Antwoord gewoon op deze mail, dan zetten we het voor je aan.',
             '',
@@ -185,8 +196,8 @@ class DashboardController extends Controller
             'Jake van RevRace',
             'https://www.rev-race.nl',
         ]), config('revrace.inbox'));
-        ClaimStore::log($id, $ok ? 'Concept premiumaanbod klaargezet' : 'Concept premiumaanbod MISLUKT');
-        $msg .= $ok ? ' Het premiumaanbod staat als concept in je mailbox.' : ' Het concept met het premiumaanbod kon niet klaargezet worden.';
+        ClaimStore::log($id, $ok ? 'Concept Dealer Pro-aanbod klaargezet' : 'Concept Dealer Pro-aanbod MISLUKT');
+        $msg .= $ok ? ' Het Dealer Pro-aanbod staat als concept in je mailbox.' : ' Het concept met het Dealer Pro-aanbod kon niet klaargezet worden.';
 
         return redirect()->route('beheer.index', ['tab' => 'claims'])->with('status', $msg);
     }
@@ -197,19 +208,23 @@ class DashboardController extends Controller
         abort_unless($claim && $claim['status'] === 'approved', 404);
         VerifiedShops::togglePremium($claim['shop']);
         $on = VerifiedShops::isPremium($claim['shop']);
-        ClaimStore::log($id, $on ? 'Premium aan' : 'Premium uit');
+        ClaimStore::log($id, $on ? 'Dealer Pro aan' : 'Dealer Pro uit');
+        $price = VerifiedShops::all()[$claim['shop']]['plan_price'] ?? null;
 
-        return back()->with('status', $claim['shop_name'] . ($on ? ' is nu premium (€ ' . config('leads.premium_price') . ' per maand, zelf factureren).' : ' is geen premium meer.'));
+        return back()->with('status', $claim['shop_name'] . ($on ? ' heeft nu Dealer Pro (' . \App\Support\Plans::eur((int) $price) . ' per maand, zelf factureren).' : ' heeft geen Dealer Pro meer.'));
     }
 
-    /** Rijschool uit de vinder halen of terugzetten (9-12-2026, regel Jake: niet betalen is van de site). */
+    /**
+     * Rijschool wel of geen aanvragen meer sturen (26-12-2026, gratis vermelding: de school blijft op de
+     * site; vervangt "niet betalen = van de site" van 9-12-2026).
+     */
     public function schoolListing(Request $request, string $nr): RedirectResponse
     {
         abort_unless(\App\Support\DrivingSchools::find($nr), 404);
-        $remove = $request->input('action') === 'remove';
-        \App\Support\DrivingSchools::setRemoved($nr, $remove);
+        $off = $request->input('action') === 'remove';
+        \App\Support\DrivingSchools::setNoLeads($nr, $off);
 
-        return back()->with('status', \App\Support\DrivingSchools::find($nr)['name'] . ($remove ? ' is uit de rijschoolvinder gehaald (zichtbaar binnen 24 uur door de cache).' : ' staat weer in de rijschoolvinder.'));
+        return back()->with('status', \App\Support\DrivingSchools::find($nr)['name'] . ($off ? ' krijgt geen aanvragen meer; de pagina blijft staan (formulier gaat binnen 24 uur naar RevRace, door de cache).' : ' krijgt weer aanvragen.'));
     }
 
     public function nudge(string $id): RedirectResponse
@@ -338,13 +353,13 @@ class DashboardController extends Controller
         LeadBook::update($id, function ($l) use ($p, $price) {
             $l['status'] = 'sent';
             $l['assignments'][] = ['partner' => $p['id'], 'name' => $p['name'], 'price' => $price, 'at' => now()->toIso8601String()];
-            $l['log'][] = ['at' => now()->toIso8601String(), 'what' => 'Doorgestuurd naar ' . $p['name'] . ($price ? ' (€ ' . $price . ')' : ' (gratis eerste lead)')];
+            $l['log'][] = ['at' => now()->toIso8601String(), 'what' => 'Doorgestuurd naar ' . $p['name'] . ($price ? ' (€ ' . $price . ')' : (! empty($p['premium']) ? ' (inbegrepen in abonnement)' : ' (gratis eerste lead)'))];
 
             return $l;
         });
-        SchoolPartners::update($p['id'], fn ($x) => array_merge($x, ['leads_received' => ($x['leads_received'] ?? 0) + 1]));
+        SchoolPartners::countLead($p['id'], $price);
 
-        return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Lead doorgestuurd naar ' . $p['name'] . ($price ? ' voor € ' . $price . '.' : ', gratis als eerste lead.'));
+        return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Lead doorgestuurd naar ' . $p['name'] . ($price ? ' voor € ' . $price . '.' : (! empty($p['premium']) ? ', inbegrepen in het abonnement.' : ', gratis als eerste lead.')));
     }
 
     /**
@@ -409,17 +424,20 @@ class DashboardController extends Controller
         return redirect()->route('beheer.index', ['tab' => 'leads'])->with('status', 'Status bijgewerkt.');
     }
 
-    /** Rijschoolpartner: activeren, pauzeren, premium aan of uit. */
+    /** Rijschoolpartner: activeren, pauzeren, Rijschool Partner (abonnement) aan of uit. */
     public function partnerUpdate(Request $request, string $id): RedirectResponse
     {
-        abort_unless(SchoolPartners::find($id), 404);
+        $current = SchoolPartners::find($id);
+        abort_unless($current, 404);
         $action = (string) $request->input('action');
-        SchoolPartners::update($id, fn ($p) => array_merge($p, match ($action) {
+        // Buiten het schrijfslot berekenen: Plans leest hetzelfde bestand (flock wacht anders op zichzelf).
+        $change = match ($action) {
             'activate' => ['status' => 'active'],
             'pause' => ['status' => 'paused'],
-            'premium' => ['premium' => ! ($p['premium'] ?? false)],
+            'premium' => empty($current['premium']) ? \App\Support\Plans::start('school') : \App\Support\Plans::stop(),
             default => [],
-        }));
+        };
+        SchoolPartners::update($id, fn ($p) => array_merge($p, $change));
 
         return redirect()->route('beheer.index', ['tab' => 'rijscholen'])->with('status', 'Rijschool bijgewerkt.');
     }

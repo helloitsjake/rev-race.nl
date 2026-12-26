@@ -21,6 +21,35 @@ class GuideController extends Controller
         ]);
     }
 
+    /**
+     * Subpagina's van de gids motorrijbewijs (plan 2027, 26-12-2026): kosten, examen en lessen. Feiten
+     * uit config/guides.php (cbr.nl), slagingspercentages uit onze CBR-data (DrivingSchools::totals).
+     */
+    public function licencePage(string $page): View
+    {
+        abort_unless(in_array($page, ['kosten', 'examen', 'lessen'], true), 404);
+
+        return view('guides.motorrijbewijs-' . $page, [
+            'fees' => config('guides.cbr'),
+            'exam' => config('guides.cbr.exam'),
+            'avd' => \App\Support\DrivingSchools::totals('AVD'),
+            'avb' => \App\Support\DrivingSchools::totals('AVB'),
+            'period' => json_decode((string) @file_get_contents(resource_path('data/rijscholen.json')), true)['period'] ?? '',
+        ]);
+    }
+
+    /** Datapagina slagingspercentages per provincie (plan 2027, 26-12-2026): voor pers en links. */
+    public function passRates(): View
+    {
+        abort_unless(config('leads.enabled'), 404);
+
+        return view('guides.slagingspercentages', [
+            'avd' => \App\Support\DrivingSchools::totals('AVD'),
+            'avb' => \App\Support\DrivingSchools::totals('AVB'),
+            'period' => json_decode((string) @file_get_contents(resource_path('data/rijscholen.json')), true)['period'] ?? '',
+        ]);
+    }
+
     public function fair(): View
     {
         return view('guides.motorbeurs', [

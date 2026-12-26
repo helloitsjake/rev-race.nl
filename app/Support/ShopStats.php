@@ -16,7 +16,10 @@ use Illuminate\Support\Collection;
  */
 class ShopStats
 {
-    public const ACTIONS = ['view', 'website', 'route', 'phone', 'map', 'claim'];
+    public const ACTIONS = ['view', 'website', 'route', 'phone', 'map', 'claim', 'proefles', 'proefrit'];
+
+    /** Rijschoolpagina's tellen sinds 26-12-2026 mee (voor het partneroverzicht), met dit voorvoegsel. */
+    public const SCHOOL_PREFIX = 'motorrijschool/';
 
     public static function add(string $shop, string $action): bool
     {
@@ -24,7 +27,7 @@ class ShopStats
             return false;
         }
         [$p, $c, $z] = explode('/', $shop);
-        if (! PlatformData::findShop($p, $c, $z)) {
+        if ($p . '/' === self::SCHOOL_PREFIX ? ! DrivingSchools::findBySlugs($c, $z) : ! PlatformData::findShop($p, $c, $z)) {
             return false;
         }
         $file = self::file(now()->format('Y-m'));
@@ -68,6 +71,9 @@ class ShopStats
                     continue;
                 }
                 foreach ($shops as $shop => $actions) {
+                    if (str_starts_with($shop, self::SCHOOL_PREFIX)) {
+                        continue; // rijscholen niet in de ranglijst van zaken
+                    }
                     foreach ($actions as $a => $n) {
                         $rows[$shop][$a] = ($rows[$shop][$a] ?? 0) + $n;
                     }
@@ -106,6 +112,7 @@ class ShopStats
     {
         $out = array_fill_keys(self::ACTIONS, 0);
         $file = self::file($month);
+        // (ook voor rijscholen: sleutel motorrijschool/{plaats}/{school})
         if (is_file($file)) {
             foreach (json_decode(file_get_contents($file), true) ?: [] as $day => $shops) {
                 foreach ($shops[$shop] ?? [] as $a => $n) {

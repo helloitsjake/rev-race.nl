@@ -11,7 +11,7 @@
     $cbrTotal = $f['theory'] + $f['avb'] + $f['avd'];
     $groups = collect([
         ['title' => 'Welk rijbewijs', 'items' => [
-            ['q' => 'Vanaf welke leeftijd mag ik motorrijden?', 'a' => 'Voor A1 (tot 125 cc en 11 kW) en A2 (tot 35 kW) moet je 18 jaar zijn. Voor het grote A-rijbewijs ben je 24 jaar, of 20 jaar als je al twee jaar een A2-rijbewijs hebt.'],
+            ['q' => 'Vanaf welke leeftijd mag ik motorrijden?', 'a' => 'Volgens het CBR doe je praktijkexamen voor A1 (tot 125 cc en 11 kW) vanaf 18 jaar, voor A2 (tot 35 kW) vanaf 20 jaar en voor A vanaf 21 jaar. Het theorie-examen mag al vanaf 17 jaar. Wie twee jaar een A2-rijbewijs heeft, kan vanaf 22 jaar zonder nieuw theorie-examen door naar A.'],
             ['q' => 'Mag ik met mijn autorijbewijs op een 125 cc rijden?', 'a' => 'Nee. In Nederland geeft het autorijbewijs (B) geen recht op een motor, ook niet op een 125 cc. Daarvoor heb je minimaal een A1-rijbewijs nodig.'],
             ['q' => 'Wat is het verschil tussen A1, A2 en A?', 'a' => 'A1 is voor lichte motoren tot 125 cc en 11 kW. Met A2 rijd je motoren tot 35 kW (47 pk) met maximaal 0,2 kW per kilo. Met A rijd je elke motor. Op RevRace staan ' . $a2Count . ' modellen die binnen A2 vallen.'],
         ]],
@@ -42,6 +42,8 @@
         'note' => 'Bron: ' . $f['source_label'],
         'jump' => [['Kosten', 'kosten'], ['Stappen', 'stappen'], ['A1, A2 of A', 'welk'], ['Vragen', 'faq']],
     ])
+
+    @include('guides._licence-nav', ['current' => 'halen'])
 
     <section class="chapter chapter--tight" id="kosten">
         <div class="wrap guide-calc">
@@ -83,9 +85,9 @@
         <div class="wrap">
             <h2>A1, A2 of A: welk rijbewijs past bij jou?</h2>
             <div class="guide-cards">
-                <article class="guide-card"><span class="guide-card__k">Vanaf 18 jaar</span><h3>A1</h3><p>Lichte motoren tot 125 cc en 11 kW. Weinig mensen kiezen hiervoor: met dezelfde leeftijd haal je ook A2.</p></article>
-                <article class="guide-card is-hot"><span class="guide-card__k">Vanaf 18 jaar</span><h3>A2</h3><p>Motoren tot 35 kW (47 pk) en 0,2 kW per kilo. Ruim genoeg voor dagelijks rijden en toeren. Na twee jaar kun je vanaf 20 jaar door naar A.</p><a class="btn btn--primary" href="{{ route('a2-motoren') }}">Bekijk {{ $a2Count }} A2-motoren</a></article>
-                <article class="guide-card"><span class="guide-card__k">Vanaf 24 jaar</span><h3>A</h3><p>Elke motor, zonder grens aan het vermogen. Ben je 24 of ouder, dan kun je direct voor A gaan.</p><a class="btn btn--ghost" href="{{ route('wizard.index') }}">Welke motor past bij mij?</a></article>
+                <article class="guide-card"><span class="guide-card__k">Vanaf 18 jaar</span><h3>A1</h3><p>Lichte motoren tot 125 cc en 11 kW. De enige keuze als je 18 of 19 bent: voor A2 moet je 20 zijn.</p></article>
+                <article class="guide-card is-hot"><span class="guide-card__k">Vanaf 20 jaar</span><h3>A2</h3><p>Motoren tot 35 kW (47 pk) en 0,2 kW per kilo. Ruim genoeg voor dagelijks rijden en toeren. Na twee jaar A2 kun je zonder nieuw theorie-examen door naar A.</p><a class="btn btn--primary" href="{{ route('a2-motoren') }}">Bekijk {{ $a2Count }} A2-motoren</a></article>
+                <article class="guide-card"><span class="guide-card__k">Vanaf 21 jaar</span><h3>A</h3><p>Elke motor, zonder grens aan het vermogen. Ben je 24 of ouder, dan kun je direct en zonder beperking voor A gaan; daaronder gelden <a href="https://www.rijksoverheid.nl/themas/verkeer-en-vervoer/rijbewijs/vraag-en-antwoord/rijbewijs/wanneer-mag-ik-rijles-nemen-en-rijexamen-doen-voor-mijn-motorrijbewijs" target="_blank" rel="noopener">extra voorwaarden</a>.</p><a class="btn btn--ghost" href="{{ route('wizard.index') }}">Welke motor past bij mij?</a></article>
             </div>
         </div>
     </section>
@@ -94,18 +96,5 @@
 
     @include('platform._faq-groups', ['groups' => $groups, 'heading' => 'Motorrijbewijs: veelgestelde vragen', 'lead' => 'Over leeftijd, examens en kosten.'])
 
-    <script>
-        (function () {
-            var box = document.querySelector('[data-licence-calc]'); if (!box) return;
-            var cbr = parseFloat(box.dataset.cbr), l = box.querySelector('[data-lessons]'), p = box.querySelector('[data-price]');
-            var eur = function (n, d) { return '€ ' + n.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d }); };
-            var render = function () {
-                var lessons = parseInt(l.value, 10) || 0, price = Math.max(0, parseFloat(p.value) || 0), les = lessons * price;
-                box.querySelector('[data-out-lessons]').textContent = lessons;
-                box.querySelector('[data-total]').textContent = eur(les + cbr, 0);
-                box.querySelector('[data-split]').textContent = eur(les, 0) + ' lessen + ' + eur(cbr, 2) + ' examens';
-            };
-            l.addEventListener('input', render); p.addEventListener('input', render);
-        })();
-    </script>
+    @include('guides._licence-calc-js')
 @endsection
