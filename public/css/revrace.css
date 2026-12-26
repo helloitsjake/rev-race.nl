@@ -3295,3 +3295,79 @@ html.search-open, html.search-open body { overflow: hidden; }
 .city-index a { color: var(--ink); text-decoration: none; min-height: 24px; }
 .city-index a:hover, .city-index a:focus-visible { color: var(--redline-deep); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .city-index span { color: var(--ink-60); font-variant-numeric: tabular-nums; }
+
+/* Pakketten (plan 2027, 26-12-2026): gratis, per aanvraag, abonnement. Eén kaart uitgelicht. */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; align-items: stretch; }
+@media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
+.plan { display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 2.6vw, 30px); border: 1px solid var(--stone-line); border-radius: var(--radius-lg); background: #fff; position: relative; transition: transform .2s ease, box-shadow .2s ease; }
+.plan:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -22px rgba(20,21,24,.35); }
+.plan.is-hot { border-color: var(--redline); box-shadow: inset 0 4px 0 var(--redline); }
+.plan.is-hot:hover { box-shadow: inset 0 4px 0 var(--redline), 0 18px 32px -22px rgba(20,21,24,.35); }
+.plan__k { font: 400 12px var(--font-mono); color: var(--ink-60); text-transform: uppercase; letter-spacing: .06em; }
+.plan__flag { position: absolute; top: -11px; right: 18px; padding: 5px 10px; border-radius: 999px; background: var(--redline-deep); color: #fff; font: 600 12px/1 var(--font-display); letter-spacing: .02em; }
+.plan h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); margin: 0; }
+.plan__price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.plan__price b { font: 800 clamp(2.2rem, 4vw, 2.8rem)/1 var(--font-display); letter-spacing: -.02em; }
+.plan__price span { color: var(--ink-60); font-size: 15px; }
+.plan__price s { color: var(--ink-60); font-size: 16px; }
+.plan__note { margin: -6px 0 0; color: var(--ink-60); font-size: 14px; }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; flex: 1; align-content: start; }
+.plan li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; }
+.plan li::before { content: ""; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; background: rgba(60,196,124,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%231F7A4A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+.plan .btn { align-self: flex-start; }
+.plan__slots { display: grid; gap: 6px; font-size: 13px; color: var(--ink-60); }
+.plan__bar { height: 6px; border-radius: 999px; background: var(--stone-dim); overflow: hidden; }
+.plan__bar i { display: block; height: 100%; background: var(--redline); border-radius: inherit; }
+.partner-badge { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; padding: 6px 11px 6px 8px; border-radius: 999px; background: rgba(228,67,30,.1); color: var(--redline-deep); font: 600 13px/1 var(--font-display); letter-spacing: .01em; }
+.partner-badge svg { width: 15px; height: 15px; }
+.chapter--dark .partner-badge, .shop-hero .partner-badge { background: rgba(228,67,30,.18); color: #FFB59F; }
+.plan-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 0; padding: 0; border: 0; }
+.plan-choice legend { font-weight: 600; margin-bottom: 8px; font-size: 15px; }
+.plan-choice label { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--stone-line); border-radius: 10px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.plan-choice label:has(input:checked) { border-color: var(--redline); box-shadow: inset 0 0 0 1px var(--redline); }
+.plan-choice label:focus-within { outline: 2px solid var(--redline); outline-offset: 2px; }
+.plan-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.plan-choice b { font: 700 15px var(--font-display); }
+.plan-choice span { font-size: 13px; color: var(--ink-60); }
+@media (max-width: 520px) { .plan-choice { grid-template-columns: 1fr; } }
+.dir-card.is-premium { border-color: var(--redline-deep); box-shadow: inset 3px 0 0 var(--redline-deep); }
+/* Partneroverzicht (26-12-2026) */
+.pdash__title { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 6px; }
+.pdash__h { margin-top: 34px; font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.pdash__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 18px; }
+@media (max-width: 760px) { .pdash__tiles { grid-template-columns: 1fr; } }
+.pdash__tile { display: grid; gap: 6px; padding: 18px 20px; border: 1px solid var(--stone-line); border-radius: var(--radius-lg); background: #fff; }
+.pdash__tile.is-hot { border-color: var(--redline); box-shadow: inset 0 3px 0 var(--redline); }
+.pdash__tile span { font-size: 14px; color: var(--ink-60); }
+.pdash__tile b { font: 800 clamp(1.9rem, 3vw, 2.4rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.pdash__tile small { font: 500 14px var(--font-body, inherit); color: var(--ink-60); margin-left: 6px; }
+/* Verkooppagina per school (26-12-2026): eigen percentage naast het gemiddelde. Signature: balken groeien in. */
+.spitch__title { font-size: clamp(2rem, 4.4vw, 3.3rem); margin: 0 0 10px; max-width: 22ch; }
+.spitch__compare { display: grid; gap: 14px; margin: 28px 0 10px; padding: clamp(20px, 3vw, 30px); border-radius: var(--radius-lg); background: var(--asphalt); color: var(--paper); }
+.spitch__row { display: grid; grid-template-columns: minmax(0, 15rem) 1fr 4rem; align-items: center; gap: 14px; }
+@media (max-width: 640px) { .spitch__row { grid-template-columns: 1fr 3.4rem; } .spitch__label { grid-column: 1 / -1; } }
+.spitch__label { font-size: 14px; color: var(--paper-60, #B9B8B2); }
+.spitch__row.is-me .spitch__label { color: var(--paper); font-weight: 600; }
+.spitch__bar { height: 12px; border-radius: 999px; background: var(--asphalt-line); overflow: hidden; }
+.spitch__bar i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: #8E9096; transform-origin: left; animation: spitch-grow .9s cubic-bezier(.2,.8,.2,1) both; }
+.spitch__row.is-me .spitch__bar i { background: var(--redline); }
+.spitch__row:nth-child(2) .spitch__bar i { animation-delay: .12s; }
+.spitch__row:nth-child(3) .spitch__bar i { animation-delay: .24s; }
+.spitch__val { font: 800 22px/1 var(--font-display); font-variant-numeric: tabular-nums; text-align: right; }
+@keyframes spitch-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .spitch__bar i { animation: none; } }
+/* Gids motorrijbewijs: subnavigatie (26-12-2026) */
+.licnav { border-bottom: 1px solid var(--stone-line); background: var(--stone); }
+.licnav__inner { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-top: 8px; padding-bottom: 8px; }
+.licnav__inner::-webkit-scrollbar { display: none; }
+.licnav a { flex: none; padding: 9px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font: 600 14px var(--font-display); transition: background .15s; min-height: 24px; }
+.licnav a:hover, .licnav a:focus-visible { background: var(--stone-dim); }
+.licnav a[aria-current="page"] { background: var(--asphalt); color: var(--paper); }
+.exam-clusters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+@media (max-width: 860px) { .exam-clusters { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .exam-clusters { grid-template-columns: 1fr; } }
+.exam-clusters div { padding: 16px 18px; border: 1px solid var(--stone-line); border-radius: var(--radius-lg); background: #fff; }
+.exam-clusters b { display: block; font: 400 12px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-60); margin-bottom: 8px; }
+.exam-clusters ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.exam-clusters li.is-must { font-weight: 700; }
+.exam-clusters li.is-must::after { content: " verplicht"; font: 600 11px var(--font-display); color: var(--redline-deep); text-transform: uppercase; letter-spacing: .05em; }

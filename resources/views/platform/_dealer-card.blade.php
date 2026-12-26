@@ -10,16 +10,18 @@
     $official = $d['official'] ?? ! empty($d['brand']);
     $kind = $official ? 'Officiële dealer' : (($d['type'] ?? '') === 'werkplaats' ? 'Werkplaats' : 'Motorzaak');
     // Openingstijden uit OpenStreetMap ("Mo-Fr 09:00-18:00; Sa 09:00-17:00") leesbaar in het Nederlands.
+    // Dealer Pro (26-12-2026): partnerlabel en uitgelicht, altijd zichtbaar als betaalde plek.
+    $partner = ! empty($d['slug']) && \App\Support\VerifiedShops::isPremium($d);
     $hours = ! empty($d['opening_hours']) ? strtr($d['opening_hours'], ['Mo' => 'ma', 'Tu' => 'di', 'We' => 'wo', 'Th' => 'do', 'Fr' => 'vr', 'Sa' => 'za', 'Su' => 'zo', 'PH' => 'feestdagen', 'off' => 'dicht', ';' => ' ·', ',' => ', ']) : null;
 @endphp
-<article class="dir-card{{ $official ? ' is-official' : '' }}" data-dir-item @if(! empty($d['lat'])) data-lat="{{ $d['lat'] }}" data-lon="{{ $d['lon'] }}" @endif data-official="{{ $official ? '1' : '0' }}" data-province="{{ $d['province_slug'] }}" data-brands="{{ implode('|', array_filter($brands)) }}"
+<article class="dir-card{{ $official ? ' is-official' : '' }}{{ $partner ? ' is-premium' : '' }}" data-dir-item @if(! empty($d['lat'])) data-lat="{{ $d['lat'] }}" data-lon="{{ $d['lon'] }}" @endif data-official="{{ $official ? '1' : '0' }}" data-province="{{ $d['province_slug'] }}" data-brands="{{ implode('|', array_filter($brands)) }}"
          data-search="{{ mb_strtolower($d['name'] . ' ' . $d['city'] . ' ' . ($d['postcode'] ?? '') . ' ' . implode(' ', array_filter($brands))) }}">
     <div class="dir-card__head">
         <h3>{{ $d['name'] }}</h3>
         @if($showPlace ?? true)<span class="dir-card__place">{{ $d['city'] }}</span>@endif
     </div>
     <div class="dir-card__meta">
-        <span class="dir-card__kind{{ $official ? ' is-official' : '' }}">{{ $kind }}</span>
+        <span class="dir-card__kind{{ $official ? ' is-official' : '' }}">{{ $partner ? 'RevRace-partner · ' : '' }}{{ $kind }}</span>
         <span class="dir-card__dist" data-dist hidden></span>
     </div>
     @if(! empty($d['street']))<address>{{ $d['street'] }}@if(! empty($d['postcode'])), {{ $d['postcode'] }}@endif {{ $d['city'] }}</address>@endif

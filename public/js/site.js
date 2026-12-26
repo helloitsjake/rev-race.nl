@@ -113,7 +113,7 @@ window.rrTrack = (event, params = {}) => {
     const shop = a && document.querySelector('[data-shop-stat]');
     if (!shop) return;
     window.rrShopStat(shop.dataset.shopStat, a.dataset.stat);
-    window.rrTrack('shop_click', { action: a.dataset.stat, shop: shop.dataset.shopStat });
+    if (shop.dataset.shopStat.indexOf('motorrijschool/') !== 0) window.rrTrack('shop_click', { action: a.dataset.stat, shop: shop.dataset.shopStat });
   });
 
   // Kliks, gedelegeerd zodat ook later ingevoegde knoppen (simulatie-uitslag) meetellen.

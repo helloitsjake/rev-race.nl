@@ -6,9 +6,14 @@ use Illuminate\Support\Collection;
 
 /**
  * Rijscholen uit de vinder (resources/data/rijscholen.json, CBR) plus hun status bij RevRace
- * (storage/app/beheer/rijschool-status.json): hoeveel aanvragen ze kregen en of ze van de site zijn
- * gehaald. Regel Jake (9-12-2026): een aanvraag gaat altijd door naar de gekozen school; betaalt een
- * school daarna niet, dan gaat hij van de site.
+ * (storage/app/beheer/rijschool-status.json): hoeveel aanvragen ze kregen en of ze nog aanvragen
+ * aannemen.
+ *
+ * Gratis vermelding (plan 2027, Jake 26-12-2026): elke school blijft zichtbaar met haar CBR-cijfers,
+ * want een compleet overzicht is wat bezoekers zoeken en wat Google beloont. Betaalt een school na de
+ * gratis eerste aanvraag niet, dan zet Jake "geen aanvragen" aan: de pagina blijft, het
+ * proeflesformulier gaat dan naar RevRace zelf (wij zoeken een school in de buurt). Vervangt de regel
+ * van 9-12-2026 "niet betalen = van de site"; een oude 'removed' telt als "geen aanvragen".
  */
 class DrivingSchools
 {
@@ -34,21 +39,36 @@ class DrivingSchools
         return storage_path('app/beheer/rijschool-status.json');
     }
 
+    /**
+     * Eén keer per verzoek lezen: mapItem() vraagt het per school (992 keer op de vinder). Per pad,
+     * zodat tests met een eigen storage-map nooit oude status zien.
+     */
+    private static array $statusCache = [];
+
+    public static function flush(): void
+    {
+        self::$statusCache = [];
+    }
+
     public static function status(?string $nr = null): array
     {
-        $all = JsonFile::read(self::statusPath());
+        $all = self::$statusCache[self::statusPath()] ??= JsonFile::read(self::statusPath());
 
         return $nr === null ? $all : ($all[$nr] ?? ['leads' => 0, 'removed' => false]);
     }
 
-    public static function removedNumbers(): array
+    /** Neemt deze school aanvragen via RevRace aan? Nee na "geen aanvragen" (of het oude "van de site"). */
+    public static function acceptsLeads(string $nr): bool
     {
-        return array_keys(array_filter(self::status(), fn ($s) => ! empty($s['removed'])));
+        $st = self::status($nr);
+
+        return empty($st['no_leads']) && empty($st['removed']);
     }
 
-    public static function isRemoved(string $nr): bool
+    /** Rijschoolnummers die geen aanvragen meer krijgen. */
+    public static function noLeadNumbers(): array
     {
-        return ! empty(self::status($nr)['removed']);
+        return array_keys(array_filter(self::status(), fn ($s) => ! empty($s['no_leads']) || ! empty($s['removed'])));
     }
 
     /** Telt een aanvraag en geeft het nieuwe aantal terug. */
@@ -61,19 +81,22 @@ class DrivingSchools
 
             return $all;
         });
+        self::flush();
 
         return $n;
     }
 
-    public static function setRemoved(string $nr, bool $removed): void
+    public static function setNoLeads(string $nr, bool $off): void
     {
-        JsonFile::update(self::statusPath(), function (array $all) use ($nr, $removed) {
-            $all[$nr] = ($all[$nr] ?? ['leads' => 0]) + ['removed' => false];
-            $all[$nr]['removed'] = $removed;
-            $all[$nr]['removed_at'] = $removed ? now()->toIso8601String() : null;
+        JsonFile::update(self::statusPath(), function (array $all) use ($nr, $off) {
+            $all[$nr] = ($all[$nr] ?? ['leads' => 0]);
+            unset($all[$nr]['removed'], $all[$nr]['removed_at']);
+            $all[$nr]['no_leads'] = $off;
+            $all[$nr]['no_leads_at'] = $off ? now()->toIso8601String() : null;
 
             return $all;
         });
+        self::flush();
     }
 
     /** Actieve leadpartner bij dit rijschoolnummer, of null. */
@@ -83,17 +106,13 @@ class DrivingSchools
     }
 
     /*
-     * Pagina's per plaats en per school (20-12-2026, keuze Jake: plaats + school). Een school die van de
-     * site is gehaald, krijgt een 301 naar zijn plaatspagina; de plaatspagina blijft zolang er in die
-     * plaats nog een actieve school is.
+     * Pagina's per plaats en per school (20-12-2026, keuze Jake: plaats + school). Sinds 26-12-2026
+     * blijven alle scholen zichtbaar (gratis vermelding), dus active() is gewoon alles.
      */
 
-    /** Alleen scholen die niet van de site zijn gehaald. */
     public static function active(): Collection
     {
-        $removed = self::removedNumbers();
-
-        return self::all()->reject(fn ($s) => in_array($s['rijschoolnummer'] ?? null, $removed, true))->values();
+        return self::all()->values();
     }
 
     public static function citySlug(array $s): string
@@ -146,6 +165,7 @@ class DrivingSchools
         $above = $avd && $avd['loc_avg'] !== null && $avd['pass'] >= $avd['loc_avg'];
         $isPremium = in_array($s['rijschoolnummer'] ?? null, $premium, true);
         $url = config('leads.enabled') && ! empty($s['rijschoolnummer']) ? self::url($s) : null;
+        $leads = ! empty($s['rijschoolnummer']) && self::acceptsLeads($s['rijschoolnummer']);
 
         return [
             'kind' => $above ? 'official' : 'motorzaak',
@@ -160,11 +180,53 @@ class DrivingSchools
             'lon' => $s['lon'],
             // Leadmachine (9-12-2026, Jake): nooit naar de site van de rijschool, alles gaat naar onze eigen pagina.
             'url' => $url,
-            'action' => $url ? [$url . '#rijschool', 'Vraag een proefles aan'] : null,
+            'action' => $url ? [$url . '#rijschool', $leads ? 'Vraag een proefles aan' : 'Bekijk de cijfers'] : null,
             'sort' => ($isPremium ? -1000000 : 0) + ($above ? 0 : 1) * 100000 - ($s['motor']['AVD']['exams'] ?? 0),
             'extra' => $avd
                 ? 'AVD ' . $pct($avd['pass']) . ' geslaagd (' . $avd['exams'] . ' examens, gemiddeld ' . $pct($avd['loc_avg']) . ')' . ($avb ? ' · AVB ' . $pct($avb['pass']) : '')
                 : null,
         ];
+    }
+
+    /**
+     * Landelijke en provinciale cijfers uit dezelfde CBR-data (26-12-2026), voor de pagina's voor
+     * rijscholen, de verkooppagina per school en de datapagina. Gewogen naar aantal examens.
+     * ['exams', 'passed', 'pass', 'schools', 'provinces' => [naam => [...zelfde..., 'best' => school]]]
+     */
+    public static function totals(string $kind = 'AVD'): array
+    {
+        static $cache = [];
+        if (isset($cache[$kind])) {
+            return $cache[$kind];
+        }
+        $sum = fn (Collection $rows) => [
+            'exams' => $e = (int) $rows->sum(fn ($s) => $s['motor'][$kind]['exams'] ?? 0),
+            'passed' => $p = (int) round($rows->sum(fn ($s) => ($s['motor'][$kind]['exams'] ?? 0) * ($s['motor'][$kind]['pass'] ?? 0))),
+            'pass' => $e ? $p / $e : null,
+            'schools' => $rows->count(),
+        ];
+        $with = self::all()->filter(fn ($s) => ($s['motor'][$kind]['exams'] ?? 0) > 0);
+        $provinces = $with->groupBy(fn ($s) => $s['province'] ?? 'Onbekend')
+            ->reject(fn ($rows, $name) => $name === 'Onbekend')
+            ->map(fn (Collection $rows) => $sum($rows) + [
+                'top' => $rows->filter(fn ($s) => ($s['motor'][$kind]['exams'] ?? 0) >= 20)
+                    ->sortByDesc(fn ($s) => $s['motor'][$kind]['pass'] * 1000 + $s['motor'][$kind]['exams'])->take(3)->values()->all(),
+            ])
+            ->sortKeys();
+
+        return $cache[$kind] = $sum($with) + ['provinces' => $provinces->all()];
+    }
+
+    /** Positie van een school binnen haar provincie op slagingspercentage (1 = beste), of null. */
+    public static function provinceRank(array $school, string $kind = 'AVD'): ?array
+    {
+        if (! self::exam($school, $kind) || empty($school['province'])) {
+            return null;
+        }
+        $peers = self::all()->filter(fn ($s) => ($s['province'] ?? null) === $school['province'] && self::exam($s, $kind))
+            ->sortByDesc(fn ($s) => $s['motor'][$kind]['pass'])->values();
+        $pos = $peers->search(fn ($s) => $s['rijschoolnummer'] === $school['rijschoolnummer']);
+
+        return $pos === false ? null : ['rank' => $pos + 1, 'of' => $peers->count()];
     }
 }

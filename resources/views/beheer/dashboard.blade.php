@@ -71,7 +71,7 @@
         <div class="bh-head">
             <h1>Leads</h1>
             <p>Aanvragen voor een motorrijschool. Elke lead gaat naar één rijschool.</p>
-            <details class="bh-how"><summary>Hoe werkt dit?</summary><p>Een lead kost € {{ config('leads.price') }}, de eerste per rijschool is gratis. Reageert een school niet binnen {{ config('leads.reassign_hours') }} uur, dan mag de lead naar de volgende.</p></details>
+            <details class="bh-how"><summary>Hoe werkt dit?</summary><p>Een aanvraag kost € {{ config('leads.price') }}, de eerste per rijschool is gratis. Ook met een abonnement: dat is alleen een plek. Reageert een school niet binnen {{ config('leads.reassign_hours') }} uur, dan mag de lead naar de volgende.</p></details>
         </div>
         <section class="bh-section">
             <h2>Alle leads ({{ $leads->count() }})</h2>
@@ -119,10 +119,10 @@
                     </div>
                     <div class="bh-actions">
                         @if(! empty($l['school']) && ! \App\Support\DrivingSchools::partner($l['school']))
-                            @if(\App\Support\DrivingSchools::isRemoved($l['school']))
-                                <span class="bh-pill is-rejected">Van de site gehaald</span>
+                            @if(! \App\Support\DrivingSchools::acceptsLeads($l['school']))
+                                <span class="bh-pill is-rejected">Krijgt geen aanvragen meer</span>
                             @else
-                                <form method="post" action="{{ route('beheer.schools.listing', $l['school']) }}" data-confirm="Tik nogmaals om te verwijderen">@csrf<input type="hidden" name="action" value="remove"><button class="bh-btn bh-btn--quiet" type="submit">Niet betaald: van de site halen</button></form>
+                                <form method="post" action="{{ route('beheer.schools.listing', $l['school']) }}" data-confirm="Tik nogmaals: geen aanvragen meer">@csrf<input type="hidden" name="action" value="remove"><button class="bh-btn bh-btn--quiet" type="submit">Niet betaald: geen aanvragen meer</button></form>
                             @endif
                         @endif
                         @foreach(['nomatch' => 'Geen match', 'withdrawn' => 'Ingetrokken', 'new' => 'Terug naar nieuw'] as $st => $lab)
@@ -157,6 +157,7 @@
             <a href="{{ route('beheer.index', ['tab' => 'rijscholen']) }}">Rijscholen <small>{{ $partnersPending ? $partnersPending . ' aanmelding' . ($partnersPending === 1 ? '' : 'en') : 'partners en vinder' }}</small></a>
             <a href="{{ route('beheer.index', ['tab' => 'claims']) }}">Claims <small>{{ $waiting ? $waiting . ' te beoordelen' : 'zaken claimen' }}</small></a>
             <a href="{{ route('beheer.index', ['tab' => 'zaken']) }}">Motorzaken <small>{{ count($verified) }} geverifieerd</small></a>
+            <a href="{{ route('beheer.index', ['tab' => 'facturen']) }}">Facturen <small>abonnementen en aanvragen</small></a>
             <a href="{{ route('beheer.index', ['tab' => 'berichten']) }}">Berichten <small>{{ $messagesOpen }} open</small></a>
             <div class="bh-more__group">
                 <a href="{{ route('home') }}">Naar de site <small>rev-race.nl</small></a>
@@ -189,7 +190,7 @@
         <div class="bh-head">
             <h1>Rijscholen</h1>
             <p>Rijscholen die leads willen afnemen. Controleer de gegevens voor je een school activeert.</p>
-            <details class="bh-how"><summary>Hoe werkt dit?</summary><p>Aanmelden kan via <a href="{{ route('schools.join') }}" target="_blank" rel="noopener">/voor-rijscholen</a>. Premium geeft een uitgelichte plek in de rijschoolvinder. Dat maandbedrag factureer je zelf.</p></details>
+            <details class="bh-how"><summary>Hoe werkt dit?</summary><p>Aanmelden kan via <a href="{{ route('schools.join') }}" target="_blank" rel="noopener">/voor-rijscholen</a>. Aanvragen zijn altijd € {{ config('leads.price') }} per stuk (eerste gratis). {{ config('leads.plans.school.name') }} ({{ \App\Support\Plans::eur(config('leads.plans.school.price')) }} per maand) geeft alleen de bovenste plek en het label, geen aanvragen. Je factureert zelf; het overzicht staat onder Facturen.</p></details>
         </div>
         <section class="bh-section">
             <h2>Aangemeld ({{ count($schoolPartners) }})</h2>
@@ -197,7 +198,7 @@
                 <article class="bh-claim {{ ['active' => 'is-ok', 'pending' => 'is-check', 'paused' => ''][$p['status']] ?? '' }}">
                     <div class="bh-claim__top">
                         <div><h3>{{ $p['name'] }}</h3><div class="bh-claim__meta">{{ ! empty($p['city']) ? $p['city'] . ', ' : '' }}werkgebied {{ $p['radius_km'] ?? config('leads.default_radius_km') }} km, aangemeld {{ $when($p['created_at']) }}</div></div>
-                        <span class="bh-pill is-{{ ['active' => 'ok', 'pending' => 'check', 'paused' => 'rejected'][$p['status']] ?? 'email' }}">{{ ['active' => 'Actief', 'pending' => 'Aangemeld', 'paused' => 'Gepauzeerd'][$p['status']] ?? $p['status'] }}{{ ! empty($p['premium']) ? ' · premium' : '' }}</span>
+                        <span class="bh-pill is-{{ ['active' => 'ok', 'pending' => 'check', 'paused' => 'rejected'][$p['status']] ?? 'email' }}">{{ ['active' => 'Actief', 'pending' => 'Aangemeld', 'paused' => 'Gepauzeerd'][$p['status']] ?? $p['status'] }}{{ ! empty($p['premium']) ? ' · Topper ' . \App\Support\Plans::eur((int) ($p['plan_price'] ?? 0)) : ' · per aanvraag' }}</span>
                     </div>
                     <div class="bh-quick">
                         @if(! empty($p['phone']))<a class="bh-btn" href="tel:{{ $tel($p['phone']) }}">Bellen</a>@endif
@@ -209,11 +210,12 @@
                         <dt>Telefoon</dt><dd>{{ $p['phone'] ?? '-' }}</dd>
                         <dt>CBR-nummer</dt><dd>{{ $p['rijschoolnummer'] ?? '-' }} {!! ! empty($p['cbr_match']) ? '<span class="bh-tick">✓ gevonden bij CBR</span>' : '<b style="color:var(--bad)">niet gevonden bij CBR</b>' !!}</dd>
                         <dt>KvK</dt><dd>{{ $p['kvk'] ?? '-' }}</dd>
-                        <dt>Leads</dt><dd>{{ $p['leads_received'] ?? 0 }} ontvangen, volgende {{ \App\Support\SchoolPartners::nextPrice($p) ? '€ ' . \App\Support\SchoolPartners::nextPrice($p) : 'gratis' }}</dd>
+                        <dt>Leads</dt><dd>{{ $p['leads_received'] ?? 0 }} ontvangen, deze maand {{ \App\Support\SchoolPartners::leadsThisMonth($p) }}, volgende {{ \App\Support\SchoolPartners::nextPrice($p) ? '€ ' . \App\Support\SchoolPartners::nextPrice($p) : 'gratis' }}</dd>
+                        @if($p['status'] === 'active')<dt>Overzicht</dt><dd><a href="{{ \App\Support\PartnerAccess::url('school', $p['id']) }}" target="_blank" rel="noopener">privélink voor de school</a> <small style="color:var(--ink-60)">(stuur mee in je mail)</small></dd>@endif
                     </dl>
                     <div class="bh-actions">
                         @if($p['status'] !== 'active')<form method="post" action="{{ route('beheer.partners.update', $p['id']) }}">@csrf<input type="hidden" name="action" value="activate"><button class="bh-btn bh-btn--go" type="submit">Activeren</button></form>@endif
-                        <form method="post" action="{{ route('beheer.partners.update', $p['id']) }}">@csrf<input type="hidden" name="action" value="premium"><button class="bh-btn" type="submit">{{ ! empty($p['premium']) ? 'Premium uitzetten' : 'Premium aanzetten' }}</button></form>
+                        <form method="post" action="{{ route('beheer.partners.update', $p['id']) }}">@csrf<input type="hidden" name="action" value="premium"><button class="bh-btn" type="submit">{{ ! empty($p['premium']) ? 'Topper uitzetten' : 'Topper aanzetten (' . \App\Support\Plans::eur(\App\Support\Plans::currentPrice('school')) . '/mnd)' }}</button></form>
                         @if($p['status'] === 'active')<form method="post" action="{{ route('beheer.partners.update', $p['id']) }}">@csrf<input type="hidden" name="action" value="pause"><button class="bh-btn bh-btn--quiet" type="submit">Pauzeren</button></form>@endif
                     </div>
                 </article>
@@ -223,9 +225,10 @@
         </section>
         @if($removedSchools->isNotEmpty())
             <section class="bh-section">
-                <h2>Van de site gehaald ({{ $removedSchools->count() }})</h2>
+                <h2>Geen aanvragen meer ({{ $removedSchools->count() }})</h2>
+                <p style="margin:-6px 0 0;color:var(--ink-60);font-size:14px">Deze scholen blijven op de site met hun CBR-cijfers. Aanvragen op hun pagina komen bij jou binnen, zodat je ze aan een partner in de buurt kunt geven.</p>
                 <ul class="bh-checks">
-                    @foreach($removedSchools as $r)<li style="grid-template-columns:minmax(0,1fr) auto"><span>{{ $r['name'] }}, {{ $r['city'] }}</span><form method="post" action="{{ route('beheer.schools.listing', $r['rijschoolnummer']) }}" style="margin:0">@csrf<input type="hidden" name="action" value="restore"><button class="bh-btn bh-btn--quiet" type="submit">Terugzetten</button></form></li>@endforeach
+                    @foreach($removedSchools as $r)<li style="grid-template-columns:minmax(0,1fr) auto"><span>{{ $r['name'] }}, {{ $r['city'] }}</span><form method="post" action="{{ route('beheer.schools.listing', $r['rijschoolnummer']) }}" style="margin:0">@csrf<input type="hidden" name="action" value="restore"><button class="bh-btn bh-btn--quiet" type="submit">Weer aanvragen sturen</button></form></li>@endforeach
                 </ul>
             </section>
         @endif
@@ -296,7 +299,8 @@
                             @if($c['status'] === 'rejected')
                                 <form method="post" action="{{ route('beheer.claims.approve', $c['id']) }}">@csrf<button class="bh-btn" type="submit">Toch goedkeuren</button></form>
                             @elseif($c['status'] === 'approved')
-                                <form method="post" action="{{ route('beheer.claims.premium', $c['id']) }}">@csrf<button class="bh-btn" type="submit">{{ \App\Support\VerifiedShops::isPremium($c['shop']) ? 'Premium uitzetten' : 'Premium aanzetten (€ ' . config('leads.premium_price') . '/mnd)' }}</button></form>
+                                <a class="bh-btn" href="{{ \App\Support\PartnerAccess::url('dealer', $c['shop']) }}" target="_blank" rel="noopener">Privélink overzicht</a>
+                                <form method="post" action="{{ route('beheer.claims.premium', $c['id']) }}">@csrf<button class="bh-btn" type="submit">{{ \App\Support\VerifiedShops::isPremium($c['shop']) ? 'Dealer Pro uitzetten' : 'Dealer Pro aanzetten (' . \App\Support\Plans::eur(\App\Support\Plans::currentPrice('dealer')) . '/mnd)' }}</button></form>
                                 <form method="post" action="{{ route('beheer.claims.reject', $c['id']) }}" data-confirm="Tik nogmaals om in te trekken">@csrf<button class="bh-btn bh-btn--quiet" type="submit">Vinkje intrekken</button></form>
                             @else
                                 <form method="post" action="{{ route('beheer.claims.reject', $c['id']) }}" data-confirm="Tik nogmaals om af te wijzen">@csrf<button class="bh-btn bh-btn--quiet" type="submit">Afwijzen</button></form>
@@ -314,6 +318,10 @@
 
     @if($tab === 'zaken')
         @include('beheer._zaken')
+    @endif
+
+    @if($tab === 'facturen')
+        @include('beheer._facturen')
     @endif
 
     @if($tab === 'berichten')

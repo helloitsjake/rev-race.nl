@@ -55,7 +55,7 @@ class SchoolFaq
         return collect([['title' => 'Motorrijschool ' . $c, 'items' => $items]]);
     }
 
-    public static function school(array $s, Collection $others, int $inCity, string $period): Collection
+    public static function school(array $s, Collection $others, int $inCity, string $period, bool $acceptsLeads = true): Collection
     {
         $n = $s['name'];
         $avd = DrivingSchools::exam($s, 'AVD');
@@ -79,7 +79,9 @@ class SchoolFaq
             $items[] = ['q' => "Waar doen leerlingen van {$n} examen?", 'a' => 'Het praktijkexamen (AVD) gaat bij het CBR in ' . self::list($loc) . '.'];
         }
 
-        $items[] = ['q' => "Hoe vraag ik een proefles aan bij {$n}?", 'a' => "Vul het formulier op deze pagina in. Je aanvraag gaat alleen naar {$n}, die daarna zelf contact met je opneemt. Het is gratis en vrijblijvend."];
+        $items[] = $acceptsLeads
+            ? ['q' => "Hoe vraag ik een proefles aan bij {$n}?", 'a' => "Vul het formulier op deze pagina in. Je aanvraag gaat alleen naar {$n}, die daarna zelf contact met je opneemt. Het is gratis en vrijblijvend."]
+            : ['q' => "Kan ik via RevRace een proefles aanvragen bij {$n}?", 'a' => "{$n} neemt geen aanvragen via RevRace aan. Laat je postcode achter op deze pagina, dan zoeken wij een andere motorrijschool in de buurt voor je. Het is gratis en vrijblijvend."];
 
         if ($others->isNotEmpty()) {
             $close = $others->take(3)->map(fn ($o) => $o['name'] . ' in ' . $o['city'] . ' (' . ($o['km'] < 10 ? number_format($o['km'], 1, ',', '') : round($o['km'])) . ' km)')->all();

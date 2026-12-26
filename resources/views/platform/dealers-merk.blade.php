@@ -6,7 +6,8 @@
      * provincie; zonder JS staan alle provincies onder elkaar.
      */
     $P = \App\Support\PlatformData::PROVINCES;
-    $byProvince = $dealers->groupBy('province_slug')->sortKeys();
+    // Binnen een provincie staan partners (Dealer Pro) bovenaan, met label (26-12-2026).
+    $byProvince = $dealers->sortBy(fn ($d) => (! empty($d['slug']) && \App\Support\VerifiedShops::isPremium($d) ? '0' : '1') . $d['city'])->groupBy('province_slug')->sortKeys();
     $topModels = $motors->sortByDesc('year')->unique('model')->take(10);
     $faqGroups = \App\Support\DealerFaq::brand($brand, $dealers, $motors);
 @endphp

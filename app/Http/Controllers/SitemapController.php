@@ -63,8 +63,11 @@ class SitemapController extends Controller
 
         $urls = collect([
             'home', 'wizard.index', 'simulation.index', 'most-searched.index', 'partners.index',
-            'partners.apply', 'how-it-works', 'about', 'guides.licence', 'guides.fair', 'guides.roadtax', 'guides.map', 'kenteken.index', 'finders.schools', 'finders.theory', 'schools.join', 'privacy', 'disclaimer', 'terms', 'contact', 'yearly-report.show',
+            'partners.apply', 'how-it-works', 'about', 'guides.licence', 'guides.fair', 'guides.roadtax', 'guides.map', 'kenteken.index', 'finders.schools', 'finders.theory', 'schools.join', 'shops.join', 'guides.passrates', 'privacy', 'disclaimer', 'terms', 'contact', 'yearly-report.show',
         ])->map(fn ($name) => [route($name), null]);
+        foreach (['kosten', 'examen', 'lessen'] as $page) {
+            $urls->push([route('guides.licence.page', $page), null]);
+        }
 
         foreach (['brands.index', 'segments.index', 'a2-motoren'] as $name) {
             $urls->push([route($name), $motorsLastmod]);
@@ -136,7 +139,7 @@ class SitemapController extends Controller
         return $this->urlset($urls->all());
     }
 
-    /** Rijscholen (20-12-2026): plaatspagina's en een pagina per school; van de site gehaald = eruit. */
+    /** Rijscholen (20-12-2026): plaatspagina's en een pagina per school; sinds 26-12-2026 staan alle scholen erin. */
     public function rijscholen(): Response
     {
         abort_unless(config('leads.enabled'), 404);
@@ -153,7 +156,7 @@ class SitemapController extends Controller
     }
 
     /** Pagina's zelf (20-12-2026) of de CBR-data, of een school die van de site ging: de laatste telt. */
-    public const SCHOOLS_TEMPLATE_CHANGED = '2026-12-20T12:00:00+01:00';
+    public const SCHOOLS_TEMPLATE_CHANGED = '2026-12-26T14:56:00+01:00';
 
     private function schoolsLastmod(): ?string
     {
@@ -176,7 +179,7 @@ class SitemapController extends Controller
      * Google vertrouwt lastmod alleen zolang die klopt.
      * 20-12-2026: FAQ per zaak, nieuwe titles en descriptions, openingstijden-fix.
      */
-    public const SHOPS_TEMPLATE_CHANGED = '2026-12-20T08:40:00+01:00';
+    public const SHOPS_TEMPLATE_CHANGED = '2026-12-26T14:56:00+01:00';
 
     private function shopsLastmod(): ?string
     {

@@ -33,7 +33,8 @@
             [$u('leads'), 'Leads', $leadsNew . ' nieuw', 'leads.'],
             [$u('rijscholen'), 'Rijscholen', $partnersPending . ($partnersPending === 1 ? ' aanmelding' : ' aanmeldingen'), 'rijscholen.'],
             [$u('claims'), 'Claims', $waiting . ' te beoordelen', 'claims.'],
-            [$u('zaken'), 'Motorzaken', 'Bezoek per zaak en maandrapporten', 'zaken.'],
+            [$u('zaken'), 'Motorzaken', 'Bezoek, proefritten en maandrapporten', 'zaken.'],
+            [$u('facturen'), 'Facturen', 'Abonnementen en aanvragen per maand', 'facturen.'],
             [$u('berichten'), 'Berichten', $messagesOpen . ' open', 'berichten.'],
         ], $leadsNew + $partnersPending + $waiting + $messagesOpen],
     ];

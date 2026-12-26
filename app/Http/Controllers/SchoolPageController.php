@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Support\DrivingSchools;
 use App\Support\PlatformData;
 use App\Support\SchoolPartners;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 /**
@@ -18,16 +17,11 @@ class SchoolPageController extends Controller
     /** Scholen in andere plaatsen die we op een plaatspagina meenemen. */
     private const NEARBY_KM = 15;
 
-    public function city(string $plaats): View|RedirectResponse
+    public function city(string $plaats): View
     {
         abort_unless(config('leads.enabled'), 404);
         $city = DrivingSchools::cities()->get($plaats);
-        if (! $city) {
-            // Plaats bestaat, maar alle scholen zijn van de site gehaald: naar de vinder.
-            abort_unless(DrivingSchools::all()->contains(fn ($s) => DrivingSchools::citySlug($s) === $plaats), 404);
-
-            return redirect()->route('finders.schools', [], 301);
-        }
+        abort_unless($city, 404);
 
         $premium = SchoolPartners::premiumNumbers();
         $center = ['lat' => $city['schools']->avg('lat'), 'lon' => $city['schools']->avg('lon')];
@@ -48,17 +42,11 @@ class SchoolPageController extends Controller
         ]);
     }
 
-    public function show(string $plaats, string $school): View|RedirectResponse
+    public function show(string $plaats, string $school): View
     {
         abort_unless(config('leads.enabled'), 404);
         $s = DrivingSchools::findBySlugs($plaats, $school);
         abort_unless($s, 404);
-        if (DrivingSchools::isRemoved($s['rijschoolnummer'])) {
-            // Niet betaald: van de site. De oude URL gaat naar de plaats, zodat bezoekers en links niet doodlopen.
-            return DrivingSchools::cities()->has($plaats)
-                ? redirect()->route('schools.city', $plaats, 301)
-                : redirect()->route('finders.schools', [], 301);
-        }
 
         $others = DrivingSchools::active()
             ->reject(fn ($o) => $o['rijschoolnummer'] === $s['rijschoolnummer'])
@@ -69,6 +57,9 @@ class SchoolPageController extends Controller
             'school' => $s,
             'others' => $others,
             'inCity' => DrivingSchools::cities()->get($plaats)['schools']->count() ?? 1,
+            // Gratis vermelding (26-12-2026): zonder aanvragen gaat het formulier naar RevRace zelf.
+            'acceptsLeads' => DrivingSchools::acceptsLeads($s['rijschoolnummer']),
+            'isPartner' => in_array($s['rijschoolnummer'], SchoolPartners::premiumNumbers(), true),
             'period' => $this->period(),
         ]);
     }

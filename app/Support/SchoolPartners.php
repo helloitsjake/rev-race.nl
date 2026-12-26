@@ -73,9 +73,30 @@ class SchoolPartners
         return self::all()->where('status', 'active')->where('premium', true)->pluck('rijschoolnummer')->filter()->values()->all();
     }
 
-    /** Prijs van de volgende lead voor deze partner: de eerste is gratis. */
+    /**
+     * Prijs van de volgende lead voor deze partner: de eerste aanvraag ooit is gratis, daarna de losse
+     * prijs. Ook voor een school met abonnement: dat is een plek, geen aanvragen (Jake 26-12-2026).
+     */
     public static function nextPrice(array $p): int
     {
         return ($p['leads_received'] ?? 0) < config('leads.free_first') ? 0 : (int) config('leads.price');
+    }
+
+    public static function leadsThisMonth(array $p, ?string $month = null): int
+    {
+        return (int) ($p['leads_by_month'][$month ?? now()->format('Y-m')] ?? 0);
+    }
+
+    /** Een geleverde lead tellen, in totaal en per maand (voor de factuur). */
+    public static function countLead(string $id, int $price): void
+    {
+        self::update($id, function ($x) use ($price) {
+            $m = now()->format('Y-m');
+            $x['leads_received'] = ($x['leads_received'] ?? 0) + 1;
+            $x['leads_by_month'][$m] = ($x['leads_by_month'][$m] ?? 0) + 1;
+            $x['billable_by_month'][$m] = ($x['billable_by_month'][$m] ?? 0) + $price;
+
+            return $x;
+        });
     }
 }

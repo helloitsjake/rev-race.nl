@@ -4,7 +4,8 @@
     /*
      * Pagina per motorrijschool (20-12-2026, vervangt de noindex-proeflespagina van 9-12). Indexeerbaar, met de
      * CBR-cijfers als eigen data en het proeflesformulier. Geen website of telefoon van de school: de
-     * proefles loopt via RevRace (regel Jake 9-12-2026). Van de site gehaald: 301 naar de plaats (controller).
+     * proefles loopt via RevRace (regel Jake 9-12-2026). Geen aanvragen meer (26-12-2026): pagina blijft, het
+     * formulier gaat naar RevRace zelf.
      */
     $s = $school;
     $avd = \App\Support\DrivingSchools::exam($s, 'AVD');
@@ -14,7 +15,7 @@
     $short = trim(preg_replace('/^.*\bt\.?h\.?o\.?d\.?n\.?\s*/i', '', $s['name'])) ?: $s['name'];
     $place = mb_stripos($short, $s['city']) !== false ? $short : $short . ' ' . $s['city'];
     $premium = \App\Support\SchoolPartners::premiumNumbers();
-    $faqGroups = \App\Support\SchoolFaq::school($s, $others, $inCity, $period);
+    $faqGroups = \App\Support\SchoolFaq::school($s, $others, $inCity, $period, $acceptsLeads);
     $seoTitle = \App\Support\SeoText::title([
         $place . ': slagingspercentage motor en proefles',
         $place . ': slagingspercentage motor',
@@ -48,11 +49,12 @@
 @endpush
 
 @section('content')
-    <section class="chapter chapter--tight" style="padding-bottom:0">
+    <section class="chapter chapter--tight" style="padding-bottom:0" data-shop-stat="motorrijschool/{{ \App\Support\DrivingSchools::citySlug($s) }}/{{ \App\Support\DrivingSchools::slug($s) }}">
         <div class="wrap">
             @include('platform._breadcrumb', ['crumbs' => [['Motorrijschool zoeken', route('finders.schools')], [$s['city'], \App\Support\DrivingSchools::cityUrl($s)], [$s['name'], null]]])
             <div class="school-head">
                 <p class="eyebrow">Motorrijschool in {{ $s['city'] }}</p>
+                @if($isPartner)<span class="partner-badge" title="Deze school werkt samen met RevRace">@include('platform._verified-icon')RevRace-partner</span>@endif
                 <h1>{{ $s['name'] }}</h1>
                 <p class="lede">
                     {{ ! empty($s['street']) ? $s['street'] . ', ' : '' }}{{ $s['postcode'] }} {{ $s['city'] }}.
@@ -62,7 +64,7 @@
                         Te weinig motorexamens in de meetperiode voor een betrouwbaar slagingspercentage.
                     @endif
                 </p>
-                <a class="btn btn--red" href="#rijschool" data-cta="proefles">Vraag een proefles aan</a>
+                <a class="btn btn--red" href="#rijschool" data-cta="proefles" data-stat="proefles">{{ $acceptsLeads ? 'Vraag een proefles aan' : 'Zoek een school in de buurt' }}</a>
             </div>
             <div class="guide-cards guide-cards--facts" style="margin-top:28px">
                 <article class="guide-card"><span class="guide-card__k">Adres</span><h3>{{ $s['city'] }}</h3><p>{{ $s['street'] ?? '' }}{{ ! empty($s['postcode']) ? (! empty($s['street']) ? ', ' : '') . $s['postcode'] : '' }}</p></article>
@@ -73,12 +75,21 @@
         </div>
     </section>
 
-    @include('partials.rijschool-lead', [
-        'school' => $s,
-        'source' => 'rijschool/' . $s['rijschoolnummer'],
-        'title' => 'Proefles aanvragen bij ' . $s['name'],
-        'text' => 'Laat je gegevens achter. Wij sturen je aanvraag door naar ' . $s['name'] . ', die daarna zelf contact met je opneemt.',
-    ])
+    @if($acceptsLeads)
+        @include('partials.rijschool-lead', [
+            'school' => $s,
+            'source' => 'rijschool/' . $s['rijschoolnummer'],
+            'title' => 'Proefles aanvragen bij ' . $s['name'],
+            'text' => 'Laat je gegevens achter. Wij sturen je aanvraag door naar ' . $s['name'] . ', die daarna zelf contact met je opneemt.',
+        ])
+    @else
+        @include('partials.rijschool-lead', [
+            'school' => null, // anders erft de partial $school van deze pagina
+            'source' => 'rijschool/' . $s['rijschoolnummer'] . '/geen-aanvragen',
+            'title' => 'Proefles aanvragen bij een school in de buurt',
+            'text' => $s['name'] . ' neemt geen aanvragen via RevRace aan. Laat je postcode en wensen achter, dan zoeken wij een andere motorrijschool in de buurt van ' . $s['city'] . ' voor je.',
+        ])
+    @endif
 
     @if($others->isNotEmpty())
         <section class="chapter chapter--tight shopnear">
