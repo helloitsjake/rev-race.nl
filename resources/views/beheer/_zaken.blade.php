@@ -23,6 +23,18 @@
     @endif
 </section>
 <section class="bh-section">
+    <h2>Offerteaanvragen motordetailers ({{ $detailerLeads->count() }})</h2>
+    @if($detailerLeads->isEmpty())
+        <div class="bh-empty">Nog geen aanvragen. Ze komen binnen via /motordetailers; bij een gekozen detailer staat het concept in je mailbox.</div>
+    @else
+        <div class="bh-list">
+            @foreach($detailerLeads as $r)
+                <div class="bh-item"><span class="bh-item__t"><b>{{ $r['detailer_name'] ?: 'Zonder voorkeur: zoek een detailer bij ' . $r['postcode'] }}</b><small>{{ $r['motor'] }} · {{ config('leads.detailer.services')[$r['service']] ?? $r['service'] }} · {{ $r['detailer'] ? ($r['price'] ? \App\Support\Detailers::eur((float) $r['price']) : 'gratis') : 'nog doorsturen' }}{{ $r['detailer'] && empty($r['draft']['to']) ? ' · contact opzoeken' : '' }}</small></span><small class="bh-item__at">{{ $when($r['created_at']) }}</small></div>
+            @endforeach
+        </div>
+    @endif
+</section>
+<section class="bh-section">
     <h2>Keer bekeken ({{ $shopStats->count() }} zaken)</h2>
     @include('beheer._rang', ['items' => $shopStats->sortByDesc('view')->take(100)->map(function ($r, $key) use ($shopNames, $verified) {
         $s = $shopNames[$key] ?? null;

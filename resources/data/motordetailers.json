@@ -1,0 +1,132 @@
+{
+ "generated": "2026-12-27",
+ "criterium": "Alleen motor-only bedrijven en motorzaken met detailing als eigen dienst (Jake 27-12-2026). Geen autodetailers.",
+ "items": [
+  {
+   "slug": "detailing-fabrique",
+   "name": "Detailing Fabrique",
+   "city": "Papendrecht",
+   "province": "Zuid-Holland",
+   "kind": "detailer",
+   "services": [
+    "Detailing",
+    "Lakcorrectie",
+    "Glascoating",
+    "Droogijs reinigen"
+   ],
+   "website": "detailingfabrique.com",
+   "note": "Harley-specialist",
+   "lat": 51.83324,
+   "lon": 4.70334
+  },
+  {
+   "slug": "motor-poetsbedrijf-alkmaar",
+   "name": "Motor Poetsbedrijf Alkmaar",
+   "city": "Alkmaar",
+   "province": "Noord-Holland",
+   "kind": "detailer",
+   "services": [
+    "Wassen en poetsen",
+    "Polijsten",
+    "Poedercoaten"
+   ],
+   "price": "vanaf € 150",
+   "website": "motorpoetsbedrijfalkmaar.nl",
+   "lat": 52.63582,
+   "lon": 4.75118
+  },
+  {
+   "slug": "motorpoetsservice",
+   "name": "Motorpoetsservice",
+   "city": "IJsselstein",
+   "area": "ook Veenendaal e.o.",
+   "province": "Utrecht",
+   "kind": "mobiel",
+   "services": [
+    "Poetsen aan huis"
+   ],
+   "price": "€ 40 per uur ex btw",
+   "website": "motorpoetsservice.nl",
+   "lat": 52.02771,
+   "lon": 5.02879
+  },
+  {
+   "slug": "maeijer-motive",
+   "name": "Maeijer Motive",
+   "city": "Heteren",
+   "province": "Gelderland",
+   "kind": "motorzaak",
+   "services": [
+    "Detailing",
+    "Keramische coating",
+    "Tank polijsten",
+    "Velg- en blokcoating"
+   ],
+   "price": "vanaf € 159",
+   "website": "maeijermotive.nl",
+   "lat": 51.9518,
+   "lon": 5.7546
+  },
+  {
+   "slug": "de-motorschuur",
+   "name": "De Motorschuur",
+   "city": "Breda",
+   "province": "Noord-Brabant",
+   "kind": "motorzaak",
+   "services": [
+    "Reinigen",
+    "Polijsten",
+    "Coating",
+    "Ophalen en brengen"
+   ],
+   "price": "vanaf € 125",
+   "website": "demotorschuur.nl",
+   "lat": 51.58036,
+   "lon": 4.75557
+  },
+  {
+   "slug": "motorhuis-brabant",
+   "name": "Motorhuis Brabant",
+   "city": "Tilburg",
+   "province": "Noord-Brabant",
+   "kind": "motorzaak",
+   "services": [
+    "Meerstaps polijsten",
+    "Nanocoating"
+   ],
+   "website": "motorhuisbrabant.nl",
+   "lat": 51.57275,
+   "lon": 5.0453
+  },
+  {
+   "slug": "mkv-motoren",
+   "name": "MKV Motoren",
+   "city": "Dordrecht",
+   "province": "Zuid-Holland",
+   "kind": "motorzaak",
+   "services": [
+    "Polijsten",
+    "Keramische coating",
+    "Beschermfolie (PPF)"
+   ],
+   "website": "mkvmotoren.nl",
+   "lat": 51.78151,
+   "lon": 4.70887
+  },
+  {
+   "slug": "joeys-motor-ranch",
+   "name": "Joey's Motor Ranch",
+   "city": "Apeldoorn",
+   "province": "Gelderland",
+   "kind": "motorzaak",
+   "services": [
+    "Detailingpakketten",
+    "Lak en chroom polijsten",
+    "Motorblok polijsten"
+   ],
+   "website": "joeysmotorranch.nl",
+   "lat": 52.21084,
+   "lon": 5.97373
+  }
+ ]
+}

@@ -70,6 +70,20 @@ return [
 
     // Proefritaanvraag bij een motorzaak (plan 2027, 26-12-2026). Prijs per aanvraag zonder Dealer
     // Pro: leads.plans.dealer.lead_price, de eerste per zaak gratis.
+    // Motordetailers (27-12-2026, Jake): offerte via RevRace, eerste aanvraag per detailer gratis,
+    // daarna € 19,95 excl. btw ("houden ze nog wat marge"). Alleen echte motordetailers, zie Detailers.
+    'detailer' => [
+        'lead_price' => 19.95,
+        'services' => [
+            'poetsen' => 'Wassen en poetsen',
+            'polijsten' => 'Polijsten (lak en chroom)',
+            'coating' => 'Keramische coating',
+            'ppf' => 'Beschermfolie (PPF)',
+            'advies' => 'Weet ik nog niet, ik wil advies',
+        ],
+        'when' => ['zsm' => 'Zo snel mogelijk', 'maand' => 'Deze maand', 'seizoen' => 'Voor het seizoen begint', 'later' => 'Later, ik oriënteer me'],
+    ],
+
     'testride' => [
         'licence' => ['A' => 'Rijbewijs A', 'A2' => 'Rijbewijs A2', 'bezig' => 'Ik ben mijn rijbewijs aan het halen', 'geen' => 'Nog geen motorrijbewijs'],
         'when' => ['week' => 'Deze week', 'maand' => 'Deze maand', 'later' => 'Later, ik oriënteer me'],

@@ -1,7 +1,7 @@
 {{-- Facturen (26-12-2026): wat je per partner factureert, per maand. Bedragen excl. btw. --}}
 @php
     $nl = ['01' => 'januari', '02' => 'februari', '03' => 'maart', '04' => 'april', '05' => 'mei', '06' => 'juni', '07' => 'juli', '08' => 'augustus', '09' => 'september', '10' => 'oktober', '11' => 'november', '12' => 'december'];
-    $eur = fn ($n) => '€ ' . number_format($n, 0, ',', '.');
+    $eur = fn ($n) => '€ ' . number_format($n, fmod((float) $n, 1) ? 2 : 0, ',', '.');
 @endphp
 <div class="bh-head"><h1>Facturen</h1><p>Per partner wat je deze en vorige maand factureert: abonnement plus losse aanvragen. Bedragen excl. btw.</p></div>
 @foreach($billing->reverse() as $month => $rows)

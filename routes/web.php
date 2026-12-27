@@ -47,6 +47,10 @@ Route::post('/motorzaken/{provincie}/{plaats}/{zaak}/proefrit', [\App\Http\Contr
     ->middleware('throttle:5,1')
     ->name('testride.store');
 Route::get('/proefrit/bedankt', [\App\Http\Controllers\TestRideController::class, 'thanks'])->name('testride.thanks');
+// Motordetailer vinden (27-12-2026): één vinderpagina, offerte via RevRace (geen CSRF, de pagina is publiek gecachet).
+Route::get('/motordetailers', [\App\Http\Controllers\DetailerController::class, 'index'])->middleware('cache.public:3600,86400,604800')->name('detailers.index');
+Route::post('/motordetailers/aanvraag', [\App\Http\Controllers\DetailerController::class, 'store'])->middleware('throttle:5,1')->name('detailers.store');
+Route::get('/motordetailers/bedankt', [\App\Http\Controllers\DetailerController::class, 'thanks'])->name('detailers.thanks');
 Route::get('/kennis', [PageController::class, 'kennis'])->middleware('cache.public:1800,3600,86400')->name('kennis.index');
 Route::get('/kennis/{article}', [PageController::class, 'kennisShow'])->middleware('cache.public:1800,3600,86400')->name('kennis.show');
 Route::get('/over-ons', [PageController::class, 'about'])->middleware('cache.public:3600,86400,604800')->name('about');

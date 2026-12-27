@@ -46,6 +46,11 @@ class Billing
                 'fee' => $fee, 'leads' => $rows->count(), 'extra' => $extra, 'total' => $fee + $extra];
         });
 
-        return $schools->concat($dealers)->filter(fn ($r) => $r['total'] > 0 || $r['leads'] > 0)->sortByDesc('total')->values();
+        // Motordetailers (27-12-2026): alleen losse aanvragen (€ 19,95, eerste gratis), geen abonnement.
+        $detailers = Detailers::leads()->where('month', $month)->filter(fn ($l) => ! empty($l['detailer']))->groupBy('detailer')
+            ->map(fn ($rows) => ['kind' => 'Motordetailer', 'name' => $rows->first()['detailer_name'], 'plan' => 'Per aanvraag', 'since' => null,
+                'fee' => 0, 'leads' => $rows->count(), 'extra' => round((float) $rows->sum('price'), 2), 'total' => round((float) $rows->sum('price'), 2)])->values();
+
+        return $schools->concat($dealers)->concat($detailers)->filter(fn ($r) => $r['total'] > 0 || $r['leads'] > 0)->sortByDesc('total')->values();
     }
 }

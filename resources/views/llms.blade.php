@@ -60,6 +60,9 @@ $out[] = '- [Motorzaken]('.route('platform.dealers').'): '.\App\Support\Platform
     .'motorzaken en werkplaatsen in Nederland op een kaart, per provincie en per plaats, uit de '
     .'dealerzoekers van de merken, RDW open data en OpenStreetMap. Zaken met het vinkje Geverifieerd '
     .'hebben hun vermelding geclaimd en zijn door RevRace gecontroleerd.';
+$out[] = '- [Motordetailers]('.route('detailers.index').'): '.\App\Support\Detailers::all()->count().' bedrijven die echt motoren doen '
+    .'(motor-only detailers en motorzaken met detailing, geen autodetailers) op een kaart, met wat poetsen, polijsten, '
+    .'keramische coating en beschermfolie kosten. Offerte aanvragen gaat gratis via RevRace.';
 $out[] = '- [Wegenbelasting motor]('.route('guides.roadtax').'): het tarief per provincie per kwartaal, jaar en maand.';
 $out[] = '- [Kenteken check motor]('.route('kenteken.index').'): voertuiggegevens bij een kenteken uit de open data van de RDW, aangevuld met A2-geschiktheid en wegenbelasting.';
 $out[] = '';
