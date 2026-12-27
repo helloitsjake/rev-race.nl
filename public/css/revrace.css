@@ -3375,3 +3375,6 @@ html.search-open, html.search-open body { overflow: hidden; }
 /* Rebranding 27-12-2026: slogan in de footer */
 .footer__slogan { flex: 1 1 280px; margin: 0; color: var(--paper-60); font-size: 14px; }
 .footer__slogan b { color: var(--paper); font-weight: 600; }
+
+/* Motordetailers (27-12-2026): veld over de volle breedte in een formuliergrid. */
+.form-row--full { grid-column: 1 / -1; }

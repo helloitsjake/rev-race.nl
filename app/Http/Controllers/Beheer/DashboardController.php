@@ -136,6 +136,7 @@ class DashboardController extends Controller
         if ($tab === 'zaken') {
             $data['report'] = self::reportStatus();
             $data['testRides'] = \App\Support\TestRides::all()->take(30);
+            $data['detailerLeads'] = \App\Support\Detailers::leads()->take(30);
         }
         if ($tab === 'facturen') {
             // Deze en vorige maand: vorige maand is wat je nu factureert.
