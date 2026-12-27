@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Mijn garage - RevRace')
+@section('title', 'Mijn garage | RevRace')
 
 @section('content')
     <header class="chapter">
@@ -9,8 +9,8 @@
                 <div>
                     <p class="eyebrow">Garage</p>
                     <h1>Mijn garage</h1>
-                    <p class="lede">Sla maximaal 2 motoren op in het gratis account en laad ze snel in de simulatie.</p>
-                    <p class="note-inline">Vul je <a href="{{ route('profile.edit') }}">rijdersprofiel</a> in voor nauwkeurigere simulatie-uitkomsten met deze motoren.</p>
+                    <p class="lede">Sla maximaal 2 motoren op in het gratis account en laad ze snel in een race.</p>
+                    <p class="note-inline">Vul je <a href="{{ route('profile.edit') }}">rijdersprofiel</a> in, dan rekenen we de races met deze motoren nauwkeuriger door.</p>
                 </div>
                 <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.9rem;">
                     <span class="badge badge--limit">{{ $garage->count() }} / 2 motoren</span>

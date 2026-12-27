@@ -47,11 +47,11 @@
     ])->filter()->values();
 @endphp
 
-@section('title', $motor->label() . ': gewicht ' . $motor->weight_kg . ' kg, ' . $motor->power_hp . ' pk' . ($motor->top_speed_kmh ? ', topsnelheid ' . $motor->top_speed_kmh . ' km/u' : '') . ' - RevRace')
+@section('title', $motor->label() . ': gewicht ' . $motor->weight_kg . ' kg, ' . $motor->power_hp . ' pk' . ($motor->top_speed_kmh ? ', topsnelheid ' . $motor->top_speed_kmh . ' km/u' : '') . ' | RevRace')
 @php
     $seoCost = \App\Support\PlatformData::monthlyCost($motor);
 @endphp
-@section('description', 'De ' . $motor->label() . ' weegt ' . $motor->weight_kg . ' kg en levert ' . $motor->power_hp . ' pk (' . number_format($motor->powerToWeight(), 2, ',', '.') . ' pk/kg)' . ($motor->top_speed_kmh ? ', topsnelheid ' . $motor->top_speed_kmh . ' km/u' : '') . '.' . ($motor->isA2Eligible() ? ' A2-geschikt.' : '') . ($seoCost ? ' Kost € ' . number_format($seoCost['total_min'], 0, ',', '.') . ' tot ' . number_format($seoCost['total_max'], 0, ',', '.') . ' per maand aan belasting en brandstof.' : '') . ' Race hem tegen andere modellen.')
+@section('description', 'De ' . $motor->label() . ' weegt ' . $motor->weight_kg . ' kg en levert ' . $motor->power_hp . ' pk (' . number_format($motor->powerToWeight(), 2, ',', '.') . ' pk/kg)' . ($motor->top_speed_kmh ? ', topsnelheid ' . $motor->top_speed_kmh . ' km/u' : '') . '.' . ($motor->isA2Eligible() ? ' A2-geschikt.' : '') . ($seoCost ? ' Kost € ' . number_format($seoCost['total_min'], 0, ',', '.') . ' tot ' . number_format($seoCost['total_max'], 0, ',', '.') . ' per maand aan belasting en brandstof.' : '') . ' Past hij bij jou? Check het in het advies of race hem tegen een ander model.')
 
 @push('scripts')
 <script type="application/ld+json">
@@ -254,8 +254,11 @@
         <div class="wrap cta-line">
             <p class="eyebrow">Twijfel je?</p>
             <h2>Race de {{ $motor->model }} tegen een andere motor.</h2>
-            <p class="lede">Op droog, vochtig en nat asfalt: zelfde twee motoren, soms een andere winnaar.</p>
-            <a class="btn btn--primary" href="{{ route('simulation.index') }}">Start simulatie</a>
+            <p class="lede">Op droog, vochtig en nat asfalt: zelfde twee motoren, soms een andere winnaar. Of laat ons uitzoeken welke motor bij jouw rijstijl past.</p>
+            <div class="browse-more" style="justify-content:center;margin-top:0">
+                <a class="btn btn--primary" href="{{ route('simulation.index', ['motor_a' => $motor->id]) }}">Laat ze racen</a>
+                <a class="btn btn--ghost" href="{{ route('wizard.index') }}">Welke motor past bij jou?</a>
+            </div>
         </div>
     </section>
 @endsection

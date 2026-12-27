@@ -103,8 +103,8 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Eerst weten welke motor je wilt?</h2>
-            <p class="lede">Vergelijk twee motoren en race ze tegen elkaar, voordat je naar de dealer gaat.</p>
-            <a class="btn btn--primary" href="{{ route('simulation.index') }}">Start de vergelijking</a>
+            <p class="lede">Drie vragen over je ervaring en hoe je rijdt, en je ziet welke motoren bij je passen. Zo weet je waar je naar vraagt als je bij de dealer binnenloopt.</p>
+            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Start het advies</a>
         </div>
     </section>
 @endsection

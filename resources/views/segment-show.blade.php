@@ -43,7 +43,7 @@
                     @if($buyingIntro)
                         <p class="seg-hero__intro">{!! str_replace(
                             ':wizard',
-                            '<a class="accent" href="' . route('wizard.index') . '">simulator</a>',
+                            '<a class="accent" href="' . route('wizard.index') . '">keuzehulp</a>',
                             $buyingIntro
                         ) !!}</p>
                     @endif
@@ -125,8 +125,8 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Nog niet zeker of {{ Str::lower($label) }} bij je past?</h2>
-            <p class="lede">De simulator kijkt naar hoe je rijdt en zet de drie motoren neer die daar het beste bij passen.</p>
-            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Simuleer jouw nieuwe motor</a>
+            <p class="lede">Onze keuzehulp kijkt naar hoe je rijdt en zet de zes motoren neer die daar het beste bij passen.</p>
+            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Welke motor past bij jou?</a>
         </div>
     </section>
 @endsection

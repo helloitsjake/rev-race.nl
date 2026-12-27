@@ -6,6 +6,7 @@
         ['examen', 'Examen', route('guides.licence.page', 'examen')],
         ['lessen', 'Rijschool en lessen', route('guides.licence.page', 'lessen')],
         ['cijfers', 'Slagingspercentages', route('guides.passrates')],
+        ['motor', 'Je eerste motor', route('a2-motoren')],
     ];
 @endphp
 <nav class="licnav" aria-label="Gids motorrijbewijs">

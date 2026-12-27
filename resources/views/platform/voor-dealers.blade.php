@@ -14,13 +14,13 @@
     $shops = \App\Support\PlatformData::allShops();
     $groups = collect([
         ['title' => 'Vermelding', 'items' => [
-            ['q' => 'Staat mijn zaak al op RevRace?', 'a' => 'Waarschijnlijk wel. RevRace toont ' . $shops->count() . ' motorzaken en dealers, uit de dealerzoekers van de merken, de RDW-erkenning en OpenStreetMap. Zoek je zaak in de motorzakenvinder. Staat hij er niet tussen, mail dan naar hello@rev-race.nl.'],
+            ['q' => 'Staat mijn zaak al op RevRace?', 'a' => 'Waarschijnlijk wel. Op RevRace staan ' . $shops->count() . ' motorzaken en dealers, uit de dealerzoekers van de merken, de RDW-erkenning en OpenStreetMap. Zoek je zaak in de motorzakenvinder. Staat hij er niet tussen, mail dan naar hello@rev-race.nl.'],
             ['q' => 'Wat levert claimen op?', 'a' => 'Claimen is gratis. Je zaak krijgt het vinkje Geverifieerd, je kunt je gegevens laten aanpassen en je krijgt elke maand een overzicht van hoe vaak je pagina bekeken is en hoe vaak bezoekers op route, website of bellen klikten.'],
         ]],
         ['title' => 'Proefritten en Dealer Pro', 'items' => [
             ['q' => 'Hoe werkt een proefritaanvraag?', 'a' => 'Op de pagina van je zaak kan een bezoeker een proefrit aanvragen, met naam, telefoon, het model en het rijbewijs. Wij sturen de aanvraag alleen naar jouw zaak. De eerste is gratis, daarna ' . $eur($plan['lead_price']) . ' per aanvraag, exclusief btw.'],
             ['q' => 'Wat krijg ik met Dealer Pro?', 'a' => 'De bovenste plek in jouw plaats en regio en op de merkpagina\'s van je merken, een opvallende kaart met het label RevRace-partner en een eigen overzicht met bezoek, kliks en aanvragen. Het kost ' . $eur($now) . ' per maand, maandelijks opzegbaar. Het is een advertentieplek: we garanderen geen aanvragen, en proefritaanvragen betaal je los, ' . $eur($plan['lead_price']) . ' per stuk.'],
-            ['q' => 'Kan ik een andere zaak lager laten zetten?', 'a' => 'Nee. Partners staan hoger en hebben een label, maar we halen geen andere zaken weg en passen geen gegevens van anderen aan. Bezoekers moeten op RevRace kunnen vertrouwen.'],
+            ['q' => 'Kan ik een andere zaak lager laten zetten?', 'a' => 'Nee. Partners staan hoger en hebben een label, maar we halen geen andere zaken weg en passen geen gegevens van anderen aan. De cijfers en de volgorde op basis van cijfers blijven gelijk. Bezoekers moeten op RevRace kunnen vertrouwen.'],
         ]],
     ]);
     $plans = [
@@ -38,7 +38,7 @@
     @include('platform._hero', [
         'crumbs' => [['Motorzaken', route('platform.dealers')], ['Voor dealers', null]],
         'title' => 'Meer motorrijders in je zaak',
-        'lead' => 'Mensen die een motor zoeken, vinden jouw zaak op RevRace. Met proefritaanvragen en een plek bovenaan maak je daar klanten van.',
+        'lead' => 'Motorrijders gebruiken RevRace van hun eerste les tot hun snelste ronde: rijschool, motorkeuze, kosten, kopen en het circuit. Wie een motor zoekt, vindt hier jouw zaak. Met proefritaanvragen en een plek bovenaan maak je daar klanten van.',
         'photo' => ['base' => 'images/pagina/motorzaken', 'widths' => [800, 1400], 'pos' => '50% 50%'],
         'stats' => [
             ['label' => 'Motorzaken en dealers', 'value' => $shops->count()],

@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
 @section('title', 'Meest gezochte motoren van deze maand | RevRace')
-@section('description', 'De populairste motoren op RevRace van de afgelopen 30 dagen, gebaseerd op echte simulaties door bezoekers.')
+@section('description', 'De populairste motoren op RevRace van de afgelopen 30 dagen, gebaseerd op de races die bezoekers echt gedraaid hebben.')
 
 @section('content')
     @include('partials.page-photo', ['photo' => 'meest-gezocht', 'widths' => [800, 1200], 'caption' => 'Een stalling vol motoren'])
     <header class="chapter chapter--tight">
         <div class="wrap">
             <h1>Meest gezochte motoren</h1>
-            <p class="lede">De motoren die bezoekers de afgelopen 30 dagen het vaakst in een race zetten. Elke simulatie telt voor beide motoren.</p>
+            <p class="lede">De motoren die bezoekers de afgelopen 30 dagen het vaakst in een race zetten. Elke race telt voor beide motoren.</p>
         </div>
     </header>
 
@@ -16,7 +16,7 @@
         <section class="chapter chapter--tight">
             <div class="wrap">
                 <div class="panel">
-                    <p>Er zijn de afgelopen 30 dagen nog geen simulaties gedraaid. Kom later terug, of <a class="accent" href="{{ route('simulation.index') }}" style="color:var(--midrange)">start zelf een race</a>.</p>
+                    <p>Er zijn de afgelopen 30 dagen nog geen races gedraaid. Kom later terug, of <a class="accent" href="{{ route('simulation.index') }}" style="color:var(--midrange)">start zelf een race</a>.</p>
                 </div>
             </div>
         </section>
@@ -77,7 +77,7 @@
     <section class="chapter">
         <div class="wrap">
             <h2>Zichtbaar tussen de populairste motoren</h2>
-            <p class="lede" style="margin-bottom:1.6em">Als partner van RevRace kun je met een eigen banner zichtbaar zijn tussen de meest gezochte motoren van de maand, precies op het moment dat bezoekers actief aan het vergelijken zijn.</p>
+            <p class="lede" style="margin-bottom:1.6em">Als partner van RevRace kun je hier een eigen banner plaatsen tussen de meest gezochte motoren van de maand, op het moment dat bezoekers aan het vergelijken zijn. Dat is een betaalde plek, duidelijk gemarkeerd als partner. De ranglijst zelf blijft gebaseerd op de cijfers.</p>
             <a class="btn btn--primary" href="{{ route('partners.apply') }}">Word partner</a>
         </div>
     </section>

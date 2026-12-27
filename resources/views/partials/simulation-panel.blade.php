@@ -77,7 +77,7 @@
                 <button class="choice" type="button" data-choice data-group="speed_kmh" data-value="160">160 km/h</button>
             </div>
         </div>
-        <button class="btn btn--primary" type="submit" data-run @if($limit['blocked']) disabled @endif>Start simulatie</button>
+        <button class="btn btn--primary" type="submit" data-run @if($limit['blocked']) disabled @endif>Start de race</button>
     </div>
 
     @auth
@@ -98,7 +98,7 @@
 
     @guest
         @if($preselectKg ?? null)
-            <p class="note-inline">Rijdersgewicht van {{ $preselectKg }} kg (uit je motorsimulatie) wordt meegenomen voor Motor A.</p>
+            <p class="note-inline">Rijdersgewicht van {{ $preselectKg }} kg (uit het advies) wordt meegenomen voor Motor A.</p>
         @endif
     @endguest
 
@@ -116,7 +116,7 @@
     <div class="wrap">
         <span class="eyebrow">Resultaat</span>
         <h2>Race doorgerekend, geen giswerk</h2>
-        <p class="lede" style="margin-top:0.6em;margin-bottom:2em">De server rekent elke race apart door op vermogen, gewicht, luchtweerstand en grip van beide motoren.</p>
+        <p class="lede" style="margin-top:0.6em;margin-bottom:2em">We rekenen elke race apart door op vermogen, gewicht, luchtweerstand en grip van beide motoren.</p>
 
         <div class="panel">
             <div class="panel__head"><span>Live telemetrie</span></div>

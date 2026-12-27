@@ -99,7 +99,7 @@ class DrivingSchools
         self::flush();
     }
 
-    /** Actieve leadpartner bij dit rijschoolnummer, of null. */
+    /** Actieve partner (aanvragen) bij dit rijschoolnummer, of null. */
     public static function partner(string $nr): ?array
     {
         return SchoolPartners::all()->first(fn ($p) => ($p['rijschoolnummer'] ?? null) === $nr && $p['status'] === 'active');
@@ -171,6 +171,8 @@ class DrivingSchools
             'kind' => $above ? 'official' : 'motorzaak',
             'kind_label' => ($isPremium ? 'RevRace-partner · ' : '') . ($above ? 'Motorrijschool · boven gemiddeld' : 'Motorrijschool'),
             'partner' => $isPremium,
+            // Uitleg bij het label (rebranding 27-12-2026), voor een title-attribuut in _place-row.
+            'kind_title' => $isPremium ? 'Betaalde plek. De cijfers en de volgorde op basis van cijfers blijven gelijk.' : null,
             'name' => $s['name'],
             'street' => $s['street'] ?? null,
             'postcode' => $s['postcode'] ?? null,

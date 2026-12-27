@@ -23,7 +23,7 @@
     $faqGroups = \App\Support\CostsFaq::groups($mrb, $provinces);
 @endphp
 
-@section('title', 'Wat kost een motor per maand? Wegenbelasting motor ' . $mrb['year'] . ' en brandstof berekenen - RevRace')
+@section('title', 'Wat kost een motor per maand? Wegenbelasting motor ' . $mrb['year'] . ' en brandstof berekenen | RevRace')
 @section('description', 'Bereken wat een motor per maand kost. Wegenbelasting motor ' . $mrb['year'] . ': € ' . $fmt($min) . ' tot € ' . $fmt($max) . ' per kwartaal per provincie. Plus brandstof per model, schorsen in de winter, onderhoud en wat een motorrijbewijs kost.')
 
 @push('scripts')
@@ -116,8 +116,8 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Nog geen motor gekozen?</h2>
-            <p class="lede">Simuleer jouw nieuwe motor: we zetten de motoren neer die passen bij hoe jij rijdt.</p>
-            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Simuleer jouw nieuwe motor</a>
+            <p class="lede">Drie vragen over je ervaring en hoe je rijdt, en we zetten de motoren neer die bij je passen. Daarna reken je hier uit wat ze kosten.</p>
+            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Welke motor past bij jou?</a>
         </div>
     </section>
 @endsection

@@ -26,7 +26,7 @@
     ];
 @endphp
 
-@section('title', 'Motorverzekering vergelijken: ' . $insurers->count() . ' aanbieders op een rij - RevRace')
+@section('title', 'Motorverzekering vergelijken: ' . $insurers->count() . ' aanbieders op een rij | RevRace')
 @section('description', 'Motorverzekering vergelijken: ' . $insurers->count() . ' aanbieders naast elkaar op WA, WA+ en all-risk, pechhulp, eigen risico, helm en kleding, winterstop en circuitdekking. Plus wat je premie bepaalt en welk slot je nodig hebt.')
 
 @section('bodyClass', 'home-photo')
@@ -195,7 +195,7 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Wat kost je motor per maand?</h2>
-            <p class="lede">Wegenbelasting per provincie en brandstof, voor elk model in onze database.</p>
+            <p class="lede">Wegenbelasting per provincie en brandstof, voor elk model op RevRace.</p>
             <a class="btn btn--primary" href="{{ route('platform.costs') }}">Bereken het</a>
         </div>
     </section>

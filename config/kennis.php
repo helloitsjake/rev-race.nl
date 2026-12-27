@@ -13,7 +13,7 @@ return [
         'rijbewijs' => ['label' => 'Rijbewijs halen', 'sub' => 'Kosten, leeftijd en examens', 'icon' => 'pas'],
         'eerste-motor' => ['label' => 'Eerste motor', 'sub' => 'Kiezen, passen en A2', 'icon' => 'sleutel'],
         'doorstromen' => ['label' => 'Doorstromen', 'sub' => 'Van A2 naar onbeperkt', 'icon' => 'trap'],
-        'ervaren' => ['label' => 'Ervaren rijder', 'sub' => 'Techniek en onderhoud', 'icon' => 'bocht'],
+        'ervaren' => ['label' => 'Ervaren rijder', 'sub' => 'Techniek, onderhoud en het circuit', 'icon' => 'bocht'],
     ],
 
     'fallback_stage' => [
@@ -25,7 +25,7 @@ return [
         'motorrijbewijs-halen-kosten-leeftijd' => ['stage' => 'rijbewijs', 'icon' => 'euro', 'figure' => '€1.000 tot €1.800', 'figure_label' => 'all-in voor je motorrijbewijs'],
         'eerste-motor-kiezen-waar-op-letten' => ['stage' => 'eerste-motor', 'icon' => 'sleutel', 'figure' => '35 kW', 'figure_label' => 'maximaal vermogen met A2'],
         'welke-motor-past-bij-mijn-lengte' => ['stage' => 'eerste-motor', 'icon' => 'liniaal', 'figure' => '225 mm', 'figure_label' => 'tussen laagste en hoogste zadel'],
-        'beste-a2-motoren-per-categorie' => ['stage' => 'eerste-motor', 'icon' => 'lijst', 'figure' => '35', 'figure_label' => 'A2-motoren in onze database'],
+        'beste-a2-motoren-per-categorie' => ['stage' => 'eerste-motor', 'icon' => 'lijst', 'figure' => '35', 'figure_label' => 'A2-motoren op RevRace'],
         'a2-naar-onbeperkt-rijbewijs-doorstromen' => ['stage' => 'doorstromen', 'icon' => 'trap', 'figure' => '2 jaar', 'figure_label' => 'A2 rijden, en minimaal 22 zijn'],
         'bochtentechniek-ideale-lijn-motor' => ['stage' => 'ervaren', 'icon' => 'bocht', 'figure' => 'Buiten, binnen, buiten', 'figure_label' => 'de ideale lijn door de bocht'],
         'motor-winterklaar-maken-stallingscheck' => ['stage' => 'ervaren', 'icon' => 'sneeuw', 'figure' => '5 checks', 'figure_label' => 'voor je de motor wegzet'],

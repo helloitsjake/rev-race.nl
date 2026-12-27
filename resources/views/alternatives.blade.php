@@ -36,7 +36,7 @@
     ])->filter()->values();
 @endphp
 
-@section('title', 'Alternatieven voor de ' . $name . ': ' . $alternatives->count() . ' vergelijkbare motoren - RevRace')
+@section('title', 'Alternatieven voor de ' . $name . ': ' . $alternatives->count() . ' vergelijkbare motoren | RevRace')
 @section('description', 'Zoek je een alternatief voor de ' . $name . ' (' . $motor->power_hp . ' pk, ' . $motor->weight_kg . ' kg)? Vergelijk de ' . $listText . ' op vermogen en gewicht, en race ze tegen elkaar.')
 
 @push('scripts')
@@ -155,7 +155,7 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Staat jouw alternatief er niet tussen?</h2>
-            <p class="lede">Zet de {{ $name }} in de simulator en kies zelf de tegenstander, uit alle motoren in de database.</p>
+            <p class="lede">Zet de {{ $name }} in de simulator en kies zelf de tegenstander, uit alle motoren op RevRace.</p>
             <a class="btn btn--primary" href="{{ route('simulation.index', ['motor_a' => $motor->id]) }}">Race de {{ $name }}</a>
         </div>
     </section>

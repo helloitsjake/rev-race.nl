@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', $article->title . ' - RevRace')
+@section('title', $article->title . ' | RevRace')
 @section('description', $article->meta_description ?: $article->excerpt)
 {{-- Kennisbank op noindex tot de artikelen herschreven zijn (besluit Jake 9-12-2026). Per artikel weer aan
      via config revrace.kennis_indexable. --}}
 @section('robots', $article->isIndexable() ? 'index, follow' : 'noindex, follow')
 
 @php
-    // Artikelen die op een externe bron gebaseerd zijn, krijgen "RevRace redactie" als auteur, niet Jake
+    // Artikelen die op een externe bron gebaseerd zijn, krijgen "RevRace-redactie" als auteur, niet Jake
     // en Rory: zij hebben ze niet zelf geschreven (9-12-2026).
     $authorName = $article->displayAuthor();
     // "Jake en Rory Andreas" wordt twee personen voor het schema en twee gezichten in de byline.
@@ -49,7 +49,7 @@
     'image' => $article->cover_image_url,
     'datePublished' => $article->published_at?->toIso8601String(),
     'dateModified' => $article->updated_at?->toIso8601String(),
-    'author' => $authorName && $authorName !== 'RevRace redactie'
+    'author' => $authorName && $authorName !== \App\Models\Article::EDITORIAL_AUTHOR
         ? array_map(fn ($name) => ['@type' => 'Person', 'name' => $name], $authorNames)
         : ['@type' => 'Organization', 'name' => 'RevRace'],
     'publisher' => ['@type' => 'Organization', 'name' => 'RevRace'],

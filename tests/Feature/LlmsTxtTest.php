@@ -22,9 +22,9 @@ class LlmsTxtTest extends TestCase
 
         // llmstxt.org: H1 met de naam, daarna een blockquote met de samenvatting.
         $this->assertStringStartsWith('# RevRace', $body);
-        $this->assertStringContainsString("\n> RevRace is een Nederlands motorplatform", $body);
+        $this->assertStringContainsString("\n> RevRace is jouw pitcrew in de motorwereld", $body);
 
-        foreach (['## Kernpagina', '## Segmenten', '## Toplijsten', '## Optional'] as $sectie) {
+        foreach (['## Rijbewijs halen', '## De motor die bij je past', '## Het circuit op', '## Segmenten', '## Toplijsten', '## Optional'] as $sectie) {
             $this->assertStringContainsString($sectie, $body);
         }
 

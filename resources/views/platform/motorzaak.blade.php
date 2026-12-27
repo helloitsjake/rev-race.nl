@@ -132,7 +132,7 @@
                 ]))])
                 <span class="shophero__kind is-{{ $d['official'] ? 'official' : ($d['type'] ?? 'motorzaak') }}">{{ $d['kind_label'] }}@if($brands) · {{ implode(', ', $brands) }}@endif</span>
                 <h1>{{ $d['name'] }}</h1>
-                @if($isPartner)<span class="partner-badge" title="Deze zaak werkt samen met RevRace">@include('platform._verified-icon')RevRace-partner</span>@endif
+                @if($isPartner)<span class="partner-badge" title="Betaalde plek. De cijfers en de volgorde op basis van cijfers blijven gelijk.">@include('platform._verified-icon')RevRace-partner</span>@endif
                 @if($verified)<span class="shop-verified" title="Deze zaak heeft zijn vermelding geclaimd en is door RevRace gecontroleerd">@include('platform._verified-icon')Geverifieerd</span>@endif
                 <address class="shophero__addr">{{ $d['street'] ?? '' }}@if(! empty($d['street']))<br>@endif{{ $d['postcode'] ?? '' }} {{ $d['city'] }}</address>
                 <div class="shophero__actions">
@@ -262,10 +262,10 @@
                             <small>specs, prijzen en vergelijken</small>
                         </a>
                     @else
-                        <a class="shopfacts__cell" href="{{ route('simulation.index') }}">
+                        <a class="shopfacts__cell" href="{{ route('wizard.index') }}">
                             <span>Voor je langsgaat</span>
-                            <b>Vergelijk twee motoren</b>
-                            <small>race ze tegen elkaar, droog en nat</small>
+                            <b>Welke motor past bij jou?</b>
+                            <small>drie vragen, eerlijk advies</small>
                         </a>
                     @endif
                 </div>

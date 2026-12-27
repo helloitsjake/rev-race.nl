@@ -71,7 +71,10 @@ class OgImage
         // Logo.
         imagettftext($im, 30, 0, 64, 92, $paper, $bold, 'Rev');
         $box = imagettfbbox(30, 0, $bold, 'Rev');
-        imagettftext($im, 30, 0, 64 + $box[2] + 1, 92, $red, $bold, 'Race');
+        $logoEnd = imagettftext($im, 30, 0, 64 + $box[2] + 1, 92, $red, $bold, 'Race')[2];
+        // Merkzin klein naast het logo (rebranding 27-12-2026). Zelfde fonts en kleuren; staat links
+        // van de finishvlag, dus er overlapt niets. Wijzig je deze regel, hoog dan de cache-suffix op.
+        imagettftext($im, 17, 0, $logoEnd + 24, 89, $paper60, $semi, (string) config('revrace.brand.slogan'));
 
         // Titel, op twee regels als dat nodig is.
         $title = $a->shortLabel() . ' vs ' . $b->shortLabel();
@@ -142,7 +145,7 @@ class OgImage
             default => (int) $r->distance_m . ' meter',
         };
 
-        return self::compare($r->motorA, $r->motorB, ['dry' => ['result' => $res], 'rain' => ['result' => $res]], 'race-' . $r->share_code . '-v1', $cond . ' asfalt, ' . $what . '. Wie wint er bij jou?');
+        return self::compare($r->motorA, $r->motorB, ['dry' => ['result' => $res], 'rain' => ['result' => $res]], 'race-' . $r->share_code . '-v2', $cond . ' asfalt, ' . $what . '. Wie wint er bij jou?');
     }
 
     /** @return list<string> */

@@ -12,8 +12,8 @@
     $faqGroups = \App\Support\TrackdayFaq::overview($organizers, $circuits);
 @endphp
 
-@section('title', 'Trackday en circuittraining motor: ' . $organizers->count() . ' organisatoren vergeleken - RevRace')
-@section('description', 'Trackday of motor circuit training? ' . $organizers->count() . ' organisatoren naast elkaar op prijs, beginnersgroepen, instructie en huurmotor. TT Circuit Assen, Zandvoort, Mettet en Spanje, plus checklist en kosten.')
+@section('title', 'Trackday en circuittraining motor: ' . $organizers->count() . ' organisatoren vergeleken | RevRace')
+@section('description', 'Trackday of motor circuit training? ' . $organizers->count() . ' organisatoren naast elkaar op prijs, beginnersgroepen, instructie en huurmotor. TT Circuit Assen, Zandvoort, Mettet en Spanje, plus checklist, kosten en tips voor gevorderden.')
 
 @section('bodyClass', 'home-photo')
 
@@ -21,7 +21,7 @@
     @include('platform._hero', [
         'crumbs' => [['Trackdays', null]],
         'title' => 'Trackdays met de motor',
-        'lead' => 'Je eerste circuitdag of een motor circuit training? Alle ' . $organizers->count() . ' organisatoren voor Nederlandse rijders naast elkaar, op circuit, prijs en wat je erbij krijgt.',
+        'lead' => 'Van je eerste beginnersgroep tot de snelle groep, vrij rijden of een motor circuit training. Alle ' . $organizers->count() . ' organisatoren voor Nederlandse rijders naast elkaar, op circuit, prijs en wat je erbij krijgt.',
         'photo' => ['base' => 'images/hero/bocht', 'widths' => [800, 1400, 2000], 'pos' => '24% 45%'],
         'stats' => array_values(array_filter([
             ['label' => 'Organisatoren', 'value' => $organizers->count()],
@@ -59,5 +59,20 @@
 
     @include('platform._trackday-guide', ['organizers' => $organizers, 'insurance' => $insurance])
 
-    @include('platform._faq-groups', ['groups' => $faqGroups, 'heading' => 'Vragen over trackdays', 'lead' => 'Alles wat je wilt weten voor je eerste of volgende dag op het circuit.'])
+    <section class="chapter chapter--tight guide-teaser">
+        <div class="wrap">
+            <div class="guide-teaser__box">
+                <div>
+                    <h2>Al vaker op het circuit?</h2>
+                    <p>Doorschuiven naar een snellere groep, trackbanden, tijdwaarneming en de stap naar clubraces. Wat er verandert als je sneller wordt.</p>
+                </div>
+                <div class="guide-teaser__links">
+                    <a href="{{ route('guides.trackdayAdvanced') }}">Trackdays voor gevorderden</a>
+                    <a href="{{ route('platform.trackdays.circuit', 'assen') }}#rondetijden">Rondetijden Assen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @include('platform._faq-groups', ['groups' => $faqGroups, 'heading' => 'Vragen over trackdays', 'lead' => 'Voor je eerste dag op het circuit, en voor als je al in de snelle groep rijdt.'])
 @endsection

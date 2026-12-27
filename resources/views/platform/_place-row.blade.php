@@ -6,7 +6,7 @@
 <article class="mx-card is-{{ $d['kind'] }}{{ ! empty($d['partner']) ? ' is-premium' : '' }}" data-mx-item data-lat="{{ $d['lat'] }}" data-lon="{{ $d['lon'] }}" data-kind="{{ $d['kind'] }}" @if(! empty($d['partner'])) data-premium="1" @endif data-brands="{{ implode('|', $d['tags'] ?? []) }}"
          data-search="{{ mb_strtolower($d['name'] . ' ' . $d['city'] . ' ' . ($d['postcode'] ?? '')) }}">
     <div class="mx-card__top">
-        <span class="mx-card__kind">{{ $d['kind_label'] }}</span>
+        <span class="mx-card__kind"@if(! empty($d['kind_title'])) title="{{ $d['kind_title'] }}"@endif>{{ $d['kind_label'] }}</span>
         <span class="mx-card__open" data-mx-open hidden></span>
         <span class="mx-card__dist" data-mx-dist hidden></span>
     </div>

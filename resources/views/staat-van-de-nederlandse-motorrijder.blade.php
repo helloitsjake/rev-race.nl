@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Staat van de Nederlandse motorrijder ' . $year . ' - RevRace')
-@section('description', 'Jaarlijks overzicht van hoe Nederlandse motorrijders vergelijken en kiezen, op basis van echte simulatiedata van RevRace: meest vergeleken modellen, populairste merken en wegcondities.')
+@section('title', 'Staat van de Nederlandse motorrijder ' . $year . ' | RevRace')
+@section('description', 'Jaarlijks overzicht van hoe Nederlandse motorrijders vergelijken en kiezen, op basis van de races die bezoekers op RevRace draaiden: meest vergeleken modellen, populairste merken en wegcondities.')
 
 @push('scripts')
 <script type="application/ld+json">
@@ -36,9 +36,9 @@
             <span class="eyebrow">Databestand &middot; {{ $year }}</span>
             <h1>Staat van de Nederlandse motorrijder</h1>
             @if($hasEnoughData)
-                <p class="lede">In {{ $year }} zijn er op RevRace {{ number_format($totalSimulations, 0, ',', '.') }} motorvergelijkingen gedraaid. Dit zijn de patronen daarin, rechtstreeks uit de eigen simulatiedata, geen enquête, geen schatting.</p>
+                <p class="lede">In {{ $year }} lieten bezoekers op RevRace {{ number_format($totalSimulations, 0, ',', '.') }} keer twee motoren tegen elkaar racen. Dit is wat ze daarbij kozen, rechtstreeks uit die races: geen enquête en geen schatting.</p>
             @else
-                <p class="lede">Dit rapport wordt gevuld met echte simulatiedata van RevRace-bezoekers. Er zijn nog niet genoeg simulaties gedraaid om een betrouwbaar beeld te geven, kom later terug.</p>
+                <p class="lede">Dit rapport vullen we met de races die bezoekers op RevRace draaien. Er zijn nog niet genoeg races gedraaid voor een betrouwbaar beeld, kom later terug.</p>
             @endif
         </div>
     </header>
@@ -48,7 +48,7 @@
             <div class="wrap stats" style="border-top:none;margin-top:0;padding-top:0">
                 <div class="stat">
                     <div class="stat__value">{{ number_format($totalSimulations, 0, ',', '.') }}</div>
-                    <div class="stat__label">Gedraaide simulaties</div>
+                    <div class="stat__label">Gedraaide races</div>
                 </div>
                 @if($topModels->isNotEmpty())
                     <div class="stat">
@@ -139,7 +139,7 @@
                                 </div>
                             @endforeach
                         </div>
-                        <p class="spec__note" style="margin-top:1em">Alleen simulaties van ingelogde gebruikers met een ingevulde rijstijl.</p>
+                        <p class="spec__note" style="margin-top:1em">Alleen races van ingelogde gebruikers met een ingevulde rijstijl.</p>
                     </div>
                 @endif
             </div>
@@ -150,7 +150,7 @@
                 <div class="wrap">
                     <span class="eyebrow">Leeftijd</span>
                     <h2>Populairste merk per leeftijdsgroep</h2>
-                    <p class="lede">Alleen op basis van ingelogde gebruikers met een bekende geboortedatum, en alleen groepen met genoeg simulaties voor een betrouwbaar beeld.</p>
+                    <p class="lede">Alleen op basis van ingelogde gebruikers met een bekende geboortedatum, en alleen groepen met genoeg races voor een betrouwbaar beeld.</p>
                     <div class="kb-grid">
                         @foreach($ageGroupBrands as $row)
                             <div class="kb-card">
@@ -167,7 +167,7 @@
             <div class="wrap cta-line">
                 <p class="eyebrow">Bron</p>
                 <h2>Dit rapport citeren of gebruiken?</h2>
-                <p class="lede">Alle cijfers komen rechtstreeks uit de RevRace-simulatie-engine, niet uit een enquête. Verwijs bij gebruik naar RevRace ({{ route('yearly-report.show') }}) als bron.</p>
+                <p class="lede">Alle cijfers komen rechtstreeks uit onze simulatie-engine, niet uit een enquête. Gebruik je ze? Verwijs dan naar RevRace ({{ route('yearly-report.show') }}) als bron.</p>
                 <a class="btn btn--primary" href="{{ route('contact') }}">Vraag over deze data</a>
             </div>
         </section>

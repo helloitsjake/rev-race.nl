@@ -10,6 +10,7 @@
 @endphp
 
 @section('title', 'Kenteken ' . $pretty . ($ok ? ': ' . $name : '') . ' | RevRace')
+@section('description', 'Kenteken ' . $pretty . ($ok ? ' (' . $name . ')' : '') . ': bouwjaar, vermogen, of hij A2-geschikt is, terugroepacties en wegenbelasting. Gratis, uit de open data van de RDW.')
 @section('robots', 'noindex, follow')
 @section('bodyClass', 'home-photo')
 
@@ -75,14 +76,14 @@
                 </div>
                 <div class="guide-calc__box">
                     @if($match)
-                        <span class="guide-calc__hint">Herkend in RevRace</span>
+                        <span class="guide-calc__hint">Herkend op RevRace</span>
                         <b style="font:800 22px/1.2 var(--font-display)">{{ $match->label() }}</b>
                         <p class="guide-calc__hint">Zelfde merk, cilinderinhoud en vermogen. Controleer zelf of het om dezelfde uitvoering gaat.</p>
                         <a class="btn btn--primary" href="{{ route('brands.model', [\Illuminate\Support\Str::slug($match->brand), $match->slug()]) }}">Specs, kosten en vergelijkingen</a>
                         <a class="btn btn--ghost" style="border-color:var(--asphalt-line);color:var(--paper)" href="{{ route('simulation.index', ['motor_a' => $match->id]) }}">Laat hem racen</a>
                     @elseif($candidates->isNotEmpty())
                         <span class="guide-calc__hint">Mogelijk een van deze modellen</span>
-                        <p class="guide-calc__hint">De RDW gebruikt een fabriekscode. Deze modellen in RevRace hebben dezelfde cilinderinhoud en een vergelijkbaar vermogen.</p>
+                        <p class="guide-calc__hint">De RDW gebruikt een fabriekscode. Deze modellen op RevRace hebben dezelfde cilinderinhoud en een vergelijkbaar vermogen.</p>
                         @foreach($candidates as $c)
                             <a class="btn btn--ghost" style="border-color:var(--asphalt-line);color:var(--paper);justify-content:flex-start" href="{{ route('brands.model', [\Illuminate\Support\Str::slug($c->brand), $c->slug()]) }}">{{ $c->label() }}</a>
                         @endforeach

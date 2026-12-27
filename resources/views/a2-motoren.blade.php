@@ -10,7 +10,7 @@
     $a2Faq = collect([
         [
             'q' => 'Hoeveel cc mag je rijden met een A2-rijbewijs?',
-            'a' => 'Voor A2 geldt geen grens in cc. De regels gaan over vermogen: maximaal 35 kW (ongeveer 47 pk) en maximaal 0,20 kW per kilo. In de praktijk hebben de ' . $motors->count() . ' A2-motoren in onze database tussen ' . $ccSorted->first() . ' en ' . $ccSorted->last() . ' cc, de helft zit onder ' . (int) $ccSorted->median() . ' cc.',
+            'a' => 'Voor A2 geldt geen grens in cc. De regels gaan over vermogen: maximaal 35 kW (ongeveer 47 pk) en maximaal 0,20 kW per kilo. In de praktijk hebben de ' . $motors->count() . ' A2-motoren op RevRace tussen ' . $ccSorted->first() . ' en ' . $ccSorted->last() . ' cc, de helft zit onder ' . (int) $ccSorted->median() . ' cc.',
         ],
         [
             'q' => 'Mag ik met A2 een motor rijden die gedrosseld is?',
@@ -69,9 +69,9 @@
             <h1>A2 motoren: alle geschikte modellen</h1>
             <div class="seg-hero__body">
                 <p class="lede">
-                    {{ $motors->count() }} motoren in de database voldoen aan de Europese A2-eisen: maximaal 35 kW
+                    {{ $motors->count() }} motoren op RevRace voldoen aan de Europese A2-eisen: maximaal 35 kW
                     (circa 47 pk) en niet meer dan 0,20 kW per kilo. Twijfel je welke bij jouw rijstijl past? De
-                    <a class="accent" href="{{ route('wizard.index') }}">simulator</a> filtert hier automatisch op.
+                    <a class="accent" href="{{ route('wizard.index') }}">keuzehulp</a> filtert hier automatisch op.
                 </p>
                 <dl class="seg-facts">
                     <div><dt>Max. vermogen</dt><dd>35 <small>kW</small></dd></div>
@@ -86,7 +86,7 @@
         <div class="wrap">
             <div class="plot-head">
                 <h2>Twee grenzen, niet de cilinderinhoud</h2>
-                <p>Het groene vlak is wat je met A2 mag rijden. Een motor met een groot blok maar veel gewicht kan er dus gewoon in vallen. De grijze stippen zijn de andere motoren in de database; {{ $outside }} zwaardere of sterkere modellen vallen buiten beeld.</p>
+                <p>Het groene vlak is wat je met A2 mag rijden. Een motor met een groot blok maar veel gewicht kan er dus gewoon in vallen. De grijze stippen zijn de andere motoren op RevRace; {{ $outside }} zwaardere of sterkere modellen vallen buiten beeld.</p>
             </div>
             @include('partials.spec-plot', ['motors' => $motors, 'context' => $all, 'zone' => 'a2', 'xMin' => 100, 'xMax' => 300, 'yMax' => 80])
             <div class="plot-legend">
@@ -127,8 +127,8 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Welke van deze motoren past bij jouw rijstijl?</h2>
-            <p class="lede">Simuleer jouw nieuwe motor: we zetten de drie A2-motoren neer die het beste passen bij hoe jij rijdt.</p>
-            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Simuleer jouw nieuwe motor</a>
+            <p class="lede">Drie vragen over hoe je rijdt, en wij zetten de A2-motoren neer die daar het beste bij passen.</p>
+            <a class="btn btn--primary" href="{{ route('wizard.index') }}">Start het advies</a>
         </div>
     </section>
 @endsection

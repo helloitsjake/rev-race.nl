@@ -21,7 +21,7 @@
         @if($showPlace ?? true)<span class="dir-card__place">{{ $d['city'] }}</span>@endif
     </div>
     <div class="dir-card__meta">
-        <span class="dir-card__kind{{ $official ? ' is-official' : '' }}">{{ $partner ? 'RevRace-partner · ' : '' }}{{ $kind }}</span>
+        <span class="dir-card__kind{{ $official ? ' is-official' : '' }}"@if($partner) title="Betaalde plek. De cijfers en de volgorde op basis van cijfers blijven gelijk."@endif>{{ $partner ? 'RevRace-partner · ' : '' }}{{ $kind }}</span>
         <span class="dir-card__dist" data-dist hidden></span>
     </div>
     @if(! empty($d['street']))<address>{{ $d['street'] }}@if(! empty($d['postcode'])), {{ $d['postcode'] }}@endif {{ $d['city'] }}</address>@endif

@@ -16,7 +16,7 @@
         </div>
     @endif
     <div class="pspot__body">
-        <p class="pspot__tag">Partner &middot; {{ $partner->category }}</p>
+        <p class="pspot__tag" title="Betaalde plek. De cijfers en de volgorde op basis van cijfers blijven gelijk.">Partner &middot; {{ $partner->category }}</p>
         @if($ridden = config('partners.' . $partner->slug . '.ridden'))<p class="ridden__badge ridden__badge--small">{{ $ridden['short'] }}</p>@endif
         <h3 class="pspot__title">{{ $offer ? $offer['title'] : $partner->name }}</h3>
         <p class="pspot__text">{{ $offer ? $offer['text'] : $partner->description }}</p>

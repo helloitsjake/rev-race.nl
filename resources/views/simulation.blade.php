@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Simulatie: welke motor is sneller? - RevRace')
+@section('title', 'Simulatie: welke motor is sneller? | RevRace')
 @section('description', 'Race twee motoren tegen elkaar op droog, vochtig of nat asfalt. RevRace rekent de race door op vermogen, gewicht, luchtweerstand en grip, en laat zien waar ze te koop zijn.')
 
 @php
@@ -25,7 +25,7 @@
         <p class="turn"><b>T0</b> Startlijn</p>
         <div class="simx-head__row">
             <h1>Welke motor is <span>sneller?</span></h1>
-            <p>Kies twee motoren, zet de race neer en RevRace rekent hem door op vermogen, gewicht, luchtweerstand en grip.</p>
+            <p>Kies twee motoren, zet de race neer en wij rekenen hem door op vermogen, gewicht, luchtweerstand en grip.</p>
         </div>
     </header>
 
@@ -162,7 +162,7 @@
             <a class="simx-compare" data-compare href="#">Volledige vergelijking{!! $arrow !!}</a>
         </div>
         <div class="pick" data-pick></div>
-        <p class="pick__note">Aanbod opent in een nieuw tabblad. RevRace verkoopt zelf geen motoren.</p>
+        <p class="pick__note">Aanbod opent in een nieuw tabblad. We verkopen zelf geen motoren.</p>
 
         <div class="simx-extra">
             <div class="simx-share" data-share hidden>
@@ -190,13 +190,13 @@
         <div class="wrap sim-notes__grid">
             <div>
                 <h2>Een berekening, geen meting</h2>
-                <p>RevRace rekent elke race door op vermogen, gewicht, luchtweerstand en grip, met het gewicht van de rijder erbij. Dat geeft een eerlijk beeld van hoe twee motoren zich tot elkaar verhouden, maar het blijft een simulatie: de fabrieksspecificaties zijn de basis, de luchtweerstand is per model geschat.</p>
+                <p>We rekenen elke race door op vermogen, gewicht, luchtweerstand en grip, met het gewicht van de rijder erbij. Dat geeft een eerlijk beeld van hoe twee motoren zich tot elkaar verhouden, maar het blijft een simulatie: de fabrieksspecificaties zijn de basis, de luchtweerstand is per model geschat.</p>
                 <p><a class="accent" href="{{ route('how-it-works') }}">Lees hoe de simulatie werkt</a></p>
             </div>
             <div>
                 <h2>Weet je nog niet welke?</h2>
-                <p>Vertel hoe je rijdt en welk rijbewijs je hebt. RevRace zet de motoren neer die daar het beste bij passen, en die kun je daarna hier tegen elkaar laten racen.</p>
-                <p><a class="btn btn--ghost" href="{{ route('wizard.index') }}">Vind je motor{!! $arrow !!}</a></p>
+                <p>Vertel hoe je rijdt en welk rijbewijs je hebt. Wij zetten de motoren neer die daar het beste bij passen, en die kun je daarna hier tegen elkaar laten racen.</p>
+                <p><a class="btn btn--ghost" href="{{ route('wizard.index') }}">Start het advies{!! $arrow !!}</a></p>
             </div>
         </div>
     </section>

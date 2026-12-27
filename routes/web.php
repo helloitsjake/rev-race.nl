@@ -192,6 +192,7 @@ Route::controller(\App\Http\Controllers\GuideController::class)->middleware('cac
     Route::get('/motorbeurs-utrecht', 'fair')->name('guides.fair');
     Route::get('/wegenbelasting-motor', 'roadTax')->name('guides.roadtax');
     Route::get('/motorkaart-van-nederland', 'map')->name('guides.map');
+    Route::get('/trackdays-voor-gevorderden', 'trackdayAdvanced')->name('guides.trackdayAdvanced');
 });
 // Leadmachine (9-12-2026): rijscholen melden zich aan als leadpartner. Niet publiek gecachet (formulier met CSRF).
 Route::get('/voor-rijscholen', [\App\Http\Controllers\SchoolPartnerController::class, 'show'])->name('schools.join');

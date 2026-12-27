@@ -41,7 +41,7 @@
             </nav>
             <span class="eyebrow">Merk</span>
             <h1>{{ $brand }} modellen</h1>
-            <p class="lede">{{ $motors->count() }} {{ $motors->count() === 1 ? 'model' : 'modellen' }} van {{ $brand }} in de RevRace-database.</p>
+            <p class="lede">{{ $motors->count() }} {{ $motors->count() === 1 ? 'model' : 'modellen' }} van {{ $brand }} op RevRace, met vermogen, gewicht en pk per kilo.</p>
         </div>
     </header>
 
@@ -92,7 +92,10 @@
             <p class="eyebrow">Twijfel je?</p>
             <h2>Twijfel je tussen twee modellen? Race ze tegen elkaar.</h2>
             <p class="lede">Op droog, vochtig en nat asfalt: dezelfde twee motoren, soms een andere winnaar.</p>
-            <a class="btn btn--primary" href="{{ route('simulation.index') }}">Start simulatie</a>
+            <div class="browse-more" style="justify-content:center;margin-top:0">
+                <a class="btn btn--primary" href="{{ route('simulation.index') }}">Laat ze racen</a>
+                <a class="btn btn--ghost" href="{{ route('wizard.index') }}">Welke motor past bij jou?</a>
+            </div>
         </div>
     </section>
 @endsection

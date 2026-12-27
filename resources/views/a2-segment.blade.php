@@ -17,7 +17,7 @@
     $faq = collect([
         [
             'q' => 'Wat is de sterkste ' . $a2Label . '?',
-            'a' => 'De ' . $buyingLabel . ' met het meeste vermogen die zonder drosselkit binnen de A2-grenzen valt, is in onze database de ' . $strongest->label() . ': ' . $strongest->power_hp . ' pk bij ' . $strongest->weight_kg . ' kg.',
+            'a' => 'De ' . $buyingLabel . ' met het meeste vermogen die zonder drosselkit binnen de A2-grenzen valt, is op RevRace de ' . $strongest->label() . ': ' . $strongest->power_hp . ' pk bij ' . $strongest->weight_kg . ' kg.',
         ],
         [
             'q' => 'Wat is de lichtste ' . $a2Label . '?',
@@ -77,7 +77,7 @@
                     <p class="lede">{{ $intro }}</p>
                     <p class="seg-hero__intro">
                         Hieronder alle {{ $motors->count() }} {{ Str::lower($label) }}-modellen die zonder drosselkit binnen de A2-grenzen vallen.
-                        Twijfel je tussen segmenten? De <a class="accent" href="{{ route('wizard.index', ['ervaring' => 'beginner']) }}">simulator</a> kiest op basis van je rijstijl.
+                        Twijfel je tussen segmenten? De <a class="accent" href="{{ route('wizard.index', ['ervaring' => 'beginner']) }}">keuzehulp</a> kiest op basis van je rijstijl.
                     </p>
                 </div>
                 <dl class="seg-facts">
@@ -188,8 +188,8 @@
     <section class="chapter chapter--dark chapter--tight">
         <div class="wrap cta-line">
             <h2>Welke {{ $a2Label }} past bij jou?</h2>
-            <p class="lede">Simuleer jouw nieuwe motor: we zetten de A2-motoren neer die het beste passen bij hoe jij rijdt.</p>
-            <a class="btn btn--primary" href="{{ route('wizard.index', ['ervaring' => 'beginner']) }}">Simuleer jouw nieuwe motor</a>
+            <p class="lede">Vertel ons hoe je rijdt, en wij zetten de A2-motoren neer die daar het beste bij passen.</p>
+            <a class="btn btn--primary" href="{{ route('wizard.index', ['ervaring' => 'beginner']) }}">Start het advies</a>
         </div>
     </section>
 @endsection

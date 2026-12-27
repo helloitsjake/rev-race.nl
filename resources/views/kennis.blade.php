@@ -2,7 +2,7 @@
 
 @section('title', 'Kennisbank: motor kiezen, rijbewijs en nieuwe modellen | RevRace')
 @section('robots', 'noindex, follow')
-@section('description', 'Alles wat je moet weten over motorrijden: van je eerste motor als beginner tot verdieping voor ervaren rijders, en het laatste nieuws over nieuwe modellen.')
+@section('description', 'Van je motorrijbewijs en je eerste motor tot het circuit: eerlijke uitleg voor beginners en ervaren rijders, en het laatste nieuws over nieuwe modellen.')
 
 @push('scripts')
 <script type="application/ld+json">
@@ -45,7 +45,7 @@
     <div class="wrap kb-hero">
         <p class="turn"><b>T3</b> Kennisbank</p>
         <h1>Van rijbewijs tot circuit, uitgelegd</h1>
-        <p class="lede">Kort en helder, onderbouwd met officiële bronnen. Van de redactie van RevRace, met bronnen.</p>
+        <p class="lede">Kort en helder, van de RevRace-redactie en onderbouwd met officiële bronnen.</p>
     </div>
 
     @if($briefings->isNotEmpty())
@@ -126,10 +126,10 @@
     <div class="finish on-dark">
         <span class="flag" aria-hidden="true"></span>
         <div class="wrap">
-            <p class="turn"><b>FIN</b> Zelf doorrekenen</p>
-            <h2>Lezen is één stap. Doorrekenen is de volgende.</h2>
-            <p>Kies twee motoren en laat de simulator de rest doen, op jouw wegconditie.</p>
-            <div class="finish__row"><a class="btn btn--primary" href="{{ route('simulation.index') }}">Start een simulatie {!! $arrow !!}</a><a class="btn btn--line" href="{{ route('wizard.index') }}">Of vind je motor</a></div>
+            <p class="turn"><b>FIN</b> Volgende stap</p>
+            <h2>Lezen is één stap. Wat is jouw volgende?</h2>
+            <p>Nog geen rijbewijs? Begin bij het motorrijbewijs. Op zoek naar een motor? Wij zoeken uit welke bij je past. Klaar voor het circuit? Kies een trackday.</p>
+            <div class="finish__row"><a class="btn btn--primary" href="{{ route('wizard.index') }}">Welke motor past bij jou? {!! $arrow !!}</a><a class="btn btn--line" href="{{ route('guides.licence') }}">Motorrijbewijs halen</a><a class="btn btn--line" href="{{ route('platform.trackdays') }}">Naar de trackdays</a></div>
         </div>
     </div>
 

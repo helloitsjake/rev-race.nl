@@ -34,7 +34,7 @@
     @include('platform._hero', [
         'crumbs' => [['Motorrijbewijs', route('guides.licence')], ['Motorrijschool zoeken', null]],
         'title' => 'Motorrijschool zoeken',
-        'lead' => 'Alle rijscholen voor het motorrijbewijs op de kaart. Typ je postcode en zie welke het dichtstbij zit.',
+        'lead' => 'Alle rijscholen voor het motorrijbewijs op de kaart, eerlijk vergeleken op de cijfers van het CBR. Typ je postcode en zie welke het dichtstbij zit. Twijfel je, dan helpen wij je kiezen.',
         'photo' => ['base' => 'images/pagina/a2', 'widths' => [800, 1200], 'pos' => '50% 45%'],
         'stats' => [
             ['label' => 'Motorrijscholen', 'value' => $items->count()],

@@ -8,7 +8,7 @@
         <div class="wrap">
             <p class="eyebrow">Gedeelde garage</p>
             <h1>De garage van {{ $owner->name }}</h1>
-            <p class="lede">Gedeeld via RevRace, de motorsimulator die helpt bij het vinden van je volgende motor.</p>
+            <p class="lede">Gedeeld via RevRace, {{ \Illuminate\Support\Str::lcfirst(config('revrace.brand.slogan')) }}.</p>
 
             <div class="garage-grid">
                 @forelse($garage as $entry)
@@ -33,12 +33,12 @@
 
     <section class="chapter chapter--dark" style="text-align:center">
         <div class="wrap">
-            <p class="eyebrow">Zelf ontdekken</p>
-            <h2>Wil je zelf ontdekken welke motor bij jou past?</h2>
-            <p class="lede" style="margin-inline:auto">Maak een gratis account voor je eigen garage, rijdersprofiel en simulaties, of start direct met een eerste vergelijking.</p>
+            <p class="eyebrow">Jouw beurt</p>
+            <h2>Welke motor past bij jou?</h2>
+            <p class="lede" style="margin-inline:auto">Maak een gratis account voor je eigen garage en rijdersprofiel, of laat ons in een paar vragen uitzoeken welke motor bij je past.</p>
             <div class="hero__ctas" style="justify-content:center; margin-top:2rem;">
                 <a class="btn btn--primary" href="{{ route('register') }}">Start je eigen garage</a>
-                <a class="btn btn--ghost" href="{{ route('simulation.index') }}">Start een simulatie</a>
+                <a class="btn btn--ghost" href="{{ route('wizard.index') }}">Start het advies</a>
             </div>
         </div>
     </section>

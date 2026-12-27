@@ -111,6 +111,27 @@ class TrackdayFaq
                 ],
             ],
             [
+                'title' => 'Gevorderd',
+                'items' => [
+                    [
+                        'q' => 'Hoe kom je in een snellere groep op een trackday?',
+                        'a' => 'Bij de meeste organisatoren geef je bij het boeken je ervaring en je beste rondetijd op, en daarop word je ingedeeld. Trackdays4all heeft altijd een beginnersgroep, een gevorderdengroep en een snelle groep, en kijkt tijdens de dag naar de rondetijden: past je tempo niet bij je groep, dan kun je doorschuiven. Twijfel je, begin dan een groep lager. Inhalen gaat rustiger en je leert meer.',
+                    ],
+                    [
+                        'q' => 'Heb je trackbanden en bandenwarmers nodig?',
+                        'a' => 'Bij de meeste trackdays niet verplicht, maar in de snelle groepen wel gebruikelijk. Trackbanden en slicks werken pas goed op temperatuur, daarom gebruiken rijders daar bandenwarmers. Op het circuit rijd je meestal met een andere bandenspanning dan op de weg: vraag de juiste waarde na bij de bandenfabrikant of de bandenservice op het circuit.',
+                    ],
+                    [
+                        'q' => 'Hoe zie je je rondetijden op een trackday?',
+                        'a' => 'Met een transponder op je motor. Bij Trackdays4all is tijdwaarneming gratis en krijg je bij je eerste inschrijving een transponder; je tijden staan daarna online. Andere organisatoren verhuren een transponder of hebben geen tijdwaarneming. Kijk het na bij het boeken.',
+                    ],
+                    [
+                        'q' => 'Hoe stap je over van trackdays naar clubraces?',
+                        'a' => 'Voor wedstrijden heb je een sportlicentie van de KNMV nodig. De Basis Sportlicentie is voor trainen en clubwedstrijden in Nederland, de Startlicentie voor officiële wedstrijden. Voor een startlicentie wegrace volg je eerst een wegracecursus. Die kan volgens de KNMV bij verschillende aanbieders, zoals Trackdays4all. Meer staat in onze gids trackdays voor gevorderden.',
+                    ],
+                ],
+            ],
+            [
                 'title' => 'Circuits',
                 'items' => [
                     [

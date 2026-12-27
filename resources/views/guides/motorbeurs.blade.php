@@ -71,7 +71,7 @@
             <ol class="guide-steps">
                 <li><b>Kies je richting</b><span>Beantwoord drie vragen en zie welke motoren bij je rijstijl passen. <a href="{{ route('wizard.index') }}">Welke motor past bij mij?</a></span></li>
                 <li><b>Check je rijbewijs</b><span>Rijd je A2? Dan heb je {{ $a2Count }} modellen om uit te kiezen. <a href="{{ route('a2-motoren') }}">Bekijk de A2-motoren</a>. Nog geen rijbewijs? <a href="{{ route('guides.licence') }}">Zo haal je het</a>.</span></li>
-                <li><b>Laat je favorieten racen</b><span>Zet je twee favorieten tegen elkaar, droog en nat, met je eigen gewicht. <a href="{{ route('simulation.index') }}">Naar de race-simulator</a></span></li>
+                <li><b>Laat je favorieten racen</b><span>Zet je twee favorieten tegen elkaar, droog en nat, met je eigen gewicht. <a href="{{ route('simulation.index') }}">Laat ze racen</a></span></li>
                 <li><b>Reken de maandkosten uit</b><span>Wegenbelasting, brandstof en verzekering per model. <a href="{{ route('platform.costs') }}">Kosten per maand</a></span></li>
             </ol>
             <p class="guide-note" style="color:var(--paper-60)">Op de beurs zit je dan gericht op de modellen die ertoe doen, en weet je welke vragen je de dealer stelt.</p>

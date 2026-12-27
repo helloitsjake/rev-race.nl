@@ -80,12 +80,13 @@ class DrivingSchoolLeadController extends Controller
 
         return redirect()->route('leads.thanks')
             ->with('track', ['event' => 'generate_lead', 'lead_type' => 'rijschool', 'licence' => $lead['licence']])
-            ->with('lead_name', $lead['name']);
+            ->with('lead_name', $lead['name'])
+            ->with('lead_school', $lead['school_name'] ?? null);
     }
 
     public function thanks(): View
     {
-        return view('rijschool-bedankt', ['name' => session('lead_name')]);
+        return view('rijschool-bedankt', ['name' => session('lead_name'), 'school' => session('lead_school')]);
     }
 
     private function notify(array $lead): void
@@ -116,7 +117,11 @@ class DrivingSchoolLeadController extends Controller
             '',
             'Je koos: ' . $licence . ', ' . mb_strtolower($start) . '.',
             '',
+            'Een tip voor de proefles: vraag hoeveel lessen de school voor jou verwacht en wat een les en een examenpakket kosten. Dan kun je eerlijk vergelijken, en een proefles verplicht je tot niets.',
+            '',
             'Hoor je binnen een paar werkdagen niets? Antwoord dan op deze mail, dan helpen we je verder.',
+            '',
+            'Alvast kijken welke motor straks bij je past? Bekijk de A2-motoren: ' . route('a2-motoren'),
             '',
             'Groet,',
             'Jake en Rory van RevRace',
@@ -128,7 +133,11 @@ class DrivingSchoolLeadController extends Controller
             '',
             'Je koos: ' . $licence . ', ' . mb_strtolower($start) . '.',
             '',
+            'Een tip voor de proefles: vraag hoeveel lessen de school voor jou verwacht en wat een les en een examenpakket kosten. Dan kun je eerlijk vergelijken, en een proefles verplicht je tot niets.',
+            '',
             'Wil je je aanvraag intrekken? Antwoord dan op deze mail, dan verwijderen we je gegevens.',
+            '',
+            'Alvast kijken welke motor straks bij je past? Bekijk de A2-motoren: ' . route('a2-motoren'),
             '',
             'Groet,',
             'Jake en Rory van RevRace',
@@ -169,11 +178,11 @@ class DrivingSchoolLeadController extends Controller
             $p = SchoolPartners::nextPrice($partner);
             $situation = 'partner';
             $intro = 'Er is een nieuwe aanvraag voor een proefles bij ' . $school['name'] . ' binnengekomen via RevRace. De aanvrager koos zelf voor jullie.';
-            $deal = $p ? 'Kosten: € ' . $price . ' (excl. btw), op de maandfactuur.' : 'Kosten: gratis, dit is jullie eerste lead via RevRace.';
+            $deal = $p ? 'Kosten: € ' . $price . ' (excl. btw), op de maandfactuur.' : 'Kosten: gratis, dit is jullie eerste aanvraag via RevRace.';
             SchoolPartners::countLead($partner['id'], $p);
         } elseif ($n === 1) {
             $situation = 'eerste';
-            $intro = 'Via RevRace, het motorplatform waar je ' . $school['name'] . ' vindt in onze rijschoolvinder, heeft iemand een proefles bij jullie aangevraagd. De aanvrager koos zelf voor jullie.';
+            $intro = 'Via RevRace heeft iemand een proefles bij jullie aangevraagd. RevRace ("' . config('revrace.brand.slogan') . '") helpt motorrijders van hun eerste les tot hun snelste ronde, en in onze rijschoolvinder staat ' . $school['name'] . ' met de eigen CBR-cijfers. De aanvrager koos zelf voor jullie.';
             $deal = implode("\n", [
                 'Deze eerste aanvraag is gratis, zonder verplichtingen.',
                 '',

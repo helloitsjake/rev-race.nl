@@ -82,7 +82,10 @@
         <div class="wrap cta-line">
             <h2>Twijfel je tussen twee merken? Laat ze racen.</h2>
             <p class="lede">Op droog, vochtig en nat asfalt. Dezelfde twee motoren, soms een andere winnaar.</p>
-            <a class="btn btn--primary" href="{{ route('simulation.index') }}">Start een simulatie</a>
+            <div class="browse-more" style="justify-content:center;margin-top:0">
+                <a class="btn btn--primary" href="{{ route('simulation.index') }}">Laat ze racen</a>
+                <a class="btn btn--ghost" href="{{ route('wizard.index') }}">Welke motor past bij jou?</a>
+            </div>
         </div>
     </section>
 @endsection

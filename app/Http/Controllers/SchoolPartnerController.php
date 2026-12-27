@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Mail;
 use Throwable;
 
 /**
- * Voor rijscholen (9-12-2026, leadmachine): aanmelden als leadpartner. Het rijschoolnummer wordt
+ * Voor rijscholen (9-12-2026, leadmachine): aanmelden als partner. Het rijschoolnummer wordt
  * gecontroleerd tegen de CBR-data van de rijschoolvinder; Jake activeert daarna in /beheer.
  */
 class SchoolPartnerController extends Controller
@@ -72,7 +72,7 @@ class SchoolPartnerController extends Controller
             'terms' => ['accepted'],
             'website' => ['prohibited'],
         ], [
-            'terms.accepted' => 'Ga akkoord met de spelregels en de prijs per lead.',
+            'terms.accepted' => 'Ga akkoord met de spelregels en de prijs per aanvraag.',
             'postcode.regex' => 'Vul de postcode van je rijschool in, bijvoorbeeld 1234 AB.',
         ]);
 
@@ -97,7 +97,7 @@ class SchoolPartnerController extends Controller
 
         try {
             Mail::raw(implode("\n", [
-                'Nieuwe rijschool aangemeld als leadpartner.', '',
+                'Nieuwe rijschool aangemeld als partner.', '',
                 'Rijschool: ' . $partner['name'] . ($cbr ? ' (gevonden bij CBR als ' . $cbr['name'] . ')' : ' (rijschoolnummer NIET gevonden bij CBR)'),
                 'Contact: ' . $partner['contact'] . ', ' . $partner['email'] . ', ' . $partner['phone'],
                 'Werkgebied: ' . $partner['radius_km'] . ' km rond ' . $partner['postcode'],
@@ -106,13 +106,13 @@ class SchoolPartnerController extends Controller
             ]), fn ($m) => $m->to(config('revrace.inbox'))->subject('Rijschool aangemeld: ' . $partner['name']));
             Mail::raw(implode("\n", [
                 'Hallo ' . $partner['contact'] . ',', '',
-                'Bedankt voor je aanmelding als leadpartner van RevRace. We controleren je gegevens en activeren je account binnen twee werkdagen. Daarna sturen we je aanvragen van motorleerlingen in jouw werkgebied (' . $partner['radius_km'] . ' km rond ' . $partner['postcode'] . ').', '',
+                'Bedankt voor je aanmelding als partner van RevRace. We controleren je gegevens en activeren je account binnen twee werkdagen. Daarna sturen we je aanvragen van motorleerlingen in jouw werkgebied (' . $partner['radius_km'] . ' km rond ' . $partner['postcode'] . ').', '',
                 $partner['premium_interest']
                     ? 'Zo werkt het: elke aanvraag krijg je exclusief. De eerste is gratis, daarna € ' . config('leads.price') . ' per aanvraag (excl. btw). Je koos ook voor ' . \App\Support\Plans::get('school')['name'] . ': ' . \App\Support\Plans::eur(\App\Support\Plans::currentPrice('school')) . ' per maand (excl. btw) voor de bovenste plek in jullie regio. Dat is een plek op de site, geen garantie op aanvragen. Maandelijks opzegbaar.'
                     : 'Zo werkt het: elke aanvraag krijg je exclusief. De eerste is gratis, daarna € ' . config('leads.price') . ' per aanvraag (excl. btw), op een maandfactuur. Geen abonnement en geen vaste kosten.', '',
                 'Vragen? Beantwoord gewoon deze mail.', '',
                 'Groet,', 'Jake van RevRace', 'https://www.rev-race.nl',
-            ]), fn ($m) => $m->to($partner['email'])->replyTo(config('revrace.inbox'))->subject('Je aanmelding als leadpartner van RevRace'));
+            ]), fn ($m) => $m->to($partner['email'])->replyTo(config('revrace.inbox'))->subject('Je aanmelding als partner van RevRace'));
         } catch (Throwable $e) {
             Log::error('Aanmelding rijschool: mail mislukt', ['error' => $e->getMessage()]);
         }

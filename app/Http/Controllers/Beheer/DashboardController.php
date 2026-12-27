@@ -183,7 +183,7 @@ class DashboardController extends Controller
         $ok = \App\Support\MailDrafts::put($claim['email'], 'Dealer Pro op RevRace: ' . $claim['shop_name'], implode("\n", [
             'Hallo ' . ($claim['first_name'] ?? '') . ',',
             '',
-            'Welkom als geverifieerde locatie op RevRace. ' . $claim['shop_name'] . ' staat nu met een vinkje op de Motorkaart en in onze dealer- en motorzaakvinder, en je ontvangt elke maand een rapport met hoe vaak bezoekers je zaak bekeken.',
+            'Welkom als geverifieerde locatie op RevRace. We helpen motorrijders van hun eerste les tot hun snelste ronde, en dus ook bij het kiezen en kopen van hun motor. ' . $claim['shop_name'] . ' staat nu met een vinkje op de Motorkaart en bij de motorzaken en dealers op RevRace, en je ontvangt elke maand een rapport met hoe vaak bezoekers je zaak bekeken.',
             '',
             'Op je pagina kunnen bezoekers nu ook een proefrit aanvragen. De eerste aanvraag is gratis, daarna € ' . $plan['lead_price'] . ' per aanvraag (excl. btw).',
             'Wil je meer opvallen? Met ' . $plan['name'] . ' sta je bovenaan in jouw regio en op de merkpagina\'s, met het label RevRace-partner en een eigen overzicht met je bezoek en kliks. Prijs: ' . \App\Support\Plans::eur($now) . ' per maand (excl. btw), maandelijks opzegbaar. Dat is een plek op de site, geen garantie op aanvragen.',
@@ -194,6 +194,7 @@ class DashboardController extends Controller
             '',
             'Groet,',
             'Jake van RevRace',
+            config('revrace.brand.slogan'),
             'https://www.rev-race.nl',
         ]), config('revrace.inbox'));
         ClaimStore::log($id, $ok ? 'Concept Dealer Pro-aanbod klaargezet' : 'Concept Dealer Pro-aanbod MISLUKT');

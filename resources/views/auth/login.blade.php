@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Inloggen - RevRace')
+@section('title', 'Inloggen | RevRace')
 @section('description', 'Log in op je RevRace-account voor je garage, opgeslagen simulaties en persoonlijke motorvergelijkingen.')
 {{-- Functionele accountpagina zonder unieke content: was indexeerbaar en niet in de sitemap
      (Ahrefs "Indexable page not in sitemap", 18 aug). --}}
@@ -28,7 +28,6 @@
                 <label class="auth-check"><input type="checkbox" name="remember" value="1"> Ingelogd blijven</label>
                 <button class="btn btn--primary" type="submit" style="width:100%">Inloggen</button>
                 <p class="auth-foot">Nog geen account? <a href="{{ route('register') }}">Registreer gratis</a></p>
-                <div class="auth-note">Even proberen zonder eigen account? Demo-login: <b>demo@revrace.nl</b> &middot; wachtwoord <b>revrace</b></div>
             </form>
         </div>
     </header>

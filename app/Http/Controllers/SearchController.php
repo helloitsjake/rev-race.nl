@@ -68,7 +68,7 @@ class SearchController extends Controller
                 $items[] = ['type' => $type, 'label' => $label, 'sub' => $sub, 'url' => $url, 'hay' => $hay, 'compact' => str_replace(' ', '', $hay), 'year' => $year];
             };
 
-            $add('page', 'Welke motor past bij mij?', 'Simuleer jouw nieuwe motor', route('wizard.index'), 'advies test simulator kiezen');
+            $add('page', 'Welke motor past bij mij?', 'De keuzehulp, in 2 minuten', route('wizard.index'), 'advies test simulator kiezen');
             $add('page', 'Vergelijken', 'Race twee motoren tegen elkaar', route('simulation.index'), 'simulatie race vs');
             $add('page', 'Kosten per maand', 'Wegenbelasting en brandstof', route('platform.costs'), 'wegenbelasting mrb brandstof verbruik kosten schorsen');
             $add('page', 'Motorverzekering', '6 verzekeraars vergeleken', route('platform.insurance'), 'verzekering wa allrisk casco');

@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
 @section('title', 'Partner worden van RevRace')
-@section('description', 'Word partner van RevRace en bereik motorrijders die middenin hun oriëntatie op een nieuwe motor zitten.')
+@section('description', 'Word partner van RevRace en bereik motorrijders op het moment dat ze een keuze maken: van rijschool en eerste motor tot het circuit.')
 
 @section('content')
     <header class="chapter chapter--tight">
         <div class="wrap" style="max-width:760px">
             <span class="eyebrow">Voor bedrijven</span>
             <h1 style="font-size:clamp(2.25rem,4.4vw,4rem)">Partner worden van RevRace</h1>
-            <p class="lede" style="max-width:56ch">RevRace bouwt aan een platform voor mensen die serieus bezig zijn met hun volgende motor. Precies het moment waarop een dealer, verzekeraar of onderhoudsbedrijf zichtbaar wil zijn.</p>
+            <p class="lede" style="max-width:56ch">RevRace helpt motorrijders van hun eerste les tot hun snelste ronde: rijschool, motorkeuze, kosten, kopen en het circuit. Bij elk van die stappen zoekt een rijder een bedrijf dat hem verder helpt. Daar sta jij.</p>
             <div class="hero__ctas">
                 <a class="btn btn--primary" href="#aanmelden">Meld je aan</a>
                 <a class="btn btn--ghost" href="{{ route('partners.index') }}">Bekijk huidige partners</a>
@@ -34,10 +34,10 @@
                 <article class="kb-card">
                     <p class="kb-card__stage">03</p>
                     <h3>Een doelgroep middenin de oriëntatie</h3>
-                    <p>Motorrijders die je normaal niet zo gericht bereikt, van eerste motor tot upgrade naar een volgend model.</p>
+                    <p>Motorrijders die je normaal niet zo gericht bereikt, van leerling en eerste motor tot upgrade en circuitrijder.</p>
                 </article>
             </div>
-            <p class="form-note" style="margin-top:1.6rem;font-style:italic">We werken nog aan de exacte vorm en voorwaarden van het partnerschap, dit groeit mee met het platform.</p>
+            <p class="form-note" style="margin-top:1.6rem;font-style:italic">We werken nog aan de exacte vorm en voorwaarden van het partnerschap, dit groeit mee met RevRace.</p>
         </div>
     </section>
 
@@ -85,6 +85,7 @@
                                 <option value="Verzekering" @selected(old('category') === 'Verzekering')>Verzekering</option>
                                 <option value="Onderhoud" @selected(old('category') === 'Onderhoud')>Onderhoud</option>
                                 <option value="Evenementen" @selected(old('category') === 'Evenementen')>Evenementen</option>
+                                <option value="Circuit en training" @selected(old('category') === 'Circuit en training')>Circuit en training</option>
                                 <option value="Anders" @selected(old('category') === 'Anders')>Anders</option>
                             </select>
                         </div>

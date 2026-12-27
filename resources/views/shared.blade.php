@@ -2,7 +2,7 @@
 
 @php
     $winnerMotor = $result->winner === 'A' ? $result->motorA : $result->motorB;
-    $shareText = "{$winnerMotor->label()} wint met " . number_format(abs($result->time_a_s - $result->time_b_s), 2, ',', '.') . "s verschil op RevRace!";
+    $shareText = "{$winnerMotor->label()} wint met " . number_format(abs($result->time_a_s - $result->time_b_s), 2, ',', '.') . " s verschil op RevRace";
     $shareUrl = url()->current();
     $delta = number_format(abs($result->time_a_s - $result->time_b_s), 2, ',', '.');
     $slowest = max($result->time_a_s, $result->time_b_s);
@@ -18,7 +18,7 @@
         <div class="wrap">
             <span class="eyebrow">Gedeeld resultaat</span>
             <h1>{{ $result->motorA->label() }} vs {{ $result->motorB->label() }}</h1>
-            <p class="lede">Een race doorgerekend en gedeeld door een bezoeker. Iedereen met deze link ziet exact dezelfde uitslag.</p>
+            <p class="lede">Een race die iemand op RevRace heeft doorgerekend en gedeeld. Iedereen met deze link ziet exact dezelfde uitslag.</p>
         </div>
     </header>
 
@@ -67,8 +67,9 @@
                 </div>
             </div>
 
-            <div class="hero__ctas" style="margin-top:clamp(28px,4vw,44px)">
-                <a class="btn btn--primary" href="{{ route('simulation.index') }}">Nieuwe simulatie</a>
+            <div class="hero__ctas browse-more">
+                <a class="btn btn--primary" href="{{ route('simulation.index') }}">Zelf een race starten</a>
+                <a class="btn btn--ghost" href="{{ route('wizard.index') }}">Welke motor past bij jou?</a>
             </div>
         </div>
     </section>

@@ -12,10 +12,11 @@ Je pagina: {!! $claim['url'] !!}
 
 We tellen zelf, zonder cookies. Daardoor tellen ook bezoekers mee die tracking weigeren. Een weergave telt één keer per bezoek.
 
-Meer bezoekers naar je pagina? Zet de badge op je eigen site (code: {!! route('badge', ['zaak' => $claim['shop']]) !!}) of vraag naar een uitgelichte plek als partner: beantwoord deze mail.
+Meer bezoekers naar je pagina? Zet de badge op je eigen site (code: {!! route('badge', ['zaak' => $claim['shop']]) !!}) of vraag naar Dealer Pro, een uitgelichte plek met het label RevRace-partner: beantwoord deze mail.
 
 Geen maandrapport meer ontvangen? Laat het weten, dan stoppen we ermee.
 
 Groet,
 Jake van RevRace
+{!! config('revrace.brand.slogan') !!}
 https://www.rev-race.nl

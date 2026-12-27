@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Disclaimer - RevRace')
+@section('title', 'Disclaimer | RevRace')
 @section('description', 'Simulaties en specificaties op RevRace zijn een benadering en geen koopadvies. Gegevens van motorzaken komen van derden. Lees wat dat voor je betekent.')
 
 @section('content')
@@ -8,7 +8,7 @@
         <div class="wrap" style="max-width:640px">
             <span class="eyebrow">Disclaimer</span>
             <h1 style="font-size:clamp(2.25rem,4vw,3.5rem)">Disclaimer</h1>
-            <p class="lede">RevRace helpt je motoren vergelijken. We doen ons best om alles te laten kloppen, maar dit moet je weten.</p>
+            <p class="lede">RevRace helpt je verder als motorrijder, van rijschool kiezen tot motor vergelijken en het circuit op. We doen ons best om alles te laten kloppen, maar dit moet je weten.</p>
         </div>
     </header>
 

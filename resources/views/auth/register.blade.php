@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Registreren - RevRace')
+@section('title', 'Registreren | RevRace')
 @section('description', 'Maak gratis een RevRace-account aan om je garage te bewaren en simulatieresultaten te delen met anderen.')
 {{-- Functionele accountpagina zonder unieke content: was indexeerbaar en niet in de sitemap
      (Ahrefs "Indexable page not in sitemap", 18 aug). --}}
@@ -11,7 +11,7 @@
         <div class="wrap auth">
             <div>
                 <p class="eyebrow">Account</p>
-                <h1>Maak een gratis account en vind sneller je volgende motor.</h1>
+                <h1>Maak een gratis account en houd je motoren bij de hand.</h1>
                 <p class="lede">Gratis account met een garage voor 2 motoren, een rijdersprofiel voor nauwkeurigere simulaties en 10 simulaties per rollend etmaal.</p>
             </div>
             <form class="panel" method="post" action="{{ route('register.store') }}">
