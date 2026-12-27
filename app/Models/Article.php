@@ -21,7 +21,7 @@ class Article extends Model
 
     protected $attributes = [
         'author_name' => 'Jake en Rory Andreas',
-        'author_bio' => 'Broers en oprichters van RevRace. Ze rijden trackdays op een Honda CB1300 en een KTM 1290 Super Duke. Kennisartikelen onderbouwen ze met officiële bronnen, "nieuwe releases" worden automatisch herschreven uit geverifieerde motornieuwsbronnen.',
+        'author_bio' => 'Broers en oprichters van RevRace, jouw pitcrew in de motorwereld. Ze rijden trackdays op een Honda CB1300 en een KTM 1290 Super Duke. Kennisartikelen onderbouwen ze met officiële bronnen, "nieuwe releases" worden automatisch herschreven uit geverifieerde motornieuwsbronnen.',
     ];
 
     protected $fillable = [

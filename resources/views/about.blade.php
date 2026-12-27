@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Over RevRace: Jake en Rory Andreas, jouw pitcrew in de motorwereld')
-@section('description', 'RevRace begon in juni 2026 met een discussie tussen de broers Jake en Rory Andreas: wie is er sneller in de bergen, de rijder of de motor? Inmiddels is RevRace jouw pitcrew in de motorwereld, van je eerste les tot je snelste ronde.')
+@section('title', 'Over RevRace: Jake en Rory Andreas, een pitcrew voor iedere motorrijder')
+@section('description', 'Rory kon als derde motorrijder in het gezin alles afkijken van zijn grote broer Jake. Jake moest het zelf uitzoeken. Dat warme welkom willen we iedere motorrijder geven, van de eerste les tot de snelste ronde.')
 
 @section('content')
     @php
@@ -10,15 +10,14 @@
         $fmt = fn ($n) => number_format($n, 2, ',', '.');
     @endphp
 
-    {{-- T0: binnenkomst --}}
+    {{-- T0: binnenkomst. Ontstaansverhaal van Rory (27-12-2026): het warme welkom, niet meer de simulator. --}}
     <header class="chapter chapter--tight about-hero">
         <div class="wrap about-hero__grid">
             <div class="about-hero__text">
-                <p class="turn"><b>T0</b> Juni 2026</p>
-                <h1>Wie is er sneller in de bergen?</h1>
-                <p class="lede">RevRace begon met een discussie tussen twee broers. Rory haalt Jake op elk recht stuk in. Maar in de bochten rijdt Jake regelmatig nog voorop. Ligt dat aan de jaren ervaring, of is de motor daar echt sneller?</p>
-                <p class="about-hero__answer">We besloten het uit te rekenen. Zo begon RevRace.</p>
-                <p class="lede">Inmiddels is het veel meer dan die ene vraag. RevRace is jouw pitcrew in de motorwereld: we helpen je een rijschool kiezen, de motor vinden die bij je past, uitrekenen wat hij kost en het circuit op gaan. Van je eerste les tot je snelste ronde.</p>
+                <p class="turn"><b>T0</b> Het begin</p>
+                <h1>Rory kon alles afkijken. Jake moest het zelf uitzoeken.</h1>
+                <p class="lede">Rory was de derde in ons gezin die motor ging rijden. Hij kon alles afkijken van zijn grote broer Jake, die al een tijd reed. Jake had dat niet: onze vader rijdt ook motor, maar met een heel andere rijstijl. Waar ga je lessen, welke motor past bij je en waar haal je hem? Dat zocht Jake grotendeels zelf uit.</p>
+                <p class="about-hero__answer">Rory kwam daardoor heel warm de motorwereld in. Dat welkom willen we iedereen geven.</p>
             </div>
             <figure class="about-hero__photo">
                 <img src="{{ asset('images/over-ons/pitstraat.jpg') }}" alt="Rory en Jake Andreas in racepak in de pitstraat van TT Circuit Assen" width="1100" height="1375">
@@ -27,36 +26,20 @@
         </div>
     </header>
 
-    {{-- T1: de vraag --}}
-    @if($jakeMotor && $roryMotor)
-        <section class="chapter chapter--dark">
-            <div class="wrap">
-                <div class="sec-head" data-reveal>
-                    <div><p class="turn"><b>T1</b> De vraag</p><h2>Twee motoren die niet te vergelijken zijn</h2></div>
-                    <p>Dat wisten we allang. Dus vergeleken we ze toch: met vermogen, gewicht, luchtweerstand en wegdek, in plaats van met wie er het hardst roept aan de koffietafel.</p>
-                </div>
-                <div class="bro-duel" data-inview>
-                    @foreach([['who' => 'Jake', 'm' => $jakeMotor, 'no' => '202', 'side' => 'a'], ['who' => 'Rory', 'm' => $roryMotor, 'no' => '203', 'side' => 'b']] as $r)
-                        <div class="bro-duel__side bro-duel__side--{{ $r['side'] }}">
-                            <span class="bro-duel__no" aria-hidden="true">{{ $r['no'] }}</span>
-                            <p class="bro-duel__who">{{ $r['who'] }}</p>
-                            <h3>{{ $r['m']->brand }} {{ $r['m']->model }} <small>{{ $r['m']->year }}</small></h3>
-                            <dl>
-                                <div><dt>Vermogen</dt><dd>{{ $r['m']->power_hp }} <small>pk</small></dd></div>
-                                <div><dt>Gewicht</dt><dd>{{ $r['m']->weight_kg }} <small>kg</small></dd></div>
-                                <div><dt>Per kilo</dt><dd>{{ $fmt($r['m']->powerToWeight()) }} <small>pk/kg</small></dd></div>
-                            </dl>
-                        </div>
-                    @endforeach
-                    <span class="bro-duel__vs" aria-hidden="true">vs</span>
-                </div>
-                <div class="bro-duel__cta" data-reveal>
-                    <p>Op papier is het geen wedstrijd. Op de weg wel, en dat is precies wat de simulator laat zien.</p>
-                    <a class="btn btn--primary" href="{{ route('compare.show', $duelSlug) }}">Bekijk onze eigen race {!! $arrow !!}</a>
-                </div>
+    {{-- T1: wat Jake zelf moest uitzoeken, en waar RevRace je nu mee helpt --}}
+    <section class="chapter chapter--dark">
+        <div class="wrap">
+            <div class="sec-head" data-reveal>
+                <div><p class="turn"><b>T1</b> De vragen</p><h2>Wat Jake zelf moest uitzoeken, zetten we voor je klaar</h2></div>
+                <p>De vragen waar iedere beginner tegenaan loopt. Op RevRace vind je de antwoorden, eerlijk en met echte cijfers.</p>
             </div>
-        </section>
-    @endif
+            <div class="routes">
+                <a class="route" href="{{ route('finders.schools') }}" data-reveal><span class="route__no">01</span><h3>Waar ga ik lessen?</h3><p>Alle motorrijscholen met hun slagingspercentage volgens het CBR.</p><span class="route__go">{!! $arrow !!}</span></a>
+                <a class="route" href="{{ route('wizard.index') }}" data-reveal style="--d:60ms"><span class="route__no">02</span><h3>Welke motor past bij mij?</h3><p>Vertel hoe je rijdt, dan zetten we de motoren neer die daarbij passen.</p><span class="route__go">{!! $arrow !!}</span></a>
+                <a class="route" href="{{ route('platform.dealers') }}" data-reveal style="--d:120ms"><span class="route__no">03</span><h3>Waar haal ik hem?</h3><p>Dealers en motorzaken bij jou in de buurt, op de kaart.</p><span class="route__go">{!! $arrow !!}</span></a>
+            </div>
+        </div>
+    </section>
 
     {{-- T2: het team --}}
     <section class="chapter">
@@ -134,7 +117,7 @@
                 </div>
             </div>
             <div class="timing-legend"><span>Snelste ronde, TT Circuit Assen</span><span><i></i>Snelste tijd</span></div>
-            <p class="laps-note" data-reveal>De motor met {{ ($roryMotor?->power_hp ?? 177) - ($jakeMotor?->power_hp ?? 100) }} pk minder staat bovenaan. Een rondetijd zegt net zoveel over de rijder als over de motor. De simulator vergelijkt de motoren, de rest is oefenen. Daar helpen we je ook bij: op <a href="{{ route('guides.trackdayAdvanced') }}">Sneller op het circuit</a> staat wat je na je eerste trackdays tegenkomt.</p>
+            <p class="laps-note" data-reveal>De motor met {{ ($roryMotor?->power_hp ?? 177) - ($jakeMotor?->power_hp ?? 100) }} pk minder staat bovenaan. Een rondetijd zegt net zoveel over de rijder als over de motor. Daarom helpen we je met allebei: de juiste motor, en op <a href="{{ route('guides.trackdayAdvanced') }}">Sneller op het circuit</a> wat je na je eerste trackdays tegenkomt.</p>
         </div>
     </section>
 
@@ -173,15 +156,15 @@
     <section class="chapter chapter--dark">
         <div class="wrap">
             <div class="sec-head" data-reveal>
-                <div><p class="turn"><b>T4</b> Waar we naartoe willen</p><h2>Jouw pitcrew, waar je ook staat</h2></div>
-                <p>Beginner of al jaren onderweg: RevRace moet je verder helpen. Met {{ $motors->count() }} motoren, alle motorrijscholen met hun CBR-cijfers en de trackdays voor Nederlandse rijders, en er komt steeds meer bij.</p>
+                <div><p class="turn"><b>T4</b> Waar we naartoe willen</p><h2>Een persoonlijke pitcrew voor iedereen</h2></div>
+                <p>Van wie de eerste les nog moet krijgen tot de ervaren circuitrijder die strijdt om de snelste ronde: iedereen verdient dat warme welkom. Met {{ $motors->count() }} motoren, alle motorrijscholen met hun CBR-cijfers en de trackdays voor Nederlandse rijders, en er komt steeds meer bij.</p>
             </div>
             <ul class="goals">
                 @foreach([
                     ['icon' => 'pas', 'title' => 'Je rijbewijs', 'text' => 'Welke rijschool echt slaagt, wat het kost en welke stappen je zet.'],
                     ['icon' => 'trap', 'title' => 'Je eerste en volgende motor', 'text' => 'Kiezen zonder verkooppraat, en later doorstromen naar meer vermogen.'],
-                    ['icon' => 'bocht', 'title' => 'De discussie beslechten', 'text' => 'Wie heeft de snelste motor in de vriendengroep? Zet ze tegen elkaar en kijk.'],
-                    ['icon' => 'sleutel', 'title' => 'Het circuit op', 'text' => 'Van je eerste trackday tot de snelle groep, met partners zoals Trackdays4all.'],
+                    ['icon' => 'bocht', 'title' => 'Het circuit op', 'text' => 'Van je eerste trackday tot de snelle groep, en alles wat je onderweg tegenkomt.'],
+                    ['icon' => 'sleutel', 'title' => 'De community in', 'text' => 'Partners zoals Trackdays4all en andere rijders, zodat je de motorwereld niet alleen in gaat.'],
                 ] as $goal)
                     <li data-reveal style="--d: {{ $loop->index * 70 }}ms">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons[$goal['icon']] !!}</svg>
@@ -203,7 +186,6 @@
             <div class="finish__row">
                 <a class="btn btn--primary" href="{{ route('wizard.index') }}">Welke motor past bij jou? {!! $arrow !!}</a>
                 <a class="btn btn--line" href="{{ route('guides.licence') }}">Rijbewijs halen</a>
-                <a class="btn btn--line" href="{{ route('simulation.index') }}">Start een race</a>
             </div>
         </div>
     </div>

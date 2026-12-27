@@ -23,7 +23,7 @@ $out[] = '- RevRace verkoopt zelf geen motoren. Rijscholen en zaken kunnen een b
     .'altijd gemarkeerd als RevRace-partner en verandert niets aan de cijfers of de volgorde op basis van cijfers.';
 $out[] = '- Kennisartikelen in de categorie "Nieuwe releases" zijn herschreven uit externe '
     .'motornieuwsbronnen en vermelden die bron. De overige kennisartikelen zijn eigen redactie.';
-$out[] = '- Eigenaren en auteurs: de broers Jake en Rory Andreas. Ze rijden trackdays op een Honda CB1300 (2006) en een KTM 1290 Super Duke (2021) en bouwen RevRace samen.';
+$out[] = '- Eigenaren en auteurs: de broers Jake en Rory Andreas. Rory kon als derde motorrijder in het gezin alles afkijken van Jake, die het zelf had moeten uitzoeken; dat warme welkom willen ze iedere motorrijder geven. Ze rijden trackdays op een Honda CB1300 (2006) en een KTM 1290 Super Duke (2021).';
 $out[] = '';
 $out[] = '## Rijbewijs halen';
 $out[] = '';
@@ -79,7 +79,7 @@ $out[] = '- [Staat van de Nederlandse motorrijder]('.route('yearly-report.show')
 $out[] = '- [Motorkaart van Nederland]('.route('guides.map').'): motoren per provincie, merk en leeftijd uit RDW-data.';
 $out[] = '- [Kennisbank]('.route('kennis.index').'): '.$guides->count().' eigen kennisartikelen plus '
     .$newsCount.' herschreven berichten over nieuwe modellen.';
-$out[] = '- [Over ons]('.route('about').'): wie RevRace maakt en waarom.';
+$out[] = '- [Over ons]('.route('about').'): wie RevRace maakt en waarom: het verhaal van twee broers en het warme welkom in de motorwereld.';
 $out[] = '';
 $out[] = '## Segmenten';
 $out[] = '';

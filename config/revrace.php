@@ -9,7 +9,7 @@ return [
         'tagline' => 'Van je eerste les tot je snelste ronde',
         'title' => 'RevRace: jouw pitcrew in de motorwereld',
         'description' => 'Jouw pitcrew in de motorwereld, van je eerste les tot je snelste ronde. Rijschool kiezen, de motor die bij je past, wat hij kost, waar je hem koopt en hoe je het circuit op gaat. Eerlijk en gratis.',
-        'about' => 'RevRace is jouw pitcrew in de motorwereld: van je eerste les tot je snelste ronde. We helpen je een rijschool kiezen op echte CBR-cijfers, vinden de motor die bij je past, rekenen uit wat hij kost, wijzen je de weg naar dealers en zaken en nemen je mee naar het circuit.',
+        'about' => 'RevRace is jouw pitcrew in de motorwereld: van je eerste les tot je snelste ronde. Gemaakt door de broers Jake en Rory Andreas, die iedere motorrijder het warme welkom willen geven dat Rory kreeg toen hij alles kon afkijken van zijn grote broer. We helpen je een rijschool kiezen op echte CBR-cijfers, vinden de motor die bij je past, rekenen uit wat hij kost, wijzen je de weg naar dealers en zaken en nemen je mee naar het circuit.',
     ],
 
     // Waar meldingen van formulieren heen gaan (contact, partner, melding, zaakclaim, leads).

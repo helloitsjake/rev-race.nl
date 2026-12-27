@@ -106,7 +106,7 @@
                          kolommen van maximaal 5 links. Nieuwe pagina's passen in een van de vijf. --}}
                     @php
                         $mega = [
-                            'motoren' => ['Motoren', ['wizard.*', 'brands.*', 'segments.*', 'most-searched.*', 'toplijst.*', 'simulation.*', 'compare.*', 'platform.costs', 'platform.insurance', 'platform.dealers', 'platform.dealers.*', 'guides.roadtax', 'kenteken.*'],
+                            'motoren' => ['Motoren', ['wizard.*', 'how-it-works', 'brands.*', 'segments.*', 'most-searched.*', 'toplijst.*', 'simulation.*', 'compare.*', 'platform.costs', 'platform.insurance', 'platform.dealers', 'platform.dealers.*', 'guides.roadtax', 'kenteken.*'],
                                 ['wizard.index', 'Je pitcrew denkt mee', 'Welke motor past bij jou?', 'Vertel hoe je rijdt, dan zetten we de zes motoren die het best passen op de grid. In 2 minuten.', 'Start het advies', true],
                                 ['Kiezen' => [['simulation.index', 'Race-simulator', 'Twee motoren tegen elkaar'], ['brands.index', 'Merken', 'Alle merken en modellen'], ['segments.index', 'Segmenten', 'Naked, sport, tourer en meer'], ['most-searched.index', 'Meest gezocht', 'Wat andere rijders bekijken'], [['toplijst.show', 'beste-pk-kg-verhouding'], 'Toplijsten', 'Beste pk per kg, snelste 0-100']],
                                  'Bezitten en kopen' => [['platform.costs', 'Kosten per maand', 'Belasting, brandstof, verzekering'], ['guides.roadtax', 'Wegenbelasting', 'Per provincie, per kwartaal'], ['platform.insurance', 'Motorverzekering', 'Aanbieders naast elkaar'], ['kenteken.index', 'Kenteken check', 'Bouwjaar, vermogen, A2'], ['platform.dealers', 'Motorzaak vinden', 'Dealers en zaken op de kaart']]]],
@@ -151,11 +151,10 @@
                             <a href="{{ route('guides.fair') }}"><span><b>MOTORbeurs Utrecht</b><small>18 tot 21 februari 2027</small></span></a>
                         </div>
                     </details>
-                    <details class="nav__dropdown nav__dropdown--end @if(request()->routeIs('about', 'how-it-works', 'contact', 'partners.index', 'partners.apply', 'badge')) is-active @endif">
+                    <details class="nav__dropdown nav__dropdown--end @if(request()->routeIs('about', 'contact', 'partners.index', 'partners.apply', 'badge')) is-active @endif">
                         <summary>Over RevRace</summary>
                         <div class="nav__dropdown-menu nav__list">
                             <a href="{{ route('about') }}"><span><b>Over ons</b><small>Wie je pitcrew is, en waarom</small></span></a>
-                            <a href="{{ route('how-it-works') }}"><span><b>Hoe de simulator rekent</b><small>De race achter de uitslag</small></span></a>
                             <a href="{{ route('partners.index') }}"><span><b>Partners</b><small>Met wie we samenwerken</small></span></a>
                             <a href="{{ route('partners.apply') }}"><span><b>Partner worden</b><small>Voor trackdays, rijscholen en dealers</small></span></a>
                             <a href="{{ route('contact') }}"><span><b>Contact</b><small>Vraag, tip of fout gezien?</small></span></a>
@@ -239,11 +238,11 @@
             {{-- Footer in dezelfde vijf groepen als het menu (9-12-2026). Houdt ook de toplijsten bereikbaar
                  (stonden eerder als orphan in Ahrefs). --}}
             <div class="footer__cols">
-                <div><b>Motoren</b><a href="{{ route('wizard.index') }}">Welke motor past bij mij</a><a href="{{ route('simulation.index') }}">Race-simulator</a><a href="{{ route('brands.index') }}">Merken</a><a href="{{ route('platform.costs') }}">Kosten per maand</a><a href="{{ route('guides.roadtax') }}">Wegenbelasting motor</a><a href="{{ route('platform.insurance') }}">Motorverzekering</a><a href="{{ route('kenteken.index') }}">Kenteken check motor</a><a href="{{ route('platform.dealers') }}">Motorzaak vinden</a></div>
+                <div><b>Motoren</b><a href="{{ route('wizard.index') }}">Welke motor past bij mij</a><a href="{{ route('simulation.index') }}">Race-simulator</a><a href="{{ route('how-it-works') }}">Hoe de simulator rekent</a><a href="{{ route('brands.index') }}">Merken</a><a href="{{ route('platform.costs') }}">Kosten per maand</a><a href="{{ route('guides.roadtax') }}">Wegenbelasting motor</a><a href="{{ route('platform.insurance') }}">Motorverzekering</a><a href="{{ route('kenteken.index') }}">Kenteken check motor</a><a href="{{ route('platform.dealers') }}">Motorzaak vinden</a></div>
                 <div><b>Trackdays</b><a href="{{ route('platform.trackdays') }}">Vind jouw trackday</a><a href="{{ route('platform.trackdays.circuit', 'assen') }}">TT Circuit Assen</a><a href="{{ route('platform.trackdays.circuit', 'zandvoort') }}">Circuit Zandvoort</a><a href="{{ route('guides.trackdayAdvanced') }}">Sneller op het circuit</a><a href="{{ route('partners.show', 'trackdays4all') }}">Trackdays4all</a><b class="footer__sub">Toplijsten</b><a href="{{ route('toplijst.show', 'beste-pk-kg-verhouding') }}">Beste pk/kg-verhouding</a><a href="{{ route('toplijst.show', 'hoogste-topsnelheid') }}">Hoogste topsnelheid</a><a href="{{ route('toplijst.show', 'snelste-0-100-sprint') }}">Snelste 0-100 sprint</a></div>
                 <div><b>Rijbewijs halen</b><a href="{{ route('guides.licence') }}">Motorrijbewijs halen</a><a href="{{ route('a2-motoren') }}">A2-motoren</a><a href="{{ route('finders.theory') }}">Theorie dagcursus motor</a><a href="{{ route('finders.schools') }}">Motorrijschool vinden</a></div>
                 <div><b>Nieuws en cijfers</b><a href="{{ route('kennis.index') }}">Nieuws en kennis</a><a href="{{ route('guides.map') }}">Motorkaart van Nederland</a><a href="{{ route('yearly-report.show') }}">Staat van de Nederlandse motorrijder</a><a href="{{ route('guides.fair') }}">MOTORbeurs Utrecht</a></div>
-                <div><b>Over RevRace</b><a href="{{ route('about') }}">Over ons</a><a href="{{ route('how-it-works') }}">Hoe de simulator rekent</a><a href="{{ route('partners.index') }}">Partners</a><a href="{{ route('partners.apply') }}">Partner worden</a><a href="{{ route('schools.join') }}">Voor rijscholen</a><a href="{{ route('shops.join') }}">Voor dealers</a><a href="{{ route('badge') }}">Badge voor je website</a><a href="{{ route('contact') }}">Contact</a></div>
+                <div><b>Over RevRace</b><a href="{{ route('about') }}">Over ons</a><a href="{{ route('partners.index') }}">Partners</a><a href="{{ route('partners.apply') }}">Partner worden</a><a href="{{ route('schools.join') }}">Voor rijscholen</a><a href="{{ route('shops.join') }}">Voor dealers</a><a href="{{ route('badge') }}">Badge voor je website</a><a href="{{ route('contact') }}">Contact</a></div>
             </div>
             <div class="footer__legal"><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('disclaimer') }}">Disclaimer</a><a href="{{ route('terms') }}">Voorwaarden</a><button type="button" class="footer__link-btn" data-consent-open>Cookie-instellingen</button></div>
             @php $co = config('revrace.company'); @endphp
