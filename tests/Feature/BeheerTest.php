@@ -136,6 +136,24 @@ class BeheerTest extends TestCase
         $this->assertNotNull(Beheer::find('jake@example.nl'));
     }
 
+    public function test_instellen_alleen_vrijgegeven_adres_en_nooit_overschrijven(): void
+    {
+        $jake = Totp::newSecret();
+        Beheer::save('jake@example.nl', 'Jake', 'een-lang-wachtwoord', $jake);
+        $hash = Beheer::find('jake@example.nl')['password'];
+        config(['revrace.beheer_setup' => true, 'revrace.beheer_setup_email' => 'rory@example.nl']);
+        $this->get('/beheer/instellen');
+        $secret = session('beheer_setup_secret');
+        $form = fn ($email) => ['name' => 'X', 'email' => $email, 'password' => 'nog-een-lang-wachtwoord', 'password_confirmation' => 'nog-een-lang-wachtwoord', 'code' => Totp::at($secret, intdiv(time(), 30))];
+
+        $this->post('/beheer/instellen', $form('jake@example.nl'))->assertSessionHasErrors('email');
+        $this->assertSame($hash, Beheer::find('jake@example.nl')['password'], 'Jake niet overschreven');
+        $this->post('/beheer/instellen', $form('iemand@example.nl'))->assertSessionHasErrors('email');
+        $this->assertNull(Beheer::find('iemand@example.nl'));
+        $this->post('/beheer/instellen', $form('Rory@example.nl'))->assertRedirect('/beheer/inloggen');
+        $this->assertNotNull(Beheer::find('rory@example.nl'));
+    }
+
     public function test_goedkeuren_geeft_vinkje_en_welkomstmail(): void
     {
         Mail::fake();
