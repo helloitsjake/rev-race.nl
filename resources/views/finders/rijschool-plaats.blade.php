@@ -47,8 +47,8 @@
         'crumbs' => [['Motorrijschool zoeken', route('finders.schools')], [$c, null]],
         'title' => 'Motorrijschool ' . $c,
         'lead' => $n === 1
-            ? 'De rijschool in ' . $c . ' met motorexamens, en de scholen in de buurt. Met het slagingspercentage van het CBR.'
-            : 'Alle ' . $n . ' rijscholen in ' . $c . ' met motorexamens, met het slagingspercentage van het CBR per school.',
+            ? 'De rijschool in ' . $c . ' met motorexamens, en de scholen in de buurt. Eerlijk vergeleken op de cijfers van het CBR, en wij helpen je kiezen.'
+            : 'Alle ' . $n . ' rijscholen in ' . $c . ' met motorexamens, eerlijk vergeleken op het slagingspercentage van het CBR. En twijfel je, dan helpen wij je kiezen.',
         'photo' => ['base' => 'images/pagina/a2', 'widths' => [800, 1200], 'pos' => '50% 45%'],
         'stats' => array_values(array_filter([
             ['label' => 'Motorrijscholen in ' . $c, 'value' => $n],

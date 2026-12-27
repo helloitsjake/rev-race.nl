@@ -63,7 +63,7 @@ class SitemapController extends Controller
 
         $urls = collect([
             'home', 'wizard.index', 'simulation.index', 'most-searched.index', 'partners.index',
-            'partners.apply', 'how-it-works', 'about', 'guides.licence', 'guides.fair', 'guides.roadtax', 'guides.map', 'kenteken.index', 'finders.schools', 'finders.theory', 'schools.join', 'shops.join', 'guides.passrates', 'privacy', 'disclaimer', 'terms', 'contact', 'yearly-report.show',
+            'partners.apply', 'how-it-works', 'about', 'guides.licence', 'guides.fair', 'guides.roadtax', 'guides.map', 'kenteken.index', 'finders.schools', 'finders.theory', 'schools.join', 'shops.join', 'guides.passrates', 'guides.trackdayAdvanced', 'privacy', 'disclaimer', 'terms', 'contact', 'yearly-report.show',
         ])->map(fn ($name) => [route($name), null]);
         foreach (['kosten', 'examen', 'lessen'] as $page) {
             $urls->push([route('guides.licence.page', $page), null]);

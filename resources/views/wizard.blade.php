@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Welke motor past bij mij? Doe de test in 2 minuten | RevRace')
-@section('description', 'Beantwoord een paar vragen over hoe je rijdt en welk rijbewijs je hebt. Je krijgt de drie motoren die het beste bij je passen. Gratis, zonder account en in 2 minuten.')
+@section('description', 'Beantwoord een paar vragen over hoe je rijdt en welk rijbewijs je hebt. Je krijgt de zes motoren die het beste bij je passen. Gratis, zonder account en in 2 minuten.')
 
 @php
     $faqs = [
@@ -11,11 +11,11 @@
         ],
         [
             'question' => 'Wat betekent het label "A2 geschikt"?',
-            'answer' => 'Een motor krijgt dit label als het vermogen niet boven de 35 kW (circa 47 pk) uitkomt en de verhouding tussen vermogen en gewicht niet hoger is dan 0,20 kW per kilo, de twee eisen van het Europese A2-rijbewijs. Kies je bij rij-ervaring voor "Net rijbewijs / A2", dan filteren we automatisch op deze motoren. Let op: dit is gebaseerd op de fabrieksspecificaties in onze database, sommige modellen hebben daarnaast een losse gedrosseerde A2-uitvoering die hier niet apart in is opgenomen.',
+            'answer' => 'Een motor krijgt dit label als het vermogen niet boven de 35 kW (circa 47 pk) uitkomt en de verhouding tussen vermogen en gewicht niet hoger is dan 0,20 kW per kilo, de twee eisen van het Europese A2-rijbewijs. Kies je bij rij-ervaring voor "Net rijbewijs / A2", dan filteren we automatisch op deze motoren. Let op: dit is gebaseerd op de fabrieksspecificaties, sommige modellen hebben daarnaast een losse gedrosseerde A2-uitvoering die hier niet apart in is opgenomen.',
         ],
         [
             'question' => 'Moet ik alle vragen invullen?',
-            'answer' => 'Nee. Leeftijd, lengte en gewicht zijn optioneel en worden alleen gebruikt om de simulatie preciezer te maken als je doorklikt naar "Simuleer met deze motor". Voor een advies heb je alleen je rij-ervaring nodig, gecombineerd met minimaal je rijstijl of het terrein waar je rijdt.',
+            'answer' => 'Nee. Leeftijd, lengte en gewicht zijn optioneel. Je gewicht nemen we mee als je bij een motor op "Simuleer" klikt, dan rekenen we de race met jouw gewicht door. Leeftijd en lengte hebben geen invloed op het advies. Voor een advies heb je alleen je rij-ervaring nodig, gecombineerd met minimaal je rijstijl of het terrein waar je rijdt.',
         ],
         [
             'question' => 'Ik krijg meerdere motoren te zien, kan ik dat verder versmallen?',
@@ -23,7 +23,7 @@
         ],
         [
             'question' => 'Is dit advies net zo goed als een proefrit?',
-            'answer' => 'Nee, en dat is ook niet het doel. Dit advies is een datagedreven eerste selectie op basis van specificaties, geen vervanging voor zelf op de motor zitten of een proefrit bij een dealer. Gebruik het om een shortlist te maken, en race je twijfelgevallen daarna tegen elkaar in de simulator om te zien hoe ze zich verhouden op droog, vochtig en nat asfalt.',
+            'answer' => 'Nee, en dat is ook niet het doel. Dit advies is een datagedreven eerste selectie op basis van specificaties, geen vervanging voor zelf op de motor zitten of een proefrit bij een dealer. Gebruik het om een shortlist te maken, en race je twijfelgevallen daarna tegen elkaar om te zien hoe ze zich verhouden op droog, vochtig en nat asfalt.',
         ],
     ];
 @endphp
@@ -111,7 +111,7 @@
                     <div><label for="lengte">Lengte</label><div class="unit"><input id="lengte" name="lengte" type="number" min="140" max="220" value="{{ $lengte }}" placeholder="180"><i>cm</i></div></div>
                     <div><label for="gewicht">Gewicht</label><div class="unit"><input id="gewicht" name="gewicht" type="number" min="30" max="180" value="{{ $gewicht }}" placeholder="75"><i>kg</i></div></div>
                 </div>
-                <p class="hint">Je gewicht nemen we mee als je doorklikt naar de simulator. Leeftijd en lengte hebben geen invloed op het advies.</p>
+                <p class="hint">Je gewicht nemen we mee als je een motor laat racen. Leeftijd en lengte hebben geen invloed op het advies.</p>
             </fieldset>
 
             <button class="btn btn--primary" type="submit">Geef me advies {!! $arrow !!}</button>
@@ -219,7 +219,7 @@
                     @endif
                 @else
                     <h2>Nog geen match in deze combinatie</h2>
-                    <p class="because">Voor deze combinatie staat er nog geen motor in onze database die volledig past. De database groeit nog: probeer een andere rijstijl of bekijk een toplijst.</p>
+                    <p class="because">Voor deze combinatie hebben we nog geen motor die volledig past. We voegen er steeds motoren bij: probeer een andere rijstijl of bekijk een toplijst.</p>
                     @if($fallback && $fallback->isNotEmpty())
                         <p class="because" style="margin-top:18px">Wel A2-geschikt, in andere categorieën:</p>
                         <div class="startgrid startgrid--six">
@@ -235,7 +235,7 @@
                             @endforeach
                         </div>
                     @endif
-                    <div class="tools"><a href="{{ route('toplijst.show', 'beste-pk-kg-verhouding') }}">Bekijk een toplijst</a><a href="{{ route('simulation.index') }}">Naar de simulator</a></div>
+                    <div class="tools"><a href="{{ route('toplijst.show', 'beste-pk-kg-verhouding') }}">Bekijk een toplijst</a><a href="{{ route('simulation.index') }}">Twee motoren laten racen</a></div>
                 @endif
             </div>
 

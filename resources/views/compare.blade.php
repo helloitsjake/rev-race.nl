@@ -114,7 +114,7 @@
     '@type' => 'BreadcrumbList',
     'itemListElement' => [
         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Simulatie', 'item' => route('simulation.index')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Merken', 'item' => route('brands.index')],
         ['@type' => 'ListItem', 'position' => 3, 'name' => $motorA->label().' vs '.$motorB->label()],
     ],
 ]) !!}
@@ -168,7 +168,7 @@
         <div class="wrap">
             <nav class="crumb" aria-label="Broodkruimel">
                 <a href="{{ route('home') }}">Home</a> <span class="sep">&rarr;</span>
-                <a href="{{ route('simulation.index') }}">Simulatie</a> <span class="sep">&rarr;</span>
+                <a href="{{ route('brands.index') }}">Merken</a> <span class="sep">&rarr;</span>
                 {{ $motorA->label() }} vs {{ $motorB->label() }}
             </nav>
             <h1>{{ $motorA->label() }} vs {{ $motorB->label() }}</h1>
@@ -268,7 +268,7 @@
                     </article>
                 @endforeach
             </div>
-            <p class="pick__note">Aanbod opent in een nieuw tabblad. RevRace verkoopt zelf geen motoren.</p>
+            <p class="pick__note">Aanbod opent in een nieuw tabblad. We verkopen zelf geen motoren.</p>
         </div>
     </section>
 

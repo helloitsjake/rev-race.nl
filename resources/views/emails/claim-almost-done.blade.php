@@ -19,4 +19,5 @@ Vragen? Beantwoord gewoon deze mail.
 
 Groet,
 Jake van RevRace
+{!! config('revrace.brand.slogan') !!}
 https://www.rev-race.nl

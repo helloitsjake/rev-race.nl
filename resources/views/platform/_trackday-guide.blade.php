@@ -50,7 +50,7 @@
             <article class="guide-vs__card guide-vs__card--dark" data-reveal style="--d: 80ms">
                 <span class="guide-vs__k">Met instructeur</span>
                 <h3>Motor circuit training</h3>
-                <p>Theorie, instructeurs die voorrijden en feedback na elke sessie, meestal in kleine groepen per instructeur. Je leert remmen, insturen en de ideale lijn in een dag. De beste start voor een eerste keer.</p>
+                <p>Theorie, instructeurs die voorrijden en feedback na elke sessie, meestal in kleine groepen per instructeur. Je leert remmen, insturen en de ideale lijn in een dag. De beste start voor een eerste keer, en later een manier om gericht aan je rondetijd te werken.</p>
                 <ul>
                     <li>{{ $instruction }} van de {{ $organizers->count() }} organisatoren bieden instructie</li>
                     <li>{{ $beginners }} hebben een beginnersgroep</li>

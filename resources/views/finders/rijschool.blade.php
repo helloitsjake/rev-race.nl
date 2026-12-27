@@ -54,7 +54,7 @@
             @include('platform._breadcrumb', ['crumbs' => [['Motorrijschool zoeken', route('finders.schools')], [$s['city'], \App\Support\DrivingSchools::cityUrl($s)], [$s['name'], null]]])
             <div class="school-head">
                 <p class="eyebrow">Motorrijschool in {{ $s['city'] }}</p>
-                @if($isPartner)<span class="partner-badge" title="Deze school werkt samen met RevRace">@include('platform._verified-icon')RevRace-partner</span>@endif
+                @if($isPartner)<span class="partner-badge" title="Betaalde plek. De cijfers en de volgorde op basis van cijfers blijven gelijk.">@include('platform._verified-icon')RevRace-partner</span>@endif
                 <h1>{{ $s['name'] }}</h1>
                 <p class="lede">
                     {{ ! empty($s['street']) ? $s['street'] . ', ' : '' }}{{ $s['postcode'] }} {{ $s['city'] }}.
@@ -87,7 +87,7 @@
             'school' => null, // anders erft de partial $school van deze pagina
             'source' => 'rijschool/' . $s['rijschoolnummer'] . '/geen-aanvragen',
             'title' => 'Proefles aanvragen bij een school in de buurt',
-            'text' => $s['name'] . ' neemt geen aanvragen via RevRace aan. Laat je postcode en wensen achter, dan zoeken wij een andere motorrijschool in de buurt van ' . $s['city'] . ' voor je.',
+            'text' => 'We helpen je graag aan een school in de buurt van ' . $s['city'] . ' die wel aanvragen via RevRace aanneemt. Laat je postcode en wensen achter, dan zoeken wij een motorrijschool die bij je past.',
         ])
     @endif
 

@@ -4,6 +4,11 @@ function qs(selector, root = document) {
   return root.querySelector(selector);
 }
 
+// Komma-notatie zoals simulator.js (rebranding 27-12-2026): 1,234 s in plaats van 1.234s.
+function comma(n, d = 2) {
+  return Number(n).toFixed(d).replace('.', ',');
+}
+
 function qsa(selector, root = document) {
   return Array.from(root.querySelectorAll(selector));
 }
@@ -351,16 +356,16 @@ function renderRaceResult(result) {
   setVisualMode('race');
 
   const winnerName = result.winner === 'A' ? result.motor_a : result.motor_b;
-  setText('[data-result-title]', `${winnerName} wint met ${result.delta_s.toFixed(3)}s verschil`);
-  setText('[data-time-a]', `${result.time_a_s.toFixed(3)}s`);
-  setText('[data-time-b]', `${result.time_b_s.toFixed(3)}s`);
+  setText('[data-result-title]', `${winnerName} wint met ${comma(result.delta_s, 3)} s verschil`);
+  setText('[data-time-a]', `${comma(result.time_a_s, 3)} s`);
+  setText('[data-time-b]', `${comma(result.time_b_s, 3)} s`);
 
   const slowest = Math.max(result.time_a_s, result.time_b_s);
   qs('[data-bar-a]').style.width = `${(result.time_a_s / slowest) * 100}%`;
   qs('[data-bar-b]').style.width = `${(result.time_b_s / slowest) * 100}%`;
 
   bindSearchOnline(result);
-  bindSocialShare(winnerName, `${winnerName} wint met ${result.delta_s.toFixed(2)}s verschil op RevRace!`, result.share_url);
+  bindSocialShare(winnerName, `${winnerName} wint met ${comma(result.delta_s)} s verschil op RevRace`, result.share_url);
   renderChart(result);
 }
 

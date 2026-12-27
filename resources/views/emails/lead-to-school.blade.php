@@ -20,4 +20,5 @@ Spelregels
 Succes met je nieuwe leerling!
 
 Jake van RevRace
+{!! config('revrace.brand.slogan') !!}
 https://www.rev-race.nl

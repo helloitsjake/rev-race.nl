@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Hoe RevRace jouw motorvergelijking berekent')
-@section('description', 'Ontdek hoe RevRace motoren simuleert op basis van vermogen, gewicht, luchtweerstand en wegconditie, en waarom die berekening zo nauwkeurig is.')
+@section('title', 'Hoe de RevRace-simulator rekent: vermogen, gewicht en wegdek')
+@section('description', 'Zo rekent de race-simulator van RevRace: vermogen, gewicht, luchtweerstand en de grip van het wegdek. Wat de uitslag wel en niet zegt, eerlijk uitgelegd.')
 
 @push('scripts')
 <script type="application/ld+json">
@@ -11,18 +11,18 @@
     'mainEntity' => [
         [
             '@type' => 'Question',
-            'name' => 'Is deze simulatie echt nauwkeurig?',
+            'name' => 'Hoe nauwkeurig is de simulatie?',
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text' => 'Ja, we gebruiken dezelfde natuurkundige principes die ook in de motorsport en voertuigontwikkeling gebruikt worden: vermogen tegen gewicht, luchtweerstand en de tractielimiet per wegconditie. We houden onze motorendatabase voortdurend up to date zodat de simulatie relevant blijft naarmate nieuwe modellen uitkomen.',
+                'text' => 'Het is een berekening, geen meting. We gebruiken de natuurkundige principes die ook in de motorsport gebruikt worden: vermogen tegen gewicht, luchtweerstand en de tractielimiet per wegconditie. Zie de uitslag als een goede indicatie van hoe twee motoren zich tot elkaar verhouden, niet als een rondetijd op een echte baan.',
             ],
         ],
         [
             '@type' => 'Question',
-            'name' => 'Waarom laten jullie de formule niet zien?',
+            'name' => 'Waarom staat niet elke formule op de site?',
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text' => 'Net als bij elk goed recept zit het verschil in de details. De rekenmethode is het resultaat van veel testen en fijnslijpen, en dat is precies waarom RevRace anders aanvoelt dan een simpele tabel met specificaties naast elkaar.',
+                'text' => 'We laten de variabelen en de tractiewaarden per wegconditie zien, maar niet elke formule. Daar zit veel testwerk in. Wat je wel altijd ziet: met welke cijfers we rekenen en waar ze vandaan komen.',
             ],
         ],
         [
@@ -30,7 +30,7 @@
             'name' => 'Kan ik mijn eigen rijdersgewicht meenemen?',
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text' => 'Zeker, met een gratis account vul je je rijdersprofiel in en reken je dat automatisch mee in elke race.',
+                'text' => 'Ja. Vul op de simulatiepagina je gewicht in, dat telt voor beide motoren mee. Met een gratis account sla je het op in je rijdersprofiel.',
             ],
         ],
         [
@@ -57,9 +57,9 @@
 @section('content')
     <header class="chapter">
         <div class="wrap" style="max-width:760px">
-            <span class="eyebrow">Hoe het werkt</span>
-            <h1>Hoe RevRace jouw motorvergelijking berekent</h1>
-            <p class="lede" style="max-width:56ch">Twee motoren invoeren en binnen enkele seconden een uitslag zien, dat voelt bijna te makkelijk. Toch zit er een serieuze rekenkern achter elke race.</p>
+            <span class="eyebrow">Hoe de simulator rekent</span>
+            <h1>Hoe de simulator jouw race berekent</h1>
+            <p class="lede" style="max-width:56ch">Twee motoren invoeren en binnen enkele seconden een uitslag zien, dat voelt bijna te makkelijk. Toch zit er een serieuze rekenkern achter elke race. Hier lees je hoe hij werkt, en wat de uitslag wel en niet zegt.</p>
         </div>
     </header>
 
@@ -135,16 +135,16 @@
             <h2>Nog vragen over de berekening</h2>
             <div class="faq">
                 <details class="faq-item">
-                    <summary><span>Is deze simulatie echt nauwkeurig?</span></summary>
-                    <p>Ja, we gebruiken dezelfde natuurkundige principes die ook in de motorsport en voertuigontwikkeling gebruikt worden: vermogen tegen gewicht, luchtweerstand en de tractielimiet per wegconditie. We houden onze motorendatabase voortdurend up to date zodat de simulatie relevant blijft naarmate nieuwe modellen uitkomen.</p>
+                    <summary><span>Hoe nauwkeurig is de simulatie?</span></summary>
+                    <p>Het is een berekening, geen meting. We gebruiken de natuurkundige principes die ook in de motorsport gebruikt worden: vermogen tegen gewicht, luchtweerstand en de tractielimiet per wegconditie. Zie de uitslag als een goede indicatie van hoe twee motoren zich tot elkaar verhouden, niet als een rondetijd op een echte baan.</p>
                 </details>
                 <details class="faq-item">
-                    <summary><span>Waarom laten jullie de formule niet zien?</span></summary>
-                    <p>Net als bij elk goed recept zit het verschil in de details. De rekenmethode is het resultaat van veel testen en fijnslijpen, en dat is precies waarom RevRace anders aanvoelt dan een simpele tabel met specificaties naast elkaar.</p>
+                    <summary><span>Waarom staat niet elke formule op de site?</span></summary>
+                    <p>We laten de variabelen en de tractiewaarden per wegconditie zien, maar niet elke formule. Daar zit veel testwerk in. Wat je wel altijd ziet: met welke cijfers we rekenen en waar ze vandaan komen.</p>
                 </details>
                 <details class="faq-item">
                     <summary><span>Kan ik mijn eigen rijdersgewicht meenemen?</span></summary>
-                    <p>Zeker, met een gratis account vul je je rijdersprofiel in en reken je dat automatisch mee in elke race.</p>
+                    <p>Ja. Vul op de simulatiepagina je gewicht in, dat telt voor beide motoren mee. Met een gratis account sla je het op in je rijdersprofiel.</p>
                 </details>
                 <details class="faq-item">
                     <summary><span>Kan ik ook topsnelheid en remafstand vergelijken?</span></summary>

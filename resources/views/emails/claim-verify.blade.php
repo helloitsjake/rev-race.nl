@@ -10,4 +10,5 @@ Heb je dit niet aangevraagd? Dan kun je deze mail negeren, er gebeurt niets.
 
 Groet,
 Jake van RevRace
+{!! config('revrace.brand.slogan') !!}
 https://www.rev-race.nl

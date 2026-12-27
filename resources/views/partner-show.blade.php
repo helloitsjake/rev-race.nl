@@ -236,7 +236,7 @@
             <p>Drie vragen over je ervaring en rijstijl, en je ziet welke motoren daarbij passen. Of laat je eigen motor racen tegen die waar je op aast.</p>
             <div class="finish__row">
                 <a class="btn btn--primary" href="{{ route('wizard.index') }}">Start het advies {!! $arrow !!}</a>
-                <a class="btn btn--line" href="{{ route('simulation.index') }}">Start een simulatie</a>
+                <a class="btn btn--line" href="{{ route('simulation.index') }}">Laat je motor racen</a>
             </div>
         </div>
     </div>

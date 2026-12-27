@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Contact - RevRace')
-@section('description', 'Vraag, opmerking of een motor die niet klopt in de database? Stuur een bericht naar RevRace, je krijgt persoonlijk antwoord van de bouwer.')
+@section('title', 'Contact | RevRace')
+@section('description', 'Vraag, opmerking of een motor die niet klopt op RevRace? Stuur een bericht naar RevRace, je krijgt persoonlijk antwoord van Jake of Rory.')
 
 @section('content')
     <header class="chapter chapter--tight">
         <div class="wrap" style="max-width:640px">
             <span class="eyebrow">Contact</span>
             <h1 style="font-size:clamp(2.25rem,4vw,3.5rem)">Contact</h1>
-            <p class="lede">Voor partners, bugs en inhoudelijke correcties.</p>
+            <p class="lede">Een vraag over je rijbewijs, je motor of het circuit, een fout gezien of wil je samenwerken? Stuur ons een bericht, je krijgt persoonlijk antwoord.</p>
         </div>
     </header>
 

@@ -103,7 +103,7 @@ class TestRideController extends Controller
             $email ? null : '[LET OP: geen mailadres bekend (zaak niet geclaimd). Bel ' . ($shop['phone'] ?? 'de zaak') . ($shop['website'] ?? null ? ' of zoek het adres op ' . $shop['website'] : '') . ']' . "\n",
             'Hallo ' . $shop['name'] . ',',
             '',
-            'Via RevRace, waar ' . $shop['name'] . ' een eigen pagina heeft, wil iemand een proefrit bij jullie maken. De aanvrager koos zelf voor jullie.',
+            'Via RevRace wil iemand een proefrit bij jullie maken. RevRace helpt motorrijders van hun eerste les tot hun snelste ronde, ook bij het kiezen en kopen van hun motor. ' . $shop['name'] . ' heeft er een eigen pagina, en de aanvrager koos zelf voor jullie.',
             '',
             'Naam: ' . $ride['name'],
             'E-mail: ' . $ride['email'],
@@ -120,6 +120,7 @@ class TestRideController extends Controller
             '',
             'Groet,',
             'Jake van RevRace',
+            config('revrace.brand.slogan'),
             'https://www.rev-race.nl',
         ], fn ($l) => $l !== null));
 
@@ -144,6 +145,7 @@ class TestRideController extends Controller
             '',
             'Groet,',
             'Jake en Rory van RevRace',
+            config('revrace.brand.slogan'),
             'https://www.rev-race.nl',
         ];
         try {

@@ -7,7 +7,7 @@
     $ga4Free = config('revrace.analytics_consentless');
 @endphp
 
-@section('title', 'Privacy - RevRace')
+@section('title', 'Privacy | RevRace')
 @section('description', 'Hoe RevRace omgaat met je gegevens: wat we bewaren bij een account, een simulatie, een formulier of een claim van een motorzaak, waarom, hoe lang, en wat je rechten zijn.')
 
 @section('content')

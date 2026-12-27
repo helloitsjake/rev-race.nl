@@ -192,7 +192,7 @@ class LeadmachineTest extends TestCase
         // Gratis vermelding (26-12-2026): de school blijft overal zichtbaar, het formulier gaat naar RevRace.
         $this->get('/motorrijschool')->assertSee('andre-wierenga-auto-en-motorrijschool', false);
         $page = $this->get('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool')->assertOk()
-            ->assertSee('neemt geen aanvragen via RevRace aan', false)->assertSee('Zoek een school in de buurt', false);
+            ->assertSee('die wel aanvragen via RevRace aanneemt', false)->assertSee('Zoek een school in de buurt', false);
         $this->assertStringNotContainsString('name="school" value="6231A1"', $page->getContent());
         $this->get('/motorrijschool/utrecht')->assertSee('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool', false);
         $this->get('/sitemaps/rijscholen.xml')->assertOk()->assertSee('/motorrijschool/utrecht/andre-wierenga-auto-en-motorrijschool', false);
@@ -220,7 +220,7 @@ class LeadmachineTest extends TestCase
         $this->login();
         $this->post('/beheer/rijscholen/' . $p['id'], ['action' => 'activate']);
         $this->trial();
-        $this->assertStringContainsString('gratis, dit is jullie eerste lead', MailDrafts::$fake[0]['body']);
+        $this->assertStringContainsString('gratis, dit is jullie eerste aanvraag', MailDrafts::$fake[0]['body']);
         $this->assertSame('andre@example.nl', MailDrafts::$fake[0]['to']);
         $this->trial('tim@example.nl');
         $this->assertStringContainsString('Kosten: € 50', MailDrafts::$fake[1]['body']);

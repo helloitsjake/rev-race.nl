@@ -1,6 +1,17 @@
 <?php
 
 return [
+    // Merk (rebranding 27-12-2026, keuze Jake): één bron voor slogan en korte omschrijving. Gebruikt in
+    // de standaard title/description/og, de Organization-JSON-LD, llms.txt, de footer en de mails.
+    // Huisstijl (logo, kleuren, fonts) blijft ongewijzigd: staat zo op kleding gedrukt.
+    'brand' => [
+        'slogan' => 'Jouw pitcrew in de motorwereld',
+        'tagline' => 'Van je eerste les tot je snelste ronde',
+        'title' => 'RevRace: jouw pitcrew in de motorwereld',
+        'description' => 'Jouw pitcrew in de motorwereld, van je eerste les tot je snelste ronde. Rijschool kiezen, de motor die bij je past, wat hij kost, waar je hem koopt en hoe je het circuit op gaat. Eerlijk en gratis.',
+        'about' => 'RevRace is jouw pitcrew in de motorwereld: van je eerste les tot je snelste ronde. We helpen je een rijschool kiezen op echte CBR-cijfers, vinden de motor die bij je past, rekenen uit wat hij kost, wijzen je de weg naar dealers en zaken en nemen je mee naar het circuit.',
+    ],
+
     // Waar meldingen van formulieren heen gaan (contact, partner, melding, zaakclaim, leads).
     // Sinds 9-12-2026 overal hello@rev-race.nl (eigen mailbox, keuze Jake).
     'inbox' => env('REVRACE_INBOX', 'hello@rev-race.nl'),

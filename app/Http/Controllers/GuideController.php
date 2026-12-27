@@ -50,6 +50,12 @@ class GuideController extends Controller
         ]);
     }
 
+    /** Trackdays voor gevorderden (rebranding 27-12-2026): de circuitrijder voorbij de eerste trackday. */
+    public function trackdayAdvanced(): View
+    {
+        return view('guides.trackdays-gevorderden');
+    }
+
     public function fair(): View
     {
         return view('guides.motorbeurs', [

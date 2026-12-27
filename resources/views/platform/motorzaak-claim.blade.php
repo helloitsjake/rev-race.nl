@@ -21,7 +21,7 @@
                 <a class="claim__back" href="{{ \App\Support\PlatformData::shopUrl($d) }}">← Terug naar {{ $d['name'] }}</a>
                 <span class="eyebrow">Voor motorzaken</span>
                 <h1>Is {{ $d['name'] }} jouw zaak?</h1>
-                <p class="lede">Claim gratis je vermelding. Je zaak staat al op RevRace, op de motorkaart en op een eigen pagina. Zo houd je hem actueel en zie je wat hij oplevert.</p>
+                <p class="lede">Claim gratis je vermelding. RevRace helpt motorrijders van hun eerste les tot hun snelste ronde, en daar hoort de zaak bij waar ze hun motor kopen. Je zaak staat al op RevRace, op de motorkaart en op een eigen pagina. Zo houd je hem actueel en zie je wat hij oplevert.</p>
 
                 <div class="claim__shop">
                     <span>{{ $d['kind_label'] }}</span>
@@ -99,7 +99,7 @@
                         </div>
                         <div class="claim__checks">
                             <label class="claim__check"><input type="checkbox" name="stats" value="1" @checked(old('stats', ! $errors->any()))> <span>Stuur me elke maand de bezoekcijfers van mijn pagina</span></label>
-                            <label class="claim__check"><input type="checkbox" name="partner" value="1" @checked(old('partner'))> <span>Ik wil weten wat een uitgelichte plek als partner kost</span></label>
+                            <label class="claim__check"><input type="checkbox" name="partner" value="1" @checked(old('partner'))> <span>Ik wil weten wat Dealer Pro (een uitgelichte plek) kost</span></label>
                             <label class="claim__check"><input type="checkbox" name="authorized" value="1" required @checked(old('authorized'))> <span>Ik werk bij {{ $d['name'] }} en mag namens de zaak gegevens doorgeven</span></label>
                         </div>
                         <div class="form-foot">

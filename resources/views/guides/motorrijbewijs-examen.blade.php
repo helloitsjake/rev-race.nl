@@ -78,6 +78,20 @@
         </div>
     </section>
 
+    <section class="chapter chapter--tight" id="voorbereiden">
+        <div class="wrap">
+            <h2>Zo bereid je je voor</h2>
+            <p class="lede">Geen trucs, wel een paar dingen die het verschil maken op de dag zelf.</p>
+            <div class="guide-cards">
+                <article class="guide-card"><span class="guide-card__k">Theorie</span><h3>Oefen met oefenexamens</h3><p>Ga pas op examen als je de oefenexamens haalt zonder te gokken. Twijfel je bij een vraag, zoek dan op waarom het antwoord klopt.</p></article>
+                <article class="guide-card"><span class="guide-card__k">AVB</span><h3>Train de verplichte oefeningen</h3><p>De langzame slalom, de uitwijkoefening en de noodstop komen altijd terug. Oefen ze tot je er niet meer over nadenkt.</p></article>
+                <article class="guide-card"><span class="guide-card__k">AVD</span><h3>Laat zien dat je kijkt</h3><p>De examinator rijdt achter je en ziet je ogen niet. Draai je hoofd duidelijk bij spiegels en dode hoek, zodat je kijkgedrag opvalt.</p></article>
+                <article class="guide-card"><span class="guide-card__k">Rijschool</span><h3>Vraag om een proefexamen</h3><p>Een les in examenvorm laat zien waar je nog staat, en de echte dag voelt daarna minder nieuw.</p></article>
+            </div>
+            <p class="guide-note">Neem op de examendag een geldig identiteitsbewijs mee.</p>
+        </div>
+    </section>
+
     <section class="chapter chapter--tight">
         <div class="wrap guide-cta">
             <div><b>Welke rijscholen slagen het vaakst?</b><span>Per provincie en per plaats, uit dezelfde CBR-cijfers.</span></div>

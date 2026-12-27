@@ -13,7 +13,7 @@
          data-search="{{ mb_strtolower($d['name'] . ' ' . $d['city'] . ' ' . ($d['postcode'] ?? '') . ' ' . implode(' ', $brands)) }}"
          @isset($d['km']) data-km0="{{ round($d['km'], 2) }}" @endisset>
     <div class="mx-card__top">
-        <span class="mx-card__kind">{{ $premium ? 'RevRace-partner · ' : '' }}{{ $d['kind_label'] }}</span>
+        <span class="mx-card__kind"@if($premium) title="Betaalde plek. De cijfers en de volgorde op basis van cijfers blijven gelijk."@endif>{{ $premium ? 'RevRace-partner · ' : '' }}{{ $d['kind_label'] }}</span>
         <span class="mx-card__open" data-mx-open hidden></span>
         <span class="mx-card__dist" data-mx-dist @unless(isset($d['km'])) hidden @endunless>@isset($d['km']){{ $d['km'] < 10 ? number_format($d['km'], 1, ',', '') : round($d['km']) }} km @endisset</span>
     </div>

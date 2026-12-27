@@ -23,7 +23,7 @@
     </div>
     <div class="pole__body">
         <div class="pole__top">
-            <span class="pole__tag">Partner van RevRace</span>
+            <span class="pole__tag" title="Betaalde plek. De cijfers en de volgorde op basis van cijfers blijven gelijk.">Partner van RevRace</span>
             <span class="lights lights--small" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
         <h2 id="pole-title">{{ $p->name }}: circuitdagen op {{ $tracks->first() }}</h2>

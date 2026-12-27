@@ -92,6 +92,18 @@
         </div>
     </section>
 
+    <section class="chapter chapter--tight" id="daarna">
+        <div class="wrap">
+            <h2>En na je rijbewijs?</h2>
+            <p class="lede">Met je rijbewijs op zak begint het pas. Dit zijn de volgende stappen, en ook daar helpen we je verder.</p>
+            <div class="guide-cards">
+                <article class="guide-card is-hot"><span class="guide-card__k">Stap 1</span><h3>Je eerste motor</h3><p>Let vooral op zithoogte en gewicht: een motor die je stilstaand goed onder controle hebt, rijdt prettiger dan een sterkere die net te zwaar is.</p><a class="btn btn--primary" href="{{ route('a2-motoren') }}">Bekijk de A2-motoren</a></article>
+                <article class="guide-card"><span class="guide-card__k">Na 2 jaar A2</span><h3>Door naar A</h3><p>Twee jaar A2 gereden en minimaal 22? Dan haal je A met alleen een praktijkexamen, zonder nieuw theorie-examen.</p><a class="btn btn--ghost" href="{{ route('kennis.show', 'a2-naar-onbeperkt-rijbewijs-doorstromen') }}">Zo stroom je door</a></article>
+                <article class="guide-card"><span class="guide-card__k">Als je eraan toe bent</span><h3>Het circuit op</h3><p>Op een circuit leer je zonder tegenliggers wat jij en je motor kunnen. Er zijn beginnersgroepen, en een straatmotor in goede staat volstaat.</p><a class="btn btn--ghost" href="{{ route('platform.trackdays') }}">Bekijk trackdays</a></article>
+            </div>
+        </div>
+    </section>
+
     @include('partials.rijschool-lead', ['source' => 'motorrijbewijs', 'title' => 'Wij zoeken een motorrijschool bij jou in de buurt'])
 
     @include('platform._faq-groups', ['groups' => $groups, 'heading' => 'Motorrijbewijs: veelgestelde vragen', 'lead' => 'Over leeftijd, examens en kosten.'])

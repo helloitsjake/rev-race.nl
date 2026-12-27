@@ -1,7 +1,7 @@
 {
   "name": "RevRace",
   "short_name": "RevRace",
-  "description": "Vergelijk motoren met een server-side fysica-simulatie op droog, vochtig en nat asfalt.",
+  "description": "Jouw pitcrew in de motorwereld. Van je eerste les tot je snelste ronde.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FBF9F4",

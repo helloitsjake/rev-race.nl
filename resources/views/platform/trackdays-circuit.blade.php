@@ -7,7 +7,7 @@
     $faqGroups = \App\Support\TrackdayFaq::circuit($circuit, $organizers);
 @endphp
 
-@section('title', 'Trackday en circuitdag ' . $name . ' met de motor: ' . $organizers->count() . ' organisatoren - RevRace')
+@section('title', 'Trackday en circuitdag ' . $name . ' met de motor: ' . $organizers->count() . ' organisatoren | RevRace')
 @section('description', 'Motor-trackday op ' . $name . '? ' . $organizers->count() . ' organisatoren naast elkaar: ' . $organizers->pluck('name')->take(4)->implode(', ') . '. Prijzen, beginnersgroepen, circuittraining met instructie en huurmotoren.')
 
 @section('bodyClass', 'home-photo')
@@ -16,7 +16,7 @@
     @include('platform._hero', [
         'crumbs' => [['Trackdays', route('platform.trackdays')], [$name, null]],
         'title' => 'Trackday op ' . $name,
-        'lead' => $organizers->count() . ' organisatoren rijden met motoren op ' . $name . '. Hier staan ze naast elkaar, op prijs en wat je erbij krijgt.',
+        'lead' => $organizers->count() . ' organisatoren rijden met motoren op ' . $name . '. Hier staan ze naast elkaar, op prijs en wat je erbij krijgt, of je nu voor het eerst gaat of in de snelle groep rijdt.',
         'photo' => ['base' => 'images/hero/bocht', 'widths' => [800, 1400, 2000], 'pos' => '24% 45%'],
         'stats' => array_values(array_filter([
             ['label' => 'Organisatoren', 'value' => $organizers->count()],
@@ -60,13 +60,14 @@
         <div class="wrap">
             <div class="guide-teaser__box">
                 <div>
-                    <h2>Eerste keer op het circuit?</h2>
-                    <p>Lees het verschil tussen een trackday en een motor circuit training, hoe de dag verloopt en wat je meeneemt.</p>
+                    <h2>Eerste keer, of al gevorderd?</h2>
+                    <p>Het verschil tussen een trackday en een motor circuit training, hoe de dag verloopt en wat je meeneemt. En wat er verandert als je sneller wordt.</p>
                 </div>
                 <div class="guide-teaser__links">
                     <a href="{{ route('platform.trackdays') }}#trackday-of-training">Trackday of training</a>
                     <a href="{{ route('platform.trackdays') }}#zo-verloopt-een-trackday">Zo verloopt je dag</a>
                     <a href="{{ route('platform.trackdays') }}#checklist-trackday">Checklist</a>
+                    <a href="{{ route('guides.trackdayAdvanced') }}">Voor gevorderden</a>
                 </div>
             </div>
         </div>

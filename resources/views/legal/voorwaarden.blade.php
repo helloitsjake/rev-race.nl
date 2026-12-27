@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Voorwaarden - RevRace')
+@section('title', 'Voorwaarden | RevRace')
 @section('description', 'De gebruiksvoorwaarden van RevRace: je account, eerlijk gebruik, delen, de inhoud van de site en welk recht er geldt.')
 
 @section('content')

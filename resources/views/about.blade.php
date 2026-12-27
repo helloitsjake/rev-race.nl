@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Over RevRace - Jake en Rory Andreas')
-@section('description', 'RevRace begon in juni 2026 met een discussie tussen de broers Jake en Rory Andreas: wie is er sneller in de bergen, de rijder of de motor? Hun verhaal, hun rondetijden en waar ze naartoe willen.')
+@section('title', 'Over RevRace: Jake en Rory Andreas, jouw pitcrew in de motorwereld')
+@section('description', 'RevRace begon in juni 2026 met een discussie tussen de broers Jake en Rory Andreas: wie is er sneller in de bergen, de rijder of de motor? Inmiddels is RevRace jouw pitcrew in de motorwereld, van je eerste les tot je snelste ronde.')
 
 @section('content')
     @php
@@ -17,7 +17,8 @@
                 <p class="turn"><b>T0</b> Juni 2026</p>
                 <h1>Wie is er sneller in de bergen?</h1>
                 <p class="lede">RevRace begon met een discussie tussen twee broers. Rory haalt Jake op elk recht stuk in. Maar in de bochten rijdt Jake regelmatig nog voorop. Ligt dat aan de jaren ervaring, of is de motor daar echt sneller?</p>
-                <p class="about-hero__answer">We besloten het uit te rekenen. Dat werd RevRace.</p>
+                <p class="about-hero__answer">We besloten het uit te rekenen. Zo begon RevRace.</p>
+                <p class="lede">Inmiddels is het veel meer dan die ene vraag. RevRace is jouw pitcrew in de motorwereld: we helpen je een rijschool kiezen, de motor vinden die bij je past, uitrekenen wat hij kost en het circuit op gaan. Van je eerste les tot je snelste ronde.</p>
             </div>
             <figure class="about-hero__photo">
                 <img src="{{ asset('images/over-ons/pitstraat.jpg') }}" alt="Rory en Jake Andreas in racepak in de pitstraat van TT Circuit Assen" width="1100" height="1375">
@@ -50,7 +51,7 @@
                     <span class="bro-duel__vs" aria-hidden="true">vs</span>
                 </div>
                 <div class="bro-duel__cta" data-reveal>
-                    <p>Op papier is het geen wedstrijd. Op de weg wel, en dat is precies wat RevRace laat zien.</p>
+                    <p>Op papier is het geen wedstrijd. Op de weg wel, en dat is precies wat de simulator laat zien.</p>
                     <a class="btn btn--primary" href="{{ route('compare.show', $duelSlug) }}">Bekijk onze eigen race {!! $arrow !!}</a>
                 </div>
             </div>
@@ -133,7 +134,7 @@
                 </div>
             </div>
             <div class="timing-legend"><span>Snelste ronde, TT Circuit Assen</span><span><i></i>Snelste tijd</span></div>
-            <p class="laps-note" data-reveal>De motor met {{ ($roryMotor?->power_hp ?? 177) - ($jakeMotor?->power_hp ?? 100) }} pk minder staat bovenaan. Een rondetijd zegt net zoveel over de rijder als over de motor. RevRace vergelijkt de motoren, de rest is oefenen.</p>
+            <p class="laps-note" data-reveal>De motor met {{ ($roryMotor?->power_hp ?? 177) - ($jakeMotor?->power_hp ?? 100) }} pk minder staat bovenaan. Een rondetijd zegt net zoveel over de rijder als over de motor. De simulator vergelijkt de motoren, de rest is oefenen. Daar helpen we je ook bij: op <a href="{{ route('guides.trackdayAdvanced') }}">Sneller op het circuit</a> staat wat je na je eerste trackdays tegenkomt.</p>
         </div>
     </section>
 
@@ -172,15 +173,15 @@
     <section class="chapter chapter--dark">
         <div class="wrap">
             <div class="sec-head" data-reveal>
-                <div><p class="turn"><b>T4</b> Waar we naartoe willen</p><h2>Een plek voor elke motorrijder</h2></div>
-                <p>Beginner of al jaren onderweg: RevRace moet je verder helpen. Nu met {{ $motors->count() }} motoren in de database, en er komen er steeds meer bij.</p>
+                <div><p class="turn"><b>T4</b> Waar we naartoe willen</p><h2>Jouw pitcrew, waar je ook staat</h2></div>
+                <p>Beginner of al jaren onderweg: RevRace moet je verder helpen. Met {{ $motors->count() }} motoren, alle motorrijscholen met hun CBR-cijfers en de trackdays voor Nederlandse rijders, en er komt steeds meer bij.</p>
             </div>
             <ul class="goals">
                 @foreach([
-                    ['icon' => 'pas', 'title' => 'Je eerste motor', 'text' => 'Net je rijbewijs, of nog bezig? We helpen je kiezen zonder verkooppraat.'],
-                    ['icon' => 'trap', 'title' => 'Je volgende motor', 'text' => 'Doorstromen naar meer vermogen, of juist iets dat beter past bij hoe je nu rijdt.'],
+                    ['icon' => 'pas', 'title' => 'Je rijbewijs', 'text' => 'Welke rijschool echt slaagt, wat het kost en welke stappen je zet.'],
+                    ['icon' => 'trap', 'title' => 'Je eerste en volgende motor', 'text' => 'Kiezen zonder verkooppraat, en later doorstromen naar meer vermogen.'],
                     ['icon' => 'bocht', 'title' => 'De discussie beslechten', 'text' => 'Wie heeft de snelste motor in de vriendengroep? Zet ze tegen elkaar en kijk.'],
-                    ['icon' => 'sleutel', 'title' => 'De community leren kennen', 'text' => 'Partners zoals Trackdays4all, zodat je meer uit de motorwereld haalt.'],
+                    ['icon' => 'sleutel', 'title' => 'Het circuit op', 'text' => 'Van je eerste trackday tot de snelle groep, met partners zoals Trackdays4all.'],
                 ] as $goal)
                     <li data-reveal style="--d: {{ $loop->index * 70 }}ms">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons[$goal['icon']] !!}</svg>
@@ -196,12 +197,13 @@
     <div class="finish on-dark" style="border-top:1px solid var(--asphalt-line)">
         <span class="flag" aria-hidden="true"></span>
         <div class="wrap">
-            <p class="turn"><b>FIN</b> Zelf proberen</p>
-            <h2>Pak twee motoren en draai een race</h2>
-            <p>Jouw motor tegen die van je maat. Zie wat er gebeurt zodra de lichten uitgaan.</p>
+            <p class="turn"><b>FIN</b> Jouw volgende stap</p>
+            <h2>Waar sta jij nu?</h2>
+            <p>Nog geen rijbewijs, op zoek naar je eerste motor of klaar voor het circuit? We helpen je de volgende stap zetten.</p>
             <div class="finish__row">
-                <a class="btn btn--primary" href="{{ route('simulation.index') }}">Start een simulatie {!! $arrow !!}</a>
-                <a class="btn btn--line" href="{{ route('partners.apply') }}">Partner worden</a>
+                <a class="btn btn--primary" href="{{ route('wizard.index') }}">Welke motor past bij jou? {!! $arrow !!}</a>
+                <a class="btn btn--line" href="{{ route('guides.licence') }}">Rijbewijs halen</a>
+                <a class="btn btn--line" href="{{ route('simulation.index') }}">Start een race</a>
             </div>
         </div>
     </div>

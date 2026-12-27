@@ -38,8 +38,8 @@
     @endunless
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'RevRace - Motorsimulatie')</title>
-    <meta name="description" content="@yield('description', 'Vergelijk motoren met een server-side fysica-simulatie op droog, vochtig en nat asfalt.')">
+    <title>@yield('title', config('revrace.brand.title'))</title>
+    <meta name="description" content="@yield('description', config('revrace.brand.description'))">
     <meta name="robots" content="@yield('robots', 'index, follow')">
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
@@ -51,19 +51,19 @@
 
     <meta property="og:site_name" content="RevRace">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="@yield('title', 'RevRace - Motorsimulatie')">
-    <meta property="og:description" content="@yield('description', 'Vergelijk motoren met een server-side fysica-simulatie op droog, vochtig en nat asfalt.')">
+    <meta property="og:title" content="@yield('title', config('revrace.brand.title'))">
+    <meta property="og:description" content="@yield('description', config('revrace.brand.description'))">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="@yield('ogImage', asset('og-image.png'))">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title', 'RevRace - Motorsimulatie')">
-    <meta name="twitter:description" content="@yield('description', 'Vergelijk motoren met een server-side fysica-simulatie op droog, vochtig en nat asfalt.')">
+    <meta name="twitter:title" content="@yield('title', config('revrace.brand.title'))">
+    <meta name="twitter:description" content="@yield('description', config('revrace.brand.description'))">
     <meta name="twitter:image" content="@yield('ogImage', asset('og-image.png'))">
 
     <script type="application/ld+json">
-    {!! json_encode(['@'.'context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'RevRace', 'url' => 'https://www.rev-race.nl', 'logo' => asset('images/brand/icon-512.png'), 'email' => 'hello@rev-race.nl', 'description' => 'Nederlands motorplatform: motor kiezen, vergelijken en laten racen, kosten per maand, motorzaken en trackdays.', 'founder' => [['@'.'type' => 'Person', 'name' => 'Jake Andreas'], ['@'.'type' => 'Person', 'name' => 'Rory Andreas']], 'parentOrganization' => ['@'.'type' => 'Organization', 'name' => 'ZKDN', 'url' => 'https://www.zkdn.nl']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    {!! json_encode(['@'.'context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'RevRace', 'url' => 'https://www.rev-race.nl', 'logo' => asset('images/brand/icon-512.png'), 'email' => 'hello@rev-race.nl', 'slogan' => config('revrace.brand.slogan'), 'description' => config('revrace.brand.about'), 'founder' => [['@'.'type' => 'Person', 'name' => 'Jake Andreas'], ['@'.'type' => 'Person', 'name' => 'Rory Andreas']], 'parentOrganization' => ['@'.'type' => 'Organization', 'name' => 'ZKDN', 'url' => 'https://www.zkdn.nl']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
     </script>
     <link rel="preload" href="{{ asset('fonts/inter-tight-800.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('css/revrace.css') }}?v={{ filemtime(public_path('css/revrace.css')) }}">
@@ -101,20 +101,21 @@
                 <button type="button" class="nav__msearch" data-search-open><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Zoek een motor, merk of plaats</button>
                 <div class="nav__links">
                     {{-- Menu naar wie de bezoeker is (9-12-2026, met Jake): Motoren, Trackdays, Rijbewijs halen,
-                         Nieuws en cijfers, Over RevRace. Vaste opbouw: links één uitgelicht blok, rechts korte
+                         Nieuws en cijfers, Over RevRace. Rebranding 27-12-2026: de keuzehulp is het uitgelichte blok
+                         onder Motoren, de simulator is een van de hulpmiddelen. Vaste opbouw: links één uitgelicht blok, rechts korte
                          kolommen van maximaal 5 links. Nieuwe pagina's passen in een van de vijf. --}}
                     @php
                         $mega = [
                             'motoren' => ['Motoren', ['wizard.*', 'brands.*', 'segments.*', 'most-searched.*', 'toplijst.*', 'simulation.*', 'compare.*', 'platform.costs', 'platform.insurance', 'platform.dealers', 'platform.dealers.*', 'guides.roadtax', 'kenteken.*'],
-                                ['simulation.index', 'Direct simuleren', 'Race-simulator', 'Laat twee motoren tegen elkaar racen, droog of nat, met je eigen gewicht.', 'Start een race', true],
-                                ['Kiezen' => [['wizard.index', 'Welke motor past bij mij?', 'In 2 minuten je top 3'], ['brands.index', 'Merken', 'Alle merken en modellen'], ['segments.index', 'Segmenten', 'Naked, sport, tourer en meer'], ['most-searched.index', 'Meest gezocht', 'Wat andere rijders bekijken'], [['toplijst.show', 'beste-pk-kg-verhouding'], 'Toplijsten', 'Beste pk per kg, snelste 0-100']],
+                                ['wizard.index', 'Je pitcrew denkt mee', 'Welke motor past bij jou?', 'Vertel hoe je rijdt, dan zetten we de zes motoren die het best passen op de grid. In 2 minuten.', 'Start het advies', true],
+                                ['Kiezen' => [['simulation.index', 'Race-simulator', 'Twee motoren tegen elkaar'], ['brands.index', 'Merken', 'Alle merken en modellen'], ['segments.index', 'Segmenten', 'Naked, sport, tourer en meer'], ['most-searched.index', 'Meest gezocht', 'Wat andere rijders bekijken'], [['toplijst.show', 'beste-pk-kg-verhouding'], 'Toplijsten', 'Beste pk per kg, snelste 0-100']],
                                  'Bezitten en kopen' => [['platform.costs', 'Kosten per maand', 'Belasting, brandstof, verzekering'], ['guides.roadtax', 'Wegenbelasting', 'Per provincie, per kwartaal'], ['platform.insurance', 'Motorverzekering', 'Aanbieders naast elkaar'], ['kenteken.index', 'Kenteken check', 'Bouwjaar, vermogen, A2'], ['platform.dealers', 'Motorzaak vinden', 'Dealers en zaken op de kaart']]]],
                             'trackdays' => ['Trackdays', ['platform.trackdays', 'platform.trackdays.*', 'partners.*'],
-                                ['platform.trackdays', 'Het circuit op', 'Vind jouw trackday', 'Alle organisatoren voor Nederlandse rijders, met beginnersgroepen en instructie.', 'Bekijk alle trackdays', true],
+                                ['platform.trackdays', 'Het circuit op', 'Vind jouw trackday', 'Alle organisatoren voor Nederlandse rijders, van je eerste beginnersgroep tot de snelle groep.', 'Bekijk alle trackdays', true],
                                 ['Circuits' => [[['platform.trackdays.circuit', 'assen'], 'TT Circuit Assen', 'Trackdays en rondetijden'], [['platform.trackdays.circuit', 'zandvoort'], 'Circuit Zandvoort', 'Trackdays en rondetijden'], ['platform.trackdays', 'Alle circuits', 'Ook België en verder', '#circuits']],
-                                 'Voorbereiden' => [['platform.trackdays', 'Je eerste trackday', 'Trackday of training', '#trackday-of-training'], [['platform.trackdays.circuit', 'assen'], 'Rondetijden per motor', 'Hoe snel is jouw motor?', '#rondetijden'], ['platform.insurance', 'Verzekerd op het circuit?', 'Meestal niet', '#circuit'], [['partners.show', 'trackdays4all'], 'Trackdays4all', 'Onze partner']]]],
+                                 'Voorbereiden' => [['platform.trackdays', 'Je eerste trackday', 'Trackday of training', '#trackday-of-training'], [['platform.trackdays.circuit', 'assen'], 'Rondetijden per motor', 'Hoe snel is jouw motor?', '#rondetijden'], ['platform.insurance', 'Verzekerd op het circuit?', 'Meestal niet', '#circuit'], ['guides.trackdayAdvanced', 'Sneller op het circuit', 'Groepen, banden, transponder'], [['partners.show', 'trackdays4all'], 'Trackdays4all', 'Onze partner']]]],
                             'rijbewijs' => ['Rijbewijs halen', ['guides.licence', 'finders.*', 'a2-motoren', 'a2-motoren.*'],
-                                ['guides.licence', 'Van 0 naar motorrijbewijs', 'Motorrijbewijs halen', 'Wat het kost, de 5 stappen en of A1, A2 of A bij je past.', 'Bekijk de stappen', false],
+                                ['guides.licence', 'Van 0 naar motorrijbewijs', 'Motorrijbewijs halen', 'Wat het kost, de 5 stappen en of A1, A2 of A bij je past. We nemen je mee.', 'Bekijk de stappen', false],
                                 ['Welk rijbewijs' => [['guides.licence', 'A1, A2 of A', 'Wat mag je met welke leeftijd', '#welk'], ['a2-motoren', 'A2-motoren', 'Tot 35 kW, per segment']],
                                  'Halen' => [['finders.theory', 'Theorie dagcursus', 'In één dag, vaak met examen'], ['finders.schools', 'Motorrijschool vinden', 'Met actuele CBR-cijfers'], ['guides.licence', 'Kosten berekenen', 'Examens plus lessen', '#kosten']]]],
                         ];
@@ -153,8 +154,8 @@
                     <details class="nav__dropdown nav__dropdown--end @if(request()->routeIs('about', 'how-it-works', 'contact', 'partners.index', 'partners.apply', 'badge')) is-active @endif">
                         <summary>Over RevRace</summary>
                         <div class="nav__dropdown-menu nav__list">
-                            <a href="{{ route('about') }}"><span><b>Over ons</b><small>Jake en Rory, en waarom we RevRace bouwen</small></span></a>
-                            <a href="{{ route('how-it-works') }}"><span><b>Hoe het werkt</b><small>Zo rekent de simulator</small></span></a>
+                            <a href="{{ route('about') }}"><span><b>Over ons</b><small>Wie je pitcrew is, en waarom</small></span></a>
+                            <a href="{{ route('how-it-works') }}"><span><b>Hoe de simulator rekent</b><small>De race achter de uitslag</small></span></a>
                             <a href="{{ route('partners.index') }}"><span><b>Partners</b><small>Met wie we samenwerken</small></span></a>
                             <a href="{{ route('partners.apply') }}"><span><b>Partner worden</b><small>Voor trackdays, rijscholen en dealers</small></span></a>
                             <a href="{{ route('contact') }}"><span><b>Contact</b><small>Vraag, tip of fout gezien?</small></span></a>
@@ -234,14 +235,15 @@
     <footer class="site-footer">
         <div class="wrap footer">
             <a class="nav__logo" href="{{ route('home') }}">@include('partials.brand-icon', ['dark' => true])Rev<span>Race</span></a>
+            <p class="footer__slogan"><b>{{ config('revrace.brand.slogan') }}.</b> {{ config('revrace.brand.tagline') }}.</p>
             {{-- Footer in dezelfde vijf groepen als het menu (9-12-2026). Houdt ook de toplijsten bereikbaar
                  (stonden eerder als orphan in Ahrefs). --}}
             <div class="footer__cols">
-                <div><b>Motoren</b><a href="{{ route('simulation.index') }}">Race-simulator</a><a href="{{ route('wizard.index') }}">Welke motor past bij mij</a><a href="{{ route('brands.index') }}">Merken</a><a href="{{ route('platform.costs') }}">Kosten per maand</a><a href="{{ route('guides.roadtax') }}">Wegenbelasting motor</a><a href="{{ route('platform.insurance') }}">Motorverzekering</a><a href="{{ route('kenteken.index') }}">Kenteken check motor</a><a href="{{ route('platform.dealers') }}">Motorzaak vinden</a></div>
-                <div><b>Trackdays</b><a href="{{ route('platform.trackdays') }}">Vind jouw trackday</a><a href="{{ route('platform.trackdays.circuit', 'assen') }}">TT Circuit Assen</a><a href="{{ route('platform.trackdays.circuit', 'zandvoort') }}">Circuit Zandvoort</a><a href="{{ route('partners.show', 'trackdays4all') }}">Trackdays4all</a><b class="footer__sub">Toplijsten</b><a href="{{ route('toplijst.show', 'beste-pk-kg-verhouding') }}">Beste pk/kg-verhouding</a><a href="{{ route('toplijst.show', 'hoogste-topsnelheid') }}">Hoogste topsnelheid</a><a href="{{ route('toplijst.show', 'snelste-0-100-sprint') }}">Snelste 0-100 sprint</a></div>
+                <div><b>Motoren</b><a href="{{ route('wizard.index') }}">Welke motor past bij mij</a><a href="{{ route('simulation.index') }}">Race-simulator</a><a href="{{ route('brands.index') }}">Merken</a><a href="{{ route('platform.costs') }}">Kosten per maand</a><a href="{{ route('guides.roadtax') }}">Wegenbelasting motor</a><a href="{{ route('platform.insurance') }}">Motorverzekering</a><a href="{{ route('kenteken.index') }}">Kenteken check motor</a><a href="{{ route('platform.dealers') }}">Motorzaak vinden</a></div>
+                <div><b>Trackdays</b><a href="{{ route('platform.trackdays') }}">Vind jouw trackday</a><a href="{{ route('platform.trackdays.circuit', 'assen') }}">TT Circuit Assen</a><a href="{{ route('platform.trackdays.circuit', 'zandvoort') }}">Circuit Zandvoort</a><a href="{{ route('guides.trackdayAdvanced') }}">Sneller op het circuit</a><a href="{{ route('partners.show', 'trackdays4all') }}">Trackdays4all</a><b class="footer__sub">Toplijsten</b><a href="{{ route('toplijst.show', 'beste-pk-kg-verhouding') }}">Beste pk/kg-verhouding</a><a href="{{ route('toplijst.show', 'hoogste-topsnelheid') }}">Hoogste topsnelheid</a><a href="{{ route('toplijst.show', 'snelste-0-100-sprint') }}">Snelste 0-100 sprint</a></div>
                 <div><b>Rijbewijs halen</b><a href="{{ route('guides.licence') }}">Motorrijbewijs halen</a><a href="{{ route('a2-motoren') }}">A2-motoren</a><a href="{{ route('finders.theory') }}">Theorie dagcursus motor</a><a href="{{ route('finders.schools') }}">Motorrijschool vinden</a></div>
                 <div><b>Nieuws en cijfers</b><a href="{{ route('kennis.index') }}">Nieuws en kennis</a><a href="{{ route('guides.map') }}">Motorkaart van Nederland</a><a href="{{ route('yearly-report.show') }}">Staat van de Nederlandse motorrijder</a><a href="{{ route('guides.fair') }}">MOTORbeurs Utrecht</a></div>
-                <div><b>Over RevRace</b><a href="{{ route('about') }}">Over ons</a><a href="{{ route('how-it-works') }}">Hoe het werkt</a><a href="{{ route('partners.index') }}">Partners</a><a href="{{ route('partners.apply') }}">Partner worden</a><a href="{{ route('schools.join') }}">Voor rijscholen</a><a href="{{ route('badge') }}">Badge voor je website</a><a href="{{ route('contact') }}">Contact</a></div>
+                <div><b>Over RevRace</b><a href="{{ route('about') }}">Over ons</a><a href="{{ route('how-it-works') }}">Hoe de simulator rekent</a><a href="{{ route('partners.index') }}">Partners</a><a href="{{ route('partners.apply') }}">Partner worden</a><a href="{{ route('schools.join') }}">Voor rijscholen</a><a href="{{ route('shops.join') }}">Voor dealers</a><a href="{{ route('badge') }}">Badge voor je website</a><a href="{{ route('contact') }}">Contact</a></div>
             </div>
             <div class="footer__legal"><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('disclaimer') }}">Disclaimer</a><a href="{{ route('terms') }}">Voorwaarden</a><button type="button" class="footer__link-btn" data-consent-open>Cookie-instellingen</button></div>
             @php $co = config('revrace.company'); @endphp
@@ -249,14 +251,14 @@
         </div>
     </footer>
 
-    {{-- Zwevende knop "Direct simuleren" (9-12-2026): de simulator zit in het menu één klik dieper. Verschijnt
-         na wat scrollen en als de cookiebanner weg is; niet op de simulator en vergelijkingen zelf. --}}
-    @unless(request()->routeIs('simulation.*', 'compare.*', 'share.show', 'embed', 'beheer.*', 'login', 'register'))
+    {{-- Zwevende knop "Direct simuleren" (9-12-2026). Sinds de rebranding (27-12-2026) alleen op motorpagina's:
+         de simulator is een van de hulpmiddelen, niet meer de identiteit. Verschijnt na wat scrollen. --}}
+    @if(request()->routeIs('brands.*', 'segments.*', 'most-searched.*', 'toplijst.*', 'a2-motoren', 'a2-motoren.*', 'wizard.*'))
         <a class="sim-fab" href="{{ route('simulation.index') }}" data-sim-fab data-cta-view="fab" hidden aria-label="Direct simuleren: laat twee motoren tegen elkaar racen">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg>
             <span class="sim-fab__long">Direct simuleren</span><span class="sim-fab__short">Race</span>
         </a>
-    @endunless
+    @endif
 @endunless
 
 <script src="{{ asset('js/site.js') }}?v={{ filemtime(public_path('js/site.js')) }}"></script>

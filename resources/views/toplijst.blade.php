@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $config['title'] . ' - RevRace')
+@section('title', $config['title'] . ' | RevRace')
 @section('description', $config['description'])
 
 @push('scripts')
@@ -10,7 +10,7 @@
     '@type' => 'BreadcrumbList',
     'itemListElement' => [
         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Simulatie', 'item' => route('simulation.index')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Merken', 'item' => route('brands.index')],
         ['@type' => 'ListItem', 'position' => 3, 'name' => $config['title']],
     ],
 ]) !!}
@@ -22,7 +22,7 @@
         <div class="wrap">
             <nav class="crumb" aria-label="Broodkruimel">
                 <a href="{{ route('home') }}">Home</a> <span class="sep">&rarr;</span>
-                <a href="{{ route('simulation.index') }}">Simulatie</a> <span class="sep">&rarr;</span>
+                <a href="{{ route('brands.index') }}">Merken</a> <span class="sep">&rarr;</span>
                 {{ $config['title'] }}
             </nav>
             <span class="eyebrow">Toplijst</span>
@@ -50,7 +50,10 @@
             <span class="eyebrow">Zelf doorrekenen</span>
             <h2>Wil je twee van deze motoren tegen elkaar laten racen?</h2>
             <p class="lede" style="margin-top: 0.6em; margin-bottom: 1.8em">Eén cijfer geeft nooit het volledige beeld. Vermogen, gewicht en wegconditie samen geven het echte antwoord.</p>
-            <a class="btn btn--primary" href="{{ route('simulation.index') }}">Start een simulatie</a>
+            <div class="browse-more" style="margin-top:0">
+                <a class="btn btn--primary" href="{{ route('simulation.index') }}">Laat ze racen</a>
+                <a class="btn btn--ghost" href="{{ route('wizard.index') }}">Welke motor past bij jou?</a>
+            </div>
         </div>
     </section>
 @endsection

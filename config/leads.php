@@ -2,7 +2,8 @@
 
 /*
  * Rijschoolaanvragen (24-11-2026). Een bezoeker laat zijn gegevens achter, RevRace zoekt een
- * motorrijschool in de regio en geeft de aanvraag door (met toestemming, maximaal 3 rijscholen).
+ * motorrijschool in de regio en geeft de aanvraag door (met toestemming, exclusief aan één rijschool;
+ * reageert die niet, dan aan een volgende).
  *
  * Opslag in storage/app/leads/rijschool.jsonl in plaats van een databasetabel: productie heeft
  * geen php-cli, een migratie vraagt een .env-vlag (zie /ai-migratie). Een regel per aanvraag,

@@ -59,7 +59,7 @@
         <div class="wrap">
             <h2>Zo werkt het</h2>
             <div class="guide-cards">
-                <article class="guide-card"><span class="guide-card__k">1 · Aanvraag</span><h3>Iemand wil motorrijden</h3><p>Op RevRace kiezen bezoekers hun eerste motor, rekenen ze kosten uit en zoeken ze een rijschool. Wie een rijschool zoekt, laat postcode, rijbewijs en startmoment achter.</p></article>
+                <article class="guide-card"><span class="guide-card__k">1 · Aanvraag</span><h3>Iemand wil motorrijden</h3><p>RevRace helpt motorrijders van hun eerste les tot hun snelste ronde: ze zoeken een rijschool, kiezen hun eerste motor en rekenen de kosten uit. Wie een rijschool zoekt, laat postcode, rijbewijs en startmoment achter.</p></article>
                 <article class="guide-card is-hot"><span class="guide-card__k">2 · Exclusief</span><h3>Alleen jij krijgt hem</h3><p>De aanvraag gaat naar één rijschool in de buurt. Jij belt de leerling, zonder dat tien andere scholen dat ook doen.</p></article>
                 <article class="guide-card"><span class="guide-card__k">3 · Betalen</span><h3>Alleen per aanvraag</h3><p>De eerste is gratis. Daarna {{ $eur($price) }} per aanvraag op een maandfactuur. Klopt een aanvraag niet, dan vervalt hij.</p></article>
             </div>
@@ -92,7 +92,7 @@
                         <div class="form-grid">
                             <div class="form-row"><label for="rs-name">Naam rijschool</label><input id="rs-name" name="name" value="{{ old('name', $prefill['name'] ?? '') }}" required></div>
                             <div class="form-row"><label for="rs-contact">Contactpersoon</label><input id="rs-contact" name="contact" value="{{ old('contact') }}" autocomplete="name" required></div>
-                            <div class="form-row"><label for="rs-email">E-mailadres voor leads</label><input id="rs-email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required></div>
+                            <div class="form-row"><label for="rs-email">E-mailadres voor aanvragen</label><input id="rs-email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required></div>
                             <div class="form-row"><label for="rs-phone">Telefoon</label><input id="rs-phone" name="phone" type="tel" value="{{ old('phone') }}" autocomplete="tel" required></div>
                             <div class="form-row"><label for="rs-nr">CBR-rijschoolnummer</label><input id="rs-nr" name="rijschoolnummer" value="{{ old('rijschoolnummer', $prefill['rijschoolnummer'] ?? '') }}" placeholder="bijv. 1234A5" required></div>
                             <div class="form-row"><label for="rs-kvk">KvK-nummer <span class="claim__opt">(optioneel)</span></label><input id="rs-kvk" name="kvk" value="{{ old('kvk') }}" inputmode="numeric" maxlength="8"></div>

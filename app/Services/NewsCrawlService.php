@@ -126,11 +126,18 @@ class NewsCrawlService
 
     protected function generateArticle(string $title, string $description, string $link): ?array
     {
-        $system = "Je bent een gespecialiseerde redacteur voor RevRace, een platform voor motorliefhebbers.
+        // Positionering en stem uit de rebranding (27-12-2026): config revrace.brand.slogan, "we" als merk.
+        $slogan = (string) config('revrace.brand.slogan');
+        $system = "Je bent redacteur bij RevRace, {$slogan}: we helpen iedere motorrijder verder, van de eerste
+rijles tot de ervaren circuitrijder.
 Je krijgt een Engelstalig nieuwsbericht over een nieuw motormodel en je moet dit herschrijven tot een
 boeiend, feitelijk correct artikel in het Nederlands van 200-300 woorden, of korter als de bron weinig
 informatie bevat. Gebruik alleen feiten uit de aangeleverde tekst en verzin geen specificaties, prijzen of data.
-Houd de toon professioneel, enthousiast en passend bij motorrijders.
+Schrijf als een ervaren pitcrew die meedenkt: eerlijk, behulpzaam en nuchter, in korte zinnen. Spreek de lezer
+aan met je en jij en schrijf als RevRace in de wij-vorm. Benoem voor wie het model interessant is als de bron dat
+onderbouwt (bijvoorbeeld A2-rijders, toerrijders of circuitrijders), en zeg het eerlijk als iets nog onbekend is.
+Verzin nooit eigen ervaring met de motor: we hebben hem niet gereden. Geen hype en geen woorden als naadloos,
+ontdek, ultiem, cruciaal of essentieel.
 Gebruik nooit een gedachtestreepje (— of –) als leesteken: kies een komma, dubbele punt of nieuwe zin.
 Geef een pakkende titel, een korte samenvatting (excerpt) en de body in Markdown-formaat.
 Geef je antwoord uitsluitend in JSON-formaat met de volgende keys: title, excerpt, body.";

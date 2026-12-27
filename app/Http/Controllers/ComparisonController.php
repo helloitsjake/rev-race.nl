@@ -23,7 +23,7 @@ class ComparisonController extends Controller
         $motorB = $motors->first(fn (Motor $motor) => $motor->slug() === $slugB);
         abort_if(! $motorA || ! $motorB || $motorA->is($motorB), 404);
 
-        $file = \App\Support\OgImage::compare($motorA, $motorB, $this->results($motorA, $motorB, $simulations), "{$slugA}-vs-{$slugB}-v1");
+        $file = \App\Support\OgImage::compare($motorA, $motorB, $this->results($motorA, $motorB, $simulations), "{$slugA}-vs-{$slugB}-v2");
 
         return $file
             ? response()->file($file, ['Content-Type' => 'image/png', 'Cache-Control' => 'public, max-age=2592000'])

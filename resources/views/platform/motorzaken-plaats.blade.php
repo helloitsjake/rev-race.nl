@@ -110,10 +110,10 @@
                             <small>per kwartaal · reken je motor door</small>
                         </a>
                     @endif
-                    <a class="shopfacts__cell" href="{{ route('simulation.index') }}">
+                    <a class="shopfacts__cell" href="{{ route('wizard.index') }}">
                         <span>Voor je naar de zaak gaat</span>
-                        <b>Vergelijk twee motoren</b>
-                        <small>race ze tegen elkaar, droog en nat</small>
+                        <b>Welke motor past bij jou?</b>
+                        <small>drie vragen, eerlijk advies</small>
                     </a>
                 </div>
                 @if($otherCities->isNotEmpty())

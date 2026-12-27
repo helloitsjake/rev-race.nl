@@ -176,13 +176,13 @@ class DealerFaq
         if ($motors->isNotEmpty()) {
             $items[] = [
                 'q' => 'Hoeveel ' . $brand . '-modellen staan er op RevRace?',
-                'a' => 'We hebben ' . $motors->count() . ' ' . $brand . '-modellen en bouwjaren in de database, met vermogen, gewicht en pk per kg. Op de merkpagina van ' . $brand . ' vergelijk je ze en race je ze tegen elkaar.',
+                'a' => 'We hebben ' . $motors->count() . ' ' . $brand . '-modellen en bouwjaren op RevRace, met vermogen, gewicht en pk per kg. Op de merkpagina van ' . $brand . ' vergelijk je ze en race je ze tegen elkaar.',
             ];
             $items[] = [
                 'q' => 'Welke ' . $brand . '-motoren zijn A2-geschikt?',
                 'a' => $a2->isNotEmpty()
-                    ? 'In onze database ' . ($a2->count() === 1 ? 'is dat de ' : 'zijn dat onder meer de ') . self::list($a2->take(6)->map(fn (Motor $m) => $brand . ' ' . $m->model)->values()->all()) . '. Die vallen zonder drosselkit binnen de A2-grens van 35 kW.'
-                    : 'In onze database staat geen ' . $brand . '-model dat zonder drosselkit binnen de A2-grens van 35 kW valt. Vraag de dealer naar een gedrosselde versie.',
+                    ? 'Op RevRace ' . ($a2->count() === 1 ? 'is dat de ' : 'zijn dat onder meer de ') . self::list($a2->take(6)->map(fn (Motor $m) => $brand . ' ' . $m->model)->values()->all()) . '. Die vallen zonder drosselkit binnen de A2-grens van 35 kW.'
+                    : 'Op RevRace staat geen ' . $brand . '-model dat zonder drosselkit binnen de A2-grens van 35 kW valt. Vraag de dealer naar een gedrosselde versie.',
             ];
         }
         $items[] = [

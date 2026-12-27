@@ -48,7 +48,7 @@
                 data-reveal style="--d: {{ min($loop->index, 7) * 60 }}ms">
                 <div class="tdl-card__head">
                     <h3>{{ $o['name'] }}</h3>
-                    @if($isPartner)<span class="tdl-card__badge">Partner</span>@endif
+                    @if($isPartner)<span class="tdl-card__badge" title="Betaalde plek. De cijfers en de volgorde op basis van cijfers blijven gelijk.">Partner</span>@endif
                     @if($cc = $codes[$o['country'] ?? ''] ?? null)<span class="tdl-card__cc" title="{{ $o['country'] }}">{{ $cc }}</span>@endif
                 </div>
                 @if(! empty($o['one_liner']))<p class="tdl-card__text">{{ $o['one_liner'] }}</p>@endif

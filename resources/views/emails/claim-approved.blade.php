@@ -33,6 +33,6 @@
   <p style="margin:14px 0 0;">Groet,<br>Jake van RevRace</p>
 </td></tr>
 </table>
-<p style="font:12px/1.5 Arial,sans-serif;color:#5A5C61;margin:14px 0 0;">RevRace, <a href="https://www.rev-race.nl" style="color:#5A5C61;">rev-race.nl</a></p>
+<p style="font:12px/1.5 Arial,sans-serif;color:#5A5C61;margin:14px 0 0;">RevRace, {{ config('revrace.brand.slogan') }} &middot; <a href="https://www.rev-race.nl" style="color:#5A5C61;">rev-race.nl</a></p>
 </td></tr></table>
 </body></html>

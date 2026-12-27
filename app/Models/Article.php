@@ -16,6 +16,9 @@ class Article extends Model
      */
     public const NEWS_CATEGORY = 'Nieuwe releases';
 
+    /** Auteur van artikelen op basis van een externe bron; zelfde spelling als RevRace-partner (27-12-2026). */
+    public const EDITORIAL_AUTHOR = 'RevRace-redactie';
+
     protected $attributes = [
         'author_name' => 'Jake en Rory Andreas',
         'author_bio' => 'Broers en oprichters van RevRace. Ze rijden trackdays op een Honda CB1300 en een KTM 1290 Super Duke. Kennisartikelen onderbouwen ze met officiële bronnen, "nieuwe releases" worden automatisch herschreven uit geverifieerde motornieuwsbronnen.',
@@ -73,6 +76,6 @@ class Article extends Model
     /** Auteur zoals getoond: artikelen op basis van een externe bron zijn van de redactie. */
     public function displayAuthor(): ?string
     {
-        return $this->source_url ? 'RevRace redactie' : $this->author_name;
+        return $this->source_url ? self::EDITORIAL_AUTHOR : $this->author_name;
     }
 }

@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'RevRace: welke motor past bij jou? Vergelijk en race motoren')
+@section('title', 'RevRace: jouw pitcrew in de motorwereld, van rijbewijs tot circuit')
 @section('pageClass', 'page--home')
 @section('bodyClass', 'home-photo')
-@section('description', 'Kies hoe je rijdt en zie welke drie motoren het beste passen. Race ze tegen elkaar op droog en nat asfalt, en bekijk kosten, verzekering, dealers en trackdays. Gratis.')
+@section('description', 'Jouw pitcrew in de motorwereld. Rijschool kiezen op CBR-cijfers, de motor die bij je rijstijl past, wat hij kost, waar je hem koopt en hoe je het circuit op gaat. Eerlijk en gratis.')
 
 @push('head')
     <meta name="ahrefs-site-verification" content="8f2470a126e81d20eb49805c8cf579484fd2b61a109fa70e1395870349d60250">
@@ -26,7 +26,7 @@
         <div class="wrap">
             <p class="turn"><b>T0</b> Startopstelling</p>
             <h1>Welke motor past het beste bij <span>jouw rijstijl?</span></h1>
-            <p class="hero3__lead">Welkom bij RevRace. Kies hoe je rijdt, dan zetten wij de drie motoren op de grid die daar het beste bij passen: op vermogen, gewicht en wat dat op de weg betekent.</p>
+            <p class="hero3__lead">Welkom bij RevRace, jouw pitcrew in de motorwereld. Kies hoe je rijdt, dan zetten we de drie motoren op de grid die daar het beste bij passen: op vermogen, gewicht en wat dat op de weg betekent.</p>
             <div class="hero2__row">
                 <div class="sentence">
                     <span>Ik rij het liefst</span>
@@ -80,12 +80,28 @@
         </div>
     </div>
 
-    {{-- T1: routes --}}
+    {{-- T1: de hele ronde, van eerste les tot snelste ronde (rebranding 27-12-2026) --}}
     <section class="chapter">
         <div class="wrap">
             <div class="sec-head" data-reveal>
-                <div><p class="turn"><b>T1</b> Jouw route</p><h2>Vijf manieren om bij de juiste motor uit te komen</h2></div>
-                <p>Weet je al welke twee je twijfelt, laat ze dan tegen elkaar racen. Twijfel je nog over alles, begin dan bij je rijstijl.</p>
+                <div><p class="turn"><b>T1</b> De hele ronde</p><h2>Van je eerste les tot je snelste ronde</h2></div>
+                <p>Waar je ook staat, we helpen je de volgende stap zetten. Eerlijk, met echte cijfers en zonder verkooppraat.</p>
+            </div>
+            <div class="routes">
+                <a class="route" href="{{ route('guides.licence') }}" data-reveal><span class="route__no">01</span><h3>Rijbewijs halen</h3><p>Wat het kost, de vijf stappen en welke rijschool het vaakst slaagt volgens het CBR.</p><span class="route__go">{!! $arrow !!}</span></a>
+                <a class="route" href="{{ route('a2-motoren') }}" data-reveal style="--d:60ms"><span class="route__no">02</span><h3>Je eerste motor</h3><p>Alle {{ $a2Count }} A2-motoren per categorie, en welke bij jouw rijstijl past.</p><span class="route__go">{!! $arrow !!}</span></a>
+                <a class="route" href="{{ route('platform.costs') }}" data-reveal style="--d:120ms"><span class="route__no">03</span><h3>Kopen en rijden</h3><p>Wat hij per maand kost, hoe je hem verzekert en welke zaak in de buurt zit.</p><span class="route__go">{!! $arrow !!}</span></a>
+                <a class="route" href="{{ route('platform.trackdays') }}" data-reveal style="--d:180ms"><span class="route__no">04</span><h3>Het circuit op</h3><p>Van je eerste beginnersgroep tot de snelle groep: trackdays, rondetijden en wat je nodig hebt.</p><span class="route__go">{!! $arrow !!}</span></a>
+            </div>
+        </div>
+    </section>
+
+    {{-- T2: routes naar de juiste motor --}}
+    <section class="chapter">
+        <div class="wrap">
+            <div class="sec-head" data-reveal>
+                <div><p class="turn"><b>T2</b> Jouw route</p><h2>Vijf manieren om bij de juiste motor uit te komen</h2></div>
+                <p>Twijfel je al tussen twee motoren? Laat ze tegen elkaar racen. Twijfel je nog over alles, begin dan bij je rijstijl.</p>
             </div>
             <div class="routes">
                 <a class="route" href="{{ route('wizard.index') }}" data-reveal><span class="route__no">01</span><h3>Advies op rijstijl</h3><p>Drie vragen over je ervaring, je rijstijl en waar je rijdt.</p><span class="route__go">{!! $arrow !!}</span></a>
@@ -98,13 +114,13 @@
         </div>
     </section>
 
-    {{-- T2: live timing (alleen als er genoeg data is, zie MIN_WEEKLY_POPULAR_USES) --}}
+    {{-- T3: live timing (alleen als er genoeg data is, zie MIN_WEEKLY_POPULAR_USES) --}}
     @if($weeklyPopular->isNotEmpty())
         @php($bestRatio = $weeklyPopular->max(fn ($row) => $row['motor']->powerToWeight()))
         <section class="chapter on-dark">
             <div class="wrap">
                 <div class="sec-head" data-reveal>
-                    <div><p class="turn"><b>T2</b> Live timing</p><h2>Waar anderen deze week over twijfelen</h2></div>
+                    <div><p class="turn"><b>T3</b> Live timing</p><h2>Waar anderen deze week over twijfelen</h2></div>
                     <p>De motoren die het vaakst in de simulator staan, met de cijfers die ertoe doen. Paars is de beste vermogen-gewichtverhouding in de lijst.</p>
                 </div>
                 <div class="timing">
@@ -132,20 +148,20 @@
     <section class="chapter">
         <div class="wrap">
             <div class="sec-head" data-reveal>
-                <div><p class="turn"><b>T3</b> Na de keuze</p><h2>Wat hij kost, waar je hem koopt en waar je hem rijdt</h2></div>
-                <p>Van wegenbelasting per provincie tot de motorzaak om de hoek en je eerste trackday.</p>
+                <div><p class="turn"><b>T4</b> Na de keuze</p><h2>Wat hij kost, waar je hem koopt en waar je hem rijdt</h2></div>
+                <p>Van wegenbelasting per provincie tot de motorzaak om de hoek en je volgende trackday.</p>
             </div>
             <div class="routes">
                 <a class="route" href="{{ route('platform.dealers') }}" data-reveal><span class="route__no">01</span><h3>Motorzaak zoeken</h3><p>{{ $shopCount }} dealers en motorzaken op de kaart, met route en openingstijden.</p><span class="route__go">{!! $arrow !!}</span></a>
                 <a class="route" href="{{ route('platform.costs') }}" data-reveal style="--d:60ms"><span class="route__no">02</span><h3>Kosten per maand</h3><p>Wegenbelasting, brandstof en verzekering per model en per provincie.</p><span class="route__go">{!! $arrow !!}</span></a>
                 <a class="route" href="{{ route('platform.insurance') }}" data-reveal style="--d:120ms"><span class="route__no">03</span><h3>Motorverzekering</h3><p>Aanbieders naast elkaar, en waar je op let bij WA, beperkt casco en allrisk.</p><span class="route__go">{!! $arrow !!}</span></a>
-                <a class="route" href="{{ route('platform.trackdays') }}" data-reveal style="--d:180ms"><span class="route__no">04</span><h3>Trackdays</h3><p>Alle organisatoren voor Nederlandse rijders, ook met beginnersgroepen en huurmotoren.</p><span class="route__go">{!! $arrow !!}</span></a>
+                <a class="route" href="{{ route('platform.trackdays') }}" data-reveal style="--d:180ms"><span class="route__no">04</span><h3>Trackdays</h3><p>Alle organisatoren voor Nederlandse rijders, van beginnersgroep en huurmotor tot de snelle groep.</p><span class="route__go">{!! $arrow !!}</span></a>
             </div>
         </div>
     </section>
 
-    {{-- T4: Jake en Rory --}}
-    @include('partials.riders', ['turn' => 'T4'])
+    {{-- T5: Jake en Rory --}}
+    @include('partials.riders', ['turn' => 'T5'])
 
     {{-- Finish (signature-moment 2) --}}
     <div class="finish on-dark">

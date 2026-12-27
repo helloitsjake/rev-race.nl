@@ -43,8 +43,8 @@
             <li data-reveal>
                 <span class="prep__n">1</span>
                 <h3>Weet welke motor je wilt</h3>
-                <p>Vergelijk modellen op vermogen, gewicht en pk per kg, en race ze tegen elkaar op droog en nat asfalt.</p>
-                <a class="pole__more" href="{{ route('simulation.index') }}">Vergelijk twee motoren</a>
+                <p>Het advies zet de motoren neer die passen bij hoe jij rijdt. Daarna vergelijk je ze op vermogen, gewicht en pk per kg, of laat je ze tegen elkaar racen.</p>
+                <a class="pole__more" href="{{ route('wizard.index') }}">Welke motor past bij jou?</a>
             </li>
             <li data-reveal style="--d: 60ms">
                 <span class="prep__n">2</span>

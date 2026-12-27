@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Mijn account - RevRace')
+@section('title', 'Mijn account | RevRace')
 
 @section('content')
     <header class="chapter">
@@ -9,7 +9,7 @@
                 <div>
                     <p class="eyebrow">Mijn account</p>
                     <h1>Mijn rijdersprofiel</h1>
-                    <p class="lede">Deze gegevens worden gebruikt om simulaties nauwkeuriger te maken voor jouw postuur en ervaring.</p>
+                    <p class="lede">Met deze gegevens rekenen we races nauwkeuriger door voor jouw postuur en ervaring.</p>
                 </div>
                 <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.7rem;">
                     <span class="badge">{{ $limit['used'] }} / {{ $limit['limit'] }} simulaties vandaag</span>

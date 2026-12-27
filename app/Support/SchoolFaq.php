@@ -81,7 +81,7 @@ class SchoolFaq
 
         $items[] = $acceptsLeads
             ? ['q' => "Hoe vraag ik een proefles aan bij {$n}?", 'a' => "Vul het formulier op deze pagina in. Je aanvraag gaat alleen naar {$n}, die daarna zelf contact met je opneemt. Het is gratis en vrijblijvend."]
-            : ['q' => "Kan ik via RevRace een proefles aanvragen bij {$n}?", 'a' => "{$n} neemt geen aanvragen via RevRace aan. Laat je postcode achter op deze pagina, dan zoeken wij een andere motorrijschool in de buurt voor je. Het is gratis en vrijblijvend."];
+            : ['q' => "Kan ik via RevRace een proefles aanvragen bij {$n}?", 'a' => "Voor {$n} sturen we geen aanvragen door, maar we helpen je graag aan een school in de buurt die dat wel doet. Laat je postcode achter op deze pagina, dan zoeken wij een motorrijschool voor je. Het is gratis en vrijblijvend."];
 
         if ($others->isNotEmpty()) {
             $close = $others->take(3)->map(fn ($o) => $o['name'] . ' in ' . $o['city'] . ' (' . ($o['km'] < 10 ? number_format($o['km'], 1, ',', '') : round($o['km'])) . ' km)')->all();
