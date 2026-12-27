@@ -73,6 +73,14 @@ class LoginController extends Controller
             'password' => ['required', 'string', 'min:12', 'confirmed'],
             'code' => ['required', 'string'],
         ], ['password.min' => 'Kies een wachtwoord van minimaal 12 tekens.']);
+        // Tweede beheerder (27-12-2026): alleen het vrijgegeven adres, en nooit een bestaand account overschrijven.
+        $allowed = mb_strtolower(trim((string) config('revrace.beheer_setup_email')));
+        if (($allowed !== '' && mb_strtolower(trim($data['email'])) !== $allowed) || Beheer::find($data['email'])) {
+            Log::warning('Beheer: instellen geweigerd', ['email' => $data['email'], 'ip' => $request->ip()]);
+
+            return back()->withInput($request->except('password', 'password_confirmation'))
+                ->withErrors(['email' => 'Dit adres kan hier niet worden ingesteld.']);
+        }
         if ($secret === '' || Totp::verify($secret, $data['code']) === null) {
             return back()->withInput($request->except('password', 'password_confirmation'))
                 ->withErrors(['code' => 'Die code klopt niet. Scan de QR-code opnieuw en vul de code in die je app nu toont.']);

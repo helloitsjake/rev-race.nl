@@ -28,6 +28,9 @@ return [
     // /beheer (8-12-2026): de instelpagina voor een beheerder (wachtwoord plus authenticator) is
     // alleen open zolang BEHEER_SETUP=true in .env staat. Na het instellen weer uitzetten.
     'beheer_setup' => (bool) env('BEHEER_SETUP', false),
+    // Alleen dit adres mag zich instellen zolang BEHEER_SETUP aan staat (27-12-2026). Leeg: elk nieuw adres.
+    // Een bestaande beheerder overschrijven kan via de instelpagina nooit.
+    'beheer_setup_email' => env('BEHEER_SETUP_EMAIL'),
 
     // Kennisbank (9-12-2026): alle artikelen noindex tot ze herschreven zijn met eigen inhoud. Zet hier de
     // slugs van herschreven artikelen in om ze weer te laten indexeren (en in de sitemap op te nemen).
