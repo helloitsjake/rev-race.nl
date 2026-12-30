@@ -122,4 +122,14 @@ class GarageHardeningTest extends TestCase
         $this->artisan('garage:herinner')->assertSuccessful();
         Mail::assertSent(GarageReminder::class, fn ($m) => $m->hasTo($fine->user->email));
     }
+
+    public function test_dagtaak_ruimt_verlopen_kentekens_op(): void
+    {
+        config(['cache.default' => 'database']);
+        foreach (['rdw:AA11BB' => -10, 'rdw:CC22DD' => 9000, 'iets-anders' => -10] as $key => $s) {
+            DB::table('cache')->insert(['key' => $key, 'value' => 'x', 'expiration' => now()->getTimestamp() + $s]);
+        }
+        $this->artisan('garage:herinner')->assertSuccessful();
+        $this->assertEqualsCanonicalizing(['rdw:CC22DD', 'iets-anders'], DB::table('cache')->pluck('key')->all());
+    }
 }

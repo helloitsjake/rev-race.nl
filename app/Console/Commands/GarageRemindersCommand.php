@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Support\RdwLookup;
 use App\Support\ServiceAdvice;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
@@ -29,6 +30,7 @@ class GarageRemindersCommand extends Command
     {
         $dry = (bool) $this->option('dry-run');
         if (! $dry) {
+            $this->forgetOldPlates();
             $this->refreshRdw();
         }
         $sent = 0;
@@ -112,6 +114,19 @@ class GarageRemindersCommand extends Command
         }
 
         return true;
+    }
+
+    /** Verlopen RDW-antwoorden blijven anders in de cachetabel staan; tot 30-12-2026 met het kenteken leesbaar. */
+    private function forgetOldPlates(): void
+    {
+        if (config('cache.default') !== 'database') {
+            return;
+        }
+        try {
+            DB::table(config('cache.stores.database.table'))->where('key', 'like', '%rdw:%')->where('expiration', '<', now()->getTimestamp())->delete();
+        } catch (Throwable $e) {
+            report($e);
+        }
     }
 
     private function refreshRdw(): void
