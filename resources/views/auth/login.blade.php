@@ -12,7 +12,7 @@
             <div>
                 <p class="eyebrow">Account</p>
                 <h1>Log in en pak je garage en rijdersprofiel er weer bij.</h1>
-                <p class="lede">Met een account bewaar je tot 2 motoren in je garage, sla je je rijdersprofiel op voor nauwkeurigere simulaties, en deel je resultaten met &eacute;&eacute;n druk op de knop.</p>
+                <p class="lede">{{ $draft ? 'Na het inloggen zetten we ' . $draft . ' meteen in je garage.' : 'Je motoren, je onderhoudslogboek en je rijdersprofiel staan voor je klaar.' }}</p>
             </div>
             <form class="panel" method="post" action="{{ route('login.store') }}">
                 @csrf
@@ -27,6 +27,7 @@
                 </div>
                 <label class="auth-check"><input type="checkbox" name="remember" value="1"> Ingelogd blijven</label>
                 <button class="btn btn--primary" type="submit" style="width:100%">Inloggen</button>
+                <p class="auth-foot"><a href="{{ route('password.request') }}">Wachtwoord vergeten?</a></p>
                 <p class="auth-foot">Nog geen account? <a href="{{ route('register') }}">Registreer gratis</a></p>
             </form>
         </div>

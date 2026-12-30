@@ -7,8 +7,17 @@
 @include('beheer._grafiek', ['rows' => $usage['daily'], 'titel' => 'Races per dag'])
 <section class="bh-section"><h2>Meest geracete motoren</h2>@include('beheer._rang', ['items' => $usage['motors'], 'leeg' => 'Geen races in deze periode.'])</section>
 @if($usage['pairs'])<section class="bh-section"><h2>Populairste duels</h2>@include('beheer._rang', ['items' => $usage['pairs']])</section>@endif
-<section class="bh-section"><h2>Garages</h2>
-    <div class="bh-empty">{{ $usage['garage'] ? $nf($usage['garage']) . ($usage['garage'] === 1 ? ' motor' : ' motoren') . ' opgeslagen door ' . $nf($usage['garageUsers']) . ($usage['garageUsers'] === 1 ? ' account.' : ' accounts.') : 'Nog niemand heeft een motor in de garage gezet.' }}</div>
+<section class="bh-section"><h2>Mijn garage</h2>
+    @if($usage['garage'])
+    <div class="bh-stats">
+        @include('beheer._cijfer', ['label' => 'Motoren', 'waarde' => $nf($usage['garage']), 'verschil' => null, 'extra' => $nf($usage['garageNew']) . ' nieuw, ' . $nf($usage['garagePlates']) . ' met kenteken'])
+        @include('beheer._cijfer', ['label' => 'Accounts met motor', 'waarde' => $nf($usage['garageUsers']), 'verschil' => null, 'extra' => $nf($usage['garageActive']) . ' terug na 30 dagen'])
+        @include('beheer._cijfer', ['label' => 'Onderhoud', 'waarde' => $nf($usage['garageEntries']), 'verschil' => null, 'extra' => 'regels in logboeken'])
+        @include('beheer._cijfer', ['label' => 'Wil Garage Plus', 'waarde' => $nf($usage['plusInterest']), 'verschil' => null, 'extra' => 'op de wachtlijst'])
+    </div>
+    @else
+    <div class="bh-empty">Nog niemand heeft een motor in de garage gezet.</div>
+    @endif
 </section>
 @if($usage['sources'])<section class="bh-section"><h2>Hoe accounts RevRace kennen</h2>@include('beheer._rang', ['items' => $usage['sources']])</section>@endif
 <p class="bh-src">Eigen telling, tot en met vandaag. Een race telt mee zodra de uitslag er is.</p>

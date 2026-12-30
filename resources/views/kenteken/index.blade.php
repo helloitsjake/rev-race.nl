@@ -12,7 +12,7 @@
             <h1>Kenteken check motor</h1>
             <p class="lede">Vul een kenteken in en zie alles over die motor: bouwjaar, vermogen, of hij A2-geschikt is, terugroepacties en wat hij aan wegenbelasting kost.</p>
             @include('kenteken._form')
-            <p class="kenteken-hero__note">Gratis, uit de open data van de RDW. We bewaren geen kentekens.</p>
+            <p class="kenteken-hero__note">Gratis, uit de open data van de RDW. Voor deze check bewaren we je kenteken niet.</p>
         </div>
     </header>
 

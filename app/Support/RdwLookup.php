@@ -9,7 +9,9 @@ use Throwable;
 /**
  * Motorpaspoort (9-12-2026): voertuiggegevens bij een kenteken uit de open data van de RDW (gratis,
  * CC-0, zonder sleutel). Twee datasets: gekentekende voertuigen (m9d7-ebf2) en brandstof met het
- * vermogen (8ys7-d773). We bewaren geen kentekens; alleen een cache van een dag voor de RDW-antwoorden.
+ * vermogen (8ys7-d773). De check
+ * zelf bewaart geen kentekens, alleen een cache van een dag voor de RDW-antwoorden. Mijn garage bewaart het
+ * kenteken wel, versleuteld, als iemand zijn motor toevoegt.
  */
 class RdwLookup
 {
@@ -23,6 +25,18 @@ class RdwLookup
         return (bool) preg_match('/^[A-Z0-9]{6}$/', $plate);
     }
 
+    /** Streepjes op de overgang tussen letters en cijfers, zoals op de plaat: MK12AB wordt MK-12-AB. */
+    public static function pretty(string $plate): string
+    {
+        $p = preg_replace('/(?<=[A-Z])(?=\d)|(?<=\d)(?=[A-Z])/', '-', self::normalize($plate));
+        if (substr_count($p, '-') === 1) {
+            // Twee groepen, zoals AB-1234 of 1234-AB: de lange groep in tweeën.
+            $p = preg_replace('/([A-Z]{2}|\d{2})(?=([A-Z]{2}|\d{2})(-|$))(?<!-)/', '$1-', $p, 1);
+        }
+
+        return $p;
+    }
+
     /** null = niet gevonden; ['error' => true] = RDW niet bereikbaar. */
     public static function vehicle(string $plate): ?array
     {
@@ -31,19 +45,25 @@ class RdwLookup
             return null;
         }
 
-        return Cache::remember('rdw:' . $plate, now()->addDay(), function () use ($plate) {
+        // Het kenteken staat niet leesbaar in de cache: de sleutel is een hash en de waarde bevat het niet.
+        $key = 'rdw:' . hash_hmac('sha256', $plate, (string) config('app.key'));
+        $found = Cache::get($key);
+        if (! $found) {
             try {
-                $v = Http::timeout(6)->acceptJson()->get('https://opendata.rdw.nl/resource/m9d7-ebf2.json', ['kenteken' => $plate])->json()[0] ?? null;
+                $v = Http::timeout(6)->acceptJson()->get('https://opendata.rdw.nl/resource/m9d7-ebf2.json', ['kenteken' => $plate])->throw()->json()[0] ?? null;
                 if (! $v) {
                     return null;
                 }
-                $fuel = Http::timeout(6)->acceptJson()->get('https://opendata.rdw.nl/resource/8ys7-d773.json', ['kenteken' => $plate])->json()[0] ?? [];
+                $fuel = Http::timeout(6)->acceptJson()->get('https://opendata.rdw.nl/resource/8ys7-d773.json', ['kenteken' => $plate])->throw()->json()[0] ?? [];
             } catch (Throwable) {
-                return ['error' => true];
+                return ['error' => true]; // bewust niet bewaren, anders blijft een storing een dag hangen
             }
+            $found = self::shape($v, $fuel);
+            unset($found['plate']);
+            Cache::put($key, $found, now()->addDay());
+        }
 
-            return self::shape($v, $fuel);
-        });
+        return ['plate' => $plate] + $found;
     }
 
     public static function shape(array $v, array $fuel): array

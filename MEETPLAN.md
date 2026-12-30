@@ -37,7 +37,9 @@ en de layout pusht dat event één keer.
 | `race_complete` | simulatie-uitslag getoond | mode, motor_a, motor_b, road_type, road_condition, source | nee |
 | `wizard_complete` | wizard toont advies | ervaring, voorkeur, terrein, merk, matches | nee |
 | `wizard_no_match` | wizard vindt niets | | nee |
-| `garage_add` | motor in garage gezet | motor_ids | nee |
+| `garage_add` | motor in garage gezet | motor_ids, of method (kenteken/zoeken) | nee |
+| `garage_km`, `garage_entry`, `garage_track_session` | kilometerstand, onderhoud of circuitdag opgeslagen | status, type | nee |
+| `plus_interest` | op de wachtlijst voor Garage Plus | | ja |
 | `share` | uitslag of garage gedeeld | method | nee |
 | `shop_click` | klik op website, route of bellen op een zaakpagina | action, shop | nee |
 | `dealer_map` / `dealer_near` | motorkaart: filter, stip, lijst/kaart; zoeken op postcode of locatie | action, value / via | nee |

@@ -12,7 +12,7 @@
                     <p class="lede">Met deze gegevens rekenen we races nauwkeuriger door voor jouw postuur en ervaring.</p>
                 </div>
                 <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.7rem;">
-                    <span class="badge">{{ $limit['used'] }} / {{ $limit['limit'] }} simulaties vandaag</span>
+                    <span class="badge">{{ $user->isPremium() ? 'Onbeperkt simuleren' : $limit['used'] . ' / ' . $limit['limit'] . ' simulaties vandaag' }}</span>
                     <a class="note-inline" href="{{ route('garage.index') }}">Naar mijn garage &rarr;</a>
                 </div>
             </div>
@@ -21,7 +21,7 @@
                 <div class="pass__row"><span>Naam</span><b>{{ $user->name }}</b></div>
                 <div class="pass__row"><span>E-mail</span><b>{{ $user->email }}</b></div>
                 <div class="pass__row"><span>Lid sinds</span><b>{{ $user->created_at->translatedFormat('F Y') }}</b></div>
-                <div class="pass__row"><span>Account</span><b>{{ $user->isPremium() ? 'Premium' : 'Gratis' }}</b></div>
+                <div class="pass__row"><span>Account</span><b>{{ $user->isPremium() ? 'Garage Plus' : 'Gratis' }}</b></div>
                 <div class="pass__row"><span>Lengte</span><b>{{ $user->height_cm ? $user->height_cm . ' cm' : '-' }}</b></div>
                 <div class="pass__row"><span>Gewicht</span><b>{{ $user->weight_kg ? $user->weight_kg . ' kg' : '-' }}</b></div>
                 <div class="pass__row"><span>Rijstijl</span><b>{{ $user->riding_style ? ucfirst($user->riding_style) : '-' }}</b></div>

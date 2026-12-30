@@ -134,7 +134,7 @@
                     <div class="stat__value" data-simple-value-a>-</div>
                     <div class="stat__label" data-simple-label-a>Motor A</div>
                 </div>
-                <div class="stat" style="border-left-color:var(--midrange)">
+                <div class="stat" style="border-top-color:var(--midrange)">
                     <div class="stat__value" data-simple-value-b>-</div>
                     <div class="stat__label" data-simple-label-b>Motor B</div>
                 </div>

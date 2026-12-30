@@ -639,13 +639,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!btn) return;
       if (btn.dataset.state === 'done') return;
       if (btn.dataset.state === 'busy') { ev.preventDefault(); return; }
-      if (btn.dataset.state === 'full') { ev.preventDefault(); window.location = '/garage'; return; }
       const token = xsrf();
       if (!token) return; // gast: de link zelf gaat naar registreren met ?bewaar=
       ev.preventDefault();
       btn.dataset.state = 'busy';
       const minimum = new Promise((r) => setTimeout(r, RUST ? 0 : 650));
-      let state = 'added';
       try {
         for (const id of btn.dataset.garage.split(',')) {
           const res = await fetch('/garage', {
@@ -655,12 +653,10 @@ document.addEventListener('DOMContentLoaded', () => {
           });
           if (res.status === 401 || res.status === 419) { window.location = btn.href; return; }
           if (!res.ok) throw new Error(String(res.status));
-          state = (await res.json()).state;
-          if (state === 'full') break;
         }
         await minimum;
-        btn.dataset.state = state === 'full' ? 'full' : 'done';
-        if (state !== 'full') window.rrTrack('garage_add', { motor_ids: btn.dataset.garage });
+        btn.dataset.state = 'done';
+        window.rrTrack('garage_add', { motor_ids: btn.dataset.garage });
       } catch (e) {
         window.location = btn.href;
       }

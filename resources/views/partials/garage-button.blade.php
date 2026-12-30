@@ -13,5 +13,4 @@
     <span class="gbtn__lab" data-lab="idle">{{ $label ?? 'Bewaar in garage' }}</span>
     <span class="gbtn__lab" data-lab="busy">Bewaren</span>
     <span class="gbtn__lab" data-lab="done">In je garage</span>
-    <span class="gbtn__lab" data-lab="full">Garage vol, bekijk</span>
 </a>

@@ -40,6 +40,9 @@ class AppServiceProvider extends ServiceProvider
         // verschillende accounts kunnen sprayen.
         RateLimiter::for('inloggen', fn (Request $request) => Limit::perMinute(6)->by((string) $request->ip()));
 
+        // Wachtwoord vergeten: rem op het aantal mails. Per adres geldt daarnaast 60 seconden (config/auth.php).
+        RateLimiter::for('wachtwoord', fn (Request $request) => Limit::perMinutes(10, 6)->by((string) $request->ip()));
+
         // De AI-lookup is beperkt tot een aantal per account per dag. Zonder rem op
         // registratie is die limiet zinloos: een bot maakt honderd accounts aan en heeft
         // honderd keer zoveel ruimte. E-mailverificatie staat uit, dus die accounts hebben
@@ -51,5 +54,13 @@ class AppServiceProvider extends ServiceProvider
         // AI-lookup van diezelfde gebruiker.
         RateLimiter::for('ai-lookup', fn (Request $request) => Limit::perMinute(5)
             ->by((string) ($request->user()?->getAuthIdentifier() ?? $request->ip())));
+
+        // Mijn garage: elk kenteken is een aanroep bij de RDW, elke bevestigingsmail gaat naar een adres dat
+        // nog niet gecontroleerd is.
+        RateLimiter::for('garage-kenteken', fn (Request $request) => Limit::perMinute(15)
+            ->by((string) ($request->user()?->getAuthIdentifier() ?? $request->ip())));
+        // Ruim voor een mens, een rem voor een script: er is geen limiet op motoren of logboekregels.
+        RateLimiter::for('garage', fn (Request $request) => Limit::perMinute(120)->by((string) ($request->user()?->getAuthIdentifier() ?? $request->ip())));
+        RateLimiter::for('garage-mail', fn (Request $request) => Limit::perHour(3)->by((string) $request->user()?->getAuthIdentifier()));
     }
 }

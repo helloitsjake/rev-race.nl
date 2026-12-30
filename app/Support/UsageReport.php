@@ -60,6 +60,12 @@ class UsageReport
             'usersNew' => User::query()->where('created_at', '>=', $utc($from))->count(),
             'garage' => GarageMotor::query()->count(),
             'garageUsers' => GarageMotor::query()->distinct()->count('user_id'),
+            'garagePlates' => GarageMotor::query()->whereNotNull('plate')->count(),
+            'garageNew' => GarageMotor::query()->where('created_at', '>=', $utc($from))->count(),
+            'garageEntries' => \App\Models\MaintenanceEntry::query()->count(),
+            'garageActive' => \App\Models\MileageReading::query()->join('garage_motors', 'garage_motors.id', '=', 'mileage_readings.garage_motor_id')
+                ->whereRaw("julianday(mileage_readings.read_on) - julianday(garage_motors.created_at) >= 30")->distinct()->count('garage_motors.user_id'),
+            'plusInterest' => User::query()->whereNotNull('plus_interest_at')->count(),
             'sources' => User::query()->whereNotNull('referral_source')->pluck('referral_source')->countBy()->sortDesc()
                 ->map(fn ($n, $k) => [User::REFERRAL_SOURCES[$k] ?? $k, $n, null])->values()->all(),
         ];

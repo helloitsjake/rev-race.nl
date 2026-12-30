@@ -93,7 +93,7 @@ class ExampleTest extends TestCase
         $this->post('/login', [
             'email' => $user->email,
             'password' => 'wachtwoord123',
-        ])->assertRedirect('/simulatie');
+        ])->assertRedirect('/garage');
 
         $this->assertAuthenticated();
 

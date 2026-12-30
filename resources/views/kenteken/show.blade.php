@@ -60,6 +60,10 @@
                     @endforeach
                 </dl>
                 <p class="guide-note">Bron: RDW open data, opgevraagd op {{ now()->locale('nl')->translatedFormat('j F Y') }}. Motoren hebben in Nederland geen APK.</p>
+                <div class="gnote" style="margin:26px 0 0">
+                    <p><b>Is dit jouw motor?</b> Houd gratis je onderhoud en kilometerstand bij, met herinneringen op tijd.</p>
+                    <form method="post" action="{{ route('garage.start.plate') }}">@csrf<input type="hidden" name="kenteken" value="{{ $plate }}"><button class="btn btn--primary" type="submit">Zet in mijn garage</button></form>
+                </div>
             </div>
         </section>
 

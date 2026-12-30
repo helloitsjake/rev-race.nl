@@ -23,7 +23,8 @@ class SetPublicCacheHeaders
         // "cache-control" via headers->set() wordt gezet (zie ResponseHeaderBag::computeCacheControlValue()),
         // dus een losse stringwaarde zetten wordt stilzwijgend overschreven. De officiële
         // Response-methodes hieronder werken wel via de interne cacheControl-directives.
-        if (in_array($request->method(), ['GET', 'HEAD'], true) && $response->isSuccessful()) {
+        // Niet voor wie ingelogd is: in de kop staat dan een naam, en die hoort niet in een gedeelde cache.
+        if (in_array($request->method(), ['GET', 'HEAD'], true) && $response->isSuccessful() && ! $request->user()) {
             $response->setMaxAge($maxAge);
             $response->setSharedMaxAge($sMaxAge);
             $response->setStaleWhileRevalidate($staleWhileRevalidate);

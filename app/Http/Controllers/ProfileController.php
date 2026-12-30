@@ -44,7 +44,7 @@ class ProfileController extends Controller
 
         $user = $request->user();
         Auth::logout();
-        $user->garageMotors()->delete();
+        $user->garageMotors()->get()->each->delete(); // per stuk: ruimt ook de foto's van bonnen op
         $user->delete();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

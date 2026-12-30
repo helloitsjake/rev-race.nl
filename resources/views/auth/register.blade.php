@@ -11,8 +11,8 @@
         <div class="wrap auth">
             <div>
                 <p class="eyebrow">Account</p>
-                <h1>Maak een gratis account en houd je motoren bij de hand.</h1>
-                <p class="lede">Gratis account met een garage voor 2 motoren, een rijdersprofiel voor nauwkeurigere simulaties en 10 simulaties per rollend etmaal.</p>
+                <h1>{{ $draft ? 'Bijna klaar, ' . $draft . ' staat voor de deur' : 'Maak een gratis account en houd je motoren bij de hand.' }}</h1>
+                <p class="lede">{{ $draft ? 'Maak een gratis account, dan rijden we hem je garage in. Wat je net hebt ingevuld, is bewaard.' : 'Gratis account met een garage voor al je motoren, een onderhoudslogboek met herinneringen en een rijdersprofiel voor nauwkeurigere simulaties.' }}</p>
             </div>
             <form class="panel" method="post" action="{{ route('register.store') }}">
                 @csrf
@@ -33,6 +33,7 @@
                     <label for="password_confirmation">Herhaal wachtwoord</label>
                     <input class="field" id="password_confirmation" name="password_confirmation" type="password" required>
                 </div>
+                @unless($draft)
                 <div class="auth-row form-grid">
                     <div>
                         <label for="weight_kg">Gewicht incl. uitrusting (kg)</label>
@@ -51,6 +52,7 @@
                         @endforeach
                     </select>
                 </div>
+                @endunless
                 <div class="auth-row">
                     <label for="referral_source">Hoe kende je RevRace?</label>
                     <select class="field" id="referral_source" name="referral_source">

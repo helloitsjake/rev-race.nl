@@ -36,6 +36,9 @@ return [
     // slugs van herschreven artikelen in om ze weer te laten indexeren (en in de sitemap op te nemen).
     'kennis_indexable' => [],
 
+    // Garage Plus (29-12-2026): voorstel €0,99 per maand, per jaar betaald. Betalen kan nog niet (vof/KvK).
+    'garage_plus' => ['month' => '0,99', 'year' => '11,88'],
+
     // Bedrijfsgegevens voor de footer en de juridische pagina's. Leeg = regel niet tonen.
     'company' => [
         'name' => 'ZKDN',
