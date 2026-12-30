@@ -122,6 +122,10 @@ Mollie staat nog niet zichtbaar actief in de frontend; MOLLIE_KEY leeg laten tot
 
 ## Mijn garage 2.0 live zetten (29-12-2026)
 
+**Live sinds 30-12-2026.** Back-ups op de server: `backups/2026-12-30-voor-garage.tar`, `.sqlite` (740 MB) en `backups/vendor-2026-12-30-voor-garage`.
+Werkwijze die goed ging (19 seconden onderhoud): alles vooraf uploaden naast de site, `storage/framework/down` met een `secret`, database kopieren, mappen omwisselen, migreren via het secret-cookie, gecompileerde views wissen, proef, `down` weghalen.
+SQLite staat op `transaction_mode` IMMEDIATE: zonder dat gaf gelijktijdig schrijven direct "database is locked" (500).
+
 1. Back-up van de database: de migratie `2026_12_29_000001` bouwt `garage_motors` opnieuw op en is niet terug te draaien.
 2. `vendor/` bijwerken: nieuw zijn dompdf (3 pakketten), masterminds/html5 en sabberworm/php-css-parser, plus `vendor/composer/*`.
 3. Eerst migraties, app, config en routes, daarna de views. Migreren via `/ai-migratie`. Alle composer-pakketten zijn op 29-12 bijgewerkt, dus `vendor/` gaat in zijn geheel mee: upload naast de oude map en wissel daarna om. PHP moet 8.4.1 of hoger zijn. Tussen uploaden en migreren werkt de garage even niet.
