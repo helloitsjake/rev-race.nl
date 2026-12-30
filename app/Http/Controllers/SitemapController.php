@@ -103,6 +103,7 @@ class SitemapController extends Controller
             'platform.costs' => PlatformData::mrbByProvince()->isNotEmpty(),
             'platform.trackdays' => PlatformData::organizers()->isNotEmpty(),
         ];
+        $platform['garage.start'] = $platform['garage.plus'] = true;
         $platform['detailers.index'] = \App\Support\Detailers::all()->isNotEmpty();
         foreach (array_keys(array_filter($platform)) as $name) {
             $urls->push([route($name), null]);

@@ -88,7 +88,7 @@ class ConversionTest extends TestCase
             ->assertSee(route('outbound', [$a, 'google']), false);
     }
 
-    public function test_garageknop_krijgt_json_en_respecteert_de_limiet(): void
+    public function test_garageknop_krijgt_json_en_heeft_geen_limiet(): void
     {
         $user = User::factory()->create();
         [$m1, $m2, $m3] = [$this->motor('A', 'Een'), $this->motor('B', 'Twee'), $this->motor('C', 'Drie')];
@@ -96,9 +96,9 @@ class ConversionTest extends TestCase
         $this->actingAs($user)->postJson(route('garage.store'), ['motor_id' => $m1->id])->assertJson(['state' => 'added']);
         $this->actingAs($user)->postJson(route('garage.store'), ['motor_id' => $m1->id])->assertJson(['state' => 'exists']);
         $this->actingAs($user)->postJson(route('garage.store'), ['motor_id' => $m2->id])->assertJson(['state' => 'added']);
-        $this->actingAs($user)->postJson(route('garage.store'), ['motor_id' => $m3->id])->assertJson(['state' => 'full']);
+        $this->actingAs($user)->postJson(route('garage.store'), ['motor_id' => $m3->id])->assertJson(['state' => 'added']);
 
-        $this->assertSame(2, GarageMotor::query()->where('user_id', $user->id)->count());
+        $this->assertSame(3, GarageMotor::query()->where('user_id', $user->id)->count());
     }
 
     public function test_gast_die_wil_bewaren_krijgt_de_motor_na_registreren_in_de_garage(): void

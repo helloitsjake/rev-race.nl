@@ -35,7 +35,8 @@
                         <tr><td>Contactformulier en meldingen over een motor</td><td>Naam, e-mailadres, je bericht.</td><td>Je vraag beantwoorden.</td><td>Tot je vraag is afgehandeld, maximaal 12 maanden.</td></tr>
                         <tr><td>Partner worden of je zaak claimen</td><td>Naam, rol, zakelijk e-mailadres, telefoonnummer, je bericht. Bij claimen ook het KvK-nummer van de zaak.</td><td>Je aanvraag afhandelen. Bij claimen controleren we automatisch of je e-mailadres bij de website van de zaak hoort, of het KvK-nummer op die website staat en of de zaak in de open data van de RDW voorkomt. Daarna, als je dat aanvinkt, je elke maand de cijfers van je pagina sturen of je informeren over een partnerplek.</td><td>Zolang we contact hebben, en daarna maximaal 24 maanden.</td></tr>
                         <tr id="rijschool"><td>Rijschool zoeken</td><td>Naam, e-mailadres, telefoonnummer (als je dat invult), postcode, welk rijbewijs en wanneer je wilt beginnen.</td><td>Met je toestemming geven we je aanvraag door aan één motorrijschool in je regio, die contact met je opneemt over lessen. Reageert die niet, dan geven we hem door aan een volgende. De rijschool betaalt ons voor de aanvraag en mag je gegevens alleen gebruiken om contact met je op te nemen over lessen. Wordt het niets, dan verwijdert de rijschool je gegevens.</td><td>Bij ons maximaal 12 maanden. Intrekken kan altijd via hello@rev-race.nl.</td></tr>
-                        <tr><td>Gedeelde uitslag of garage</td><td>De motoren en instellingen, geen naam.</td><td>De link laten werken.</td><td>Tot je hem verwijdert.</td></tr>
+                        <tr id="garage"><td>Mijn garage</td><td>Je kenteken (versleuteld), de voertuiggegevens van de RDW, kilometerstanden, je onderhoudslogboek en hoe je de motor gebruikt. Bij Garage Plus ook je kosten, bonnen, foto's en circuitdagen.</td><td>Je onderhoud bijhouden. Is je e-mailadres bevestigd, dan mailen we je over gepland onderhoud, je kilometerstand en terugroepacties; uitzetten kan in je garage en onderaan elke mail. Sta je op de lijst voor Garage Plus, dan mailen we je één keer als het er is.</td><td>Tot je de motor of je account verwijdert.</td></tr>
+                        <tr><td>Gedeelde uitslag of garage</td><td>De motoren en instellingen. Bij een gedeelde garage ook je voornaam en bijnamen, nooit je kenteken, kilometerstand of logboek.</td><td>De link laten werken.</td><td>Tot je hem verwijdert.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -61,7 +62,7 @@
                 <li><strong>OpenAI</strong>: specificaties van een motor opzoeken en nieuws herschrijven. Alleen de zoekopdracht gaat mee, nooit je naam of e-mailadres.</li>
                 <li><strong>OpenFreeMap en Cloudflare (cdnjs)</strong>: de motorkaart. Je browser haalt de kaarttegels en de kaartsoftware bij hen op; zij zien daarbij je IP-adres.</li>
                 <li><strong>PDOK</strong> (overheid): een postcode omzetten naar een locatie. Dat loopt via onze server, dus je IP-adres gaat niet naar PDOK.</li>
-                <li><strong>RDW open data</strong> (overheid): bij de kentekencheck vraagt onze server de voertuiggegevens op bij de RDW. Je IP-adres gaat niet naar de RDW, en we bewaren het kenteken niet: alleen het antwoord van de RDW staat een dag in de cache.</li>
+                <li><strong>RDW open data</strong> (overheid): bij de kentekencheck vraagt onze server de voertuiggegevens op bij de RDW. Je IP-adres gaat niet naar de RDW. Bij de losse check bewaren we het kenteken niet: alleen het antwoord van de RDW staat een dag in de cache. Staat je motor in Mijn garage, dan vragen we elke week op of er een terugroepactie is.</li>
             </ul>
             <p>Een deel van deze diensten zit buiten de EU, in de Verenigde Staten. Daarvoor gelden het EU-US Data Privacy Framework of standaardcontractbepalingen van de Europese Commissie.</p>
 
@@ -71,7 +72,7 @@
             <h2>Je rechten</h2>
             <p>Je mag je gegevens inzien, laten aanpassen of laten verwijderen, en je mag bezwaar maken tegen het gebruik ervan. Mail naar <a class="accent" href="mailto:{{ $co['email'] }}">{{ $co['email'] }}</a>; je krijgt binnen een maand antwoord. Ben je niet tevreden over hoe we ermee omgaan, dan kun je een klacht indienen bij de <a class="accent" href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
 
-            <p class="updated">Laatst bijgewerkt: 7 december 2026</p>
+            <p class="updated">Laatst bijgewerkt: 29 december 2026</p>
         </div>
     </section>
 @endsection

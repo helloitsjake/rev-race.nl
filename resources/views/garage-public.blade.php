@@ -1,24 +1,25 @@
 @extends('layouts.app')
 
-@section('title', "Garage van {$owner->name} - RevRace")
-@section('description', "Bekijk de motorgarage van {$owner->name} op RevRace.")
+@section('title', "Garage van {$owner} | RevRace")
+@section('description', "Bekijk de motorgarage van {$owner} op RevRace.")
+
+@section('robots', 'noindex, nofollow')
 
 @section('content')
     <header class="chapter">
         <div class="wrap">
             <p class="eyebrow">Gedeelde garage</p>
-            <h1>De garage van {{ $owner->name }}</h1>
+            <h1>De garage van {{ $owner }} @if($plus)<span class="gplus" style="vertical-align:middle">Plus</span>@endif</h1>
             <p class="lede">Gedeeld via RevRace, {{ \Illuminate\Support\Str::lcfirst(config('revrace.brand.slogan')) }}.</p>
 
             <div class="garage-grid">
                 @forelse($garage as $entry)
                     <article class="garage-card">
-                        <p class="garage-card__meta">{{ $entry->motor->brand }} &middot; {{ $entry->motor->year }}</p>
-                        <h3>{{ $entry->nickname ?: $entry->motor->model }}</h3>
+                        <p class="garage-card__meta">{{ $entry->buildYear() }}</p>
+                        <h3>@if($plus && $entry->start_number)<span class="gnum">{{ $entry->start_number }}</span> @endif{{ $entry->name() }}</h3>
+                        @if($entry->nickname)<p style="color:var(--paper-60);margin:-.6em 0 1em">{{ $entry->title() }}</p>@endif
                         <div class="garage-card__specs">
-                            <div class="row"><span>Vermogen</span><span>{{ $entry->motor->power_hp }} pk</span></div>
-                            <div class="row"><span>Koppel</span><span>{{ $entry->motor->torque_nm }} Nm</span></div>
-                            <div class="row"><span>Gewicht</span><span>{{ $entry->motor->weight_kg }} kg</span></div>
+                            @foreach($entry->specs() as $k => $val)<div class="row"><span>{{ $k }}</span><span>{{ $val }}</span></div>@endforeach
                         </div>
                     </article>
                 @empty
@@ -37,7 +38,7 @@
             <h2>Welke motor past bij jou?</h2>
             <p class="lede" style="margin-inline:auto">Maak een gratis account voor je eigen garage en rijdersprofiel, of laat ons in een paar vragen uitzoeken welke motor bij je past.</p>
             <div class="hero__ctas" style="justify-content:center; margin-top:2rem;">
-                <a class="btn btn--primary" href="{{ route('register') }}">Start je eigen garage</a>
+                <a class="btn btn--primary" href="{{ route('garage.start') }}">Start je eigen garage</a>
                 <a class="btn btn--ghost" href="{{ route('wizard.index') }}">Start het advies</a>
             </div>
         </div>

@@ -19,3 +19,5 @@ Schedule::call(function (): void {
 
 // IP-adressen bij AI-zoekopdrachten na 30 dagen weg (privacyverklaring, 7-12-2026).
 Schedule::call(fn () => \App\Models\AiUsageLog::pruneIps())->daily();
+
+// Mijn garage: garage:herinner loopt mee met news:crawl, zie NewsCrawlCommand (29-12-2026).

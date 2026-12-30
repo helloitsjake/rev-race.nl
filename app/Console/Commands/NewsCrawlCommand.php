@@ -11,6 +11,16 @@ class NewsCrawlCommand extends Command
 
     public function handle(\App\Services\NewsCrawlService $service)
     {
+        // Mijn garage lift mee op deze taak (29-12-2026): dit is de enige dagelijkse taak in Plesk. Eerst de
+        // herinneringen, los van het nieuws, zodat een fout in het een het ander niet tegenhoudt.
+        if (! $this->option('dry-run')) {
+            try {
+                $this->call('garage:herinner');
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
+
         $this->info('Starting automated news crawl...');
 
         $service->crawl($this->option('dry-run'));

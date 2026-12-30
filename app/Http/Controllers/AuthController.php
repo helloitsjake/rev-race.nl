@@ -17,14 +17,14 @@ class AuthController extends Controller
     {
         $this->rememberPendingGarageMotor($request);
 
-        return view('auth.login');
+        return view('auth.login', ['draft' => GarageStartController::draftName($request)]);
     }
 
     public function registerForm(Request $request): View
     {
         $this->rememberPendingGarageMotor($request);
 
-        return view('auth.register');
+        return view('auth.register', ['draft' => GarageStartController::draftName($request)]);
     }
 
     public function login(Request $request): RedirectResponse
@@ -42,11 +42,11 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        if ($redirect = $this->savePendingGarageMotor($request)) {
+        if ($redirect = GarageStartController::claimDraft($request) ?? $this->savePendingGarageMotor($request)) {
             return $redirect;
         }
 
-        return redirect()->intended(route('simulation.index'));
+        return redirect()->intended(route('garage.index'));
     }
 
     public function register(Request $request): RedirectResponse
@@ -74,7 +74,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        if ($redirect = $this->savePendingGarageMotor($request)) {
+        if ($redirect = GarageStartController::claimDraft($request) ?? $this->savePendingGarageMotor($request)) {
             return $redirect->with('track', ['event' => 'sign_up', 'method' => 'email', 'via' => 'garage']);
         }
 
@@ -112,11 +112,8 @@ class AuthController extends Controller
             return null;
         }
 
-        $state = GarageController::add($request->user(), (int) $id);
+        GarageController::add($request->user(), (int) $id);
 
-        return redirect()->route('garage.index')->with('status', match ($state) {
-            'full' => 'Je garage zit vol (2 motoren). Haal er eerst een weg.',
-            default => 'Motor staat in je garage.',
-        });
+        return redirect()->route('garage.index')->with('status', 'Motor staat in je garage.');
     }
 }

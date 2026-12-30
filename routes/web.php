@@ -5,7 +5,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\ComparisonController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\GarageBikeController;
 use App\Http\Controllers\GarageController;
+use App\Http\Controllers\GarageStartController;
 use App\Http\Controllers\MotorController;
 use App\Http\Controllers\MotorReportController;
 use App\Http\Controllers\PageController;
@@ -231,7 +233,7 @@ Route::controller(\App\Http\Controllers\PlatformController::class)->middleware('
 });
 Route::get('/staat-van-de-nederlandse-motorrijder', [YearlyReportController::class, 'show'])->middleware('cache.public:3600,86400,604800')->name('yearly-report.show');
 
-Route::middleware('guest')->group(function (): void {
+Route::middleware(['guest', 'private.page'])->group(function (): void {
     Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
 
     // Benoemde limiters, niet de kale throttle:6,1: die deelt zijn teller met elke andere
@@ -245,17 +247,63 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/register', [AuthController::class, 'register'])
         ->middleware('throttle:registreren')
         ->name('register.store');
+
+    Route::controller(\App\Http\Controllers\PasswordResetController::class)->group(function (): void {
+        Route::get('/wachtwoord-vergeten', 'request')->name('password.request');
+        Route::post('/wachtwoord-vergeten', 'send')->middleware('throttle:wachtwoord')->name('password.email');
+        Route::get('/nieuw-wachtwoord/{user}/{token}', 'open')->whereNumber('user')->where('token', '[a-f0-9]{64}')->name('password.open');
+        Route::get('/nieuw-wachtwoord', 'edit')->name('password.edit');
+        Route::put('/nieuw-wachtwoord', 'update')->middleware('throttle:wachtwoord')->name('password.update');
+    });
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
+// Mijn garage 2.0 (29-12-2026): beginnen kan zonder account. Niet publiek cachen: formulieren met sessie.
+Route::middleware('private.page')->group(function (): void {
+    Route::get('/mijn-garage', [GarageStartController::class, 'index'])->name('garage.start');
+    Route::post('/mijn-garage', [GarageStartController::class, 'plate'])->middleware('throttle:garage-kenteken')->name('garage.start.plate');
+    Route::post('/mijn-garage/zoeken', [GarageStartController::class, 'pick'])->name('garage.start.pick');
+    Route::get('/mijn-garage/klopt-dit', [GarageStartController::class, 'confirm'])->name('garage.confirm');
+    Route::post('/mijn-garage/klopt-dit', [GarageStartController::class, 'save'])->name('garage.confirm.save');
+});
+Route::get('/garage-plus', [GarageController::class, 'plus'])->name('garage.plus');
+Route::get('/garage/e-mail/{user}', [GarageController::class, 'confirmEmail'])->middleware('signed:relative')->whereNumber('user')->name('garage.email.confirm');
+Route::match(['get', 'post'], '/garage/afmelden/{user}', [GarageController::class, 'unsubscribe'])->middleware('signed:relative')->whereNumber('user')->name('garage.unsubscribe');
 Route::get('/garage/gedeeld/{token}', [GarageController::class, 'publicShow'])->name('garage.public');
 
-Route::middleware('auth')->group(function (): void {
+Route::middleware(['auth', 'private.page', 'throttle:garage'])->group(function (): void {
     Route::get('/garage', [GarageController::class, 'index'])->name('garage.index');
     Route::post('/garage', [GarageController::class, 'store'])->name('garage.store');
-    Route::delete('/garage/{garageMotor}', [GarageController::class, 'destroy'])->name('garage.destroy');
+    Route::delete('/garage/{garageMotor}', [GarageController::class, 'destroy'])->whereNumber('garageMotor')->name('garage.destroy');
     Route::post('/garage/share', [GarageController::class, 'share'])->name('garage.share');
+    Route::delete('/garage/share', [GarageController::class, 'unshare'])->name('garage.unshare');
+    Route::post('/garage/e-mail', [GarageController::class, 'sendConfirmation'])->middleware('throttle:garage-mail')->name('garage.email.send');
+    Route::post('/garage/herinneringen', [GarageController::class, 'toggleMail'])->name('garage.mail');
+    Route::post('/garage-plus', [GarageController::class, 'plusInterest'])->name('garage.plus.interest');
+    // Eén motor: logboek, kilometerstand en Garage Plus (29-12-2026). Alleen de eigenaar, anders 404.
+    Route::prefix('/garage/{bike}')->whereNumber('bike')->controller(GarageBikeController::class)->group(function (): void {
+        Route::get('/', 'show')->name('garage.show');
+        Route::get('/instellingen', 'edit')->name('garage.edit');
+        Route::put('/', 'update')->name('garage.update');
+        Route::put('/kenteken', 'plate')->middleware('throttle:garage-kenteken')->name('garage.plate');
+        Route::delete('/kenteken', 'destroyPlate')->name('garage.plate.destroy');
+        Route::post('/km', 'mileage')->name('garage.km');
+        Route::delete('/km/{reading}', 'destroyReading')->whereNumber('reading')->name('garage.km.destroy');
+        Route::get('/onderhoud/nieuw', 'createEntry')->name('garage.entry.create');
+        Route::post('/onderhoud', 'saveEntry')->name('garage.entry.store');
+        Route::get('/onderhoud/{entry}', 'editEntry')->name('garage.entry.edit');
+        Route::put('/onderhoud/{entry}', 'saveEntry')->name('garage.entry.update');
+        Route::delete('/onderhoud/{entry}', 'destroyEntry')->name('garage.entry.destroy');
+        Route::get('/bon/{photo}', 'photo')->name('garage.photo');
+        Route::delete('/bon/{photo}', 'destroyPhoto')->name('garage.photo.destroy');
+        Route::get('/circuit/nieuw', 'createSession')->name('garage.session.create');
+        Route::post('/circuit', 'saveSession')->name('garage.session.store');
+        Route::get('/circuit/{session}', 'editSession')->name('garage.session.edit');
+        Route::put('/circuit/{session}', 'saveSession')->name('garage.session.update');
+        Route::delete('/circuit/{session}', 'destroySession')->name('garage.session.destroy');
+        Route::get('/dossier', 'dossier')->middleware('throttle:garage-kenteken')->name('garage.dossier');
+    });
     Route::get('/profiel', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('/profiel', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profiel', [ProfileController::class, 'destroy'])->name('profile.destroy');

@@ -106,10 +106,10 @@
                          kolommen van maximaal 5 links. Nieuwe pagina's passen in een van de vijf. --}}
                     @php
                         $mega = [
-                            'motoren' => ['Motoren', ['wizard.*', 'how-it-works', 'brands.*', 'segments.*', 'most-searched.*', 'toplijst.*', 'simulation.*', 'compare.*', 'platform.costs', 'platform.insurance', 'platform.dealers', 'platform.dealers.*', 'detailers.*', 'guides.roadtax', 'kenteken.*'],
+                            'motoren' => ['Motoren', ['wizard.*', 'how-it-works', 'brands.*', 'segments.*', 'most-searched.*', 'toplijst.*', 'simulation.*', 'compare.*', 'platform.costs', 'platform.insurance', 'platform.dealers', 'platform.dealers.*', 'detailers.*', 'guides.roadtax', 'kenteken.*', 'garage.start'],
                                 ['wizard.index', 'Je pitcrew denkt mee', 'Welke motor past bij jou?', 'Vertel hoe je rijdt, dan zetten we de zes motoren die het best passen op de grid. In 2 minuten.', 'Start het advies', true],
                                 ['Kiezen' => [['simulation.index', 'Race-simulator', 'Twee motoren tegen elkaar'], ['brands.index', 'Merken', 'Alle merken en modellen'], ['segments.index', 'Segmenten', 'Naked, sport, tourer en meer'], ['most-searched.index', 'Meest gezocht', 'Wat andere rijders bekijken'], [['toplijst.show', 'beste-pk-kg-verhouding'], 'Toplijsten', 'Beste pk per kg, snelste 0-100']],
-                                 'Bezitten en kopen' => [['platform.costs', 'Kosten per maand', 'Belasting, brandstof, verzekering'], ['guides.roadtax', 'Wegenbelasting', 'Per provincie, per kwartaal'], ['platform.insurance', 'Motorverzekering', 'Aanbieders naast elkaar'], ['kenteken.index', 'Kenteken check', 'Bouwjaar, vermogen, A2'], ['platform.dealers', 'Motorzaak vinden', 'Dealers en zaken op de kaart'], ['detailers.index', 'Motordetailer vinden', 'Poetsen, coating en PPF']]]],
+                                 'Bezitten en kopen' => [['garage.start', 'Mijn garage', 'Onderhoudsboekje met herinneringen'], ['platform.costs', 'Kosten per maand', 'Belasting, brandstof, verzekering'], ['guides.roadtax', 'Wegenbelasting', 'Per provincie, per kwartaal'], ['platform.insurance', 'Motorverzekering', 'Aanbieders naast elkaar'], ['kenteken.index', 'Kenteken check', 'Bouwjaar, vermogen, A2'], ['platform.dealers', 'Motorzaak vinden', 'Dealers en zaken op de kaart'], ['detailers.index', 'Motordetailer vinden', 'Poetsen, coating en PPF']]]],
                             'trackdays' => ['Trackdays', ['platform.trackdays', 'platform.trackdays.*', 'partners.*'],
                                 ['platform.trackdays', 'Het circuit op', 'Vind jouw trackday', 'Alle organisatoren voor Nederlandse rijders, van je eerste beginnersgroep tot de snelle groep.', 'Bekijk alle trackdays', true],
                                 ['Circuits' => [[['platform.trackdays.circuit', 'assen'], 'TT Circuit Assen', 'Trackdays en rondetijden'], [['platform.trackdays.circuit', 'zandvoort'], 'Circuit Zandvoort', 'Trackdays en rondetijden'], ['platform.trackdays', 'Alle circuits', 'Ook België en verder', '#circuits']],
@@ -175,7 +175,7 @@
                         </form>
                     @else
                         <a class="nav__login" href="{{ route('login') }}">Inloggen</a>
-                        <a class="btn btn--primary" href="{{ route('register') }}">Start je garage</a>
+                        <a class="btn btn--primary" href="{{ route('garage.start') }}">Start je garage</a>
                     @endauth
                 </div>
             </div>
@@ -186,11 +186,11 @@
 
 <main class="page @yield('pageClass')">
     @if (session('status'))
-        <div class="notice">{{ session('status') }}</div>
+        <div class="notice" role="status">{{ session('status') }}</div>
     @endif
 
     @if ($errors->any())
-        <div class="errors">
+        <div class="errors" role="alert">
             @foreach ($errors->all() as $error)
                 <div>{{ $error }}</div>
             @endforeach
@@ -238,7 +238,7 @@
             {{-- Footer in dezelfde vijf groepen als het menu (9-12-2026). Houdt ook de toplijsten bereikbaar
                  (stonden eerder als orphan in Ahrefs). --}}
             <div class="footer__cols">
-                <div><b>Motoren</b><a href="{{ route('wizard.index') }}">Welke motor past bij mij</a><a href="{{ route('simulation.index') }}">Race-simulator</a><a href="{{ route('how-it-works') }}">Hoe de simulator rekent</a><a href="{{ route('brands.index') }}">Merken</a><a href="{{ route('platform.costs') }}">Kosten per maand</a><a href="{{ route('guides.roadtax') }}">Wegenbelasting motor</a><a href="{{ route('platform.insurance') }}">Motorverzekering</a><a href="{{ route('kenteken.index') }}">Kenteken check motor</a><a href="{{ route('platform.dealers') }}">Motorzaak vinden</a><a href="{{ route('detailers.index') }}">Motordetailer vinden</a></div>
+                <div><b>Motoren</b><a href="{{ route('wizard.index') }}">Welke motor past bij mij</a><a href="{{ route('simulation.index') }}">Race-simulator</a><a href="{{ route('how-it-works') }}">Hoe de simulator rekent</a><a href="{{ route('brands.index') }}">Merken</a><a href="{{ route('garage.start') }}">Mijn garage</a><a href="{{ route('platform.costs') }}">Kosten per maand</a><a href="{{ route('guides.roadtax') }}">Wegenbelasting motor</a><a href="{{ route('platform.insurance') }}">Motorverzekering</a><a href="{{ route('kenteken.index') }}">Kenteken check motor</a><a href="{{ route('platform.dealers') }}">Motorzaak vinden</a><a href="{{ route('detailers.index') }}">Motordetailer vinden</a></div>
                 <div><b>Trackdays</b><a href="{{ route('platform.trackdays') }}">Vind jouw trackday</a><a href="{{ route('platform.trackdays.circuit', 'assen') }}">TT Circuit Assen</a><a href="{{ route('platform.trackdays.circuit', 'zandvoort') }}">Circuit Zandvoort</a><a href="{{ route('guides.trackdayAdvanced') }}">Sneller op het circuit</a><a href="{{ route('partners.show', 'trackdays4all') }}">Trackdays4all</a><b class="footer__sub">Toplijsten</b><a href="{{ route('toplijst.show', 'beste-pk-kg-verhouding') }}">Beste pk/kg-verhouding</a><a href="{{ route('toplijst.show', 'hoogste-topsnelheid') }}">Hoogste topsnelheid</a><a href="{{ route('toplijst.show', 'snelste-0-100-sprint') }}">Snelste 0-100 sprint</a></div>
                 <div><b>Rijbewijs halen</b><a href="{{ route('guides.licence') }}">Motorrijbewijs halen</a><a href="{{ route('a2-motoren') }}">A2-motoren</a><a href="{{ route('finders.theory') }}">Theorie dagcursus motor</a><a href="{{ route('finders.schools') }}">Motorrijschool vinden</a></div>
                 <div><b>Nieuws en cijfers</b><a href="{{ route('kennis.index') }}">Nieuws en kennis</a><a href="{{ route('guides.map') }}">Motorkaart van Nederland</a><a href="{{ route('yearly-report.show') }}">Staat van de Nederlandse motorrijder</a><a href="{{ route('guides.fair') }}">MOTORbeurs Utrecht</a></div>

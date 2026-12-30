@@ -120,10 +120,26 @@ afgewezen zijn, en de laatste 50 aanroepen met echte token-aantallen. De pagina 
 
 Mollie staat nog niet zichtbaar actief in de frontend; MOLLIE_KEY leeg laten tot premium live gaat.
 
+## Mijn garage 2.0 live zetten (29-12-2026)
+
+1. Back-up van de database: de migratie `2026_12_29_000001` bouwt `garage_motors` opnieuw op en is niet terug te draaien.
+2. `vendor/` bijwerken: nieuw zijn dompdf (3 pakketten), masterminds/html5 en sabberworm/php-css-parser, plus `vendor/composer/*`.
+3. Eerst migraties, app, config en routes, daarna de views. Migreren via `/ai-migratie`. Alle composer-pakketten zijn op 29-12 bijgewerkt, dus `vendor/` gaat in zijn geheel mee: upload naast de oude map en wissel daarna om. PHP moet 8.4.1 of hoger zijn. Tussen uploaden en migreren werkt de garage even niet.
+4. Herinneringen: geen nieuwe Plesk-taak nodig, `garage:herinner` loopt mee met de bestaande dagtaak `news:crawl` (06:00). Controleer wel of die taak nog draait.
+   Controleer ook dat de tabel `password_reset_tokens` bestaat en `APP_URL` op `https://www.rev-race.nl` staat (link in de wachtwoordmail).
+5. Controleren: `storage/app/private` schrijfbaar en niet publiek, GD en exif aan, `upload_max_filesize` en `post_max_size` (nodig 10 MB per foto, 4 tegelijk), een bevestigingsmail en de link erin.
+
 ## Nog openstaand
 
 - **Geplande taak / cron** voor `php artisan schedule:run` (ruimt oude `simulation_logs` op) is nog
   niet bevestigd ingesteld in Plesk. Chroot-shell heeft geen PHP, dus dit moet via Plesk's eigen
   "Geplande taken"-scherm, niet via de SSH-shell.
 - Privacytekst laten juridisch nalopen voordat accounts breed publiek worden geworven.
-- Back-ups voor `database.sqlite` en `.env` regelen (niet in git, alleen op de server zelf).
+- Back-ups: lopen automatisch via Hostnet, zit in het pakket (Jake, 30-12-2026). Nog niet nagekeken: bewaartermijn en of `database.sqlite`, `.env` en `storage/app/private` erin zitten.
+
+### Garage 2.0: na het live zetten controleren
+
+- `APP_KEY` mag nooit wijzigen: daarmee zijn de kentekens versleuteld. Bewaar een kopie van `.env` op een veilige plek, los van de databaseback-up.
+- `APP_DEBUG=false` en `APP_ENV=production`.
+- De back-up moet ook `storage/app/private/garage` (bonnen en foto's) bevatten.
+- `/garage` geeft `Cache-Control: no-store` en `X-Cache-Status` is nooit HIT.
