@@ -187,7 +187,7 @@ class GarageTest extends TestCase
         // De korting op de pagina moet kloppen met de twee prijzen.
         $p = array_map(fn ($v) => (int) str_replace(',', '', $v), config('revrace.garage_plus'));
         $this->assertSame(12 * $p['month'] - $p['year'], $p['year_saving']);
-        $this->get('/garage-plus')->assertSee('per jaar.')->assertSee(config('revrace.garage_plus.year'));
+        $this->get('/garage-plus')->assertSee('jaarprijs')->assertSee(config('revrace.garage_plus.year'));
         $this->actingAs($bike->user)->get("/garage/{$bike->id}")->assertSee('Binnenkort')->assertSee('Nog niet beschikbaar');
         $this->get("/garage/{$bike->id}/onderhoud/nieuw")->assertSee('kan binnenkort met');
     }
