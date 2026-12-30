@@ -36,8 +36,8 @@ return [
     // slugs van herschreven artikelen in om ze weer te laten indexeren (en in de sitemap op te nemen).
     'kennis_indexable' => [],
 
-    // Garage Plus (29-12-2026): €1,99 per maand, of €22,50 in één keer voor een jaar in plaats van €23,88 (Jake, 30-12-2026). Betalen kan nog niet (vof/KvK).
-    'garage_plus' => ['month' => '1,99', 'year' => '22,50', 'year_saving' => '1,38'],
+    // Garage Plus (29-12-2026): €1,99 per maand, maandelijks opzegbaar, of €19,99 in één keer voor een jaar, daarna maandelijks opzegbaar (Jake, 30-12-2026). Betalen kan nog niet (vof/KvK).
+    'garage_plus' => ['month' => '1,99', 'year' => '19,99', 'year_saving' => '3,89'],
 
     // Bedrijfsgegevens voor de footer en de juridische pagina's. Leeg = regel niet tonen.
     'company' => [

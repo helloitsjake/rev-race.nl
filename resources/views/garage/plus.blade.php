@@ -10,9 +10,9 @@
         <h1>Garage Plus <span class="gplus gplus--soon">Binnenkort</span></h1>
         <p class="lede" style="margin-top:.6em">Plus komt eraan. Verkoop je je motor ooit, dan laat je straks in één pdf zien dat je er goed voor gezorgd hebt. En tot die tijd weet je precies wat hij je kost.</p>
         <div class="gcard" style="margin:28px 0 40px">
-            <p class="gcost__tot">€ {{ $p['month'] }} <small>per maand</small></p>
-            <p style="margin-top:8px"><b>Of €&nbsp;{{ $p['year'] }} per jaar.</b> Betaal je in één keer, dan bespaar je €&nbsp;{{ $p['year_saving'] }}.</p>
-            <p style="margin:14px 0 18px">Garage Plus is nog niet beschikbaar. Zet jezelf op de lijst, dan mailen we je één keer zodra het zover is. Je zit nergens aan vast. De gratis garage kun je nu al gebruiken.</p>
+            <p class="gcost__tot">€ {{ $p['month'] }} <small>per maand, elke maand opzegbaar</small></p>
+            <p style="margin-top:8px"><b>Of €&nbsp;{{ $p['year'] }} per jaar.</b> Dat scheelt €&nbsp;{{ $p['year_saving'] }}. Je betaalt in één keer voor 12 maanden, daarna kun je elke maand opzeggen.</p>
+            <p style="margin:14px 0 18px">Garage Plus is nog niet beschikbaar. Zet jezelf op de lijst, dan mailen we je één keer zodra het zover is. Aanmelden voor de lijst verplicht je tot niets. De gratis garage kun je nu al gebruiken.</p>
             @if($user?->isPremium())
                 <p><b>Garage Plus staat aan voor jouw account.</b></p>
             @elseif($user?->plus_interest_at)
