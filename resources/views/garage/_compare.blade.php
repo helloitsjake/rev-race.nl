@@ -1,6 +1,6 @@
 @php($p = config('revrace.garage_plus'))
 <table class="gcmp">
-    <thead><tr><th scope="col"><span class="sr-only">Onderdeel</span></th><th scope="col">Gratis</th><th scope="col">Garage Plus <span class="gplus gplus--soon">Binnenkort</span><small>€ {{ $p['month'] }} per maand</small></th></tr></thead>
+    <thead><tr><th scope="col"><span class="sr-only">Onderdeel</span></th><th scope="col">Gratis</th><th scope="col">Garage Plus <span class="gplus gplus--soon">Binnenkort</span><small>€&nbsp;{{ $p['month'] }} per maand of €&nbsp;{{ $p['year'] }} per jaar</small></th></tr></thead>
     <tbody>
     @foreach([
         ['Motoren in je garage', null, 'Onbeperkt', 'Onbeperkt'],
